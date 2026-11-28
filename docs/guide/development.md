@@ -10,6 +10,18 @@ uv run ruff check .
 uv run ruff format --check .
 ```
 
+## 运行测试
+
+在仓库根目录执行 `uv run pytest` 运行全部测试，也可按目录运行。
+
+| 命令 | 覆盖范围 |
+| --- | --- |
+| `uv run pytest tests/smoke` | CLI 帮助、HTTP 路由注册和 TUI 启动 |
+| `uv run pytest tests/unit` | 语音标注、归档、词条解析、数据集锁及对话切分规则 |
+| `uv run pytest tests/e2e` | 离线采集、本地服务启动、HTTP 筛选和音频范围读取 |
+
+测试使用临时目录中的合成夹具。端到端测试监听本机环回地址，其余测试直接调用项目接口。切分单测用固定识别时间线验证音频区间。
+
 ## 项目结构
 
 | 位置 | 职责 |
