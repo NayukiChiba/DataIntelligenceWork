@@ -2,6 +2,32 @@
 
 「从数据到智能」课程结课实践项目。Python 3.12，用 uv 管理依赖，Ruff 负责 lint 与格式化，文档位于 `docs/`（VitePress）。
 
+## 项目架构
+
+项目采用洋葱架构。新增功能按职责放入对应层，依赖从外层指向内层，便于独立扩展业务、存储和对外接口。
+
+```text
+api/                     # 对外 API、路由及服务启动入口
+src/
+├── domain/              # 领域模型与核心业务规则
+├── application/         # 应用用例和用例依赖的抽象接口
+└── infrastructure/      # 文件、数据库、外部服务等接口实现
+configs/
+├── paths.yaml           # 数据、模型、输出等路径
+├── app.yaml             # 应用、API 服务及其他运行参数
+└── configs.py           # 统一加载 YAML，提供 Python 配置接口
+```
+
+- `domain` 保持独立。`application` 依赖 `domain`，并声明用例需要的存储或外部服务接口。`infrastructure` 实现这些接口，由服务入口组装后注入用例。
+- 所有对外 API 统一放在仓库根目录的 `api/`。路由、请求和响应模型、输入校验及响应转换放在这一层，业务处理通过 `src/application/` 的用例执行。
+- `api/main.py` 是项目服务的启动入口，负责组装依赖、注册路由和启动服务。启动项目后须暴露已注册的 API，并在 `README.md` 记录实际启动命令和访问地址。
+
+## 配置管理
+
+- 运行时配置统一放在仓库根目录的 `configs/`，使用 YAML 管理。路径集中到 `paths.yaml`，应用和服务参数集中到 `app.yaml`，其他配置可按领域增加 YAML 文件。
+- `configs/configs.py` 统一加载 YAML 并以 Python 接口导出全部配置，例如 `PATHS` 和 `APP_CONFIG`。`src/` 和 `api/` 中需要配置的模块直接从 `configs.configs` 导入所需项。领域规则所需的配置值由调用方传入。
+- 配置值在 YAML 中维护，YAML 的读取、校验和路径解析集中在 `configs.py`。相对路径由 `pathlib` 基于项目根目录解析，保证从不同工作目录启动时指向同一位置。
+
 ## Git 提交规范
 
 遵循 [Conventional Commits](https://www.conventionalcommits.org/zh-hans/)，格式：

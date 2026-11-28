@@ -35,6 +35,23 @@
 
 项目限定使用 Python 3.12，`.python-version`、Ruff 和 pre-commit 配置与之保持一致。
 
+## 原神中文角色语音采集
+
+```bash
+uv run src/collectGenshinVoices.py
+```
+
+数据来自 [BWIKI 角色语音总表](https://wiki.biligame.com/ys/角色语音)，默认写入
+`datasets/genshinVoices/`。`voices.jsonl` 记录角色、场景、标题、说话人、台词、音频路径与来源。
+`coverage.json` 记录页面覆盖、音频缺项和下载失败情况。重复运行时复用已有页面和音频。
+
+旅行者按空、荧区分版本，遇到与派蒙的对话时按台词前缀记录每轮说话人。
+同一录音含多位说话人时，使用 `speakers` 与 `dialogueTurns`，`speaker` 留空。
+对话轮次沿用 Wiki 文本顺序，时间戳未标注。
+
+可以用 `--saved-pages .playwright-mcp` 导入浏览器保存的 Wiki HTML，保留浏览器给出的文件名。
+加 `--offline-pages` 只读取已保存的页面，仍会下载其中的可用音频。
+
 ## 文档
 
 文档源码位于 `docs/`，使用基于 Vite 的 VitePress 构建。
