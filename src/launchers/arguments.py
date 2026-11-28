@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """注册 Web、TUI 和采集子命令及其参数。"""
+    """注册 Web、TUI、采集和对话切分的命令参数。"""
     server_options = argparse.ArgumentParser(
         add_help=False, argument_default=argparse.SUPPRESS
     )
@@ -35,6 +35,12 @@ def build_parser() -> argparse.ArgumentParser:
     collect.add_argument(
         "--saved-pages", type=parse_saved_pages, help="导入按词条 ID 命名的观测枢 JSON"
     )
+
+    split = commands.add_parser("split-dialogues", help="切分旅行者和派蒙的中文对话")
+    split.add_argument(
+        "--output-dir", type=Path, help="切片输出目录，默认为数据目录内的 segments"
+    )
+    split.add_argument("--limit", type=parse_dialogue_limit, help="仅测试前若干段对话")
     return parser
 
 
@@ -55,3 +61,14 @@ def parse_saved_pages(value: str) -> Path:
     if not path.is_dir():
         raise argparse.ArgumentTypeError("必须是现有目录")
     return path
+
+
+def parse_dialogue_limit(value: str) -> int:
+    """检查试切所选的录音数量。"""
+    try:
+        limit = int(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("录音数量必须是整数") from error
+    if limit <= 0:
+        raise argparse.ArgumentTypeError("录音数量必须大于零")
+    return limit

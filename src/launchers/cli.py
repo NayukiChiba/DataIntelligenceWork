@@ -12,6 +12,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "collect":
         return run_collection(args)
+    if args.command == "split-dialogues":
+        try:
+            from src.launchers.dialogue_split import run_dialogue_split
+        except ImportError:
+            print(
+                "请使用 uv run --extra alignment -m main split-dialogues 启动切分。",
+                file=sys.stderr,
+            )
+            return 1
+        return run_dialogue_split(args.output_dir, args.limit)
     if args.command == "tui":
         from src.launchers.tui import run_tui
 
