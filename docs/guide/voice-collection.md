@@ -1,6 +1,6 @@
 # 语音采集与标注
 
-项目从角色语音总表读取角色入口，提取语音页面的中文台词和对应音频。采集器复用已保存的页面和音频，覆盖报告记录当前取得的范围和缺项。[BWIKI 角色语音总表](https://wiki.biligame.com/ys/角色语音)
+项目从米游社观测枢的角色索引读取已上线的角色词条，只采集「配音展示」中的汉语台词和音频。旅行者的元素词条链接到空、荧各自的配音展示，按配音词条 ID 去重。覆盖报告记录取得的范围和缺项。[观测枢角色索引](https://baike.mihoyo.com/ys/obc/content/90/detail)
 
 英文名按 ID 对齐简体中文和英文角色表。派蒙、奥兹等对话角色通过同一个台词 ID 下重复且一致出现的双语说话人前缀匹配。在线采集会在缓存到期后更新映射，离线时读取 `.cache/character_names.json`。未匹配的名字记录在 `coverage.json` 的 `missingEnglishNames` 中。[英文与简中角色数据来源](https://github.com/theBowja/genshin-db-dist)
 
@@ -12,7 +12,7 @@
 uv run -m main collect
 ```
 
-整理已有缓存和浏览器导出的 HTML 时，可运行以下命令。
+整理已有缓存和导出的观测枢词条 JSON 时，可运行以下命令。
 
 ```bash
 uv run -m main collect --offline-pages --metadata-only --saved-pages .playwright-mcp
@@ -21,15 +21,17 @@ uv run -m main collect --offline-pages --metadata-only --saved-pages .playwright
 | 参数 | 作用 |
 | --- | --- |
 | `--output-dir` | 指定输出目录，默认取 `configs/paths.yaml` 的 `voice_dataset_dir` |
-| `--saved-pages` | 导入浏览器保存的 HTML，保留浏览器给出的文件名 |
-| `--offline-pages` | 页面只从缓存或导入目录读取，音频仍可下载 |
+| `--saved-pages` | 导入词条 JSON，文件名为 `<词条 ID>.json`，例如 `90.json` |
+| `--offline-pages` | 词条只从缓存或导入目录读取，音频仍可下载 |
 | `--metadata-only` | 生成标注和覆盖报告，并复用已有音频文件 |
 
 采集可能产出部分结果。采集程序使用 `0` 表示完成，`2` 表示存在缺项，`1` 表示执行失败。具体缺项见覆盖报告。
 
+词条已经缓存时，可运行 `uv run -m main collect --offline-pages` 补下载失败的音频。命令复用已下载的文件。
+
 ## 输出数据
 
-默认输出到 `datasets/genshinVoices/`。
+观测枢数据默认输出到 `datasets/genshinObservatoryVoices/`。此前收集的 BWIKI 数据位于 `datasets/genshinVoices/`。
 
 | 路径 | 内容 |
 | --- | --- |
@@ -38,7 +40,7 @@ uv run -m main collect --offline-pages --metadata-only --saved-pages .playwright
 | `audio/<英文名>/` | 说话人明确的单人录音，例如 `audio/Furina/` 和 `audio/Hu Tao/` |
 | `audio/_dialogues/<英文名组合>/` | 多人录音，例如 `audio/_dialogues/Aether__Paimon/` |
 | `audio/_unlabeled/` | 说话人或英文名待核对的录音 |
-| `.cache/pages/` | 已保存的 Wiki HTML，用于后续运行 |
+| `.cache/observatory/` | 按 ID 缓存观测枢角色词条 JSON |
 | `.cache/character_names.json` | 从双语元数据生成的名称缓存 |
 
 `audioPath` 相对于数据目录。`audioStatus` 为 `downloaded` 时可访问该文件。`pending` 表示有音频地址待下载，`failed` 表示本次下载失败，`not_provided` 表示页面未提供可用的中文音频地址。

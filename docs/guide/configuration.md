@@ -15,8 +15,8 @@ port = APP_CONFIG.api.port
 
 | 配置项 | 默认值 | 用途 |
 | --- | --- | --- |
-| `voice_dataset_dir` | `datasets/genshinVoices` | 语音、标注和覆盖报告所在目录 |
-| `saved_wiki_pages_dir` | `.playwright-mcp` | HTTP 采集和 TUI 读取的浏览器导出目录 |
+| `voice_dataset_dir` | `datasets/genshinObservatoryVoices` | 观测枢语音、标注和覆盖报告所在目录 |
+| `saved_wiki_pages_dir` | `.playwright-mcp` | HTTP 采集和 TUI 读取的本地词条 JSON 导入目录 |
 | `frontend_dist_dir` | `frontend/dist` | Web 服务挂载的前端构建产物目录 |
 
 ## 应用配置
@@ -27,7 +27,7 @@ port = APP_CONFIG.api.port
 
 | 配置项 | 用途 |
 | --- | --- |
-| `wiki_origin`、`wiki_index_path` | BWIKI 站点及角色语音索引路径 |
+| `observatory_page_api`、`observatory_index_id` | 观测枢公开词条接口和角色索引 ID |
 | `character_names_origin` | 中英文角色与语音元数据的下载地址 |
 | `character_names_cache_seconds` | 名称缓存有效期，默认为 `86400` 秒 |
 | `user_agent` | 采集时发送的 User-Agent |

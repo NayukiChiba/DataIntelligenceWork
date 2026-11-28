@@ -19,7 +19,7 @@ uv run ruff format --check .
 | `src/api/` | Python 接口导出、FastAPI 应用和 HTTP 路由 |
 | `src/domain/` | 语音数据模型和说话人规则 |
 | `src/application/` | 采集和查询用例，以及依赖的抽象接口 |
-| `src/infrastructure/` | BWIKI 采集和本地数据存储 |
+| `src/infrastructure/` | 观测枢采集和本地数据存储 |
 | `configs/` | YAML 运行配置和 Python 配置接口 |
 
 项目采用洋葱架构。应用层依赖领域层，并定义用例所需的抽象接口。基础设施层实现这些接口，语音服务由 `src.api` 组装。子命令注册、参数定义和校验集中在 `src/launchers/arguments.py`。
