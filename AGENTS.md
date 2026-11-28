@@ -32,6 +32,12 @@ configs/
 - `configs/configs.py` 统一加载 YAML 并以 Python 接口导出全部配置，例如 `PATHS` 和 `APP_CONFIG`。`src/` 中需要配置的模块直接从 `configs.configs` 导入所需项。领域规则所需的配置值由调用方传入。
 - 配置值在 YAML 中维护，YAML 的读取、校验和路径解析集中在 `configs.py`。相对路径由 `pathlib` 基于项目根目录解析，保证从不同工作目录启动时指向同一位置。
 
+## 命名规范
+
+- Python 包、模块、函数、方法、参数、属性和变量统一使用 `snake_case`，例如 `voice_collection.py` 和 `create_voice_service`。项目维护的 YAML 配置键沿用同一规则。
+- 类名和类型别名使用大驼峰 `PascalCase`，例如 `VoiceService` 和 `VoiceRecord`。常量使用全大写下划线 `UPPER_SNAKE_CASE`，例如 `APP_CONFIG`。
+- 已发布的 HTTP 参数、JSON 字段和文件格式字段沿用各自的接口契约。Python 代码需要访问这些字段时，使用显式别名或序列化映射。
+
 ## Git 提交规范
 
 遵循 [Conventional Commits](https://www.conventionalcommits.org/zh-hans/)，格式：
