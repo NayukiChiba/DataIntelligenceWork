@@ -25,6 +25,7 @@ __all__ = [
 def create_voice_service(output_dir: Path | None = None) -> VoiceService:
     """为 HTTP、命令行、终端和 Python 调用方组装语音服务。"""
     from configs.configs import APP_CONFIG, PATHS
+    from src.infrastructure.character_names import GenshinCharacterNames
     from src.infrastructure.file_voice_dataset import FileVoiceDataset
     from src.infrastructure.wiki_voice_source import WikiVoiceSource
 
@@ -33,4 +34,7 @@ def create_voice_service(output_dir: Path | None = None) -> VoiceService:
         APP_CONFIG.voices,
     )
     source = WikiVoiceSource(dataset.cache_dir / "pages", APP_CONFIG.voices)
-    return VoiceService(source, dataset)
+    names = GenshinCharacterNames(
+        dataset.cache_dir / "character_names.json", APP_CONFIG.voices
+    )
+    return VoiceService(source, dataset, names)

@@ -1,7 +1,7 @@
 """语音采集和查询用例，以及用例需要的接口。"""
 
 from collections import Counter
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from contextlib import AbstractContextManager
 from dataclasses import dataclass
 from pathlib import Path
@@ -9,11 +9,14 @@ from typing import Any, Protocol
 
 from src.domain.voice_models import (
     LANGUAGE,
+    SCHEMA_VERSION,
+    AudioAsset,
     VoiceLine,
     VoicePage,
     VoiceRecord,
     make_records,
 )
+from src.domain.voice_training import apply_audio_metadata, build_audio_layout
 
 type VoiceCoverage = dict[str, Any]
 
@@ -32,9 +35,9 @@ class CollectionBusy(Exception):
 
 @dataclass(frozen=True)
 class AudioBatch:
-    """已取得的音频相对路径及本次下载失败信息。"""
+    """已取得的音频及本次下载失败信息。"""
 
-    paths: dict[str, str]
+    assets: dict[str, AudioAsset]
     errors: dict[str, str]
     blocked: bool
 
@@ -91,16 +94,25 @@ class VoiceDataset(Protocol):
     def resolve_audio(self, audio_path: str) -> Path: ...
 
     def collect_audio(
-        self, urls: Iterable[str], metadata_only: bool, notify: Callable[[str], None]
+        self,
+        layout: Mapping[str, tuple[str, ...]],
+        metadata_only: bool,
+        notify: Callable[[str], None],
     ) -> AudioBatch: ...
 
 
 class VoiceService:
     """协调数据源、标注规则和数据集的用例。"""
 
-    def __init__(self, source: VoiceSource, dataset: VoiceDataset) -> None:
+    def __init__(
+        self,
+        source: VoiceSource,
+        dataset: VoiceDataset,
+        character_names: CharacterNameSource,
+    ) -> None:
         self.source = source
         self.dataset = dataset
+        self.character_names = character_names
 
     def collect(
         self,
@@ -121,8 +133,15 @@ class VoiceService:
         matches = [
             row
             for row in self.dataset.read_voices()
-            if (character is None or row["character"] == character)
-            and (speaker is None or speaker in row["speakers"])
+            if (
+                character is None
+                or character in (row["character"], row.get("characterEn"))
+            )
+            and (
+                speaker is None
+                or speaker in row["speakers"]
+                or speaker in row.get("speakersEn", [])
+            )
         ]
         return {
             "items": matches[offset : offset + limit],
@@ -153,6 +172,10 @@ class VoiceService:
         saved_dir: Path | None,
         notify: Callable[[str], None],
     ) -> CollectionResult:
+        name_index = self.character_names.read_names(offline=offline_pages)
+        if name_index.warning:
+            notify(name_index.warning)
+        names = name_index.names
         pages = self.source.list_pages(offline_pages, saved_dir)
         records: list[VoiceRecord] = []
         page_reports = []
@@ -161,6 +184,7 @@ class VoiceService:
         for page in pages:
             page_info = {
                 "character": page.character,
+                "characterEn": names.get(page.traveler_variant or page.character),
                 "url": page.url,
                 "travelerVariant": page.traveler_variant,
             }
@@ -181,7 +205,7 @@ class VoiceService:
             transcript_count = sum(not line.audio_urls for line in lines)
             transcript_only += transcript_count
             for line in lines:
-                records.extend(make_records(page, line))
+                records.extend(make_records(page, line, names))
             page_reports.append(
                 {
                     **page_info,
@@ -192,31 +216,42 @@ class VoiceService:
             )
 
         self.dataset.seed_manifest(records)
-        urls = dict.fromkeys(row["audioUrl"] for row in records if row["audioUrl"])
-        audio = self.dataset.collect_audio(urls, metadata_only, notify)
-        for row in records:
-            url = row["audioUrl"]
-            if url in audio.paths:
-                row["audioPath"] = audio.paths[url]
-                row["audioStatus"] = "downloaded"
-            elif url in audio.errors:
-                row["audioStatus"] = "failed"
+        layout = build_audio_layout(records)
+        audio = self.dataset.collect_audio(layout, metadata_only, notify)
+        apply_audio_metadata(records, audio.assets, audio.errors)
         self.dataset.write_manifest(records)
 
+        training_speakers = Counter(
+            row["training"]["speaker"] for row in records if row["training"]["eligible"]
+        )
+        referenced_names = {name for row in records for name in row["speakers"]}
+        referenced_names.update(
+            page.traveler_variant or page.character for page in pages
+        )
         coverage = {
             "source": self.source.index_url,
+            "schemaVersion": SCHEMA_VERSION,
             "language": LANGUAGE,
             "charactersInIndex": len({page.character for page in pages}),
             "pagesByStatus": dict(Counter(page["status"] for page in page_reports)),
             "pages": page_reports,
             "annotationRows": len(records),
             "transcriptOnlyRows": transcript_only,
-            "uniqueAudioUrls": len(urls),
-            "downloadedFiles": len(audio.paths),
+            "uniqueAudioUrls": len(layout),
+            "downloadedFiles": len(audio.assets),
             "audioAccessBlocked": audio.blocked,
             "downloadErrors": audio.errors,
+            "audioMetadataErrors": {
+                url: asset.metadata_error
+                for url, asset in audio.assets.items()
+                if asset.metadata_error
+            },
+            "missingEnglishNames": sorted(referenced_names - names.keys()),
+            "characterNameWarning": name_index.warning,
+            "trainingEligibleRows": sum(training_speakers.values()),
+            "trainingSpeakers": dict(sorted(training_speakers.items())),
         }
         self.dataset.write_coverage(coverage)
         pages_complete = all(page["status"] != "unavailable" for page in page_reports)
-        audio_complete = metadata_only or len(audio.paths) == len(urls)
+        audio_complete = metadata_only or len(audio.assets) == len(layout)
         return CollectionResult(pages_complete and audio_complete, coverage)

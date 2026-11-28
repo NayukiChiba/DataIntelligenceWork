@@ -2,7 +2,7 @@
 
 import json
 import time
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from functools import partial
@@ -18,9 +18,13 @@ from filelock import FileLock, Timeout
 
 from configs.configs import VoiceConfig
 from src.application.voice_collection import AudioBatch, CollectionBusy, VoiceCoverage
-from src.domain.voice_models import VoiceRecord
+from src.domain.voice_models import AudioAsset, VoiceRecord
 from src.infrastructure.atomic_file import write_file
-from src.infrastructure.audio_format import AUDIO_EXTENSIONS, identify_audio
+from src.infrastructure.audio_format import (
+    AUDIO_EXTENSIONS,
+    identify_audio,
+    read_audio_asset,
+)
 
 
 class FileVoiceDataset:
@@ -81,50 +85,82 @@ class FileVoiceDataset:
         return path
 
     def collect_audio(
-        self, urls: Iterable[str], metadata_only: bool, notify: Callable[[str], None]
+        self,
+        layout: Mapping[str, tuple[str, ...]],
+        metadata_only: bool,
+        notify: Callable[[str], None],
     ) -> AudioBatch:
-        """复用本地音频，按应用配置下载其余可获取的文件。"""
-        files = [(url, get_audio_path(self.output_dir, url)) for url in urls]
+        """按角色目录复用或下载音频，并计算训练所需的技术信息。"""
+        previous_paths = {
+            row["audioUrl"]: row["audioPath"]
+            for row in self.read_voices()
+            if row["audioUrl"] in layout and row["audioPath"]
+        }
+        files = []
+        for url, folders in layout.items():
+            previous = None
+            if audio_path := previous_paths.get(url):
+                try:
+                    previous = self.resolve_audio(audio_path)
+                except FileNotFoundError:
+                    pass  # 文件可能已从旧标注路径移动，继续检查缓存路径。
+            files.append((url, get_audio_path(self.output_dir, url, folders), previous))
+
         blocked = Event()
-        paths = {}
+        assets = {}
         errors = {}
-        if metadata_only:
-            for url, path in files:
-                if local_path := find_local_audio(path):
-                    paths[url] = local_path.relative_to(self.output_dir).as_posix()
-        else:
-            download = partial(download_audio, blocked=blocked, settings=self.settings)
-            with ThreadPoolExecutor(
-                max_workers=self.settings.download_workers
-            ) as executor:
-                for index, (url, local_path, error) in enumerate(
-                    executor.map(download, files), 1
-                ):
-                    if local_path is not None:
-                        paths[url] = local_path.relative_to(self.output_dir).as_posix()
-                    if error:
-                        errors[url] = error
-                    if index % 100 == 0 or index == len(files):
-                        notify(f"已处理 {index}/{len(files)} 个音频文件")
-        return AudioBatch(paths, errors, blocked.is_set())
+        prepare = partial(
+            prepare_audio,
+            output_dir=self.output_dir,
+            metadata_only=metadata_only,
+            blocked=blocked,
+            settings=self.settings,
+        )
+        with ThreadPoolExecutor(max_workers=self.settings.download_workers) as executor:
+            for index, (url, asset, error) in enumerate(
+                executor.map(prepare, files), 1
+            ):
+                if asset is not None:
+                    assets[url] = asset
+                if error:
+                    errors[url] = error
+                if index % 100 == 0 or index == len(files):
+                    notify(f"已处理 {index}/{len(files)} 个音频文件")
+        return AudioBatch(assets, errors, blocked.is_set())
 
 
-def get_audio_path(output_dir: Path, url: str) -> Path:
-    """用音频网址的哈希生成与语音标题无关的本地路径。"""
+def get_audio_path(output_dir: Path, url: str, folders: tuple[str, ...]) -> Path:
+    """按角色目录和音频网址哈希生成稳定的路径。"""
     key = sha256(url.encode()).hexdigest()
     extension = Path(urlsplit(url).path).suffix.lower()
-    return output_dir / "audio" / key[:2] / (key + extension)
+    path = output_dir.joinpath("audio", *folders, key + extension)
+    if not path.resolve().is_relative_to(output_dir / "audio"):
+        raise ValueError("角色音频路径超出数据目录")
+    return path
 
 
-def download_audio(
-    file: tuple[str, Path], blocked: Event, settings: VoiceConfig
-) -> tuple[str, Path | None, str | None]:
-    """下载单个音频，校验返回内容后原子写入文件。"""
-    url, path = file
+def prepare_audio(
+    file: tuple[str, Path, Path | None],
+    *,
+    output_dir: Path,
+    metadata_only: bool,
+    blocked: Event,
+    settings: VoiceConfig,
+) -> tuple[str, AudioAsset | None, str | None]:
+    """优先复用本地音频，再根据配置决定是否下载。"""
+    url, path, previous = file
     try:
         if local_path := find_local_audio(path):
-            return url, local_path, None
-        if blocked.is_set():
+            return url, read_audio_asset(local_path, output_dir), None
+        legacy_hint = output_dir / "audio" / path.stem[:2] / path.name
+        if previous := previous or find_local_audio(legacy_hint):
+            with previous.open("rb") as audio:
+                extension = identify_audio(audio.read(16))
+            if extension:
+                local_path = path.with_suffix(extension)
+                link_audio(previous, local_path)
+                return url, read_audio_asset(local_path, output_dir), None
+        if metadata_only or blocked.is_set():
             return url, None, None
         time.sleep(settings.audio_delay_seconds)
         request = Request(url, headers={"User-Agent": settings.user_agent})
@@ -136,11 +172,20 @@ def download_audio(
             raise ValueError(f"响应不是音频：{media_type}")
         local_path = path.with_suffix(extension)
         write_file(local_path, audio)
+        return url, read_audio_asset(local_path, output_dir), None
     except (OSError, HTTPException, ValueError) as error:
         if isinstance(error, HTTPError) and error.code in settings.blocked_statuses:
             blocked.set()
         return url, None, str(error)
-    return url, local_path, None
+
+
+def link_audio(source: Path, target: Path) -> None:
+    """保留现有音频，保证新标注发布前旧路径仍然可用。"""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        target.hardlink_to(source)
+    except OSError:
+        write_file(target, source.read_bytes())
 
 
 def find_local_audio(path: Path) -> Path | None:

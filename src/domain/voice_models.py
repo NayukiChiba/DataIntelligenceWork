@@ -1,14 +1,16 @@
 """语音领域模型、说话人标注及样本标识。"""
 
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 from typing import Any
 
 LANGUAGE = "zh-CN"
+SCHEMA_VERSION = 2
 TRAVELER = "旅行者"
 TRAVELER_VARIANTS = ("空", "荧")
+SPEAKER_PREFIX = re.compile(r"(?m)^[ \t]*([\u3400-\u9fff·]{1,16})[ \t]*[：:][ \t]*")
 TRAVELER_ACTION_SCENES = {
     "元素战技",
     "元素爆发",
@@ -66,7 +68,7 @@ class AudioAsset:
 
 
 def annotate_speakers(
-    page: VoicePage, line: VoiceLine
+    page: VoicePage, line: VoiceLine, character_names: Mapping[str, str]
 ) -> tuple[str, list[DialogueTurn]]:
     """按台词前缀标注说话人，在文件内保留多人的逐轮对话。"""
     aliases = {page.character: page.character}
@@ -81,8 +83,11 @@ def annotate_speakers(
     elif page.character == "菲谢尔":
         aliases["奥兹"] = "奥兹"
 
-    prefixes = "|".join(re.escape(name) for name in aliases)
-    matches = list(re.finditer(rf"(?m)^\s*({prefixes})\s*[：:]\s*", line.transcript))
+    matches = [
+        match
+        for match in SPEAKER_PREFIX.finditer(line.transcript)
+        if match[1] in aliases or match[1] in character_names
+    ]
     if matches:
         turns = []
         first_text = line.transcript[: matches[0].start()].strip()
@@ -96,7 +101,7 @@ def annotate_speakers(
             )
             text = line.transcript[match.end() : end].strip()
             if text:
-                turns.append(DialogueTurn(aliases[match[1]], text))
+                turns.append(DialogueTurn(aliases.get(match[1], match[1]), text))
         return "wiki_dialogue_prefix", turns
 
     if page.traveler_variant:
@@ -108,11 +113,23 @@ def annotate_speakers(
     return "wiki_character_page", [DialogueTurn(page.character, line.transcript)]
 
 
-def make_records(page: VoicePage, line: VoiceLine) -> Iterable[VoiceRecord]:
+def make_records(
+    page: VoicePage, line: VoiceLine, character_names: Mapping[str, str]
+) -> Iterable[VoiceRecord]:
     """生成可复现的标注行，音频未收录时也保留对应台词。"""
-    label_source, turns = annotate_speakers(page, line)
+    label_source, turns = annotate_speakers(page, line, character_names)
     speakers = list(dict.fromkeys(turn.speaker for turn in turns if turn.speaker))
     single_speaker = len(speakers) == 1 and all(turn.speaker for turn in turns)
+    speaker = speakers[0] if single_speaker else None
+    speakers_en = [character_names.get(name) for name in speakers]
+    recording_mode = (
+        "single" if single_speaker else "mixed" if len(speakers) > 1 else "unknown"
+    )
+    dialogue_group_id = None
+    if recording_mode == "mixed":
+        # 空与荧的同一话题可能复用派蒙台词，分组时保留关联。
+        dialogue_key = repr((page.character, line.scene, line.topic))
+        dialogue_group_id = sha256(dialogue_key.encode()).hexdigest()[:24]
     for url in line.audio_urls or (None,):
         record_key = repr((page.url, line.topic, line.scene, url, line.transcript))
         yield {
@@ -126,11 +143,38 @@ def make_records(page: VoicePage, line: VoiceLine) -> Iterable[VoiceRecord]:
             "speakers": speakers,
             "labelSource": label_source,
             "transcript": line.transcript,
-            "dialogueTurns": [asdict(turn) for turn in turns]
+            "dialogueTurns": [
+                {
+                    **asdict(turn),
+                    "speakerEn": character_names.get(turn.speaker)
+                    if turn.speaker
+                    else None,
+                    "turnIndex": index,
+                    "startMs": None,
+                    "endMs": None,
+                }
+                for index, turn in enumerate(turns, 1)
+            ]
             if label_source == "wiki_dialogue_prefix"
             else [],
             "audioUrl": url,
             "audioPath": None,
             "audioStatus": "pending" if url else "not_provided",
             "sourceUrl": page.url,
+            "schemaVersion": SCHEMA_VERSION,
+            "characterEn": character_names.get(page.traveler_variant or page.character),
+            "travelerVariantEn": character_names.get(page.traveler_variant)
+            if page.traveler_variant
+            else None,
+            "speakerEn": character_names.get(speaker) if speaker else None,
+            "speakersEn": speakers_en,
+            "recordingMode": recording_mode,
+            "dialogueGroupId": dialogue_group_id,
+            "audioInfo": None,
+            "training": {
+                "eligible": False,
+                "speaker": None,
+                "groupId": None,
+                "exclusionReason": "audio_unavailable",
+            },
         }
