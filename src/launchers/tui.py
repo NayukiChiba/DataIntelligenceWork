@@ -20,15 +20,33 @@ PAGE_SIZE = 40
 
 
 class CollectionFinished(Message):
-    """携带后台整理任务的结果。"""
+    """后台整理任务完成时向终端界面发送的消息。
+
+    Attributes:
+        status: 可直接显示的整理结果或错误说明。
+    """
 
     def __init__(self, status: str) -> None:
+        """创建携带整理结果的消息。
+
+        Args:
+            status: 整理任务结束后显示给用户的状态文本。
+        """
         super().__init__()
         self.status = status
 
 
 class VoiceTui(App[None]):
-    """复用应用用例的角色语音终端界面。"""
+    """用于浏览和整理角色语音标注的终端界面。
+
+    Attributes:
+        TITLE: 显示在终端标题栏中的应用名称。
+        BINDINGS: 刷新页面和退出界面的快捷键绑定。
+        CSS: 筛选区、表格和台词详情的布局样式。
+        service: 用于查询标注及整理本地数据的语音服务。
+        offset: 当前页首条标注的偏移量。
+        records: 当前页语音 ID 到标注记录的映射。
+    """
 
     TITLE = "原神中文语音"
     BINDINGS = [("f5", "refresh", "刷新"), ("q", "quit", "退出")]
@@ -42,13 +60,22 @@ class VoiceTui(App[None]):
     """
 
     def __init__(self, service: VoiceService) -> None:
+        """初始化终端应用和分页状态。
+
+        Args:
+            service: 提供查询、覆盖报告和本地整理功能的语音服务。
+        """
         super().__init__()
         self.service = service
         self.offset = 0
         self.records: dict[str, VoiceRecord] = {}
 
     def compose(self) -> ComposeResult:
-        """提供筛选、列表、台词和采集状态。"""
+        """组装筛选、列表、台词和采集控件。
+
+        Yields:
+            按显示顺序排列的 Textual 控件。
+        """
         yield Header()
         yield Static(id="coverage", markup=False)
         with Horizontal(id="filters"):
@@ -159,12 +186,20 @@ class VoiceTui(App[None]):
 
     @on(DataTable.RowHighlighted)
     def highlight_record(self, event: DataTable.RowHighlighted) -> None:
-        """选中记录时展示对应台词。"""
+        """在高亮记录变化时展示对应台词。
+
+        Args:
+            event: 包含新高亮行标注 ID 的表格事件。
+        """
         if row := self.records.get(event.row_key.value):
             self.show_transcript(row)
 
     def show_transcript(self, row: VoiceRecord) -> None:
-        """展示语音标题、音频路径和逐句台词。"""
+        """展示语音标题、音频路径和台词。
+
+        Args:
+            row: 要显示在详情区域的语音标注记录。
+        """
         audio = row["audioPath"] or "暂无本地音频"
         text = row["transcript"] or "暂无台词"
         self.query_one("#transcript", Static).update(
@@ -197,7 +232,11 @@ class VoiceTui(App[None]):
 
     @on(CollectionFinished)
     def finish_collection(self, event: CollectionFinished) -> None:
-        """更新采集状态和列表。"""
+        """在后台整理结束后恢复按钮并刷新列表。
+
+        Args:
+            event: 携带后台整理结果或错误说明的消息。
+        """
         self.query_one("#collect", Button).disabled = False
         self.action_refresh()
         self.query_one("#status", Static).update(event.status)
