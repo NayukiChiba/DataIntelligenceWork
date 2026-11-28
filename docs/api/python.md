@@ -1,0 +1,41 @@
+# Python API
+
+项目内通过 `src.api` 统一导入业务接口。`create_voice_service()` 组装 BWIKI 数据源和本地数据集，可传入 `output_dir` 指定数据目录。省略时使用 `configs/paths.yaml` 中的 `voice_dataset_dir`。
+
+## 查询标注和覆盖报告
+
+```python
+from src.api import create_voice_service
+
+service = create_voice_service()
+page = service.list_voices(
+    character="旅行者",
+    speaker="派蒙",
+    offset=0,
+    limit=10,
+)
+coverage = service.get_coverage()
+```
+
+`list_voices()` 返回 `items`、`total`、`offset` 和 `limit`。`character` 和 `speaker` 支持中英文名，可传 `None` 省略相应条件。`get_coverage()` 返回 `VoiceCoverage`，内容与 `coverage.json` 一致。
+
+对于 `audioStatus` 为 `downloaded` 的条目，可将它的 `id` 传给 `service.get_audio_file(voice_id)`，得到本地音频的 `Path`。标注、覆盖报告或所请求的音频缺失时，相关查询方法会抛出 `FileNotFoundError`。
+
+## 执行采集
+
+```python
+from configs.configs import PATHS
+from src.api import create_voice_service
+
+service = create_voice_service()
+result = service.collect(
+    offline_pages=True,
+    metadata_only=True,
+    saved_dir=PATHS.saved_wiki_pages_dir,
+    notify=print,
+)
+```
+
+`saved_dir` 可传 `None` 来省略浏览器导出目录。`notify` 接收采集进度消息，可传入 `print` 或日志函数。
+
+`collect()` 返回 `CollectionResult`，其中 `complete` 表示本次采集是否完整，`coverage` 保存覆盖结果。同一数据目录已有任务时抛出 `CollectionBusy`，语音索引无法读取或解析时抛出 `VoiceSourceError`。缺少部分角色页面时，详情记录在覆盖结果中。

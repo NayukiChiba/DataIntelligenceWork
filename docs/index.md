@@ -1,41 +1,20 @@
-# Templates
+# DataIntelligenceWork
 
-一个使用 Python 3.12 的项目模板，包含 Ruff、pre-commit 和 GitHub Actions 配置。
+「从数据到智能」课程结课实践项目。当前实现从原神 BWIKI 采集中文角色语音、整理说话人标注，并通过终端界面和 HTTP API 提供查询。
 
-## Python 版本
+## 使用指南
 
-项目使用 Python 3.12，版本约束在 `pyproject.toml` 中定义，
-`.python-version` 用于选择本地解释器，Ruff 以 Python 3.12 为目标版本。
+- [启动项目](./guide/getting-started.md)介绍 Web、CLI 和 TUI 的启动方式。
+- [运行配置](./guide/configuration.md)说明数据路径、服务地址和采集设置。
+- [语音采集与标注](./guide/voice-collection.md)说明数据来源、导入方式和输出格式。
+- [逐句说话人识别](./guide/speaker-recognition.md)说明训练数据的筛选和剧情音频的识别流程。
 
-## 文档预览
+## 接口与开发
 
-文档使用基于 Vite 的 VitePress 构建，npm 配置、锁文件和依赖均位于 `docs/`。
-在仓库根目录使用 Node.js 22 或更高版本执行：
+- [HTTP API](./api/http.md)提供服务端点、请求参数和调用示例。
+- [Python API](./api/python.md)说明项目内的统一导入方式和语音用例。
+- [开发与文档](./guide/development.md)介绍代码目录、检查命令及文档构建和发布。
 
-```bash
-cd docs
-npm ci
-npm run docs:dev
-```
+## 课程提交
 
-在浏览器中打开终端提示的本地地址即可预览。
-
-## 文档构建与发布
-
-在 `docs/` 目录执行：
-
-```bash
-npm run docs:build
-npm run docs:preview
-```
-
-静态站点输出到 `docs/.vitepress/dist/`，该目录已被 Git 忽略。
-
-在仓库的 **Settings → Pages → Build and deployment → Source** 中选择
-**GitHub Actions**。更新 `main` 分支的文档、npm 依赖或文档 workflow 时，
-GitHub Actions 会自动构建并发布文档。也可以在 Actions 页面手动运行“发布文档”。
-
-Pull Request 只验证文档构建；发布仅在 `main` 分支运行。
-
-发布 workflow 会根据仓库名称配置站点路径，适配 GitHub Pages 的项目站点。
-本地构建默认使用 `/`；如需指定路径，可设置 `DOCS_BASE` 环境变量。
+参见[结课要求](./course/requirements.md)，其中记录汇报、录屏和提交包的格式。
