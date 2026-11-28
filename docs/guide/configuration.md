@@ -15,7 +15,7 @@ port = APP_CONFIG.api.port
 
 | 配置项 | 默认值 | 用途 |
 | --- | --- | --- |
-| `voice_dataset_dir` | `datasets/genshinObservatoryVoices` | 观测枢语音、标注和覆盖报告所在目录 |
+| `voice_dataset_dir` | `datasets/genshin_observatory_voices` | 观测枢语音、标注和覆盖报告所在目录 |
 | `saved_wiki_pages_dir` | `.playwright-mcp` | HTTP 采集和 TUI 读取的本地词条 JSON 导入目录 |
 | `frontend_dist_dir` | `frontend/dist` | Web 服务挂载的前端构建产物目录 |
 

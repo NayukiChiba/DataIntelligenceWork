@@ -31,7 +31,7 @@ uv run -m main collect --offline-pages --metadata-only --saved-pages .playwright
 
 ## 输出数据
 
-观测枢数据默认输出到 `datasets/genshinObservatoryVoices/`。此前收集的 BWIKI 数据位于 `datasets/genshinVoices/`。
+观测枢数据默认输出到 `datasets/genshin_observatory_voices/`。此前收集的 BWIKI 数据位于 `datasets/genshin_voices/`。
 
 | 路径 | 内容 |
 | --- | --- |

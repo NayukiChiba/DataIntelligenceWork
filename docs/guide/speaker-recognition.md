@@ -10,7 +10,7 @@
 uv run --extra alignment -m main split-dialogues
 ```
 
-默认在数据目录的 `segments/` 下生成结果。
+默认输出到 `datasets/genshin_observatory_voices/segments/`。若配置了其他语音数据目录，切片会写入该目录的 `segments/` 子目录。
 
 | 路径 | 内容 |
 | --- | --- |
