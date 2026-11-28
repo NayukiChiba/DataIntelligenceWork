@@ -42,7 +42,7 @@ class GenshinCharacterNames:
         self.origin = settings.character_names_origin
 
     def read_names(self, *, offline: bool) -> CharacterNames:
-        """读取本地角色名或更新已过期的角色名缓存。
+        """读取角色名称，并用已确认的映射补充上游缺项。
 
         Args:
             offline: 是否只读本地缓存，即使缓存过期也继续使用已有数据。
@@ -50,6 +50,13 @@ class GenshinCharacterNames:
         Returns:
             当前可用的名称映射和缓存或远程更新产生的提示。
         """
+        catalog = self._read_catalog(offline=offline)
+        return CharacterNames(
+            self.settings.character_names_fallbacks | catalog.names, catalog.warning
+        )
+
+    def _read_catalog(self, *, offline: bool) -> CharacterNames:
+        """读取本地角色名或更新已过期的角色名缓存。"""
         cached = {}
         cache_warning = None
         if self.cache_path.is_file():

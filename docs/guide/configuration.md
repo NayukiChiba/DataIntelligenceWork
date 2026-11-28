@@ -30,6 +30,7 @@ port = APP_CONFIG.api.port
 | `observatory_page_api`、`observatory_index_id` | 观测枢公开词条接口和角色索引 ID |
 | `character_names_origin` | 中英文角色与语音元数据的下载地址 |
 | `character_names_cache_seconds` | 名称缓存有效期，默认为 `86400` 秒 |
+| `character_names_fallbacks` | 补充上游缺少的已确认说话人名称，例如 `咔库库: Cacucu` |
 | `user_agent` | 采集时发送的 User-Agent |
 | `page_delay_seconds`、`page_timeout_seconds` | 页面请求前的等待时间和请求超时 |
 | `audio_delay_seconds`、`audio_timeout_seconds` | 音频请求前的等待时间和请求超时 |

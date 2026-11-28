@@ -7,6 +7,8 @@ voices:
   observatory_index_id: 90
   character_names_origin: https://raw.githubusercontent.com/theBowja/genshin-db-dist/main/data/gzips/
   character_names_cache_seconds: 86400
+  character_names_fallbacks:
+    咔库库: Cacucu
   user_agent: DataIntelligenceWork-GenshinVoices/1.0 (course project)
   page_delay_seconds: 0.8
   page_timeout_seconds: 20

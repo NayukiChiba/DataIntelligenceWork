@@ -1,6 +1,6 @@
 """加载项目 YAML，并导出已解析的运行时配置。"""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -56,6 +56,7 @@ class VoiceConfig:
         observatory_index_id: 观测枢角色索引的词条 ID。
         character_names_origin: 中英文角色及台词元数据的根 URL。
         character_names_cache_seconds: 角色名称映射的缓存有效时长，单位为秒。
+        character_names_fallbacks: 上游未提供时使用的已确认中文名与英文名映射。
         user_agent: 网络请求使用的 User-Agent 请求头。
         page_delay_seconds: 请求未缓存的词条前等待的秒数。
         page_timeout_seconds: 词条和角色名称元数据请求的超时时间，单位为秒。
@@ -76,6 +77,7 @@ class VoiceConfig:
     audio_timeout_seconds: float
     download_workers: int
     blocked_statuses: tuple[int, ...]
+    character_names_fallbacks: dict[str, str] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         """校验缓存时长、请求间隔、超时和下载并发数。
