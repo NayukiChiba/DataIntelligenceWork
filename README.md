@@ -35,10 +35,55 @@
 
 项目限定使用 Python 3.12，`.python-version`、Ruff 和 pre-commit 配置与之保持一致。
 
+## 启动方式
+
+在仓库根目录通过 uv 启动。
+
+| 命令 | 用途 |
+| --- | --- |
+| `uv run -m main` | 启动 HTTP 服务 |
+| `uv run -m main -h` | 查看子命令和参数 |
+| `uv run -m main tui` | 打开终端界面，筛选语音、查看台词和整理本地标注 |
+
+```bash
+uv run -m main serve --host 127.0.0.1 --port 9000
+uv run -m main collect --offline-pages --metadata-only
+uv run -m main collect -h
+```
+
+CLI、TUI 和 Web 启动逻辑位于 `src/launchers/`。要调整命令选项或参数校验，请编辑 [arguments.py](src/launchers/arguments.py)。运行时默认值由根目录的 `configs/` 管理。
+
+## Python API
+
+从 `src.api` 统一导入业务接口。`create_voice_service()` 使用配置中的语音数据目录，返回的服务可以查询标注、读取覆盖报告及执行采集。
+
+```python
+from src.api import create_voice_service
+
+service = create_voice_service()
+coverage = service.get_coverage()
+```
+
+## HTTP API
+
+FastAPI 的 ASGI 应用为 `src.api.main:app`。默认监听 `127.0.0.1:8000`，提供 [交互式 API 文档](http://127.0.0.1:8000/docs) 和 [OpenAPI 定义](http://127.0.0.1:8000/openapi.json)。监听地址、端口和采集参数在 `configs/app.yaml`，数据目录和已保存网页的目录在 `configs/paths.yaml`。
+
+Web 前端接入时可以直接调用以下接口。将构建产物放到 `configs/paths.yaml` 中配置的 `frontend_dist_dir`，HTTP 服务会同时提供前端页面和 API。当前首页打开交互式 API 文档。
+
+| 接口 | 用途 |
+| --- | --- |
+| `GET /health` | 检查服务是否运行 |
+| `GET /api/voices` | 分页查询标注，支持 `character`、`speaker`、`offset` 和 `limit` |
+| `GET /api/voices/coverage` | 读取最近一次采集报告 |
+| `GET /api/voices/{voiceId}/audio` | 用标注 `id` 播放已下载的音频 |
+| `POST /api/voices/collect` | 触发采集，完成后返回 `complete` 和 `coverage` |
+
+采集接口接收 JSON 对象。`offlinePages` 默认为 `true`，页面来源为本地缓存和已保存的 HTML。将它设为 `false` 可访问 BWIKI。`includeSavedPages` 默认启用，`metadataOnly` 默认关闭。缺少来源页面时，响应中的 `complete` 为 `false`，具体缺项见覆盖报告。
+
 ## 原神中文角色语音采集
 
 ```bash
-uv run src/collectGenshinVoices.py
+uv run -m main collect
 ```
 
 数据来自 [BWIKI 角色语音总表](https://wiki.biligame.com/ys/角色语音)，默认写入
