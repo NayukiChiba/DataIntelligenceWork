@@ -27,13 +27,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--output-dir", type=Path, help="输出目录，默认使用 paths.yaml 中的语音数据目录"
     )
     collect.add_argument(
-        "--offline-pages", action="store_true", help="只使用已缓存的 Wiki 页面"
+        "--offline-pages", action="store_true", help="只使用本地观测枢词条缓存"
     )
     collect.add_argument(
         "--metadata-only", action="store_true", help="只生成标注和覆盖报告"
     )
     collect.add_argument(
-        "--saved-pages", type=parse_saved_pages, help="导入浏览器保存的 Wiki HTML"
+        "--saved-pages", type=parse_saved_pages, help="导入按词条 ID 命名的观测枢 JSON"
     )
     return parser
 
@@ -50,7 +50,7 @@ def parse_port(value: str) -> int:
 
 
 def parse_saved_pages(value: str) -> Path:
-    """检查浏览器导出目录是否存在。"""
+    """检查词条 JSON 导入目录是否存在。"""
     path = Path(value)
     if not path.is_dir():
         raise argparse.ArgumentTypeError("必须是现有目录")

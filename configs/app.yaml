@@ -3,8 +3,8 @@ api:
   port: 8000
 
 voices:
-  wiki_origin: https://wiki.biligame.com
-  wiki_index_path: /ys/角色语音
+  observatory_page_api: https://act-api-takumi-static.mihoyo.com/hoyowiki/genshin/wapi/entry_page
+  observatory_index_id: 90
   character_names_origin: https://raw.githubusercontent.com/theBowja/genshin-db-dist/main/data/gzips/
   character_names_cache_seconds: 86400
   user_agent: DataIntelligenceWork-GenshinVoices/1.0 (course project)
@@ -12,5 +12,5 @@ voices:
   page_timeout_seconds: 20
   audio_delay_seconds: 0.5
   audio_timeout_seconds: 25
-  download_workers: 2
+  download_workers: 4
   blocked_statuses: [401, 403, 412, 429, 567]

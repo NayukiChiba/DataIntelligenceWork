@@ -1,0 +1,211 @@
+"""读取观测枢公开角色词条中的中文配音。"""
+
+import json
+import time
+from http.client import HTTPException
+from pathlib import Path
+from typing import Any
+from urllib.error import HTTPError
+from urllib.parse import urlencode, urlsplit
+from urllib.request import Request, urlopen
+
+from bs4 import BeautifulSoup
+
+from configs.configs import VoiceConfig
+from src.application.voice_collection import VoiceSourceError
+from src.domain.voice_models import (
+    TRAVELER,
+    TRAVELER_ACTION_SCENES,
+    TRAVELER_VARIANTS,
+    VoiceLine,
+    VoicePage,
+)
+from src.infrastructure.atomic_file import write_file
+from src.infrastructure.audio_format import AUDIO_EXTENSIONS
+
+OBSERVATORY_ENTRY = "https://baike.mihoyo.com/ys/obc/content/{entry_id}/detail"
+
+
+class ObservatoryVoiceSource:
+    """读取并缓存观测枢公开配音词条的数据源。"""
+
+    def __init__(self, cache_dir: Path, settings: VoiceConfig) -> None:
+        """配置词条缓存和公开接口。"""
+        self.cache_dir = cache_dir
+        self.settings = settings
+        self.index_url = OBSERVATORY_ENTRY.format(
+            entry_id=settings.observatory_index_id
+        )
+
+    def list_pages(self, offline: bool, saved_dir: Path | None) -> list[VoicePage]:
+        """列出角色词条，并跟随旅行者「配音展示」链接。"""
+        index = self.load_page(self.settings.observatory_index_id, offline, saved_dir)
+        try:
+            entries = parse_character_index(index)
+        except (KeyError, TypeError, ValueError) as error:
+            raise VoiceSourceError(f"角色索引解析失败：{error}") from error
+        pages: dict[int, VoicePage] = {}
+        unresolved_traveler_entries = []
+        for entry_id, character in entries.items():
+            if not character.startswith(TRAVELER):
+                pages[entry_id] = VoicePage(
+                    character, OBSERVATORY_ENTRY.format(entry_id=entry_id)
+                )
+                continue
+            try:
+                detail = self.load_page(entry_id, offline, saved_dir)
+                links = parse_traveler_links(detail)
+                if not links:
+                    unresolved_traveler_entries.append(entry_id)
+                for target_id, variant in links.items():
+                    pages[target_id] = VoicePage(
+                        TRAVELER, OBSERVATORY_ENTRY.format(entry_id=target_id), variant
+                    )
+            except VoiceSourceError as error:
+                unresolved_traveler_entries.append(entry_id)
+                if error.blocked_status is not None:
+                    offline = True
+        variants = {page.traveler_variant for page in pages.values()}
+        if not set(TRAVELER_VARIANTS).issubset(variants):
+            for entry_id in unresolved_traveler_entries:
+                pages[entry_id] = VoicePage(
+                    TRAVELER, OBSERVATORY_ENTRY.format(entry_id=entry_id)
+                )
+        return list(pages.values())
+
+    def read_lines(
+        self, url: str, offline: bool, saved_dir: Path | None
+    ) -> list[VoiceLine]:
+        """读取角色词条的中文语音。"""
+        try:
+            entry_id = int(Path(urlsplit(url).path).parent.name)
+            payload = self.load_page(entry_id, offline, saved_dir)
+            lines = parse_chinese_voices(payload)
+            if not lines:
+                raise ValueError("公开词条暂未收录中文配音展示")
+            return lines
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            raise VoiceSourceError(str(error)) from error
+
+    def load_page(
+        self, entry_id: int, offline: bool, saved_dir: Path | None = None
+    ) -> dict[str, Any]:
+        """从缓存、导入文件或公开接口读取词条页面模块。"""
+        cache_path = self.cache_dir / f"{entry_id}.json"
+        try:
+            if cache_path.is_file():
+                return json.loads(cache_path.read_text(encoding="utf-8"))
+            saved_path = saved_dir / cache_path.name if saved_dir is not None else None
+            if saved_path is not None and saved_path.is_file():
+                body = json.loads(saved_path.read_text(encoding="utf-8"))
+            elif offline:
+                raise FileNotFoundError(f"词条未缓存：{entry_id}")
+            else:
+                time.sleep(self.settings.page_delay_seconds)
+                query = urlencode(
+                    {"app_sn": "ys_obc", "entry_page_id": entry_id, "lang": "zh-cn"}
+                )
+                url = f"{self.settings.observatory_page_api}?{query}"
+                request = Request(url, headers={"User-Agent": self.settings.user_agent})
+                with urlopen(
+                    request, timeout=self.settings.page_timeout_seconds
+                ) as response:
+                    body = json.load(response)
+            if "retcode" in body:
+                if body["retcode"] != 0:
+                    raise ValueError(body.get("message") or "词条接口返回错误")
+                page = body["data"]["page"]
+            else:
+                page = body
+            if int(page["id"]) != entry_id:
+                raise ValueError(f"词条 ID 不一致：{entry_id}")
+            write_file(cache_path, json.dumps(page, ensure_ascii=False) + "\n")
+            return page
+        except (OSError, HTTPException, KeyError, TypeError, ValueError) as error:
+            blocked = (
+                error.code
+                if isinstance(error, HTTPError)
+                and error.code in self.settings.blocked_statuses
+                else None
+            )
+            raise VoiceSourceError(str(error), blocked) from error
+
+
+def parse_character_index(page: dict[str, Any]) -> dict[int, str]:
+    """从公开索引中提取已上线角色的词条 ID。"""
+    index: dict[int, str] = {}
+    for component in get_components(page, "filter_table"):
+        for row in component["table"]["row"]:
+            content = BeautifulSoup(row[0], "html.parser")
+            for entry in content.select(
+                '[data-entry-id][data-entry-name][data-entry-status="Online"]'
+            ):
+                index[int(entry["data-entry-id"])] = str(
+                    entry["data-entry-name"]
+                ).strip()
+    if not index:
+        raise ValueError("未在角色索引找到公开词条")
+    return index
+
+
+def parse_traveler_links(page: dict[str, Any]) -> dict[int, str]:
+    """从旅行者的配音展示模块读取空与荧的独立配音词条。"""
+    links = {}
+    for component in get_components(page, "collapse_panel", module_name="配音展示"):
+        content = BeautifulSoup(component.get("rich_text", ""), "html.parser")
+        for entry in content.select(
+            '[data-entry-id][data-entry-name][data-entry-status="Online"]'
+        ):
+            label = str(entry["data-entry-name"])
+            for variant in TRAVELER_VARIANTS:
+                if f"语音展示（{variant}）" in label:
+                    links[int(entry["data-entry-id"])] = variant
+    return links
+
+
+def parse_chinese_voices(page: dict[str, Any]) -> list[VoiceLine]:
+    """提取汉语语音标题、台词和音频链接。"""
+    lines = []
+    for component in get_components(page, "role_voice"):
+        for language in component.get("list", []):
+            if language.get("tab_name", "").strip() not in {"汉语", "简体中文", "中文"}:
+                continue
+            for row in language.get("table", []):
+                topic = str(row.get("name") or "").strip()
+                transcript = str(row.get("content") or "").strip()
+                if "<" in transcript:
+                    transcript = BeautifulSoup(transcript, "html.parser").get_text(
+                        "\n", strip=True
+                    )
+                audio_url = str(row.get("audio_url") or "").strip()
+                parsed = urlsplit(audio_url)
+                urls = (
+                    (audio_url,)
+                    if parsed.scheme == "https"
+                    and Path(parsed.path).suffix.lower() in AUDIO_EXTENSIONS
+                    else ()
+                )
+                if topic and (transcript or urls):
+                    scene = next(
+                        (
+                            label
+                            for label in sorted(TRAVELER_ACTION_SCENES)
+                            if topic.startswith(label)
+                        ),
+                        "角色语音",
+                    )
+                    lines.append(VoiceLine(topic, scene, transcript, urls))
+    return lines
+
+
+def get_components(
+    page: dict[str, Any], component_id: str, *, module_name: str | None = None
+) -> list[dict[str, Any]]:
+    """读取词条中指定类型的模块数据。"""
+    return [
+        json.loads(component["data"])
+        for module in page.get("modules", [])
+        if module_name is None or module["name"] == module_name
+        for component in module.get("components", [])
+        if component["component_id"] == component_id and component.get("data")
+    ]

@@ -194,7 +194,7 @@ class VoiceService:
                 if error.blocked_status is not None:
                     site_blocked = True
                     notify(
-                        f"BWIKI 返回 HTTP {error.blocked_status}，后续页面读取本地缓存。"
+                        f"观测枢返回 HTTP {error.blocked_status}，后续页面读取本地缓存。"
                     )
                 page_reports.append(
                     {**page_info, "status": "unavailable", "detail": str(error)}

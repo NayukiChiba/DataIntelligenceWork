@@ -33,10 +33,10 @@ class ApiConfig:
 
 @dataclass(frozen=True)
 class VoiceConfig:
-    """BWIKI 请求与音频下载参数。"""
+    """观测枢请求与音频下载参数。"""
 
-    wiki_origin: str
-    wiki_index_path: str
+    observatory_page_api: str
+    observatory_index_id: int
     character_names_origin: str
     character_names_cache_seconds: int
     user_agent: str

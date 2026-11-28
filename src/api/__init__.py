@@ -27,13 +27,15 @@ def create_voice_service(output_dir: Path | None = None) -> VoiceService:
     from configs.configs import APP_CONFIG, PATHS
     from src.infrastructure.character_names import GenshinCharacterNames
     from src.infrastructure.file_voice_dataset import FileVoiceDataset
-    from src.infrastructure.wiki_voice_source import WikiVoiceSource
+    from src.infrastructure.observatory_voice_source import ObservatoryVoiceSource
 
     dataset = FileVoiceDataset(
         output_dir if output_dir is not None else PATHS.voice_dataset_dir,
         APP_CONFIG.voices,
     )
-    source = WikiVoiceSource(dataset.cache_dir / "pages", APP_CONFIG.voices)
+    source = ObservatoryVoiceSource(
+        dataset.cache_dir / "observatory", APP_CONFIG.voices
+    )
     names = GenshinCharacterNames(
         dataset.cache_dir / "character_names.json", APP_CONFIG.voices
     )

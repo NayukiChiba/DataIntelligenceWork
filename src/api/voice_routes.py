@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 
 class CollectRequest(BaseModel):
-    """从本地页面或 BWIKI 采集语音的选项。"""
+    """从本地词条缓存或观测枢采集语音的选项。"""
 
     offline_pages: bool = Field(default=True, alias="offlinePages")
     metadata_only: bool = Field(default=False, alias="metadataOnly")

@@ -112,7 +112,7 @@ class VoiceTui(App[None]):
             details.update("选中一条记录查看台词" if items else "没有匹配的标注")
         except FileNotFoundError:
             items, total = [], 0
-            details.update("暂无语音标注，可使用「整理本地标注」导入已保存的 Wiki 页面")
+            details.update("暂无语音标注，可使用「整理本地标注」导入观测枢词条 JSON")
         except (OSError, ValueError) as error:
             items, total = [], 0
             details.update(f"读取语音标注失败：{error}")
