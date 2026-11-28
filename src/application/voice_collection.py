@@ -1,0 +1,208 @@
+"""语音采集和查询用例，以及用例需要的接口。"""
+
+from collections import Counter
+from collections.abc import Callable, Iterable
+from contextlib import AbstractContextManager
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Protocol
+
+from src.domain.voice_models import (
+    LANGUAGE,
+    VoiceLine,
+    VoicePage,
+    VoiceRecord,
+    make_records,
+)
+
+type VoiceCoverage = dict[str, Any]
+
+
+class VoiceSourceError(Exception):
+    """语音来源不可用，并在请求被限制时携带来源状态码。"""
+
+    def __init__(self, message: str, blocked_status: int | None = None) -> None:
+        super().__init__(message)
+        self.blocked_status = blocked_status
+
+
+class CollectionBusy(Exception):
+    """同一数据目录已有采集任务。"""
+
+
+@dataclass(frozen=True)
+class AudioBatch:
+    """已取得的音频相对路径及本次下载失败信息。"""
+
+    paths: dict[str, str]
+    errors: dict[str, str]
+    blocked: bool
+
+
+@dataclass(frozen=True)
+class CollectionResult:
+    """采集是否完整及覆盖信息。"""
+
+    complete: bool
+    coverage: VoiceCoverage
+
+
+class VoiceSource(Protocol):
+    """提供角色索引和语音条目的数据源。"""
+
+    index_url: str
+
+    def list_pages(self, offline: bool, saved_dir: Path | None) -> list[VoicePage]: ...
+
+    def read_lines(
+        self, url: str, offline: bool, saved_dir: Path | None
+    ) -> list[VoiceLine]: ...
+
+
+class VoiceDataset(Protocol):
+    """采集与查询所需的数据集接口。"""
+
+    def collection_lock(self) -> AbstractContextManager[None]: ...
+
+    def seed_manifest(self, records: list[VoiceRecord]) -> None: ...
+
+    def write_manifest(self, records: list[VoiceRecord]) -> None: ...
+
+    def write_coverage(self, report: VoiceCoverage) -> None: ...
+
+    def read_voices(self) -> Iterable[VoiceRecord]: ...
+
+    def read_coverage(self) -> VoiceCoverage: ...
+
+    def resolve_audio(self, audio_path: str) -> Path: ...
+
+    def collect_audio(
+        self, urls: Iterable[str], metadata_only: bool, notify: Callable[[str], None]
+    ) -> AudioBatch: ...
+
+
+class VoiceService:
+    """协调数据源、标注规则和数据集的用例。"""
+
+    def __init__(self, source: VoiceSource, dataset: VoiceDataset) -> None:
+        self.source = source
+        self.dataset = dataset
+
+    def collect(
+        self,
+        *,
+        offline_pages: bool,
+        metadata_only: bool,
+        saved_dir: Path | None,
+        notify: Callable[[str], None],
+    ) -> CollectionResult:
+        """运行采集并记录所有可用语音与缺项。"""
+        with self.dataset.collection_lock():
+            return self._collect(offline_pages, metadata_only, saved_dir, notify)
+
+    def list_voices(
+        self, *, character: str | None, speaker: str | None, offset: int, limit: int
+    ) -> dict[str, Any]:
+        """按角色和实际说话人分页查询，包含多人对话匹配。"""
+        matches = [
+            row
+            for row in self.dataset.read_voices()
+            if (character is None or row["character"] == character)
+            and (speaker is None or speaker in row["speakers"])
+        ]
+        return {
+            "items": matches[offset : offset + limit],
+            "total": len(matches),
+            "offset": offset,
+            "limit": limit,
+        }
+
+    def get_coverage(self) -> VoiceCoverage:
+        """获取最近一次采集报告。"""
+        return self.dataset.read_coverage()
+
+    def get_audio_file(self, voice_id: str) -> Path:
+        """按标注 ID 获取已下载的音频。"""
+        for row in self.dataset.read_voices():
+            if (
+                row["id"] == voice_id
+                and row["audioStatus"] == "downloaded"
+                and row["audioPath"]
+            ):
+                return self.dataset.resolve_audio(row["audioPath"])
+        raise FileNotFoundError("语音音频未找到")
+
+    def _collect(
+        self,
+        offline_pages: bool,
+        metadata_only: bool,
+        saved_dir: Path | None,
+        notify: Callable[[str], None],
+    ) -> CollectionResult:
+        pages = self.source.list_pages(offline_pages, saved_dir)
+        records: list[VoiceRecord] = []
+        page_reports = []
+        transcript_only = 0
+        site_blocked = offline_pages
+        for page in pages:
+            page_info = {
+                "character": page.character,
+                "url": page.url,
+                "travelerVariant": page.traveler_variant,
+            }
+            try:
+                lines = self.source.read_lines(page.url, site_blocked, saved_dir)
+            except VoiceSourceError as error:
+                if error.blocked_status is not None:
+                    site_blocked = True
+                    notify(
+                        f"BWIKI 返回 HTTP {error.blocked_status}，后续页面读取本地缓存。"
+                    )
+                page_reports.append(
+                    {**page_info, "status": "unavailable", "detail": str(error)}
+                )
+                continue
+
+            audio_count = sum(len(line.audio_urls) for line in lines)
+            transcript_count = sum(not line.audio_urls for line in lines)
+            transcript_only += transcript_count
+            for line in lines:
+                records.extend(make_records(page, line))
+            page_reports.append(
+                {
+                    **page_info,
+                    "status": "ok" if audio_count else "no_audio",
+                    "audioRows": audio_count,
+                    "transcriptOnlyRows": transcript_count,
+                }
+            )
+
+        self.dataset.seed_manifest(records)
+        urls = dict.fromkeys(row["audioUrl"] for row in records if row["audioUrl"])
+        audio = self.dataset.collect_audio(urls, metadata_only, notify)
+        for row in records:
+            url = row["audioUrl"]
+            if url in audio.paths:
+                row["audioPath"] = audio.paths[url]
+                row["audioStatus"] = "downloaded"
+            elif url in audio.errors:
+                row["audioStatus"] = "failed"
+        self.dataset.write_manifest(records)
+
+        coverage = {
+            "source": self.source.index_url,
+            "language": LANGUAGE,
+            "charactersInIndex": len({page.character for page in pages}),
+            "pagesByStatus": dict(Counter(page["status"] for page in page_reports)),
+            "pages": page_reports,
+            "annotationRows": len(records),
+            "transcriptOnlyRows": transcript_only,
+            "uniqueAudioUrls": len(urls),
+            "downloadedFiles": len(audio.paths),
+            "audioAccessBlocked": audio.blocked,
+            "downloadErrors": audio.errors,
+        }
+        self.dataset.write_coverage(coverage)
+        pages_complete = all(page["status"] != "unavailable" for page in page_reports)
+        audio_complete = metadata_only or len(audio.paths) == len(urls)
+        return CollectionResult(pages_complete and audio_complete, coverage)
