@@ -101,16 +101,67 @@ class VoiceConfig:
 
 
 @dataclass(frozen=True)
+class AlignmentConfig:
+    """对话切分模型和文字对齐的运行参数。
+
+    Attributes:
+        model_origin: 固定版本的 ONNX 模型及词表下载地址。
+        model_sha256: 模型文件的 SHA-256 指纹。
+        tokens_sha256: 词表文件的 SHA-256 指纹。
+        model_threads: 本地语音识别使用的 CPU 线程数。
+        batch_size: 每批处理的原始对话录音数。
+        clip_match_threshold: 整段录音需要达到的最低文字匹配率。
+        turn_match_threshold: 每轮台词需要达到的最低文字匹配率。
+        padding_ms: 切分边界可补留的静音时间，单位为毫秒。
+        min_segment_ms: 自动导出的切片最短时长，单位为毫秒。
+    """
+
+    model_origin: str
+    model_sha256: str
+    tokens_sha256: str
+    model_threads: int
+    batch_size: int
+    clip_match_threshold: float
+    turn_match_threshold: float
+    padding_ms: int
+    min_segment_ms: int
+
+    def __post_init__(self) -> None:
+        """校验识别、批处理和切分阈值。
+
+        Raises:
+            ValueError: 模型指纹、线程、时长或匹配阈值无效。
+        """
+        if any(
+            len(value) != 64 or any(char not in "0123456789abcdef" for char in value)
+            for value in (self.model_sha256, self.tokens_sha256)
+        ):
+            raise ValueError("模型和词表需要有效的 SHA-256 指纹")
+        if (
+            min(self.model_threads, self.batch_size, self.min_segment_ms) <= 0
+            or self.padding_ms < 0
+        ):
+            raise ValueError("线程数、批次大小和切片时长必须有效")
+        if not all(
+            0 < ratio <= 1
+            for ratio in (self.clip_match_threshold, self.turn_match_threshold)
+        ):
+            raise ValueError("对话匹配阈值必须在 (0, 1] 内")
+
+
+@dataclass(frozen=True)
 class AppConfig:
     """从应用 YAML 读取的运行时配置。
 
     Attributes:
         api: HTTP 服务的监听配置。
         voices: 角色词条、英文名和音频的采集配置。
+        alignment: 对话对齐和音频切分配置。
     """
 
     api: ApiConfig
     voices: VoiceConfig
+    alignment: AlignmentConfig
 
 
 def load_yaml(filename: str) -> dict[str, Any]:
@@ -137,7 +188,11 @@ def load_app_config() -> AppConfig:
     config = load_yaml("app.yaml")
     voices = config["voices"]
     voices["blocked_statuses"] = tuple(voices["blocked_statuses"])
-    return AppConfig(api=ApiConfig(**config["api"]), voices=VoiceConfig(**voices))
+    return AppConfig(
+        api=ApiConfig(**config["api"]),
+        voices=VoiceConfig(**voices),
+        alignment=AlignmentConfig(**config["alignment"]),
+    )
 
 
 PATHS = load_paths()

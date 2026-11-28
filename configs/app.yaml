@@ -16,3 +16,14 @@ voices:
   audio_timeout_seconds: 25
   download_workers: 4
   blocked_statuses: [401, 403, 412, 429, 567]
+
+alignment:
+  model_origin: https://huggingface.co/csukuangfj/sherpa-onnx-paraformer-zh-2023-09-14/resolve/def027084691107096b5ebba69785756d63de6c5/
+  model_sha256: f36a0433bcf096bd6d6f11b80a3ac8bed110bdca632fe0d731df8d1a84475945
+  tokens_sha256: 59aba8873a2ed1e122c25fee421e25f283b63290efbde85c1f01a853d83cb6e6
+  model_threads: 6
+  batch_size: 2
+  clip_match_threshold: 0.70
+  turn_match_threshold: 0.80
+  padding_ms: 50
+  min_segment_ms: 250
