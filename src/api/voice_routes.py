@@ -19,7 +19,14 @@ logger = logging.getLogger(__name__)
 
 
 class CollectRequest(BaseModel):
-    """从本地词条缓存或观测枢采集语音的选项。"""
+    """HTTP 语音采集接口的请求体。
+
+    Attributes:
+        offline_pages: 是否限制词条来自本地缓存或导入目录。对应 offlinePages。
+        metadata_only: 是否跳过音频下载并使用已有文件。对应 metadataOnly。
+        include_saved_pages: 是否读取配置中的词条 JSON 导入目录。
+            对应 includeSavedPages。
+    """
 
     offline_pages: bool = Field(default=True, alias="offlinePages")
     metadata_only: bool = Field(default=False, alias="metadataOnly")
