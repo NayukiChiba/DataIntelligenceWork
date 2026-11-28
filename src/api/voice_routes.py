@@ -37,7 +37,7 @@ def create_voice_router(service: VoiceService) -> APIRouter:
     """注册语音查询、播放和采集路由。"""
     router = APIRouter(prefix="/api/voices", tags=["语音"])
 
-    @router.get("", name="listVoices")
+    @router.get("")
     def list_voices(
         character: str | None = None,
         speaker: str | None = None,
@@ -52,7 +52,7 @@ def create_voice_router(service: VoiceService) -> APIRouter:
         except FileNotFoundError as error:
             raise HTTPException(404, "语音标注尚未生成") from error
 
-    @router.get("/coverage", name="getCoverage")
+    @router.get("/coverage")
     def get_coverage() -> dict[str, Any]:
         """查看最近一次采集的覆盖情况。"""
         try:
@@ -60,9 +60,9 @@ def create_voice_router(service: VoiceService) -> APIRouter:
         except FileNotFoundError as error:
             raise HTTPException(404, "采集报告尚未生成") from error
 
-    @router.get("/{voiceId}/audio", name="getAudio", response_class=FileResponse)
+    @router.get("/{voice_id}/audio", response_class=FileResponse)
     def get_audio(
-        voice_id: Annotated[str, Path(alias="voiceId", pattern=r"^[0-9a-f]{24}$")],
+        voice_id: Annotated[str, Path(pattern=r"^[0-9a-f]{24}$")],
     ) -> FileResponse:
         """播放一条标注对应的本地音频。"""
         try:
@@ -73,7 +73,7 @@ def create_voice_router(service: VoiceService) -> APIRouter:
             path, media_type="audio/ogg" if path.suffix == ".ogg" else None
         )
 
-    @router.post("/collect", name="collectVoices")
+    @router.post("/collect")
     def collect_voices(request: CollectRequest) -> CollectionResult:
         """执行采集，在完成后返回覆盖报告。"""
         try:

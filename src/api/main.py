@@ -17,7 +17,7 @@ def create_app(
     """创建应用并注册所有对外接口。"""
     app = FastAPI(title="从数据到智能", description="原神中文角色语音采集与查询")
 
-    @app.get("/health", name="getHealth")
+    @app.get("/health")
     def get_health() -> dict[str, str]:
         """确认 API 服务已运行。"""
         return {"status": "ok"}

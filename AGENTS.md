@@ -36,6 +36,7 @@ configs/
 ## 命名规范
 
 - Python 包、模块、函数、方法、参数、属性和变量统一使用 `snake_case`，例如 `voice_collection.py` 和 `create_voice_service`。项目维护的 YAML 配置键和项目自定义的数据集目录名沿用同一规则。
+- FastAPI 路由名称和路径占位符使用 `snake_case`。路由名称默认取处理函数名。
 - 类名和类型别名使用大驼峰 `PascalCase`，例如 `VoiceService` 和 `VoiceRecord`。常量使用全大写下划线 `UPPER_SNAKE_CASE`，例如 `APP_CONFIG`。
 - 已发布的 HTTP 参数、JSON 字段和文件格式字段沿用各自的接口契约。Python 代码需要访问这些字段时，使用显式别名或序列化映射。
 

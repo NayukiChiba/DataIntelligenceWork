@@ -32,9 +32,9 @@ curl --get 'http://127.0.0.1:8000/api/voices' \
 
 返回最近一次采集报告，内容来自 `coverage.json`。常用字段包括 `annotationRows`、`downloadedFiles`、`pagesByStatus`、`pages` 和 `downloadErrors`。报告尚未生成时返回 `404`。
 
-## `GET /api/voices/{voiceId}/audio`
+## `GET /api/voices/{voice_id}/audio`
 
-`voiceId` 取查询结果中一条标注的 `id`。接口返回已下载的本地音频，并支持使用 `Range` 请求部分内容。可将路径作为前端音频播放器的来源。
+`voice_id` 取查询结果中一条标注的 `id`。接口返回已下载的本地音频，并支持使用 `Range` 请求部分内容。可将路径作为前端音频播放器的来源。
 
 找到音频时返回 `200`，有效的范围请求返回 `206`。找不到记录或对应音频时返回 `404`。ID 格式须为 24 位小写十六进制字符，校验失败时返回 `422`。
 
