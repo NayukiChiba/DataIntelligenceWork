@@ -7,8 +7,10 @@
 项目采用洋葱架构。新增功能按职责放入对应层，依赖从外层指向内层，便于独立扩展业务、存储和对外接口。
 
 ```text
-api/                     # 对外 API、路由及服务启动入口
+main.py                  # uv 统一启动入口
 src/
+├── api/                 # Python 接口导出与 FastAPI 路由
+├── launchers/           # CLI、TUI 和 Web 启动逻辑与命令参数
 ├── domain/              # 领域模型与核心业务规则
 ├── application/         # 应用用例和用例依赖的抽象接口
 └── infrastructure/      # 文件、数据库、外部服务等接口实现
@@ -19,13 +21,15 @@ configs/
 ```
 
 - `domain` 保持独立。`application` 依赖 `domain`，并声明用例需要的存储或外部服务接口。`infrastructure` 实现这些接口，由服务入口组装后注入用例。
-- 所有对外 API 统一放在仓库根目录的 `api/`。路由、请求和响应模型、输入校验及响应转换放在这一层，业务处理通过 `src/application/` 的用例执行。
-- `api/main.py` 是项目服务的启动入口，负责组装依赖、注册路由和启动服务。启动项目后须暴露已注册的 API，并在 `README.md` 记录实际启动命令和访问地址。
+- 接口层统一放在 `src/api/`。`src/api/__init__.py` 集中导出供 Python 调用的服务工厂、结果类型和异常。FastAPI 路由、请求和响应模型、输入校验及响应转换也放在这一层，业务处理通过 `src/application/` 的用例执行。
+- 根目录的 `main.py` 是统一启动入口。`uv run -m main` 启动服务，`uv run -m main -h` 查看命令和参数，`uv run -m main tui` 打开终端界面。
+- CLI、TUI 和 Web 的启动逻辑集中在 `src/launchers/`。命令注册、参数定义和参数校验统一在 `src/launchers/arguments.py` 中维护。
+- `src/api/main.py` 注册 FastAPI 路由并暴露 ASGI 应用 `src.api.main:app`。服务启动后须提供已注册的 HTTP 接口，并在 `README.md` 记录启动命令和访问地址。
 
 ## 配置管理
 
 - 运行时配置统一放在仓库根目录的 `configs/`，使用 YAML 管理。路径集中到 `paths.yaml`，应用和服务参数集中到 `app.yaml`，其他配置可按领域增加 YAML 文件。
-- `configs/configs.py` 统一加载 YAML 并以 Python 接口导出全部配置，例如 `PATHS` 和 `APP_CONFIG`。`src/` 和 `api/` 中需要配置的模块直接从 `configs.configs` 导入所需项。领域规则所需的配置值由调用方传入。
+- `configs/configs.py` 统一加载 YAML 并以 Python 接口导出全部配置，例如 `PATHS` 和 `APP_CONFIG`。`src/` 中需要配置的模块直接从 `configs.configs` 导入所需项。领域规则所需的配置值由调用方传入。
 - 配置值在 YAML 中维护，YAML 的读取、校验和路径解析集中在 `configs.py`。相对路径由 `pathlib` 基于项目根目录解析，保证从不同工作目录启动时指向同一位置。
 
 ## Git 提交规范
