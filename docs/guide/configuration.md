@@ -48,4 +48,6 @@ port = APP_CONFIG.api.port
 | `clip_match_threshold`、`turn_match_threshold` | 整段和每轮台词的最低文字匹配率 |
 | `padding_ms`、`min_segment_ms` | 边界留白与可自动导出片段的最短时长 |
 
+模型和时间戳分别缓存在语音数据目录的 `.cache/alignment_models/` 和 `.cache/dialogue_timestamps/` 中。
+
 运行和输出说明见[逐句说话人识别](./speaker-recognition.md)。

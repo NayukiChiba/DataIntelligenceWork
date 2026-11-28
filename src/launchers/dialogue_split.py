@@ -28,8 +28,8 @@ def run_dialogue_split(output_dir: Path | None, limit: int | None) -> int:
             service = create_voice_service()
             settings = APP_CONFIG.alignment
             model = ParaformerRecognizer(
-                cache / "alignment-models" / "paraformer-zh-2023-09-14",
-                cache / "dialogue-timestamps",
+                cache / "alignment_models" / "paraformer_zh_2023_09_14",
+                cache / "dialogue_timestamps",
                 settings,
             )
             records, report = split_traveler_dialogues(
