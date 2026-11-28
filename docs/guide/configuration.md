@@ -36,3 +36,16 @@ port = APP_CONFIG.api.port
 | `audio_delay_seconds`、`audio_timeout_seconds` | 音频请求前的等待时间和请求超时 |
 | `download_workers` | 音频下载并发数 |
 | `blocked_statuses` | 采集器遇到后停止获取相应类型的远程内容，并复用本地数据的 HTTP 状态码 |
+
+## 对话切分配置
+
+`configs/app.yaml` 的 `alignment` 配置节用于旅行者和派蒙的逐轮切分。
+
+| 配置项 | 用途 |
+| --- | --- |
+| `model_origin`、`model_sha256`、`tokens_sha256` | 固定版本模型的下载位置和文件校验值 |
+| `model_threads`、`batch_size` | 本地识别的 CPU 线程数和每批录音数 |
+| `clip_match_threshold`、`turn_match_threshold` | 整段和每轮台词的最低文字匹配率 |
+| `padding_ms`、`min_segment_ms` | 边界留白与可自动导出片段的最短时长 |
+
+运行和输出说明见[逐句说话人识别](./speaker-recognition.md)。
