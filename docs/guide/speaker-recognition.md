@@ -20,11 +20,7 @@ uv run --extra alignment -m main split-dialogues
 
 `turns.jsonl` 中，`aligned` 表示通过自动对齐检查，`needs_review` 表示音频缺失、文字不匹配、边界不明确或片段太短。`clipMatchRatio` 和 `turnMatchRatio` 衡量文字对齐质量。对齐结果可结合原录音试听复核，重叠说话的音频也应试听确认。
 
-可以指定 `--limit` 和单独的 `--output-dir` 试切。重复运行会复用按原录音内容指纹缓存的识别结果。
-
-```bash
-uv run --extra alignment -m main split-dialogues --limit 8 --output-dir artifacts/tmp/dialogue-preview
-```
+重复运行会按原录音的内容指纹复用识别结果。
 
 ## 准备训练数据
 
