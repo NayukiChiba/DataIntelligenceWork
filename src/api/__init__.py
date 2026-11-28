@@ -1,0 +1,36 @@
+"""项目对内提供的 Python 接口。"""
+
+from pathlib import Path
+
+from src.application.voice_collection import (
+    CollectionBusy,
+    CollectionResult,
+    VoiceCoverage,
+    VoiceService,
+    VoiceSourceError,
+)
+from src.domain.voice_models import VoiceRecord
+
+__all__ = [
+    "CollectionBusy",
+    "CollectionResult",
+    "VoiceCoverage",
+    "VoiceRecord",
+    "VoiceService",
+    "VoiceSourceError",
+    "create_voice_service",
+]
+
+
+def create_voice_service(output_dir: Path | None = None) -> VoiceService:
+    """为 HTTP、命令行、终端和 Python 调用方组装语音服务。"""
+    from configs.configs import APP_CONFIG, PATHS
+    from src.infrastructure.file_voice_dataset import FileVoiceDataset
+    from src.infrastructure.wiki_voice_source import WikiVoiceSource
+
+    dataset = FileVoiceDataset(
+        output_dir if output_dir is not None else PATHS.voice_dataset_dir,
+        APP_CONFIG.voices,
+    )
+    source = WikiVoiceSource(dataset.cache_dir / "pages", APP_CONFIG.voices)
+    return VoiceService(source, dataset)
