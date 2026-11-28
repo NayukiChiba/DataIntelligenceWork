@@ -15,6 +15,7 @@ from src.domain.voice_models import (
     VoicePage,
     VoiceRecord,
     make_records,
+    observe_dialogue_speakers,
 )
 from src.domain.voice_training import apply_audio_metadata, build_audio_layout
 
@@ -204,8 +205,9 @@ class VoiceService:
             audio_count = sum(len(line.audio_urls) for line in lines)
             transcript_count = sum(not line.audio_urls for line in lines)
             transcript_only += transcript_count
+            observed_speakers = observe_dialogue_speakers(page, lines)
             for line in lines:
-                records.extend(make_records(page, line, names))
+                records.extend(make_records(page, line, names, observed_speakers))
             page_reports.append(
                 {
                     **page_info,

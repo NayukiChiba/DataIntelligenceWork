@@ -1,6 +1,7 @@
 """语音领域模型、说话人标注及样本标识。"""
 
 import re
+from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass
 from hashlib import sha256
@@ -10,7 +11,9 @@ LANGUAGE = "zh-CN"
 SCHEMA_VERSION = 2
 TRAVELER = "旅行者"
 TRAVELER_VARIANTS = ("空", "荧")
-SPEAKER_PREFIX = re.compile(r"(?m)^[ \t]*([\u3400-\u9fff·]{1,16})[ \t]*[：:][ \t]*")
+SPEAKER_PREFIX = re.compile(
+    r"(?m)^[ \t]*(?:[\u25cf\u2022][ \t]*)?([\u3400-\u9fff·]{1,16})[ \t]*[：:][ \t]*"
+)
 TRAVELER_ACTION_SCENES = {
     "元素战技",
     "元素爆发",
@@ -67,8 +70,21 @@ class AudioAsset:
     metadata_error: str | None = None
 
 
+def observe_dialogue_speakers(page: VoicePage, lines: list[VoiceLine]) -> set[str]:
+    """从重复与角色同场的台词前缀发现未收录姓名的说话人。"""
+    occurrences: Counter[str] = Counter()
+    for line in lines:
+        labels = {match[1] for match in SPEAKER_PREFIX.finditer(line.transcript)}
+        if page.character in labels:
+            occurrences.update(labels - {page.character})
+    return {label for label, count in occurrences.items() if count >= 2}
+
+
 def annotate_speakers(
-    page: VoicePage, line: VoiceLine, character_names: Mapping[str, str]
+    page: VoicePage,
+    line: VoiceLine,
+    character_names: Mapping[str, str],
+    observed_speakers: set[str],
 ) -> tuple[str, list[DialogueTurn]]:
     """按台词前缀标注说话人，在文件内保留多人的逐轮对话。"""
     aliases = {page.character: page.character}
@@ -86,7 +102,9 @@ def annotate_speakers(
     matches = [
         match
         for match in SPEAKER_PREFIX.finditer(line.transcript)
-        if match[1] in aliases or match[1] in character_names
+        if match[1] in aliases
+        or match[1] in character_names
+        or match[1] in observed_speakers
     ]
     if matches:
         turns = []
@@ -114,10 +132,15 @@ def annotate_speakers(
 
 
 def make_records(
-    page: VoicePage, line: VoiceLine, character_names: Mapping[str, str]
+    page: VoicePage,
+    line: VoiceLine,
+    character_names: Mapping[str, str],
+    observed_speakers: set[str],
 ) -> Iterable[VoiceRecord]:
     """生成可复现的标注行，音频未收录时也保留对应台词。"""
-    label_source, turns = annotate_speakers(page, line, character_names)
+    label_source, turns = annotate_speakers(
+        page, line, character_names, observed_speakers
+    )
     speakers = list(dict.fromkeys(turn.speaker for turn in turns if turn.speaker))
     single_speaker = len(speakers) == 1 and all(turn.speaker for turn in turns)
     speaker = speakers[0] if single_speaker else None
