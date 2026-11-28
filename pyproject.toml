@@ -67,6 +67,12 @@ dependencies = [
 
 # 可选依赖组（兼容 pip install ".[dev]" 方式安装）
 [project.optional-dependencies]
+alignment = [
+    "miniaudio>=1.61,<2",
+    "numpy>=1.26,<3",
+    "rapidfuzz>=3,<4",
+    "sherpa-onnx>=1.12,<3",
+]
 dev = [
     "pytest>=9.0.3",
     "ruff>=0.15.12",
