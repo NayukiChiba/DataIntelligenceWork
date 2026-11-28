@@ -49,11 +49,11 @@ SYSTEM_PROMPT = """你是一个资深的代码审查专家。请审查以下 Pul
 """
 
 
-def getDiffContent() -> str:
+def get_diff_content() -> str:
     """读取 PR diff 内容"""
-    diffFile = os.environ.get("diff_file", "pr_diff.txt")
-    if os.path.exists(diffFile):
-        with open(diffFile, encoding="utf-8", errors="ignore") as f:
+    diff_file = os.environ.get("diff_file", "pr_diff.txt")
+    if os.path.exists(diff_file):
+        with open(diff_file, encoding="utf-8", errors="ignore") as f:
             return f.read()
 
     # 备用：直接读取
@@ -64,47 +64,47 @@ def getDiffContent() -> str:
     return ""
 
 
-def truncateDiff(diff: str, maxChars: int = 60000) -> str:
+def truncate_diff(diff: str, max_chars: int = 60000) -> str:
     """截断过长的 diff，避免超出 token 限制"""
-    if len(diff) <= maxChars:
+    if len(diff) <= max_chars:
         return diff
 
-    return diff[:maxChars] + "\n\n... (diff 过长，已截断)"
+    return diff[:max_chars] + "\n\n... (diff 过长，已截断)"
 
 
-def callChatApi(
-    apiKey: str,
-    baseUrl: str,
+def call_chat_api(
+    api_key: str,
+    base_url: str,
     model: str,
-    systemPrompt: str,
-    userMessage: str,
+    system_prompt: str,
+    user_message: str,
 ) -> str:
     """
     调用 OpenAI Chat Completions API
 
     Args:
-        apiKey: API 密钥
-        baseUrl: API 基础 URL (如 https://api.openai.com/v1)
+        api_key: API 密钥
+        base_url: API 基础 URL (如 https://api.openai.com/v1)
         model: 模型名称
-        systemPrompt: 系统提示
-        userMessage: 用户消息
+        system_prompt: 系统提示
+        user_message: 用户消息
 
     Returns:
         模型响应内容
     """
-    # 拼接完整 URL: baseUrl + /chat/completions
-    url = baseUrl.rstrip("/") + "/chat/completions"
+    # 拼接完整 URL: base_url + /chat/completions
+    url = base_url.rstrip("/") + "/chat/completions"
 
     headers = {
-        "Authorization": f"Bearer {apiKey}",
+        "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
     }
 
     payload = {
         "model": model,
         "messages": [
-            {"role": "system", "content": systemPrompt},
-            {"role": "user", "content": userMessage},
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_message},
         ],
         "temperature": 0.3,
         "max_tokens": 2000,
@@ -123,31 +123,31 @@ def callChatApi(
     return choices[0].get("message", {}).get("content", "")
 
 
-def callMessagesApi(
-    apiKey: str,
-    baseUrl: str,
+def call_messages_api(
+    api_key: str,
+    base_url: str,
     model: str,
-    systemPrompt: str,
-    userMessage: str,
+    system_prompt: str,
+    user_message: str,
 ) -> str:
     """
     调用 Anthropic Messages API
 
     Args:
-        apiKey: API 密钥
-        baseUrl: API 基础 URL (如 https://api.anthropic.com/v1)
+        api_key: API 密钥
+        base_url: API 基础 URL (如 https://api.anthropic.com/v1)
         model: 模型名称
-        systemPrompt: 系统提示
-        userMessage: 用户消息
+        system_prompt: 系统提示
+        user_message: 用户消息
 
     Returns:
         模型响应内容
     """
-    # 拼接完整 URL: baseUrl + /messages
-    url = baseUrl.rstrip("/") + "/messages"
+    # 拼接完整 URL: base_url + /messages
+    url = base_url.rstrip("/") + "/messages"
 
     headers = {
-        "x-api-key": apiKey,
+        "x-api-key": api_key,
         "anthropic-version": "2023-06-01",
         "content-type": "application/json",
     }
@@ -155,8 +155,8 @@ def callMessagesApi(
     payload = {
         "model": model,
         "max_tokens": 2000,
-        "system": systemPrompt,
-        "messages": [{"role": "user", "content": userMessage}],
+        "system": system_prompt,
+        "messages": [{"role": "user", "content": user_message}],
     }
 
     with httpx.Client(timeout=120) as client:
@@ -172,38 +172,38 @@ def callMessagesApi(
     return content[0].get("text", "")
 
 
-def callResponseApi(
-    apiKey: str,
-    baseUrl: str,
+def call_response_api(
+    api_key: str,
+    base_url: str,
     model: str,
-    systemPrompt: str,
-    userMessage: str,
+    system_prompt: str,
+    user_message: str,
 ) -> str:
     """
     调用 OpenAI Responses API
 
     Args:
-        apiKey: API 密钥
-        baseUrl: API 基础 URL (如 https://api.openai.com/v1)
+        api_key: API 密钥
+        base_url: API 基础 URL (如 https://api.openai.com/v1)
         model: 模型名称
-        systemPrompt: 系统提示
-        userMessage: 用户消息
+        system_prompt: 系统提示
+        user_message: 用户消息
 
     Returns:
         模型响应内容
     """
-    # 拼接完整 URL: baseUrl + /responses
-    url = baseUrl.rstrip("/") + "/responses"
+    # 拼接完整 URL: base_url + /responses
+    url = base_url.rstrip("/") + "/responses"
 
     headers = {
-        "Authorization": f"Bearer {apiKey}",
+        "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
     }
 
     payload = {
         "model": model,
-        "instructions": systemPrompt,
-        "input": userMessage,
+        "instructions": system_prompt,
+        "input": user_message,
     }
 
     with httpx.Client(timeout=120) as client:
@@ -232,49 +232,51 @@ def callResponseApi(
 VALID_API_TYPES = {"chat", "messages", "response"}
 
 
-def callLlmApi(
-    apiKey: str,
-    baseUrl: str,
+def call_llm_api(
+    api_key: str,
+    base_url: str,
     model: str,
-    systemPrompt: str,
-    userMessage: str,
-    apiType: str,
+    system_prompt: str,
+    user_message: str,
+    api_type: str,
 ) -> str:
     """
     统一调用 LLM API
 
     Args:
-        apiKey: API 密钥
-        baseUrl: API 基础 URL (如 https://api.openai.com/v1)
+        api_key: API 密钥
+        base_url: API 基础 URL (如 https://api.openai.com/v1)
         model: 模型名称
-        systemPrompt: 系统提示
-        userMessage: 用户消息
-        apiType: API 类型 ('chat', 'messages', 'response')
+        system_prompt: 系统提示
+        user_message: 用户消息
+        api_type: API 类型 ('chat', 'messages', 'response')
 
     Returns:
         模型响应内容
     """
-    if apiType not in VALID_API_TYPES:
-        raise ValueError(f"无效的 API 类型: '{apiType}'，支持的类型: {VALID_API_TYPES}")
+    if api_type not in VALID_API_TYPES:
+        raise ValueError(
+            f"无效的 API 类型: '{api_type}'，支持的类型: {VALID_API_TYPES}"
+        )
 
-    print(f"Using API type: {apiType}")
+    print(f"Using API type: {api_type}")
 
-    if apiType == "messages":
-        return callMessagesApi(apiKey, baseUrl, model, systemPrompt, userMessage)
-    elif apiType == "response":
-        return callResponseApi(apiKey, baseUrl, model, systemPrompt, userMessage)
+    if api_type == "messages":
+        return call_messages_api(api_key, base_url, model, system_prompt, user_message)
+    elif api_type == "response":
+        return call_response_api(api_key, base_url, model, system_prompt, user_message)
     else:
-        return callChatApi(apiKey, baseUrl, model, systemPrompt, userMessage)
+        return call_chat_api(api_key, base_url, model, system_prompt, user_message)
 
 
 def main():
-    apiKey = os.environ.get("LLM_API_KEY")
-    if not apiKey:
+    api_key = os.environ.get("LLM_API_KEY")
+    if not api_key:
         print("Error: LLM_API_KEY not set")
         return
 
-    baseUrl = os.environ.get("LLM_BASE_URL")  # 必需，如 https://api.openai.com/v1
-    if not baseUrl:
+    base_url = os.environ.get("LLM_BASE_URL")  # 必需，如 https://api.openai.com/v1
+    if not base_url:
         print("Error: LLM_BASE_URL not set")
         return
 
@@ -283,54 +285,54 @@ def main():
         print("Error: LLM_MODEL not set")
         return
 
-    apiType = os.environ.get("LLM_API_TYPE", "chat")  # chat, messages, response
+    api_type = os.environ.get("LLM_API_TYPE", "chat")  # chat, messages, response
 
-    prTitle = os.environ.get("PR_TITLE", "")
-    prBody = os.environ.get("PR_BODY", "")
+    pr_title = os.environ.get("PR_TITLE", "")
+    pr_body = os.environ.get("PR_BODY", "")
 
     # 获取 commit SHA
-    commitSha = os.environ.get("GITHUB_SHA", "unknown")[:10]
+    commit_sha = os.environ.get("GITHUB_SHA", "unknown")[:10]
 
-    diffContent = getDiffContent()
-    if not diffContent:
+    diff_content = get_diff_content()
+    if not diff_content:
         print("No diff content found, skipping review")
         return
 
-    diffContent = truncateDiff(diffContent)
+    diff_content = truncate_diff(diff_content)
 
     # 构造用户消息
-    userMessage = f"""## Pull Request 信息
+    user_message = f"""## Pull Request 信息
 
-**标题:** {prTitle}
+**标题:** {pr_title}
 
 **描述:**
-{prBody or "无描述"}
+{pr_body or "无描述"}
 
 ## 代码变更 (diff)
 
 ```diff
-{diffContent}
+{diff_content}
 ```
 
 请审查以上代码变更。"""
 
     try:
-        systemPrompt = SYSTEM_PROMPT.format(commit_sha=commitSha)
-        reviewContent = callLlmApi(
-            apiKey=apiKey,
-            baseUrl=baseUrl,
+        system_prompt = SYSTEM_PROMPT.format(commit_sha=commit_sha)
+        review_content = call_llm_api(
+            api_key=api_key,
+            base_url=base_url,
             model=model,
-            systemPrompt=systemPrompt,
-            userMessage=userMessage,
-            apiType=apiType,
+            system_prompt=system_prompt,
+            user_message=user_message,
+            api_type=api_type,
         )
 
         # 写入结果文件
         with open("review_result.md", "w", encoding="utf-8") as f:
-            f.write(reviewContent)
+            f.write(review_content)
 
         print("Review completed successfully!")
-        print(reviewContent)
+        print(review_content)
 
     except Exception as e:
         print(f"Error calling LLM API: {e}")
