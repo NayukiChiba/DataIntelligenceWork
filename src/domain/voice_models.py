@@ -51,6 +51,20 @@ class DialogueTurn:
     text: str
 
 
+@dataclass(frozen=True)
+class AudioAsset:
+    """本地音频及从文件读取的技术信息。"""
+
+    path: str
+    sha256: str
+    size_bytes: int
+    format: str
+    duration_ms: int | None
+    sample_rate_hz: int | None
+    channels: int | None
+    metadata_error: str | None = None
+
+
 def annotate_speakers(
     page: VoicePage, line: VoiceLine
 ) -> tuple[str, list[DialogueTurn]]:

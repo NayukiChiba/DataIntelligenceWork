@@ -57,6 +57,7 @@ dependencies = [
     "beautifulsoup4>=4.12,<5",
     "fastapi>=0.115,<1",
     "filelock>=3.16,<4",
+    "mutagen>=1.47,<2",
     "pydantic>=2,<3",
     "pyyaml>=6,<7",
     "rich>=13",
