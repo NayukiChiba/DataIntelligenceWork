@@ -31,7 +31,13 @@ type VoiceRecord = dict[str, Any]
 
 @dataclass(frozen=True)
 class VoicePage:
-    """语音页面以及页面对应的角色和旅行者版本。"""
+    """一份可采集的角色配音词条。
+
+    Attributes:
+        character: 词条所属角色的中文名。
+        url: 公开词条页面的来源地址。
+        traveler_variant: 旅行者的空或荧版本，普通角色为 None。
+    """
 
     character: str
     url: str
@@ -40,7 +46,14 @@ class VoicePage:
 
 @dataclass(frozen=True)
 class VoiceLine:
-    """页面上同一条中文语音条目的标题、台词和音频地址。"""
+    """从配音词条提取的一条中文语音。
+
+    Attributes:
+        topic: 页面上的配音标题。
+        scene: 配音场景，例如元素战技或角色语音。
+        transcript: 页面上的中文台词，保留说话人前缀与原文顺序。
+        audio_urls: 同一条配音的音频地址，尚未公开音频时为空元组。
+    """
 
     topic: str
     scene: str
@@ -50,7 +63,12 @@ class VoiceLine:
 
 @dataclass(frozen=True)
 class DialogueTurn:
-    """一轮对话的说话人和台词，位置由列表顺序表示。"""
+    """按台词顺序排列的一轮对话。
+
+    Attributes:
+        speaker: 说话人的中文名，待核对时为 None。
+        text: 这一轮的台词文本，已去除用于标注的说话人前缀。
+    """
 
     speaker: str | None
     text: str
@@ -58,7 +76,18 @@ class DialogueTurn:
 
 @dataclass(frozen=True)
 class AudioAsset:
-    """本地音频及从文件读取的技术信息。"""
+    """已保存的音频文件和用于训练筛选的元数据。
+
+    Attributes:
+        path: 相对于数据集根目录的音频路径。
+        sha256: 音频文件内容的 SHA-256 指纹。
+        size_bytes: 音频文件的字节数。
+        format: 实际容器格式，例如 mp3 或 ogg。
+        duration_ms: 音频时长，单位为毫秒，无法获取时为 None。
+        sample_rate_hz: 采样率，单位为赫兹，无法获取时为 None。
+        channels: 声道数，无法获取时为 None。
+        metadata_error: 解析技术元数据时的错误信息，解析成功时为 None。
+    """
 
     path: str
     sha256: str

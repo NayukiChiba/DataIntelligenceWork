@@ -12,7 +12,13 @@ PROJECT_ROOT = CONFIG_DIR.parent
 
 @dataclass(frozen=True)
 class PathsConfig:
-    """语音数据、浏览器导出文件和前端构建产物的绝对路径。"""
+    """以仓库根目录解析的运行时路径。
+
+    Attributes:
+        voice_dataset_dir: 音频、标注和覆盖报告所在的数据目录。
+        saved_wiki_pages_dir: 按词条 ID 命名的本地 JSON 导入目录。
+        frontend_dist_dir: 向 Web 服务提供静态页面的前端构建目录。
+    """
 
     voice_dataset_dir: Path
     saved_wiki_pages_dir: Path
@@ -21,19 +27,43 @@ class PathsConfig:
 
 @dataclass(frozen=True)
 class ApiConfig:
-    """API 服务的监听参数。"""
+    """HTTP 服务的默认监听配置。
+
+    Attributes:
+        host: 服务监听的主机名或 IP 地址。
+        port: 服务监听端口，取值范围为 1 到 65535。
+    """
 
     host: str
     port: int
 
     def __post_init__(self) -> None:
+        """校验 HTTP 监听地址和端口。
+
+        Raises:
+            ValueError: 监听地址为空或端口超出范围。
+        """
         if not self.host.strip() or not 1 <= self.port <= 65535:
             raise ValueError("app.yaml 中的 API 监听地址或端口无效")
 
 
 @dataclass(frozen=True)
 class VoiceConfig:
-    """观测枢请求与音频下载参数。"""
+    """角色词条、英文名和音频的采集配置。
+
+    Attributes:
+        observatory_page_api: 观测枢公开词条接口的 URL。
+        observatory_index_id: 观测枢角色索引的词条 ID。
+        character_names_origin: 中英文角色及台词元数据的根 URL。
+        character_names_cache_seconds: 角色名称映射的缓存有效时长，单位为秒。
+        user_agent: 网络请求使用的 User-Agent 请求头。
+        page_delay_seconds: 请求未缓存的词条前等待的秒数。
+        page_timeout_seconds: 词条和角色名称元数据请求的超时时间，单位为秒。
+        audio_delay_seconds: 下载未缓存的音频前等待的秒数。
+        audio_timeout_seconds: 每次音频请求的超时时间，单位为秒。
+        download_workers: 并发准备音频的工作线程数。
+        blocked_statuses: 触发暂停远程采集的 HTTP 状态码。
+    """
 
     observatory_page_api: str
     observatory_index_id: int
@@ -48,6 +78,11 @@ class VoiceConfig:
     blocked_statuses: tuple[int, ...]
 
     def __post_init__(self) -> None:
+        """校验缓存时长、请求间隔、超时和下载并发数。
+
+        Raises:
+            ValueError: 缓存时长或请求间隔为负，或超时和并发数不为正。
+        """
         if self.character_names_cache_seconds < 0:
             raise ValueError("app.yaml 中的角色名缓存时间不能小于零")
         if min(self.page_delay_seconds, self.audio_delay_seconds) < 0:
@@ -65,7 +100,12 @@ class VoiceConfig:
 
 @dataclass(frozen=True)
 class AppConfig:
-    """项目运行时配置。"""
+    """从应用 YAML 读取的运行时配置。
+
+    Attributes:
+        api: HTTP 服务的监听配置。
+        voices: 角色词条、英文名和音频的采集配置。
+    """
 
     api: ApiConfig
     voices: VoiceConfig
