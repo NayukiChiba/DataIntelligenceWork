@@ -5,6 +5,8 @@ api:
 voices:
   wiki_origin: https://wiki.biligame.com
   wiki_index_path: /ys/角色语音
+  character_names_origin: https://raw.githubusercontent.com/theBowja/genshin-db-dist/main/data/gzips/
+  character_names_cache_seconds: 86400
   user_agent: DataIntelligenceWork-GenshinVoices/1.0 (course project)
   page_delay_seconds: 0.8
   page_timeout_seconds: 20

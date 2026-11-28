@@ -47,6 +47,20 @@ class CollectionResult:
     coverage: VoiceCoverage
 
 
+@dataclass(frozen=True)
+class CharacterNames:
+    """中英文角色名称与读取时的问题。"""
+
+    names: dict[str, str]
+    warning: str | None = None
+
+
+class CharacterNameSource(Protocol):
+    """提供可更新的角色英文名。"""
+
+    def read_names(self, *, offline: bool) -> CharacterNames: ...
+
+
 class VoiceSource(Protocol):
     """提供角色索引和语音条目的数据源。"""
 

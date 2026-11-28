@@ -37,6 +37,8 @@ class VoiceConfig:
 
     wiki_origin: str
     wiki_index_path: str
+    character_names_origin: str
+    character_names_cache_seconds: int
     user_agent: str
     page_delay_seconds: float
     page_timeout_seconds: float
@@ -46,6 +48,8 @@ class VoiceConfig:
     blocked_statuses: tuple[int, ...]
 
     def __post_init__(self) -> None:
+        if self.character_names_cache_seconds < 0:
+            raise ValueError("app.yaml 中的角色名缓存时间不能小于零")
         if min(self.page_delay_seconds, self.audio_delay_seconds) < 0:
             raise ValueError("app.yaml 中的请求间隔不能小于零")
         if (
