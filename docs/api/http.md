@@ -44,9 +44,9 @@ curl --get 'http://127.0.0.1:8000/api/voices' \
 
 | 字段 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `offlinePages` | 布尔值 | `true` | 页面来自缓存或已保存的 HTML。设为 `false` 后可从 BWIKI 获取远程页面 |
+| `offlinePages` | 布尔值 | `true` | 词条来自缓存或已保存的 JSON。设为 `false` 后可从观测枢获取公开词条 |
 | `metadataOnly` | 布尔值 | `false` | 设为 `true` 时生成标注和覆盖报告，并复用已有音频文件 |
-| `includeSavedPages` | 布尔值 | `true` | 使用 `saved_wiki_pages_dir` 指定的浏览器导出目录 |
+| `includeSavedPages` | 布尔值 | `true` | 使用 `saved_wiki_pages_dir` 指定的词条 JSON 导入目录 |
 
 ```bash
 curl 'http://127.0.0.1:8000/api/voices/collect' \

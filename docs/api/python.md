@@ -1,6 +1,6 @@
 # Python API
 
-项目内通过 `src.api` 统一导入业务接口。`create_voice_service()` 组装 BWIKI 数据源和本地数据集，可传入 `output_dir` 指定数据目录。省略时使用 `configs/paths.yaml` 中的 `voice_dataset_dir`。
+项目内通过 `src.api` 统一导入业务接口。`create_voice_service()` 组装观测枢数据源和本地数据集，可传入 `output_dir` 指定数据目录。省略时使用 `configs/paths.yaml` 中的 `voice_dataset_dir`。
 
 ## 查询标注和覆盖报告
 
@@ -36,6 +36,6 @@ result = service.collect(
 )
 ```
 
-`saved_dir` 可传 `None` 来省略浏览器导出目录。`notify` 接收采集进度消息，可传入 `print` 或日志函数。
+`saved_dir` 可传 `None` 来省略词条 JSON 导入目录。`notify` 接收采集进度消息，可传入 `print` 或日志函数。
 
 `collect()` 返回 `CollectionResult`，其中 `complete` 表示本次采集是否完整，`coverage` 保存覆盖结果。同一数据目录已有任务时抛出 `CollectionBusy`，语音索引无法读取或解析时抛出 `VoiceSourceError`。缺少部分角色页面时，详情记录在覆盖结果中。
