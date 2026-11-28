@@ -39,6 +39,11 @@ configs/
 - 类名和类型别名使用大驼峰 `PascalCase`，例如 `VoiceService` 和 `VoiceRecord`。常量使用全大写下划线 `UPPER_SNAKE_CASE`，例如 `APP_CONFIG`。
 - 已发布的 HTTP 参数、JSON 字段和文件格式字段沿用各自的接口契约。Python 代码需要访问这些字段时，使用显式别名或序列化映射。
 
+## Python 文档字符串
+
+- 每个类使用 Google 风格的中文文档字符串。首行概括实例的用途，有公开属性时在 `Attributes:` 中逐项说明，数据类和请求模型的字段也适用。[Google Python Style Guide](https://google.github.io/styleguide/pyguide.html#s3.8-comments-and-docstrings)
+- 显式构造方法和带参数的公开方法用 `Args:` 说明参数。用 `Returns:`、`Yields:` 和 `Raises:` 说明适用的返回值、迭代结果和调用方需要处理的异常。各小节下缩进四个空格，并沿用签名中的类型提示。
+
 ## Git 提交规范
 
 遵循 [Conventional Commits](https://www.conventionalcommits.org/zh-hans/)，格式：
