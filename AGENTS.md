@@ -24,7 +24,8 @@ configs/
 - 接口层统一放在 `src/api/`。`src/api/__init__.py` 集中导出供 Python 调用的服务工厂、结果类型和异常。FastAPI 路由、请求和响应模型、输入校验及响应转换也放在这一层，业务处理通过 `src/application/` 的用例执行。
 - 根目录的 `main.py` 是统一启动入口。`uv run -m main` 启动服务，`uv run -m main -h` 查看命令和参数，`uv run -m main tui` 打开终端界面。
 - CLI、TUI 和 Web 的启动逻辑集中在 `src/launchers/`。命令注册、参数定义和参数校验统一在 `src/launchers/arguments.py` 中维护。
-- `src/api/main.py` 注册 FastAPI 路由并暴露 ASGI 应用 `src.api.main:app`。服务启动后须提供已注册的 HTTP 接口，并在 `README.md` 记录启动命令和访问地址。
+- `src/api/main.py` 注册 FastAPI 路由并暴露 ASGI 应用 `src.api.main:app`。服务启动后须提供已注册的 HTTP 接口。
+- `README.md` 记录课程原始结课要求。启动方式、配置、API 和其他项目说明在 `docs/` 中维护。
 
 ## 配置管理
 
