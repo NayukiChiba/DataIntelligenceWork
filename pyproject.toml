@@ -54,6 +54,7 @@ keywords = ["data-intelligence", "data-analysis", "machine-learning", "course-pr
 
 # 运行时依赖
 dependencies = [
+    "filelock>=3.16,<4",
     "pyyaml>=6,<7",
 ]
 

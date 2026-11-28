@@ -1,0 +1,158 @@
+"""管理采集文件、本地语音查询和音频下载。"""
+
+import json
+import time
+from collections.abc import Callable, Iterable, Iterator
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from functools import partial
+from hashlib import sha256
+from http.client import HTTPException
+from pathlib import Path
+from threading import Event
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
+
+from filelock import FileLock, Timeout
+
+from configs.configs import VoiceConfig
+from src.application.voice_collection import AudioBatch, CollectionBusy, VoiceCoverage
+from src.domain.voice_models import VoiceRecord
+from src.infrastructure.atomic_file import write_file
+from src.infrastructure.audio_format import AUDIO_EXTENSIONS, identify_audio
+
+
+class FileVoiceDataset:
+    """读写既有 JSONL 标注、覆盖报告和按来源网址去重的音频文件。"""
+
+    def __init__(self, output_dir: Path, settings: VoiceConfig) -> None:
+        self.output_dir = output_dir.resolve()
+        self.settings = settings
+        self.manifest = self.output_dir / "voices.jsonl"
+        self.report_path = self.output_dir / "coverage.json"
+        self.cache_dir = self.output_dir / ".cache"
+
+    @contextmanager
+    def collection_lock(self) -> Iterator[None]:
+        """在同一数据目录共享采集锁，防止 API 与命令行同时写入。"""
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            with FileLock(self.cache_dir / "collection.lock", timeout=0):
+                yield
+        except Timeout as error:
+            raise CollectionBusy("此数据目录正在采集") from error
+
+    def seed_manifest(self, records: list[VoiceRecord]) -> None:
+        """首次采集时先保存初始标注，以便中断后查询。"""
+        if not self.manifest.is_file():
+            self.write_manifest(records)
+
+    def write_manifest(self, records: list[VoiceRecord]) -> None:
+        """写入一行一个样本的 UTF-8 JSONL。"""
+        write_file(
+            self.manifest,
+            "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in records),
+        )
+
+    def write_coverage(self, report: VoiceCoverage) -> None:
+        """保存采集覆盖情况。"""
+        write_file(
+            self.report_path, json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+        )
+
+    def read_voices(self) -> Iterator[VoiceRecord]:
+        """逐条读取已采集的语音标注。"""
+        for line in self.manifest.read_text(encoding="utf-8").split("\n"):
+            if line:
+                yield json.loads(line)
+
+    def read_coverage(self) -> VoiceCoverage:
+        """读取最近一次提交到文件的采集覆盖信息。"""
+        with self.report_path.open(encoding="utf-8") as file:
+            return json.load(file)
+
+    def resolve_audio(self, audio_path: str) -> Path:
+        """解析标注引用的音频文件位置。"""
+        audio_dir = self.output_dir / "audio"
+        path = (self.output_dir / audio_path).resolve()
+        if not path.is_relative_to(audio_dir) or not path.is_file():
+            raise FileNotFoundError("语音音频未找到")
+        return path
+
+    def collect_audio(
+        self, urls: Iterable[str], metadata_only: bool, notify: Callable[[str], None]
+    ) -> AudioBatch:
+        """复用本地音频，按应用配置下载其余可获取的文件。"""
+        files = [(url, get_audio_path(self.output_dir, url)) for url in urls]
+        blocked = Event()
+        paths = {}
+        errors = {}
+        if metadata_only:
+            for url, path in files:
+                if local_path := find_local_audio(path):
+                    paths[url] = local_path.relative_to(self.output_dir).as_posix()
+        else:
+            download = partial(download_audio, blocked=blocked, settings=self.settings)
+            with ThreadPoolExecutor(
+                max_workers=self.settings.download_workers
+            ) as executor:
+                for index, (url, local_path, error) in enumerate(
+                    executor.map(download, files), 1
+                ):
+                    if local_path is not None:
+                        paths[url] = local_path.relative_to(self.output_dir).as_posix()
+                    if error:
+                        errors[url] = error
+                    if index % 100 == 0 or index == len(files):
+                        notify(f"已处理 {index}/{len(files)} 个音频文件")
+        return AudioBatch(paths, errors, blocked.is_set())
+
+
+def get_audio_path(output_dir: Path, url: str) -> Path:
+    """用音频网址的哈希生成与语音标题无关的本地路径。"""
+    key = sha256(url.encode()).hexdigest()
+    extension = Path(urlsplit(url).path).suffix.lower()
+    return output_dir / "audio" / key[:2] / (key + extension)
+
+
+def download_audio(
+    file: tuple[str, Path], blocked: Event, settings: VoiceConfig
+) -> tuple[str, Path | None, str | None]:
+    """下载单个音频，校验返回内容后原子写入文件。"""
+    url, path = file
+    try:
+        if local_path := find_local_audio(path):
+            return url, local_path, None
+        if blocked.is_set():
+            return url, None, None
+        time.sleep(settings.audio_delay_seconds)
+        request = Request(url, headers={"User-Agent": settings.user_agent})
+        with urlopen(request, timeout=settings.audio_timeout_seconds) as response:
+            media_type = response.headers.get_content_type()
+            audio = response.read()
+        extension = identify_audio(audio)
+        if not extension:
+            raise ValueError(f"响应不是音频：{media_type}")
+        local_path = path.with_suffix(extension)
+        write_file(local_path, audio)
+    except (OSError, HTTPException, ValueError) as error:
+        if isinstance(error, HTTPError) and error.code in settings.blocked_statuses:
+            blocked.set()
+        return url, None, str(error)
+    return url, local_path, None
+
+
+def find_local_audio(path: Path) -> Path | None:
+    """识别缓存的音频容器，将扩展名与实际内容对齐。"""
+    for candidate in path.parent.glob(path.stem + ".*"):
+        if candidate.suffix not in AUDIO_EXTENSIONS:
+            continue
+        with candidate.open("rb") as audio:
+            extension = identify_audio(audio.read(16))
+        if extension:
+            target = candidate.with_suffix(extension)
+            if candidate != target:
+                candidate.replace(target)
+            return target
+    return None
