@@ -16,12 +16,12 @@ class PathsConfig:
 
     Attributes:
         voice_dataset_dir: 音频、标注和覆盖报告所在的数据目录。
-        saved_wiki_pages_dir: 按词条 ID 命名的本地 JSON 导入目录。
+        saved_wiki_pages_dir: 本地词条 JSON 导入目录，未配置时为 None。
         frontend_dist_dir: 向 Web 服务提供静态页面的前端构建目录。
     """
 
     voice_dataset_dir: Path
-    saved_wiki_pages_dir: Path
+    saved_wiki_pages_dir: Path | None
     frontend_dist_dir: Path
 
 
@@ -175,11 +175,13 @@ def load_yaml(filename: str) -> dict[str, Any]:
 
 def load_paths() -> PathsConfig:
     """以仓库根目录解析 YAML 中的相对路径。"""
+    paths = load_yaml("paths.yaml")
+    saved_dir = paths.pop("saved_wiki_pages_dir", None)
     return PathsConfig(
-        **{
-            key: (PROJECT_ROOT / value).resolve()
-            for key, value in load_yaml("paths.yaml").items()
-        }
+        **{key: (PROJECT_ROOT / value).resolve() for key, value in paths.items()},
+        saved_wiki_pages_dir=(PROJECT_ROOT / saved_dir).resolve()
+        if saved_dir is not None
+        else None,
     )
 
 

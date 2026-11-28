@@ -12,10 +12,10 @@
 uv run -m main collect
 ```
 
-整理已有缓存和导出的观测枢词条 JSON 时，可运行以下命令。
+整理已有缓存时，可运行以下命令。需要导入观测枢词条 JSON 时，用 `--saved-pages` 指定存放文件的目录。
 
 ```bash
-uv run -m main collect --offline-pages --metadata-only --saved-pages .playwright-mcp
+uv run -m main collect --offline-pages --metadata-only
 ```
 
 | 参数 | 作用 |
