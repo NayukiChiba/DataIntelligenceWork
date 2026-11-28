@@ -52,8 +52,10 @@ authors = [
 ]
 keywords = ["data-intelligence", "data-analysis", "machine-learning", "course-project"]
 
-# 运行时依赖（留空，按项目需要添加）
-dependencies = []
+# 运行时依赖
+dependencies = [
+    "pyyaml>=6,<7",
+]
 
 # 可选依赖组（兼容 pip install ".[dev]" 方式安装）
 [project.optional-dependencies]

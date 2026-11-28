@@ -1,0 +1,14 @@
+api:
+  host: 127.0.0.1
+  port: 8000
+
+voices:
+  wiki_origin: https://wiki.biligame.com
+  wiki_index_path: /ys/角色语音
+  user_agent: DataIntelligenceWork-GenshinVoices/1.0 (course project)
+  page_delay_seconds: 0.8
+  page_timeout_seconds: 20
+  audio_delay_seconds: 0.5
+  audio_timeout_seconds: 25
+  download_workers: 2
+  blocked_statuses: [401, 403, 412, 429, 567]
