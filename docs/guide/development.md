@@ -46,6 +46,8 @@ npm ci
 npm run docs:dev
 ```
 
+在浏览器打开 VitePress 在终端输出的地址，即可查看项目文档。
+
 ## 构建与发布
 
 在 `docs/` 目录运行。
