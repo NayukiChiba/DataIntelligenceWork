@@ -27,10 +27,21 @@ OBSERVATORY_ENTRY = "https://baike.mihoyo.com/ys/obc/content/{entry_id}/detail"
 
 
 class ObservatoryVoiceSource:
-    """读取并缓存观测枢公开配音词条的数据源。"""
+    """读取并缓存观测枢公开配音词条的数据源。
+
+    Attributes:
+        cache_dir: 按词条 ID 保存 JSON 缓存的目录。
+        settings: 观测枢接口地址、角色索引和请求参数。
+        index_url: 角色索引的公开页面地址，用于标注来源。
+    """
 
     def __init__(self, cache_dir: Path, settings: VoiceConfig) -> None:
-        """配置词条缓存和公开接口。"""
+        """配置词条缓存和公开接口。
+
+        Args:
+            cache_dir: 保存词条 API 响应的本地 JSON 目录。
+            settings: 提供角色索引 ID 和请求参数的采集配置。
+        """
         self.cache_dir = cache_dir
         self.settings = settings
         self.index_url = OBSERVATORY_ENTRY.format(
@@ -38,7 +49,18 @@ class ObservatoryVoiceSource:
         )
 
     def list_pages(self, offline: bool, saved_dir: Path | None) -> list[VoicePage]:
-        """列出角色词条，并跟随旅行者「配音展示」链接。"""
+        """列出角色词条，并跟随旅行者「配音展示」链接。
+
+        Args:
+            offline: 是否只允许读取本地词条缓存或导入文件。
+            saved_dir: 按词条 ID 命名的 JSON 导入目录，可为 None。
+
+        Returns:
+            按配音词条 ID 去重的角色页面列表。
+
+        Raises:
+            VoiceSourceError: 角色索引无法读取或解析。
+        """
         index = self.load_page(self.settings.observatory_index_id, offline, saved_dir)
         try:
             entries = parse_character_index(index)
@@ -76,7 +98,19 @@ class ObservatoryVoiceSource:
     def read_lines(
         self, url: str, offline: bool, saved_dir: Path | None
     ) -> list[VoiceLine]:
-        """读取角色词条的中文语音。"""
+        """读取角色词条的中文语音。
+
+        Args:
+            url: 观测枢角色配音词条的公开 URL。
+            offline: 是否只允许读取本地词条缓存或导入文件。
+            saved_dir: 按词条 ID 命名的 JSON 导入目录，可为 None。
+
+        Returns:
+            按观测枢展示顺序提取的中文配音条目。
+
+        Raises:
+            VoiceSourceError: 词条无法读取、解析或没有中文配音条目。
+        """
         try:
             entry_id = int(Path(urlsplit(url).path).parent.name)
             payload = self.load_page(entry_id, offline, saved_dir)
@@ -90,7 +124,19 @@ class ObservatoryVoiceSource:
     def load_page(
         self, entry_id: int, offline: bool, saved_dir: Path | None = None
     ) -> dict[str, Any]:
-        """从缓存、导入文件或公开接口读取词条页面模块。"""
+        """从缓存、导入文件或公开接口读取词条页面模块。
+
+        Args:
+            entry_id: 观测枢词条 ID，也用于拼接本地 JSON 文件名。
+            offline: 是否禁止向观测枢发起网络请求。
+            saved_dir: 缺少缓存时可检查的词条 JSON 导入目录。
+
+        Returns:
+            词条页面数据，包含名称和模块列表。
+
+        Raises:
+            VoiceSourceError: 词条缺失、请求失败或返回数据无效。
+        """
         cache_path = self.cache_dir / f"{entry_id}.json"
         try:
             if cache_path.is_file():

@@ -22,15 +22,34 @@ ENGLISH_NAME = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9 .�
 
 
 class GenshinCharacterNames:
-    """按缓存期限更新角色英文名称，离线时读取已有映射。"""
+    """使用公开游戏元数据和本地缓存的角色名称数据源。
+
+    Attributes:
+        cache_path: 保存中文名到英文名映射的本地 JSON 路径。
+        settings: 控制请求超时、缓存有效期和请求头的采集配置。
+        origin: 中英文角色及语音元数据的根 URL。
+    """
 
     def __init__(self, cache_path: Path, settings: VoiceConfig) -> None:
+        """配置名称数据源的本地缓存和远程来源。
+
+        Args:
+            cache_path: 保存已解析角色名称映射的 JSON 路径。
+            settings: 提供远程地址和请求参数的采集配置。
+        """
         self.cache_path = cache_path
         self.settings = settings
         self.origin = settings.character_names_origin
 
     def read_names(self, *, offline: bool) -> CharacterNames:
-        """读取缓存或更新中英文对照关系。"""
+        """读取本地角色名或更新已过期的角色名缓存。
+
+        Args:
+            offline: 是否只读本地缓存，即使缓存过期也继续使用已有数据。
+
+        Returns:
+            当前可用的名称映射和缓存或远程更新产生的提示。
+        """
         cached = {}
         cache_warning = None
         if self.cache_path.is_file():
@@ -84,14 +103,39 @@ class GenshinCharacterNames:
         return CharacterNames(names)
 
     def fetch_pair(self, folder: str) -> tuple[dict[str, Any], dict[str, Any]]:
-        """并行读取同一类元数据的两个语种。"""
+        """并行读取同一类元数据的两个语种。
+
+        Args:
+            folder: 元数据类别，例如 characters 或 voiceovers。
+
+        Returns:
+            依次包含英文和简体中文数据的二元组。
+
+        Raises:
+            OSError: 请求失败或压缩内容无法读取。
+            ValueError: 收到的数据无法解析为 JSON。
+            KeyError: 数据结构缺少所请求的语种或类别。
+        """
         with ThreadPoolExecutor(max_workers=2) as executor:
             english = executor.submit(self.fetch_language, "English", folder)
             chinese = executor.submit(self.fetch_language, "ChineseSimplified", folder)
             return english.result(), chinese.result()
 
     def fetch_language(self, language: str, folder: str) -> dict[str, Any]:
-        """读取公开发布的压缩 JSON。"""
+        """读取并解压一个语种的公开元数据。
+
+        Args:
+            language: 上游语种标识，例如 English 或 ChineseSimplified。
+            folder: 所请求的元数据类别。
+
+        Returns:
+            所选语种和类别下的条目映射。
+
+        Raises:
+            OSError: 请求失败或压缩内容无法读取。
+            ValueError: 收到的数据无法解析为 JSON。
+            KeyError: 响应缺少所选语种或类别。
+        """
         url = urljoin(
             self.origin.rstrip("/") + "/", f"{language.lower()}-{folder}.min.json.gzip"
         )
