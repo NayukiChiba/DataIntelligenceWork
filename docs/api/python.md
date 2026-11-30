@@ -39,3 +39,15 @@ result = service.collect(
 `saved_dir` 可传 `None` 来省略词条 JSON 导入目录。`notify` 接收采集进度消息，可传入 `print` 或日志函数。
 
 `collect()` 返回 `CollectionResult`，其中 `complete` 表示本次采集是否完整，`coverage` 保存覆盖结果。同一数据目录已有任务时抛出 `CollectionBusy`，语音索引无法读取或解析时抛出 `VoiceSourceError`。缺少部分角色页面时，详情记录在覆盖结果中。
+
+## 检查语音数据质量
+
+安装 `quality` 可选依赖后，可以在 Python 中调用同一套检查流程。
+
+```python
+from src.api import run_voice_quality
+
+report = run_voice_quality(notify=print)
+```
+
+`dataset_dir` 接受标准布局的数据目录，省略时取 `paths.yaml` 的 `voice_dataset_dir`。`notify` 是可选的进度回调，接收一条字符串消息。返回值 `QualityReport` 提供 `summary`、`issues` 及 `review_queue`，并将结果写入数据目录的 `quality/`。字段与复核流程见[语音数据质量分析](../guide/data-quality.md)。
