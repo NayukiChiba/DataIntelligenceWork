@@ -81,3 +81,15 @@ result = prepare_voice_samples(notify=print)
 ```
 
 `dataset_dir` 可指定数据集根目录，默认取配置。`notify` 接收字符串进度消息。返回的 `SampleBuild` 含 `rows`、`exclusions` 和 `summary`，同时写入正式样本清单与报告。字段和筛选规则见[数据处理与样本构造](../guide/sample-preparation.md)。
+
+## 分析正式样本
+
+安装 `analysis` 可选依赖后，可从 Python 调用样本分析。
+
+```python
+from src.api import analyze_prepared_samples
+
+result = analyze_prepared_samples()
+```
+
+`dataset_dir` 和 `outputs_dir` 可覆盖各自的配置路径。结果提供 `summary`、`summary_path` 和 `figure_paths`。命令行和统计口径见[数据分析](../guide/command-line.md#数据分析)。

@@ -11,6 +11,7 @@
 | `uv run --extra alignment -m main split-dialogues` | 本地切分旅行者和派蒙的对话 |
 | `uv run --extra quality -m main analyze-quality` | 检查语音数据并生成质量报告 |
 | `uv run --extra quality -m main prepare-samples` | 构造正式说话人样本并划分数据集 |
+| `uv run --locked --extra analysis -m main analyze-data` | 分析正式样本并导出图表 |
 
 ## 帮助
 
@@ -70,3 +71,9 @@ uv run --extra alignment -m main split-dialogues --output-dir outputs/trial_segm
 ## 样本构造
 
 `prepare-samples` 支持帮助参数，运行需要 uv 的 `--extra quality`。输入目录与筛选参数取自 [运行配置](./configuration.md#样本构造配置)。生成成功时返回 `0`，输入不可读、任务已有实例、没有合格样本或写入失败时返回 `1`。结果路径见[数据处理与样本构造](./sample-preparation.md)。
+
+## 数据分析
+
+`analyze-data` 支持帮助参数，运行需要 uv 的 `--extra analysis`。命令读取正式样本清单及其配套摘要，根据 SHA-256 核对版本，再按集合和来源计算样本数量、角色覆盖、时长和角色分布差异。分布差异使用总变差距离，即各角色占比绝对差之和的二分之一。
+
+默认在 `outputs/figures/data_analysis/` 导出样本规模、角色样本量、时长和来源构成四张图。在 `outputs/data_analysis.json` 保存统计、输入指纹和图表路径。输出根目录可在[运行配置](./configuration.md#本地产物)中设置。成功返回 `0`，清单不可读、校验失败或写入失败时返回 `1`。

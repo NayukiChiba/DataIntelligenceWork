@@ -35,6 +35,7 @@ configs/
 - 配置值在 YAML 中维护，YAML 的读取、校验和路径解析集中在 `configs.py`。相对路径由 `pathlib` 基于项目根目录解析，保证从不同工作目录启动时指向同一位置。
 - 语音数据集根目录由 `voice_dataset_dir` 配置。各阶段路径从 `PATHS.voice_data` 获取。采集快照和音频归入 `raw/`，切片、质检报告和校验过的模型归入 `interim/`，正式样本及训练、验证、测试清单归入 `processed/`。
 - 数据命令从配置、原始快照、声明的模型和前一阶段的输出重放。随项目保留 `uv.lock`。识别和转码使用当次计算，临时文件随运行结束清理。
+- 本地产物根目录由 `outputs_dir` 配置，默认 `outputs/` 并由 Git 忽略。分析图表放在 `figures/`，权重放在 `weights/`，课程报告与课件放在 `reports/`，演示录屏放在 `videos/`。
 
 ## 命名规范
 
