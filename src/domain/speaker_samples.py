@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from fractions import Fraction
 from hashlib import sha256
 from random import Random
 
@@ -163,4 +164,73 @@ def split_samples(
         keys = sorted(sample.candidate.key for sample in group)
         group_id = sha256("\n".join(keys).encode()).hexdigest()
         result.append((group_id, split, group))
+    target_counts = split_target_counts(
+        sum(sample_counts.values()), validation_ratio, test_ratio
+    )
+    _balance_split_counts(result, assigned, target_counts, rare)
     return result, sorted(rare)
+
+
+def split_target_counts(
+    sample_count: int, validation_ratio: float, test_ratio: float
+) -> dict[str, int]:
+    """分配整数目标条数，按小数余数从大到小补齐剩余名额。"""
+    validation = Fraction(str(validation_ratio))
+    test = Fraction(str(test_ratio))
+    exact_counts = dict(
+        zip(
+            SPLITS,
+            (
+                sample_count * ratio
+                for ratio in (1 - validation - test, validation, test)
+            ),
+            strict=True,
+        )
+    )
+    targets = {split: int(exact_counts[split]) for split in SPLITS}
+    remainder_order = sorted(
+        SPLITS, key=lambda split: exact_counts[split] - targets[split], reverse=True
+    )
+    for split in remainder_order[: sample_count - sum(targets.values())]:
+        targets[split] += 1
+    return targets
+
+
+def _balance_split_counts(
+    assignments: list[tuple[str, str, list[PreparedSample]]],
+    speaker_counts: dict[str, Counter[str]],
+    targets: dict[str, int],
+    train_only: set[str],
+) -> None:
+    """优先移动单条组缩小配额差距，保留集合已有的角色。"""
+    delta = {split: speaker_counts[split].total() - targets[split] for split in SPLITS}
+    if not any(delta.values()):
+        return
+
+    # 每次移动只缩小两端的差额，已跳过的组无需重新扫描。
+    order = sorted(
+        range(len(assignments)),
+        key=lambda index: (len(assignments[index][2]), assignments[index][0]),
+    )
+    for index in order:
+        group_id, source, group = assignments[index]
+        size = len(group)
+        if delta[source] < size:
+            continue
+        destination = next((split for split in SPLITS if delta[split] <= -size), None)
+        if destination is None:
+            continue
+        weights = Counter(sample.candidate.speaker for sample in group)
+        if train_only.intersection(weights) or any(
+            speaker_counts[source][speaker] <= count
+            for speaker, count in weights.items()
+        ):
+            continue
+
+        assignments[index] = (group_id, destination, group)
+        speaker_counts[source].subtract(weights)
+        speaker_counts[destination].update(weights)
+        delta[source] -= size
+        delta[destination] += size
+        if not any(delta.values()):
+            break

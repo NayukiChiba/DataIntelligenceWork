@@ -41,6 +41,6 @@ sample_preparation:
   min_duration_ms: 1000
   clip_match_threshold: 0.90
   turn_match_threshold: 0.90
-  validation_ratio: 0.10
+  validation_ratio: 0.20
   test_ratio: 0.10
   seed: 42

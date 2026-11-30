@@ -17,6 +17,7 @@ from src.domain.speaker_samples import (
     PreparedSample,
     group_samples,
     split_samples,
+    split_target_counts,
 )
 from src.domain.voice_models import SPEAKER_PREFIX
 from src.domain.voice_quality import Fields, VoiceManifest, get_text
@@ -157,7 +158,12 @@ def build_samples(
         key=lambda row: (SPLITS.index(row["split"]), row["speaker"], row["sample_id"])
     )
     exclusions.sort(key=lambda row: (row["id"], row["turn_index"] or 0, row["reason"]))
-    return SampleBuild(rows, exclusions, summarize(rows, exclusions, rare_speakers))
+    targets = split_target_counts(
+        len(rows), settings.validation_ratio, settings.test_ratio
+    )
+    return SampleBuild(
+        rows, exclusions, summarize(rows, exclusions, rare_speakers, targets)
+    )
 
 
 def select_candidates(
@@ -357,7 +363,10 @@ def excluded(candidate: Candidate, reason: str) -> Fields:
 
 
 def summarize(
-    rows: list[Fields], exclusions: list[Fields], rare_speakers: list[str]
+    rows: list[Fields],
+    exclusions: list[Fields],
+    rare_speakers: list[str],
+    targets: dict[str, int],
 ) -> Fields:
     """记录每个集合的样本数、角色覆盖、时长及排除原因。"""
     by_speaker = defaultdict(Counter)
@@ -368,6 +377,8 @@ def summarize(
         items = [row for row in rows if row["split"] == split]
         splits[split] = {
             "samples": len(items),
+            "target_samples": targets[split],
+            "sample_delta": len(items) - targets[split],
             "speakers": len({row["speaker"] for row in items}),
             "groups": len({row["group_id"] for row in items}),
             "duration_ms": sum(row["duration_ms"] for row in items),
