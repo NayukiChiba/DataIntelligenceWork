@@ -36,6 +36,7 @@ def test_cli_help_lists_subcommands() -> None:
             "split-dialogues",
             "analyze-quality",
             "prepare-samples",
+            "analyze-data",
         )
     )
 
