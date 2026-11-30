@@ -32,6 +32,7 @@ configs/
 - 运行时配置统一放在仓库根目录的 `configs/`，使用 YAML 管理。路径集中到 `paths.yaml`，应用和服务参数集中到 `app.yaml`，其他配置可按领域增加 YAML 文件。
 - `configs/configs.py` 统一加载 YAML 并以 Python 接口导出全部配置，例如 `PATHS` 和 `APP_CONFIG`。`src/` 中需要配置的模块直接从 `configs.configs` 导入所需项。领域规则所需的配置值由调用方传入。
 - 配置值在 YAML 中维护，YAML 的读取、校验和路径解析集中在 `configs.py`。相对路径由 `pathlib` 基于项目根目录解析，保证从不同工作目录启动时指向同一位置。
+- 语音数据集根目录由 `voice_dataset_dir` 配置。各阶段路径从 `PATHS.voice_data` 获取。采集数据和采集缓存归入 `raw/`，切片、质检报告及处理缓存归入 `interim/`，可供模型直接使用的样本及训练、验证、测试清单归入 `processed/`。
 
 ## 命名规范
 

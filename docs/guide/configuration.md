@@ -5,7 +5,9 @@
 ```python
 from configs.configs import APP_CONFIG, PATHS
 
-dataset_dir = PATHS.voice_dataset_dir
+raw_dir = PATHS.voice_data.raw_dir
+segments_dir = PATHS.voice_data.segments_dir
+processed_dir = PATHS.voice_data.processed_dir
 port = APP_CONFIG.api.port
 ```
 
@@ -15,9 +17,35 @@ port = APP_CONFIG.api.port
 
 | 配置项 | 默认值 | 用途 |
 | --- | --- | --- |
-| `voice_dataset_dir` | `datasets/genshin_observatory_voices` | 观测枢语音、标注和覆盖报告所在目录 |
+| `voice_dataset_dir` | `datasets/genshin_observatory_voices` | 包含 `raw/`、`interim/`、`processed/` 的语音数据集根目录 |
 | `saved_wiki_pages_dir` | `null` | 可选的本地词条 JSON 导入目录，供 HTTP 采集和 TUI 使用 |
 | `frontend_dist_dir` | `frontend/dist` | Web 服务挂载的前端构建产物目录 |
+
+### 语音数据分层
+
+```text
+datasets/genshin_observatory_voices/
+├── raw/
+│   ├── audio/
+│   ├── voices.jsonl
+│   ├── coverage.json
+│   └── .cache/
+├── interim/
+│   ├── segments/
+│   ├── quality/
+│   └── .cache/
+└── processed/
+```
+
+| 阶段 | 用途 |
+| --- | --- |
+| `raw/` | 采集的原始音频、语音清单、采集覆盖报告和来源缓存。采集、HTTP 音频查询和 TUI 使用此目录 |
+| `interim/` | 逐轮切片、切分清单、质量报告、机器复核数据，以及模型和识别缓存。样本构造与 `raw/` 一起读取 |
+| `processed/` | 预留给筛选、去重和分组后的正式训练、验证和测试样本。开始训练或评估时以这里的样本清单为入口 |
+
+`PATHS.voice_data` 提供 `root_dir`、`raw_dir`、`interim_dir`、`processed_dir`、`segments_dir` 和 `quality_dir`。原始 `voices.jsonl` 的 `audioPath` 相对于 `raw/`，切片清单的 `audioPath` 相对于 `interim/segments/`，切片的 `sourceAudioPath` 相对于 `raw/`。质量报告中的路径以数据集根目录为基准。
+
+从早期平铺目录迁移时，原有 `audio/`、`voices.jsonl`、`coverage.json` 和采集缓存归入 `raw/`，原有 `segments/`、`quality/` 和对齐缓存归入 `interim/`。原始和切片清单继续沿用各自的相对音频路径。
 
 ## 应用配置
 
@@ -48,7 +76,7 @@ port = APP_CONFIG.api.port
 | `clip_match_threshold`、`turn_match_threshold` | 整段和每轮台词的最低文字匹配率 |
 | `padding_ms`、`min_segment_ms` | 边界留白与可自动导出片段的最短时长 |
 
-模型和时间戳分别缓存在语音数据目录的 `.cache/alignment_models/` 和 `.cache/dialogue_timestamps/` 中。
+模型和时间戳分别缓存在 `interim/.cache/alignment_models/` 和 `interim/.cache/dialogue_timestamps/` 中。
 
 运行和输出说明见[逐句说话人识别](./speaker-recognition.md)。
 

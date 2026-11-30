@@ -10,7 +10,7 @@
 uv run --extra alignment -m main split-dialogues
 ```
 
-默认输出到 `datasets/genshin_observatory_voices/segments/`。若配置了其他语音数据目录，切片会写入该目录的 `segments/` 子目录。
+命令从数据集的 `raw/` 读取原录音和标注，默认写入 `interim/segments/`。
 
 指定试切条数和输出目录的方法见[命令行参数](./command-line.md#对话切分)。
 
@@ -26,7 +26,7 @@ uv run --extra alignment -m main split-dialogues
 
 ## 准备训练数据
 
-从 `voices.jsonl` 中筛选 `training.eligible` 为 `true` 的记录。音频从 `audioPath` 读取，分类标签取 `training.speaker`。该字段只为已下载、元数据完整且说话人唯一的录音赋值。同一音频出现冲突标签时，相关记录都排除。`coverage.json` 的 `trainingEligibleRows` 和 `trainingSpeakers` 给出可用条数和类别分布。
+从 `raw/voices.jsonl` 中筛选 `training.eligible` 为 `true` 的记录。音频从 `audioPath` 读取，分类标签取 `training.speaker`。该字段只为已下载、元数据完整且说话人唯一的录音赋值。同一音频出现冲突标签时，相关记录都排除。`raw/coverage.json` 的 `trainingEligibleRows` 和 `trainingSpeakers` 给出原始候选数和类别分布。
 
 | 字段 | 训练用途 |
 | --- | --- |
@@ -37,7 +37,7 @@ uv run --extra alignment -m main split-dialogues
 
 划分训练集、验证集和测试集时，先按 `training.groupId` 对相同音频分组，再检查各角色在各集合的样本分布。相同对话的多个版本按 `dialogueGroupId` 分在同一个集合。训练前统一采样率和声道数，并筛查过短片段、背景音乐及纯音效。
 
-`audio/_dialogues/` 保存原始多人录音。`segments/turns.jsonl` 中通过试听复核的 `aligned` 角色片段，可作为额外单人样本。切片按 `dialogueGroupId` 划分训练集、验证集和测试集，同一段对话及其空、荧版本使用同一组。
+`raw/audio/_dialogues/` 保存原始多人录音。`interim/segments/turns.jsonl` 中通过试听复核的 `aligned` 角色片段，可作为额外单人样本。切片按 `dialogueGroupId` 划分训练集、验证集和测试集，同一段对话及其空、荧版本使用同一组。完成筛选和划分后的正式样本写入 `processed/`。
 
 ## 训练与逐句识别流程
 

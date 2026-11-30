@@ -1,6 +1,6 @@
 # Python API
 
-项目内通过 `src.api` 统一导入业务接口。`create_voice_service()` 组装观测枢数据源和本地数据集，可传入 `output_dir` 指定数据目录。省略时使用 `configs/paths.yaml` 中的 `voice_dataset_dir`。
+项目内通过 `src.api` 统一导入业务接口。`create_voice_service()` 组装观测枢数据源和本地数据集，可传入 `output_dir` 指定原始数据目录。省略时使用 `PATHS.voice_data.raw_dir`。
 
 ## 查询标注和覆盖报告
 
@@ -50,4 +50,4 @@ from src.api import run_voice_quality
 report = run_voice_quality(notify=print)
 ```
 
-`dataset_dir` 接受标准布局的数据目录，省略时取 `paths.yaml` 的 `voice_dataset_dir`。`notify` 是可选的进度回调，接收一条字符串消息。返回值 `QualityReport` 提供 `summary`、`issues` 及 `review_queue`，并将结果写入数据目录的 `quality/`。字段与复核流程见[语音数据质量分析](../guide/data-quality.md)。
+`dataset_dir` 接受包含 `raw/` 和 `interim/` 的数据集根目录，省略时取 `paths.yaml` 的 `voice_dataset_dir`。`notify` 是可选的进度回调，接收一条字符串消息。返回值 `QualityReport` 提供 `summary`、`issues` 及 `review_queue`，并将结果写入数据集的 `interim/quality/`。字段与复核流程见[语音数据质量分析](../guide/data-quality.md)。

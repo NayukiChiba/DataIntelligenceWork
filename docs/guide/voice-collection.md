@@ -26,7 +26,7 @@ uv run -m main collect --offline-pages --metadata-only
 
 ## 输出数据
 
-观测枢数据默认输出到 `datasets/genshin_observatory_voices/`。此前收集的 BWIKI 数据位于 `datasets/genshin_voices/`。
+观测枢数据默认写入 `datasets/genshin_observatory_voices/raw/`。切片、质检报告和正式样本的路径见[语音数据分层](./configuration.md#语音数据分层)。
 
 | 路径 | 内容 |
 | --- | --- |
@@ -38,7 +38,7 @@ uv run -m main collect --offline-pages --metadata-only
 | `.cache/observatory/` | 按 ID 缓存观测枢角色词条 JSON |
 | `.cache/character_names.json` | 从双语元数据生成的名称缓存 |
 
-`audioPath` 相对于数据目录。`audioStatus` 为 `downloaded` 时可访问该文件。`pending` 表示有音频地址待下载，`failed` 表示本次下载失败，`not_provided` 表示页面未提供可用的中文音频地址。
+`audioPath` 相对于原始采集目录。`audioStatus` 为 `downloaded` 时可访问该文件。`pending` 表示有音频地址待下载，`failed` 表示本次下载失败，`not_provided` 表示页面未提供可用的中文音频地址。
 
 ## 标注字段
 

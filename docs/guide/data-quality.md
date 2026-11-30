@@ -8,7 +8,7 @@
 uv run --extra quality -m main analyze-quality
 ```
 
-命令读取配置数据目录下的 `voices.jsonl`、`segments/turns.jsonl` 和清单引用的音频。原始清单与音频只读，结果写入同一数据目录的 `quality/`。分析时用 FFmpeg 将每个可读取的音频完整解码到空输出。输入与抽样设置见[命令行参数](./command-line.md#质量分析)及[运行配置](./configuration.md#质量分析配置)。
+命令读取数据集的 `raw/voices.jsonl`、`interim/segments/turns.jsonl` 和清单引用的音频。原始清单与音频只读，结果写入 `interim/quality/`。分析时用 FFmpeg 将每个可读取的音频完整解码到空输出。输入与抽样设置见[命令行参数](./command-line.md#质量分析)及[运行配置](./configuration.md#质量分析配置)。
 
 | 文件 | 内容 |
 | --- | --- |
@@ -85,7 +85,7 @@ uv run --extra quality -m main analyze-quality
 - 阿乔的原始候选 `978adf39489a4fc1c455e38e` 标为单人，但来源台词分别署名阿乔与基尼奇。语音识别在 0.78–2.12 秒定位到阿乔台词，在 2.44–4.29 秒定位到基尼奇台词，两段音色都更接近各自标注角色。复核明细将整条录音标为应排除出单人训练候选。
 - 咔库库的唯一单人样本 `4f4da5688e6b8386f2ffc9b5` 只有 1.263 秒，识别结果与标注不一致，且缺少独立角色参考。它与达达利亚的短语音 `561955879fbf874666482383`、派蒙来源 `713ee96c9b88ee5c5972ac9c` 的第 6 轮一并记录为台词待确认。
 
-逐条结论在数据目录的 `quality/automated_review_results.csv`，识别文本、参考音色分数和时间范围在 `quality/automated_review_evidence.json`。两份结果记录的是模型和波形证据。音色相似度参考来自本项目现有标注，短片段和角色表演会影响分数。重叠、轻微串音和纯音效仍需要听觉证据，人工试听表维持实际记录。
+逐条结论在 `interim/quality/automated_review_results.csv`，识别文本、参考音色分数和时间范围在 `interim/quality/automated_review_evidence.json`。两份结果记录的是模型和波形证据。音色相似度参考来自本项目现有标注，短片段和角色表演会影响分数。重叠、轻微串音和纯音效仍需要听觉证据，人工试听表维持实际记录。
 
 ### 重复与数据集划分
 
@@ -97,5 +97,5 @@ uv run --extra quality -m main analyze-quality
 
 | 清单 | SHA-256 |
 | --- | --- |
-| `voices.jsonl` | `ce6dd89760dc6593366984fc600b9219b31d93fcd212a25a98659795fb9ea1aa` |
-| `segments/turns.jsonl` | `5cf882d3ea81580d39488a6eab3630218e9ab9c73649e6c57895bad6cb2f494d` |
+| `raw/voices.jsonl` | `ce6dd89760dc6593366984fc600b9219b31d93fcd212a25a98659795fb9ea1aa` |
+| `interim/segments/turns.jsonl` | `5cf882d3ea81580d39488a6eab3630218e9ab9c73649e6c57895bad6cb2f494d` |

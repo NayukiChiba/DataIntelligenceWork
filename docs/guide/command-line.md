@@ -38,7 +38,7 @@ uv run -m main serve --host 127.0.0.1 --port 9000
 
 | 参数 | 默认值 | 取值和作用 |
 | --- | --- | --- |
-| `--output-dir PATH` | `paths.yaml` 的 `voice_dataset_dir` | 指定标注、覆盖报告、缓存和音频的输出目录；缺少目录时创建 |
+| `--output-dir PATH` | 数据集的 `raw/` | 指定标注、覆盖报告、缓存和音频的输出目录。若指定的路径在配置的数据集内，须位于 `raw/`；也可指定独立的外部输出目录 |
 | `--offline-pages` | 关闭 | 从本地词条缓存或导入目录读取页面。若需禁止该次采集下载音频，同时使用 `--metadata-only` |
 | `--metadata-only` | 关闭 | 生成标注与覆盖报告，复用已有本地音频并跳过音频下载 |
 | `--saved-pages DIR` | 省略，不导入本地词条 | 指定已存在的目录，从中导入按词条 ID 命名的 JSON，例如 `90.json` |
@@ -51,7 +51,7 @@ uv run -m main serve --host 127.0.0.1 --port 9000
 
 | 参数 | 默认值 | 取值和作用 |
 | --- | --- | --- |
-| `--output-dir PATH` | 语音数据目录内的 `segments/` | 指定切片、逐轮标注和覆盖报告的输出目录；禁止使用数据目录本身或其原始 `audio/` 目录及子目录 |
+| `--output-dir PATH` | 数据集的 `interim/segments/` | 指定切片、逐轮标注和覆盖报告的输出目录。数据集内可使用 `interim/` 下的独立目录；也可指定数据集外的试切目录 |
 | `--limit N` | 全部对话 | 仅切分源清单中符合条件的前 N 段录音，取正整数 |
 
 用独立的输出目录试切可避免覆盖标准目录中的完整清单。
@@ -62,6 +62,6 @@ uv run --extra alignment -m main split-dialogues --output-dir outputs/trial_segm
 
 ## 质量分析
 
-`analyze-quality` 支持帮助参数。运行分析需要 uv 的 `--extra quality`。输入目录由 `paths.yaml` 的 `voice_dataset_dir` 指定，切片清单位于该目录的 `segments/turns.jsonl`。抽样名额、时长阈值、解码并发和超时由[运行配置](./configuration.md#质量分析配置)管理。
+`analyze-quality` 支持帮助参数。运行分析需要 uv 的 `--extra quality`。命令从数据集的 `raw/voices.jsonl` 和 `interim/segments/turns.jsonl` 读取清单，在 `interim/quality/` 写出报告。抽样名额、时长阈值、解码并发和超时由[运行配置](./configuration.md#质量分析配置)管理。
 
 退出状态码 `0` 表示检查与报告输出完成，发现的问题见明细。清单、解码器或报告无法打开或写入时返回 `1`。结果格式和试听步骤见[语音数据质量分析](./data-quality.md)。
