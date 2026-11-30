@@ -22,9 +22,11 @@ uv run --extra alignment -m main split-dialogues
 
 `turns.jsonl` 中，`aligned` 表示通过自动对齐检查，`needs_review` 表示音频缺失、文字不匹配、边界不明确或片段太短。`clipMatchRatio` 和 `turnMatchRatio` 衡量文字对齐质量。对齐结果可结合原录音试听复核，重叠说话的音频也应试听确认。
 
-重复运行会按原录音的内容指纹复用识别结果。
+重复运行会按相同配置重新识别原始录音。模型与词表使用 [SHA-256 校验的指定版本](./configuration.md#对话切分配置)。
 
 ## 准备训练数据
+
+运行[样本构造命令](./sample-preparation.md)后，从 `processed/samples.jsonl` 读取训练和评估所用的音频与标签。以下字段用于说明候选样本的来源。
 
 从 `raw/voices.jsonl` 中筛选 `training.eligible` 为 `true` 的记录。音频从 `audioPath` 读取，分类标签取 `training.speaker`。该字段只为已下载、元数据完整且说话人唯一的录音赋值。同一音频出现冲突标签时，相关记录都排除。`raw/coverage.json` 的 `trainingEligibleRows` 和 `trainingSpeakers` 给出原始候选数和类别分布。
 

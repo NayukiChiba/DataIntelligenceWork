@@ -51,3 +51,15 @@ report = run_voice_quality(notify=print)
 ```
 
 `dataset_dir` 接受包含 `raw/` 和 `interim/` 的数据集根目录，省略时取 `paths.yaml` 的 `voice_dataset_dir`。`notify` 是可选的进度回调，接收一条字符串消息。返回值 `QualityReport` 提供 `summary`、`issues` 及 `review_queue`，并将结果写入数据集的 `interim/quality/`。字段与复核流程见[语音数据质量分析](../guide/data-quality.md)。
+
+## 构造说话人样本
+
+安装 `quality` 可选依赖后，可在 Python 中调用样本构造流程。
+
+```python
+from src.api import prepare_voice_samples
+
+result = prepare_voice_samples(notify=print)
+```
+
+`dataset_dir` 可指定数据集根目录，默认取配置。`notify` 接收字符串进度消息。返回的 `SampleBuild` 含 `rows`、`exclusions` 和 `summary`，同时写入正式样本清单与报告。字段和筛选规则见[数据处理与样本构造](../guide/sample-preparation.md)。

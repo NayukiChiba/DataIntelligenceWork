@@ -32,11 +32,12 @@ configs/
 - 运行时配置统一放在仓库根目录的 `configs/`，使用 YAML 管理。路径集中到 `paths.yaml`，应用和服务参数集中到 `app.yaml`，其他配置可按领域增加 YAML 文件。
 - `configs/configs.py` 统一加载 YAML 并以 Python 接口导出全部配置，例如 `PATHS` 和 `APP_CONFIG`。`src/` 中需要配置的模块直接从 `configs.configs` 导入所需项。领域规则所需的配置值由调用方传入。
 - 配置值在 YAML 中维护，YAML 的读取、校验和路径解析集中在 `configs.py`。相对路径由 `pathlib` 基于项目根目录解析，保证从不同工作目录启动时指向同一位置。
-- 语音数据集根目录由 `voice_dataset_dir` 配置。各阶段路径从 `PATHS.voice_data` 获取。采集数据和采集缓存归入 `raw/`，切片、质检报告及处理缓存归入 `interim/`，可供模型直接使用的样本及训练、验证、测试清单归入 `processed/`。
+- 语音数据集根目录由 `voice_dataset_dir` 配置。各阶段路径从 `PATHS.voice_data` 获取。采集快照和音频归入 `raw/`，切片、质检报告和校验过的模型归入 `interim/`，正式样本及训练、验证、测试清单归入 `processed/`。
+- 数据命令从配置、原始快照、声明的模型和前一阶段的输出重放。随项目保留 `uv.lock`。识别和转码使用当次计算，临时文件随运行结束清理。
 
 ## 命名规范
 
-- Python 包、模块、函数、方法、参数、属性和变量统一使用 `snake_case`，例如 `voice_collection.py` 和 `create_voice_service`。项目维护的 YAML 配置键、自定义数据集目录和缓存目录名沿用同一规则。
+- Python 包、模块、函数、方法、参数、属性和变量统一使用 `snake_case`，例如 `voice_collection.py` 和 `create_voice_service`。项目维护的 YAML 配置键和数据集目录名沿用同一规则。
 - FastAPI 路由名称和路径占位符使用 `snake_case`。路由名称默认取处理函数名。
 - 类名和类型别名使用大驼峰 `PascalCase`，例如 `VoiceService` 和 `VoiceRecord`。常量使用全大写下划线 `UPPER_SNAKE_CASE`，例如 `APP_CONFIG`。
 - 已发布的 HTTP 参数、JSON 字段和文件格式字段沿用各自的接口契约。Python 代码需要访问这些字段时，使用显式别名或序列化映射。

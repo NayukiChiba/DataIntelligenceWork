@@ -1,6 +1,6 @@
 # 命令行参数
 
-在仓库根目录运行命令。项目参数写在 `-m main` 或对应子命令之后。`--extra` 是 uv 的参数，写在 `-m main` 前，用于安装和启用指定的可选依赖。
+在仓库根目录运行命令。项目参数写在 `-m main` 或对应子命令之后。`--extra` 是 uv 的参数，写在 `-m main` 前，用于安装和启用指定的可选依赖。复跑时也可在 `-m main` 前加 `--locked`，要求使用现有的 `uv.lock`。
 
 | 命令 | 用途 |
 | --- | --- |
@@ -10,6 +10,7 @@
 | `uv run -m main collect` | 采集和整理中文角色语音 |
 | `uv run --extra alignment -m main split-dialogues` | 本地切分旅行者和派蒙的对话 |
 | `uv run --extra quality -m main analyze-quality` | 检查语音数据并生成质量报告 |
+| `uv run --extra quality -m main prepare-samples` | 构造正式说话人样本并划分数据集 |
 
 ## 帮助
 
@@ -38,10 +39,10 @@ uv run -m main serve --host 127.0.0.1 --port 9000
 
 | 参数 | 默认值 | 取值和作用 |
 | --- | --- | --- |
-| `--output-dir PATH` | 数据集的 `raw/` | 指定标注、覆盖报告、缓存和音频的输出目录。若指定的路径在配置的数据集内，须位于 `raw/`；也可指定独立的外部输出目录 |
-| `--offline-pages` | 关闭 | 从本地词条缓存或导入目录读取页面。若需禁止该次采集下载音频，同时使用 `--metadata-only` |
+| `--output-dir PATH` | 数据集的 `raw/` | 指定标注、覆盖报告、来源快照和音频目录。若指定的路径在配置的数据集内，须位于 `raw/`；也可指定独立的外部输出目录 |
+| `--offline-pages` | 关闭 | 读取已保存的词条和名称快照。完全离线重放时同时使用 `--metadata-only` |
 | `--metadata-only` | 关闭 | 生成标注与覆盖报告，复用已有本地音频并跳过音频下载 |
-| `--saved-pages DIR` | 省略，不导入本地词条 | 指定已存在的目录，从中导入按词条 ID 命名的 JSON，例如 `90.json` |
+| `--saved-pages DIR` | 省略，不导入本地词条 | 从指定目录导入按 ID 命名的词条，例如 `90.json`。同目录的 `character_names.json` 优先用于名称映射 |
 
 采集结果的状态码和操作示例见[语音采集与标注](./voice-collection.md#采集命令)。
 
@@ -65,3 +66,7 @@ uv run --extra alignment -m main split-dialogues --output-dir outputs/trial_segm
 `analyze-quality` 支持帮助参数。运行分析需要 uv 的 `--extra quality`。命令从数据集的 `raw/voices.jsonl` 和 `interim/segments/turns.jsonl` 读取清单，在 `interim/quality/` 写出报告。抽样名额、时长阈值、解码并发和超时由[运行配置](./configuration.md#质量分析配置)管理。
 
 退出状态码 `0` 表示检查与报告输出完成，发现的问题见明细。清单、解码器或报告无法打开或写入时返回 `1`。结果格式和试听步骤见[语音数据质量分析](./data-quality.md)。
+
+## 样本构造
+
+`prepare-samples` 支持帮助参数，运行需要 uv 的 `--extra quality`。输入目录与筛选参数取自 [运行配置](./configuration.md#样本构造配置)。生成成功时返回 `0`，输入不可读、任务已有实例、没有合格样本或写入失败时返回 `1`。结果路径见[数据处理与样本构造](./sample-preparation.md)。
