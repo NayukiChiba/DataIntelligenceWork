@@ -26,4 +26,5 @@ def build_parser() -> argparse.ArgumentParser:
     add_split_arguments(split)
     commands.add_parser("analyze-quality", help="检查语音清单和音频，生成质量报告")
     commands.add_parser("prepare-samples", help="筛选、标准化并划分说话人样本")
+    commands.add_parser("analyze-data", help="分析正式样本并导出图表")
     return parser

@@ -52,6 +52,37 @@ class VoiceDataPaths:
 
 
 @dataclass(frozen=True)
+class OutputPaths:
+    """本地分析、训练和课程材料的输出布局。
+
+    Attributes:
+        root_dir: 所有本地产物的根目录。
+    """
+
+    root_dir: Path
+
+    @property
+    def figures_dir(self) -> Path:
+        """返回图表目录。"""
+        return self.root_dir / "figures"
+
+    @property
+    def reports_dir(self) -> Path:
+        """返回报告与课件目录。"""
+        return self.root_dir / "reports"
+
+    @property
+    def weights_dir(self) -> Path:
+        """返回模型权重目录。"""
+        return self.root_dir / "weights"
+
+    @property
+    def videos_dir(self) -> Path:
+        """返回录屏和演示视频目录。"""
+        return self.root_dir / "videos"
+
+
+@dataclass(frozen=True)
 class PathsConfig:
     """以仓库根目录解析的运行时路径。
 
@@ -59,16 +90,23 @@ class PathsConfig:
         voice_dataset_dir: 语音数据集根目录。
         saved_wiki_pages_dir: 本地词条 JSON 导入目录，未配置时为 None。
         frontend_dist_dir: 向 Web 服务提供静态页面的前端构建目录。
+        outputs_dir: 图表、课程材料、模型权重和演示视频的输出根目录。
     """
 
     voice_dataset_dir: Path
     saved_wiki_pages_dir: Path | None
     frontend_dist_dir: Path
+    outputs_dir: Path
 
     @property
     def voice_data(self) -> VoiceDataPaths:
         """返回语音数据集在各处理阶段的目录。"""
         return VoiceDataPaths(self.voice_dataset_dir)
+
+    @property
+    def outputs(self) -> OutputPaths:
+        """返回各类本地产物的输出目录。"""
+        return OutputPaths(self.outputs_dir)
 
 
 @dataclass(frozen=True)

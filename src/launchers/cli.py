@@ -21,6 +21,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return run_quality()
     if args.command == "prepare-samples":
         return run_sample_preparation()
+    if args.command == "analyze-data":
+        return run_data_analysis()
     if args.command == "split-dialogues":
         return run_dialogue_split(args.output_dir, args.limit)
     if args.command == "tui":
@@ -159,4 +161,30 @@ def run_sample_preparation() -> int:
         f"测试 {splits['test']['samples']}。"
     )
     print(f"样本清单：{PATHS.voice_data.processed_dir / 'samples.jsonl'}")
+    return 0
+
+
+def run_data_analysis() -> int:
+    """运行正式样本分析并显示输出位置。"""
+    from src.api import analyze_prepared_samples
+
+    try:
+        result = analyze_prepared_samples()
+    except ModuleNotFoundError as error:
+        if error.name != "matplotlib":
+            raise
+        print(
+            "请使用 uv run --locked --extra analysis -m main analyze-data。",
+            file=sys.stderr,
+        )
+        return 1
+    except (OSError, ValueError, RuntimeError, Timeout) as error:
+        print(f"数据分析失败：{error}", file=sys.stderr)
+        return 1
+    summary = result.summary
+    print(
+        f"已分析 {summary['samples']:,} 条样本，覆盖 {summary['speakers']} 个说话人。"
+    )
+    print(f"{len(result.figure_paths)} 张图表已写入 {result.figure_paths[0].parent}")
+    print(f"统计：{result.summary_path}")
     return 0

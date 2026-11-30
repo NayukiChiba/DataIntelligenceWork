@@ -2,3 +2,4 @@
 voice_dataset_dir: datasets/genshin_observatory_voices
 saved_wiki_pages_dir: null
 frontend_dist_dir: frontend/dist
+outputs_dir: outputs
