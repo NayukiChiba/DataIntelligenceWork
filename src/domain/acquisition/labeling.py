@@ -1,4 +1,4 @@
-"""语音目录分类、音频元数据和声纹训练样本规则。"""
+"""原始音频归档和候选资格标注规则。"""
 
 from collections import defaultdict
 from collections.abc import Mapping

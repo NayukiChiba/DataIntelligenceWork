@@ -17,20 +17,19 @@ from urllib.request import Request, urlopen
 from filelock import FileLock, Timeout
 
 from configs.configs import VoiceConfig
-from src.application.voice_collection import AudioBatch, CollectionBusy, VoiceCoverage
-from src.domain.voice_models import AudioAsset, VoiceRecord
+from src.application.acquisition.contracts import AudioBatch, CollectionBusy
+from src.domain.voice_models import AudioAsset, VoiceCoverage, VoiceRecord
 from src.infrastructure.atomic_file import write_file
 from src.infrastructure.audio_format import (
     AUDIO_EXTENSIONS,
     identify_audio,
     read_audio_asset,
 )
+from src.infrastructure.raw_voices import RAW_VOICES_LOCK_NAME, FileRawVoiceReader
 
-COLLECTION_LOCK_NAME = ".collection.lock"
 
-
-class FileVoiceDataset:
-    """使用本地文件保存标注、覆盖报告和语音音频的数据集。
+class FileVoiceDataset(FileRawVoiceReader):
+    """为采集用例归档原始语音，并保留已发布数据的读取能力。
 
     Attributes:
         output_dir: 数据集根目录的绝对路径。
@@ -47,9 +46,8 @@ class FileVoiceDataset:
             output_dir: 存放音频、标注和覆盖报告的目录。
             settings: 下载音频时使用的请求及并发配置。
         """
-        self.output_dir = output_dir.resolve()
+        super().__init__(output_dir)
         self.settings = settings
-        self.manifest = self.output_dir / "voices.jsonl"
         self.report_path = self.output_dir / "coverage.json"
         self.sources_dir = self.output_dir / "sources"
 
@@ -65,7 +63,7 @@ class FileVoiceDataset:
         """
         self.output_dir.mkdir(parents=True, exist_ok=True)
         try:
-            with FileLock(self.output_dir / COLLECTION_LOCK_NAME, timeout=0):
+            with FileLock(self.output_dir / RAW_VOICES_LOCK_NAME, timeout=0):
                 yield
         except Timeout as error:
             raise CollectionBusy("此数据目录正在采集") from error
@@ -100,20 +98,6 @@ class FileVoiceDataset:
             self.report_path, json.dumps(report, ensure_ascii=False, indent=2) + "\n"
         )
 
-    def read_voices(self) -> Iterator[VoiceRecord]:
-        """按文件中的顺序读取已采集的语音标注。
-
-        Yields:
-            解码后的单条语音标注记录。
-
-        Raises:
-            FileNotFoundError: 尚无可读取的标注清单。
-            json.JSONDecodeError: 清单中的一行无法解析。
-        """
-        for line in self.manifest.read_text(encoding="utf-8").split("\n"):
-            if line:
-                yield json.loads(line)
-
     def read_coverage(self) -> VoiceCoverage:
         """读取最近一次保存的采集覆盖信息。
 
@@ -126,24 +110,6 @@ class FileVoiceDataset:
         """
         with self.report_path.open(encoding="utf-8") as file:
             return json.load(file)
-
-    def resolve_audio(self, audio_path: str) -> Path:
-        """解析标注引用的音频文件位置。
-
-        Args:
-            audio_path: 标注中相对于数据集根目录的音频路径。
-
-        Returns:
-            数据集音频目录内已存在文件的绝对路径。
-
-        Raises:
-            FileNotFoundError: 路径越出音频目录或对应文件不存在。
-        """
-        audio_dir = self.output_dir / "audio"
-        path = (self.output_dir / audio_path).resolve()
-        if not path.is_relative_to(audio_dir) or not path.is_file():
-            raise FileNotFoundError("语音音频未找到")
-        return path
 
     def collect_audio(
         self,

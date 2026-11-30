@@ -11,8 +11,8 @@ from filelock import FileLock
 
 from configs.configs import APP_CONFIG, PATHS, VoiceDataPaths
 from src.application.sample_preparation import SampleBuild, build_samples
-from src.infrastructure.file_voice_dataset import COLLECTION_LOCK_NAME
 from src.infrastructure.quality_files import read_voice_manifest
+from src.infrastructure.raw_voices import RAW_VOICES_LOCK_NAME
 from src.infrastructure.sample_files import (
     normalize_audio,
     publish_samples,
@@ -58,7 +58,7 @@ def prepare_voice_samples(
     output.mkdir(parents=True, exist_ok=True)
     with (
         FileLock(output / ".build.lock", timeout=0),
-        FileLock(layout.raw_dir / COLLECTION_LOCK_NAME, timeout=0),
+        FileLock(layout.raw_dir / RAW_VOICES_LOCK_NAME, timeout=0),
         FileLock(layout.segments_dir / "split.lock", timeout=0),
         TemporaryDirectory(
             dir=layout.interim_dir, prefix=".sample_build_"

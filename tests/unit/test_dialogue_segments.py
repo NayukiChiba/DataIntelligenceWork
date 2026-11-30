@@ -1,5 +1,6 @@
 """验证切片用例如何分配角色、保存边界和记录缺项。"""
 
+import json
 from dataclasses import replace
 from pathlib import Path
 from unittest.mock import Mock
@@ -9,9 +10,9 @@ from src.application.dialogue_segments import (
     DialogueRecognizer,
     split_traveler_dialogues,
 )
+from src.domain.acquisition.records import VoiceLine, VoicePage, make_records
 from src.domain.dialogue_alignment import AnalyzedDialogue, TimedCharacter
-from src.domain.voice_models import VoiceLine, VoicePage, make_records
-from src.infrastructure.file_voice_dataset import FileVoiceDataset
+from src.infrastructure.raw_voices import FileRawVoiceReader
 
 
 def test_split_traveler_dialogues_exports_each_speaker_separately(
@@ -28,12 +29,17 @@ def test_split_traveler_dialogues_exports_each_speaker_separately(
     (missing,) = make_records(
         page, VoiceLine("缺音频", "角色语音", transcript, ()), names, set()
     )
-    dataset = FileVoiceDataset(tmp_path, APP_CONFIG.voices)
+    dataset = FileRawVoiceReader(tmp_path)
     audio_file = tmp_path / "audio" / "dialogue.wav"
     audio_file.parent.mkdir()
     audio_file.touch()
     source["audioPath"] = "audio/dialogue.wav"
-    dataset.write_manifest([source, missing])
+    dataset.manifest.write_text(
+        "".join(
+            json.dumps(row, ensure_ascii=False) + "\n" for row in (source, missing)
+        ),
+        encoding="utf-8",
+    )
     first_pcm = b"\x11\x00" * 12_800
     second_pcm = b"\x22\x00" * 12_800
     timeline = [

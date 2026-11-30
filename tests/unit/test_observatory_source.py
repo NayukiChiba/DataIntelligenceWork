@@ -9,8 +9,8 @@ from urllib.error import HTTPError
 import pytest
 
 from configs.configs import APP_CONFIG
-from src.application.voice_collection import VoiceSourceError
-from src.infrastructure.observatory_voice_source import ObservatoryVoiceSource
+from src.application.acquisition.contracts import VoiceSourceError
+from src.infrastructure.acquisition.observatory import ObservatoryVoiceSource
 
 ENTRY_ID = 101
 SOURCE_URL = f"https://baike.mihoyo.com/ys/obc/content/{ENTRY_ID}/detail"
@@ -82,7 +82,7 @@ def test_offline_source_does_not_fetch_missing_entry(
 ) -> None:
     """本地缺少词条时，离线模式直接报错。"""
     fetch = Mock()
-    monkeypatch.setattr("src.infrastructure.observatory_voice_source.urlopen", fetch)
+    monkeypatch.setattr("src.infrastructure.acquisition.observatory.urlopen", fetch)
     source = ObservatoryVoiceSource(tmp_path, APP_CONFIG.voices)
 
     with pytest.raises(VoiceSourceError, match="缺少词条快照"):
@@ -98,7 +98,7 @@ def test_rate_limit_status_is_preserved(
     fetch = Mock(
         side_effect=HTTPError(SOURCE_URL, 429, "Too Many Requests", None, None)
     )
-    monkeypatch.setattr("src.infrastructure.observatory_voice_source.urlopen", fetch)
+    monkeypatch.setattr("src.infrastructure.acquisition.observatory.urlopen", fetch)
     source = ObservatoryVoiceSource(
         tmp_path, replace(APP_CONFIG.voices, page_delay_seconds=0)
     )
@@ -120,7 +120,7 @@ def test_online_page_uses_fresh_input_even_if_snapshot_exists(
     current = {"id": ENTRY_ID, "value": "new"}
     fetch = MagicMock()
     fetch.return_value.__enter__.return_value.read.return_value = json.dumps(current)
-    monkeypatch.setattr("src.infrastructure.observatory_voice_source.urlopen", fetch)
+    monkeypatch.setattr("src.infrastructure.acquisition.observatory.urlopen", fetch)
     source = ObservatoryVoiceSource(
         tmp_path, replace(APP_CONFIG.voices, page_delay_seconds=0)
     )

@@ -12,7 +12,7 @@ from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 from configs.configs import VoiceConfig
-from src.application.voice_collection import CharacterNames, VoiceSourceError
+from src.application.acquisition.contracts import CharacterNames, VoiceSourceError
 from src.infrastructure.atomic_file import write_file
 
 SPEAKER_PREFIX = re.compile(r"^\s*([^\n:：]{1,32})\s*[:：]", re.M)

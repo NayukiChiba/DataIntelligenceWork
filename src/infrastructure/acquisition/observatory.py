@@ -12,8 +12,8 @@ from urllib.request import Request, urlopen
 from bs4 import BeautifulSoup
 
 from configs.configs import VoiceConfig
-from src.application.voice_collection import VoiceSourceError
-from src.domain.voice_models import (
+from src.application.acquisition.contracts import VoiceSourceError
+from src.domain.acquisition.records import (
     TRAVELER,
     TRAVELER_ACTION_SCENES,
     TRAVELER_VARIANTS,

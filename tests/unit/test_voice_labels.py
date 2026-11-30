@@ -1,13 +1,13 @@
 """验证逐轮说话人识别、目录归档和训练资格。"""
 
-from src.domain.voice_models import (
-    AudioAsset,
+from src.domain.acquisition.labeling import apply_audio_metadata, build_audio_layout
+from src.domain.acquisition.records import (
     VoiceLine,
     VoicePage,
     make_records,
     observe_dialogue_speakers,
 )
-from src.domain.voice_training import apply_audio_metadata, build_audio_layout
+from src.domain.voice_models import AudioAsset
 
 CHARACTER_NAMES = {"空": "Aether", "派蒙": "Paimon", "伊法": "Ifa", "咔库库": "Cacucu"}
 SOURCE_URL = "https://example.invalid/character"

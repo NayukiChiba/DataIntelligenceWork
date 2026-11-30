@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from configs.configs import AlignmentConfig
-from src.application.voice_collection import VoiceDataset
+from src.application.raw_voices import RawVoiceReader
 from src.domain.dialogue_alignment import (
     SAMPLE_RATE_HZ,
     SAMPLE_WIDTH_BYTES,
@@ -36,7 +36,7 @@ class DialogueRecognizer(Protocol):
 
 
 def split_traveler_dialogues(
-    dataset: VoiceDataset,
+    dataset: RawVoiceReader,
     recognizer: DialogueRecognizer,
     write_audio: AudioWriter,
     settings: AlignmentConfig,

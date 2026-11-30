@@ -7,7 +7,7 @@ from unittest.mock import Mock
 import pytest
 
 from configs.configs import APP_CONFIG
-from src.infrastructure.character_names import GenshinCharacterNames
+from src.infrastructure.acquisition.character_names import GenshinCharacterNames
 
 
 def test_fallback_fills_missing_name_without_overwriting_catalog(

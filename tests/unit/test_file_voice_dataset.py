@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 
 from configs.configs import APP_CONFIG
-from src.application.voice_collection import CollectionBusy
-from src.infrastructure.file_voice_dataset import FileVoiceDataset
+from src.application.acquisition.contracts import CollectionBusy
+from src.infrastructure.acquisition.dataset import FileVoiceDataset
 
 
 def test_collection_lock_blocks_second_writer_and_releases(tmp_path: Path) -> None:
