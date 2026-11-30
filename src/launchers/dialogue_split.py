@@ -22,19 +22,17 @@ def run_dialogue_split(output_dir: Path | None, limit: int | None) -> int:
         destination.is_relative_to(layout.interim_dir)
         and destination != layout.interim_dir
         and not destination.is_relative_to(layout.quality_dir)
-        and not destination.is_relative_to(layout.interim_dir / ".cache")
+        and not destination.is_relative_to(layout.models_dir)
     ):
         print("数据集内的切片输出必须使用 interim/ 下的独立目录。", file=sys.stderr)
         return 1
-    cache = layout.interim_dir / ".cache"
     try:
         destination.mkdir(parents=True, exist_ok=True)
         with FileLock(destination / "split.lock", timeout=0):
             service = create_voice_service()
             settings = APP_CONFIG.alignment
             model = ParaformerRecognizer(
-                cache / "alignment_models" / "paraformer_zh_2023_09_14",
-                cache / "dialogue_timestamps",
+                layout.models_dir / "paraformer_zh_2023_09_14",
                 settings,
             )
             records, report = split_traveler_dialogues(

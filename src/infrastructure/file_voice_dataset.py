@@ -26,6 +26,8 @@ from src.infrastructure.audio_format import (
     read_audio_asset,
 )
 
+COLLECTION_LOCK_NAME = ".collection.lock"
+
 
 class FileVoiceDataset:
     """使用本地文件保存标注、覆盖报告和语音音频的数据集。
@@ -35,7 +37,7 @@ class FileVoiceDataset:
         settings: 音频请求、并发数和受限状态码等采集配置。
         manifest: 逐行保存语音标注的 JSONL 文件路径。
         report_path: 保存最近一次采集覆盖报告的 JSON 文件路径。
-        cache_dir: 存放采集锁和来源缓存的目录。
+        sources_dir: 存放采集词条与名称映射快照的目录。
     """
 
     def __init__(self, output_dir: Path, settings: VoiceConfig) -> None:
@@ -49,7 +51,7 @@ class FileVoiceDataset:
         self.settings = settings
         self.manifest = self.output_dir / "voices.jsonl"
         self.report_path = self.output_dir / "coverage.json"
-        self.cache_dir = self.output_dir / ".cache"
+        self.sources_dir = self.output_dir / "sources"
 
     @contextmanager
     def collection_lock(self) -> Iterator[None]:
@@ -61,9 +63,9 @@ class FileVoiceDataset:
         Raises:
             CollectionBusy: 同一数据目录已有采集任务。
         """
-        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.output_dir.mkdir(parents=True, exist_ok=True)
         try:
-            with FileLock(self.cache_dir / "collection.lock", timeout=0):
+            with FileLock(self.output_dir / COLLECTION_LOCK_NAME, timeout=0):
                 yield
         except Timeout as error:
             raise CollectionBusy("此数据目录正在采集") from error
@@ -160,23 +162,21 @@ class FileVoiceDataset:
             已准备的音频、单文件错误和远程请求受限状态。
 
         Raises:
-            FileNotFoundError: 用于定位已有文件的标注清单缺失。
-            ValueError: 生成的目标路径越出音频目录或现有标注不可解析。
+            ValueError: 生成的目标路径越出音频目录。
         """
-        previous_paths = {
-            row["audioUrl"]: row["audioPath"]
-            for row in self.read_voices()
-            if row["audioUrl"] in layout and row["audioPath"]
-        }
+        raw_audio = self.output_dir / "audio"
+        by_url_hash = {}
+        for path in sorted(raw_audio.rglob("*")):
+            if (
+                path.suffix in AUDIO_EXTENSIONS
+                and path.is_file()
+                and path.resolve().is_relative_to(raw_audio)
+            ):
+                by_url_hash.setdefault(path.stem, path)
         files = []
         for url, folders in layout.items():
-            previous = None
-            if audio_path := previous_paths.get(url):
-                try:
-                    previous = self.resolve_audio(audio_path)
-                except FileNotFoundError:
-                    pass  # 文件可能已从旧标注路径移动，继续检查缓存路径。
-            files.append((url, get_audio_path(self.output_dir, url, folders), previous))
+            target = get_audio_path(self.output_dir, url, folders)
+            files.append((url, target, by_url_hash.get(target.stem)))
 
         blocked = Event()
         assets = {}
@@ -224,8 +224,7 @@ def prepare_audio(
     try:
         if local_path := find_local_audio(path):
             return url, read_audio_asset(local_path, output_dir), None
-        legacy_hint = output_dir / "audio" / path.stem[:2] / path.name
-        if previous := previous or find_local_audio(legacy_hint):
+        if previous:
             with previous.open("rb") as audio:
                 extension = identify_audio(audio.read(16))
             if extension:
@@ -261,8 +260,10 @@ def link_audio(source: Path, target: Path) -> None:
 
 
 def find_local_audio(path: Path) -> Path | None:
-    """识别缓存的音频容器，将扩展名与实际内容对齐。"""
-    for candidate in path.parent.glob(path.stem + ".*"):
+    """定位已有原声，必要时在正确扩展名下另存一份。"""
+    for candidate in sorted(
+        path.parent.glob(path.stem + ".*"), key=lambda item: (item != path, item)
+    ):
         if candidate.suffix not in AUDIO_EXTENSIONS:
             continue
         with candidate.open("rb") as audio:
@@ -270,6 +271,8 @@ def find_local_audio(path: Path) -> Path | None:
         if extension:
             target = candidate.with_suffix(extension)
             if candidate != target:
-                candidate.replace(target)
+                if target.exists():
+                    continue
+                link_audio(candidate, target)
             return target
     return None

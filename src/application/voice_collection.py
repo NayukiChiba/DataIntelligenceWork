@@ -88,11 +88,14 @@ class CharacterNames:
 class CharacterNameSource(Protocol):
     """为采集用例提供中文到英文角色名映射的接口。"""
 
-    def read_names(self, *, offline: bool) -> CharacterNames:
+    def read_names(
+        self, *, offline: bool, saved_dir: Path | None = None
+    ) -> CharacterNames:
         """获取本次采集使用的角色名称。
 
         Args:
-            offline: 是否只读取本地名称缓存。
+            offline: 是否使用本地采集快照。
+            saved_dir: 指定的词条及名称快照目录。
 
         Returns:
             名称映射及获取结果中的可恢复问题。
@@ -366,7 +369,9 @@ class VoiceService:
         notify: Callable[[str], None],
     ) -> CollectionResult:
         """在调用方持有写入锁时执行实际采集流程。"""
-        name_index = self.character_names.read_names(offline=offline_pages)
+        name_index = self.character_names.read_names(
+            offline=offline_pages, saved_dir=saved_dir
+        )
         if name_index.warning:
             notify(name_index.warning)
         names = name_index.names
@@ -374,7 +379,7 @@ class VoiceService:
         records: list[VoiceRecord] = []
         page_reports = []
         transcript_only = 0
-        site_blocked = offline_pages
+        blocked_status = None
         for page in pages:
             page_info = {
                 "character": page.character,
@@ -383,12 +388,16 @@ class VoiceService:
                 "travelerVariant": page.traveler_variant,
             }
             try:
-                lines = self.source.read_lines(page.url, site_blocked, saved_dir)
+                if blocked_status is not None:
+                    raise VoiceSourceError(
+                        f"远程词条请求因 HTTP {blocked_status} 已暂停"
+                    )
+                lines = self.source.read_lines(page.url, offline_pages, saved_dir)
             except VoiceSourceError as error:
                 if error.blocked_status is not None:
-                    site_blocked = True
+                    blocked_status = error.blocked_status
                     notify(
-                        f"观测枢返回 HTTP {error.blocked_status}，后续页面读取本地缓存。"
+                        f"观测枢返回 HTTP {blocked_status}，已暂停其余在线词条请求。"
                     )
                 page_reports.append(
                     {**page_info, "status": "unavailable", "detail": str(error)}

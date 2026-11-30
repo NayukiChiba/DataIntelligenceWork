@@ -60,7 +60,7 @@ def write_entry(
     )
 
 
-def write_cached_audio(dataset_dir: Path, url: str, pcm_sample: bytes) -> Path:
+def write_source_audio(dataset_dir: Path, url: str, pcm_sample: bytes) -> Path:
     """为离线采集准备小型 PCM WAV 文件。"""
     digest = sha256(url.encode()).hexdigest()
     audio_path = dataset_dir / "audio" / digest[:2] / (digest + ".wav")
@@ -110,11 +110,9 @@ def prepare_source(project: Path) -> tuple[Path, Path, bytes]:
         },
     )
     dataset_dir = project / "datasets" / "voice_samples" / "raw"
-    cache_dir = dataset_dir / ".cache"
-    cache_dir.mkdir(parents=True)
-    (cache_dir / "character_names.json").write_text('{"伊法":"Ifa"}', encoding="utf-8")
-    solo_file = write_cached_audio(dataset_dir, SOLO_URL, b"\x11\x00")
-    write_cached_audio(dataset_dir, DIALOGUE_URL, b"\x22\x00")
+    (saved_dir / "character_names.json").write_text('{"伊法":"Ifa"}', encoding="utf-8")
+    solo_file = write_source_audio(dataset_dir, SOLO_URL, b"\x11\x00")
+    write_source_audio(dataset_dir, DIALOGUE_URL, b"\x22\x00")
     return saved_dir, dataset_dir, solo_file.read_bytes()
 
 
@@ -206,6 +204,8 @@ def test_collect_offline_then_find_and_play_audio(runtime_repo: Path) -> None:
     assert result.returncode == 0, result.stdout + result.stderr
     manifest = (dataset_dir / "voices.jsonl").read_text(encoding="utf-8")
     assert len(manifest.splitlines()) == 3
+    assert (dataset_dir / "sources" / "character_names.json").is_file()
+    assert not (dataset_dir / ".cache").exists()
 
     with running_server(runtime_repo) as port:
         status, payload = request_http(port, "/api/voices/coverage")

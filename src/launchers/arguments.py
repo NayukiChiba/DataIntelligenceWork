@@ -27,7 +27,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--output-dir", type=Path, help="采集输出目录，默认为数据集的 raw/"
     )
     collect.add_argument(
-        "--offline-pages", action="store_true", help="只使用本地观测枢词条缓存"
+        "--offline-pages", action="store_true", help="使用已保存的观测枢词条和名称快照"
     )
     collect.add_argument(
         "--metadata-only", action="store_true", help="只生成标注和覆盖报告"

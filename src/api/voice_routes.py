@@ -22,7 +22,7 @@ class CollectRequest(BaseModel):
     """HTTP 语音采集接口的请求体。
 
     Attributes:
-        offline_pages: 是否限制词条来自本地缓存或导入目录。对应 offlinePages。
+        offline_pages: 是否限制词条来自快照或导入目录。对应 offlinePages。
         metadata_only: 是否跳过音频下载并使用已有文件。对应 metadataOnly。
         include_saved_pages: 是否读取配置中的词条 JSON 导入目录。
             对应 includeSavedPages。

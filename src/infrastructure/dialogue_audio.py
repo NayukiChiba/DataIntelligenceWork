@@ -1,7 +1,6 @@
 """在本地识别对话并按指定角色保存 WAV 切片。"""
 
 import io
-import json
 import re
 import wave
 from hashlib import file_digest
@@ -30,25 +29,20 @@ TOKENS_NAME = "tokens.txt"
 
 
 class ParaformerRecognizer:
-    """用 ONNX Paraformer 识别中文对话并缓存字符时间戳。
+    """每次使用固定版本的 ONNX Paraformer 重新识别中文对话。
 
     Attributes:
-        cache_dir: 按录音指纹保存识别时间线的目录。
         recognizer: 提供带时间戳识别结果的本地模型。
     """
 
-    def __init__(
-        self, model_dir: Path, cache_dir: Path, settings: AlignmentConfig
-    ) -> None:
+    def __init__(self, model_dir: Path, settings: AlignmentConfig) -> None:
         """验证需要的模型文件并启动本地识别器。
 
         Args:
             model_dir: 保存固定版本模型和词表的目录。
-            cache_dir: 保存识别时间线的位置。
             settings: 模型下载地址、指纹和推理线程配置。
         """
         ensure_model(model_dir, settings)
-        self.cache_dir = cache_dir / settings.model_sha256
         self.recognizer = sherpa_onnx.OfflineRecognizer.from_paraformer(
             paraformer=str(model_dir / MODEL_NAME),
             tokens=str(model_dir / TOKENS_NAME),
@@ -77,34 +71,21 @@ class ParaformerRecognizer:
                     sample_rate=SAMPLE_RATE_HZ,
                 )
                 samples = np.asarray(audio.samples, dtype="<i2")
-                with path.open("rb") as file:
-                    digest = file_digest(file, "sha256").hexdigest()
-                cached_path = self.cache_dir / f"{digest}.json"
-                if cached_path.is_file():
-                    chars = [
-                        TimedCharacter(*row)
-                        for row in json.loads(cached_path.read_text(encoding="utf-8"))
-                    ]
-                    items[index] = AnalyzedDialogue(samples.tobytes(), chars)
-                    continue
                 stream = self.recognizer.create_stream()
                 stream.accept_waveform(
                     SAMPLE_RATE_HZ, samples.astype(np.float32) / 32768.0
                 )
-                pending.append((index, samples, stream, cached_path))
+                pending.append((index, samples, stream))
             except (miniaudio.DecodeError, OSError, ValueError) as error:
                 items[index] = AnalyzedDialogue(b"", [], str(error))
         if pending:
             self.recognizer.decode_streams([item[2] for item in pending])
-        for index, samples, stream, cached_path in pending:
+        for index, samples, stream in pending:
             result = stream.result
             duration_ms = len(samples) * 1000 // SAMPLE_RATE_HZ
             chars = build_character_timeline(
                 list(result.tokens), list(result.timestamps), duration_ms
             )
-            if chars:
-                wire = [[item.text, item.start_ms, item.end_ms] for item in chars]
-                write_file(cached_path, json.dumps(wire, ensure_ascii=False) + "\n")
             items[index] = AnalyzedDialogue(samples.tobytes(), chars)
         return [
             item if item is not None else AnalyzedDialogue(b"", [], "识别无结果")
@@ -178,7 +159,7 @@ def ensure_model(model_dir: Path, settings: AlignmentConfig) -> None:
 
 
 def download_model_file(url: str, path: Path, digest: str) -> None:
-    """分段下载公开模型，并在指纹匹配后发布缓存。"""
+    """分段下载固定版本的模型，并在指纹匹配后保存。"""
     part = path.with_name(path.name + ".part")
     try:
         downloaded = 0

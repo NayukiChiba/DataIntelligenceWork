@@ -27,22 +27,22 @@ OBSERVATORY_ENTRY = "https://baike.mihoyo.com/ys/obc/content/{entry_id}/detail"
 
 
 class ObservatoryVoiceSource:
-    """读取并缓存观测枢公开配音词条的数据源。
+    """读取观测枢公开配音词条并保存采集快照。
 
     Attributes:
-        cache_dir: 按词条 ID 保存 JSON 缓存的目录。
+        snapshots_dir: 按词条 ID 保存采集输入的目录。
         settings: 观测枢接口地址、角色索引和请求参数。
         index_url: 角色索引的公开页面地址，用于标注来源。
     """
 
-    def __init__(self, cache_dir: Path, settings: VoiceConfig) -> None:
-        """配置词条缓存和公开接口。
+    def __init__(self, snapshots_dir: Path, settings: VoiceConfig) -> None:
+        """配置词条快照和公开接口。
 
         Args:
-            cache_dir: 保存词条 API 响应的本地 JSON 目录。
+            snapshots_dir: 保存已验证词条 JSON 的快照目录。
             settings: 提供角色索引 ID 和请求参数的采集配置。
         """
-        self.cache_dir = cache_dir
+        self.snapshots_dir = snapshots_dir
         self.settings = settings
         self.index_url = OBSERVATORY_ENTRY.format(
             entry_id=settings.observatory_index_id
@@ -52,7 +52,7 @@ class ObservatoryVoiceSource:
         """列出角色词条，并跟随旅行者「配音展示」链接。
 
         Args:
-            offline: 是否只允许读取本地词条缓存或导入文件。
+            offline: 是否只使用已保存的词条快照。
             saved_dir: 按词条 ID 命名的 JSON 导入目录，可为 None。
 
         Returns:
@@ -68,6 +68,7 @@ class ObservatoryVoiceSource:
             raise VoiceSourceError(f"角色索引解析失败：{error}") from error
         pages: dict[int, VoicePage] = {}
         unresolved_traveler_entries = []
+        remote_blocked = False
         for entry_id, character in entries.items():
             if not character.startswith(TRAVELER):
                 pages[entry_id] = VoicePage(
@@ -75,6 +76,9 @@ class ObservatoryVoiceSource:
                 )
                 continue
             try:
+                if remote_blocked:
+                    unresolved_traveler_entries.append(entry_id)
+                    continue
                 detail = self.load_page(entry_id, offline, saved_dir)
                 links = parse_traveler_links(detail)
                 if not links:
@@ -86,7 +90,7 @@ class ObservatoryVoiceSource:
             except VoiceSourceError as error:
                 unresolved_traveler_entries.append(entry_id)
                 if error.blocked_status is not None:
-                    offline = True
+                    remote_blocked = True
         variants = {page.traveler_variant for page in pages.values()}
         if not set(TRAVELER_VARIANTS).issubset(variants):
             for entry_id in unresolved_traveler_entries:
@@ -102,7 +106,7 @@ class ObservatoryVoiceSource:
 
         Args:
             url: 观测枢角色配音词条的公开 URL。
-            offline: 是否只允许读取本地词条缓存或导入文件。
+            offline: 是否使用已保存的词条快照。
             saved_dir: 按词条 ID 命名的 JSON 导入目录，可为 None。
 
         Returns:
@@ -124,12 +128,12 @@ class ObservatoryVoiceSource:
     def load_page(
         self, entry_id: int, offline: bool, saved_dir: Path | None = None
     ) -> dict[str, Any]:
-        """从缓存、导入文件或公开接口读取词条页面模块。
+        """按请求选择导入文件、采集快照或公开接口。
 
         Args:
             entry_id: 观测枢词条 ID，也用于拼接本地 JSON 文件名。
-            offline: 是否禁止向观测枢发起网络请求。
-            saved_dir: 缺少缓存时可检查的词条 JSON 导入目录。
+            offline: 是否使用采集快照。
+            saved_dir: 显式指定的词条 JSON 目录，优先于其他来源。
 
         Returns:
             词条页面数据，包含名称和模块列表。
@@ -137,15 +141,18 @@ class ObservatoryVoiceSource:
         Raises:
             VoiceSourceError: 词条缺失、请求失败或返回数据无效。
         """
-        cache_path = self.cache_dir / f"{entry_id}.json"
+        snapshot_path = self.snapshots_dir / f"{entry_id}.json"
+        input_path = None
         try:
-            if cache_path.is_file():
-                return json.loads(cache_path.read_text(encoding="utf-8"))
-            saved_path = saved_dir / cache_path.name if saved_dir is not None else None
-            if saved_path is not None and saved_path.is_file():
-                body = json.loads(saved_path.read_text(encoding="utf-8"))
-            elif offline:
-                raise FileNotFoundError(f"词条未缓存：{entry_id}")
+            if saved_dir is not None or offline:
+                input_path = (
+                    saved_dir / snapshot_path.name
+                    if saved_dir is not None
+                    else snapshot_path
+                )
+                if not input_path.is_file():
+                    raise FileNotFoundError(f"缺少词条快照：{input_path}")
+                body = json.loads(input_path.read_bytes())
             else:
                 time.sleep(self.settings.page_delay_seconds)
                 query = urlencode(
@@ -165,7 +172,8 @@ class ObservatoryVoiceSource:
                 page = body
             if int(page["id"]) != entry_id:
                 raise ValueError(f"词条 ID 不一致：{entry_id}")
-            write_file(cache_path, json.dumps(page, ensure_ascii=False) + "\n")
+            if input_path != snapshot_path:
+                write_file(snapshot_path, json.dumps(page, ensure_ascii=False) + "\n")
             return page
         except (OSError, HTTPException, KeyError, TypeError, ValueError) as error:
             blocked = (

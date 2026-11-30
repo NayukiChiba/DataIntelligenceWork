@@ -3,7 +3,6 @@
 import gzip
 import json
 import re
-import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPException
@@ -13,7 +12,7 @@ from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 from configs.configs import VoiceConfig
-from src.application.voice_collection import CharacterNames
+from src.application.voice_collection import CharacterNames, VoiceSourceError
 from src.infrastructure.atomic_file import write_file
 
 SPEAKER_PREFIX = re.compile(r"^\s*([^\n:：]{1,32})\s*[:：]", re.M)
@@ -22,92 +21,96 @@ ENGLISH_NAME = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9 .�
 
 
 class GenshinCharacterNames:
-    """使用公开游戏元数据和本地缓存的角色名称数据源。
+    """从公开游戏元数据或指定的快照取得角色名称。
 
     Attributes:
-        cache_path: 保存中文名到英文名映射的本地 JSON 路径。
-        settings: 控制请求超时、缓存有效期和请求头的采集配置。
+        snapshot_path: 保存中文名到英文名映射的原始数据路径。
+        settings: 控制请求超时和请求头的采集配置。
         origin: 中英文角色及语音元数据的根 URL。
     """
 
-    def __init__(self, cache_path: Path, settings: VoiceConfig) -> None:
-        """配置名称数据源的本地缓存和远程来源。
+    def __init__(self, snapshot_path: Path, settings: VoiceConfig) -> None:
+        """配置名称数据的快照位置和远程来源。
 
         Args:
-            cache_path: 保存已解析角色名称映射的 JSON 路径。
+            snapshot_path: 保存已解析角色名称映射的 JSON 路径。
             settings: 提供远程地址和请求参数的采集配置。
         """
-        self.cache_path = cache_path
+        self.snapshot_path = snapshot_path
         self.settings = settings
         self.origin = settings.character_names_origin
 
-    def read_names(self, *, offline: bool) -> CharacterNames:
+    def read_names(
+        self, *, offline: bool, saved_dir: Path | None = None
+    ) -> CharacterNames:
         """读取角色名称，并用已确认的映射补充上游缺项。
 
         Args:
-            offline: 是否只读本地缓存，即使缓存过期也继续使用已有数据。
+            offline: 是否从已保存的原始数据重放。
+            saved_dir: 显式导入词条及名称映射的目录。
 
         Returns:
-            当前可用的名称映射和缓存或远程更新产生的提示。
+            本次采集使用的名称映射和可恢复的问题。
         """
-        catalog = self._read_catalog(offline=offline)
+        if saved_dir is not None:
+            imported = saved_dir / self.snapshot_path.name
+            catalog = self._read_snapshot(
+                imported if imported.is_file() else self.snapshot_path
+            )
+            if imported.is_file() and catalog.names:
+                self._write_snapshot(catalog.names)
+        elif offline:
+            catalog = self._read_snapshot(self.snapshot_path)
+        else:
+            catalog = self._fetch_catalog()
         return CharacterNames(
             self.settings.character_names_fallbacks | catalog.names, catalog.warning
         )
 
-    def _read_catalog(self, *, offline: bool) -> CharacterNames:
-        """读取本地角色名或更新已过期的角色名缓存。"""
-        cached = {}
-        cache_warning = None
-        if self.cache_path.is_file():
-            try:
-                with self.cache_path.open(encoding="utf-8") as file:
-                    data = json.load(file)
-                if not isinstance(data, dict):
-                    raise ValueError("角色名缓存必须是名称映射")
-                cached = {
-                    name: label
-                    for name, label in data.items()
-                    if isinstance(label, str) and ENGLISH_NAME.fullmatch(label)
-                }
-            except (OSError, ValueError) as error:
-                cache_warning = f"读取英文角色名缓存失败：{error}"
-        if offline:
-            warning = (
-                None
-                if cached
-                else cache_warning or "缺少英文角色名缓存，可先在线采集一次"
-            )
-            return CharacterNames(cached, warning)
-        if (
-            cached
-            and time.time() - self.cache_path.stat().st_mtime
-            < self.settings.character_names_cache_seconds
-        ):
-            return CharacterNames(cached)
+    def _read_snapshot(self, path: Path) -> CharacterNames:
+        """读取此次明确选用的名称映射。"""
+        try:
+            data = json.loads(path.read_bytes())
+            if not isinstance(data, dict):
+                raise ValueError("角色名称文件须包含中文到英文的映射")
+            names = {
+                name: label
+                for name, label in data.items()
+                if isinstance(label, str) and ENGLISH_NAME.fullmatch(label)
+            }
+            if not names:
+                raise ValueError("角色名称文件没有有效映射")
+            return CharacterNames(names)
+        except (OSError, ValueError) as error:
+            return CharacterNames({}, f"无法读取英文角色名称快照 {path}：{error}")
 
+    def _fetch_catalog(self) -> CharacterNames:
+        """通过固定的取数规则生成一次新的名称快照。"""
         try:
             english, chinese = self.fetch_pair("characters")
             playable = match_playable_names(english, chinese)
             if not playable:
                 raise ValueError("双语角色数据中未找到可对齐的角色 ID")
         except (OSError, HTTPException, ValueError, KeyError, TypeError) as error:
-            return CharacterNames(cached, f"更新英文角色名失败：{error}")
+            raise VoiceSourceError(f"获取英文角色名失败：{error}") from error
 
-        names = {**cached, **playable}
+        names = dict(playable)
         try:
             english_voices, chinese_voices = self.fetch_pair("voiceovers")
             names.update(match_dialogue_names(english_voices, chinese_voices, playable))
         except (OSError, HTTPException, ValueError, KeyError, TypeError) as error:
-            write_file(
-                self.cache_path, json.dumps(names, ensure_ascii=False, indent=2) + "\n"
-            )
-            return CharacterNames(names, f"更新对话说话人英文名失败：{error}")
+            self._write_snapshot(names)
+            return CharacterNames(names, f"获取对话说话人英文名失败：{error}")
 
-        write_file(
-            self.cache_path, json.dumps(names, ensure_ascii=False, indent=2) + "\n"
-        )
+        self._write_snapshot(names)
         return CharacterNames(names)
+
+    def _write_snapshot(self, names: dict[str, str]) -> None:
+        """将提供给离线重放的名称映射作为原始数据保存。"""
+        write_file(
+            self.snapshot_path,
+            json.dumps(names, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        )
 
     def fetch_pair(self, folder: str) -> tuple[dict[str, Any], dict[str, Any]]:
         """并行读取同一类元数据的两个语种。

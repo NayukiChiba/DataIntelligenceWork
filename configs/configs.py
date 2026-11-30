@@ -22,12 +22,12 @@ class VoiceDataPaths:
 
     @property
     def raw_dir(self) -> Path:
-        """返回采集音频、原始标注和词条缓存目录。"""
+        """返回采集音频、原始标注和词条快照目录。"""
         return self.root_dir / "raw"
 
     @property
     def interim_dir(self) -> Path:
-        """返回切片、质量检查和处理缓存目录。"""
+        """返回切片、质量检查和中间处理结果目录。"""
         return self.root_dir / "interim"
 
     @property
@@ -44,6 +44,11 @@ class VoiceDataPaths:
     def quality_dir(self) -> Path:
         """返回质量报告和复核记录目录。"""
         return self.interim_dir / "quality"
+
+    @property
+    def models_dir(self) -> Path:
+        """返回按配置指纹校验的预训练模型目录。"""
+        return self.interim_dir / "models"
 
 
 @dataclass(frozen=True)
@@ -96,12 +101,11 @@ class VoiceConfig:
         observatory_page_api: 观测枢公开词条接口的 URL。
         observatory_index_id: 观测枢角色索引的词条 ID。
         character_names_origin: 中英文角色及台词元数据的根 URL。
-        character_names_cache_seconds: 角色名称映射的缓存有效时长，单位为秒。
         character_names_fallbacks: 上游未提供时使用的已确认中文名与英文名映射。
         user_agent: 网络请求使用的 User-Agent 请求头。
-        page_delay_seconds: 请求未缓存的词条前等待的秒数。
+        page_delay_seconds: 请求在线词条前等待的秒数。
         page_timeout_seconds: 词条和角色名称元数据请求的超时时间，单位为秒。
-        audio_delay_seconds: 下载未缓存的音频前等待的秒数。
+        audio_delay_seconds: 下载缺失的原始音频前等待的秒数。
         audio_timeout_seconds: 每次音频请求的超时时间，单位为秒。
         download_workers: 并发准备音频的工作线程数。
         blocked_statuses: 触发暂停远程采集的 HTTP 状态码。
@@ -110,7 +114,6 @@ class VoiceConfig:
     observatory_page_api: str
     observatory_index_id: int
     character_names_origin: str
-    character_names_cache_seconds: int
     user_agent: str
     page_delay_seconds: float
     page_timeout_seconds: float
@@ -121,13 +124,11 @@ class VoiceConfig:
     character_names_fallbacks: dict[str, str] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
-        """校验缓存时长、请求间隔、超时和下载并发数。
+        """校验请求间隔、超时和下载并发数。
 
         Raises:
-            ValueError: 缓存时长或请求间隔为负，或超时和并发数不为正。
+            ValueError: 请求间隔为负，或超时和并发数不为正。
         """
-        if self.character_names_cache_seconds < 0:
-            raise ValueError("app.yaml 中的角色名缓存时间不能小于零")
         if min(self.page_delay_seconds, self.audio_delay_seconds) < 0:
             raise ValueError("app.yaml 中的请求间隔不能小于零")
         if (

@@ -1,4 +1,4 @@
-"""原子写入缓存与数据文件。"""
+"""原子写入本地数据文件。"""
 
 import time
 from pathlib import Path
@@ -6,7 +6,7 @@ from tempfile import NamedTemporaryFile
 
 
 def write_file(path: Path, data: str | bytes) -> None:
-    """用同目录临时文件替换目标，避免留下未写完的缓存或音频。"""
+    """用同目录临时文件替换目标，避免发布未写完的结果。"""
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = None
     try:

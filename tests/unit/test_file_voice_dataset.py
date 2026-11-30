@@ -20,7 +20,7 @@ def test_collection_lock_blocks_second_writer_and_releases(tmp_path: Path) -> No
                 pytest.fail("第二个任务不应取得同一个数据集的锁")
 
     with second.collection_lock():
-        assert first.cache_dir == second.cache_dir
+        assert first.sources_dir == second.sources_dir
 
 
 def test_resolve_audio_rejects_path_outside_audio_directory(tmp_path: Path) -> None:

@@ -38,9 +38,9 @@ def create_voice_service(output_dir: Path | None = None) -> VoiceService:
         APP_CONFIG.voices,
     )
     source = ObservatoryVoiceSource(
-        dataset.cache_dir / "observatory", APP_CONFIG.voices
+        dataset.sources_dir / "observatory", APP_CONFIG.voices
     )
     names = GenshinCharacterNames(
-        dataset.cache_dir / "character_names.json", APP_CONFIG.voices
+        dataset.sources_dir / "character_names.json", APP_CONFIG.voices
     )
     return VoiceService(source, dataset, names)
