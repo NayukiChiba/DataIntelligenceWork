@@ -93,3 +93,18 @@ result = analyze_prepared_samples()
 ```
 
 `dataset_dir` 和 `outputs_dir` 可覆盖各自的配置路径。结果提供 `summary`、`summary_path` 和 `figure_paths`。命令行和统计口径见[数据分析](../guide/command-line.md#数据分析)。
+
+## 训练和调用说话人模型
+
+安装 `training` 可选依赖后，通过统一接口访问训练与预测。
+
+```python
+from pathlib import Path
+
+from src.api import predict_speakers, train_speaker_model
+
+result = train_speaker_model(notify=print)
+predictions = predict_speakers(Path("audio.wav"), checkpoint=result.checkpoint_path)
+```
+
+训练可指定 `dataset_dir`、`outputs_dir`、`resume` 和进度回调 `notify`。结果含最佳轮次、验证 Macro-F1、测试指标和产物路径。调用可通过 `segments` 提供时间轴，`checkpoint` 省略时取 `outputs_dir` 下最近一次完整训练的最佳权重。数据格式和导出位置见[训练与模型调用](../guide/speaker-recognition.md#训练与模型调用)。

@@ -41,14 +41,28 @@ uv run --extra alignment -m main split-dialogues
 
 `raw/audio/_dialogues/` 保存原始多人录音。`interim/segments/turns.jsonl` 中通过试听复核的 `aligned` 角色片段，可作为额外单人样本。切片按 `dialogueGroupId` 划分训练集、验证集和测试集，同一段对话及其空、荧版本使用同一组。完成筛选和划分后的正式样本写入 `processed/`。
 
-## 训练与逐句识别流程
+## 训练与模型调用
 
-1. 用单人样本提取声纹特征，训练角色分类器或建立各角色的参考声纹。用验证集确定未知角色的置信度阈值。
-2. 输入剧情录音后，语音识别输出带时间戳的台词，按说话人变化和台词边界切分。句中换人时，将该句进一步划分。
-3. 对每个说话人片段提取声纹并预测角色，再与台词时间范围对齐。置信度低或重叠说话的片段标记为待确认。
-4. 用人工标注的剧情音频评估逐句正确率、各角色的 Macro F1 与未知角色误判率。人工标注也用于复核时间边界。
+在仓库根目录执行以下命令。Windows 和 Linux 使用指定的 CUDA 12.8 PyTorch 源，运行时优先选择 CUDA。模型参数见[说话人训练配置](./configuration.md#说话人训练配置)。
 
-计划的逐句识别输出每句一条记录。
+```bash
+uv run --locked --extra training -m main train-speaker
+```
+
+三层时频卷积提取 Log-Mel 特征，有效帧的均值和标准差由全连接层映射为角色 logits。每轮遍历固定训练集，长录音按种子裁剪。验证与测试覆盖整段录音。以验证 Macro-F1 选定最佳轮次，再运行固定测试集评估。续训使用 `--resume` 指向对应运行的 `last.pt`。
+
+| 目录 | 内容 |
+| --- | --- |
+| `outputs/weights/speaker_cnn/<run_id>/` | `best.pt` 和 `last.pt` |
+| `outputs/figures/speaker_cnn/<run_id>/` | Loss、Accuracy、Macro-F1、学习率曲线和测试误分图 |
+| `outputs/reports/speaker_cnn/<run_id>/` | Markdown 报告、逐轮统计、测试指标和完整混淆矩阵 |
+
+```bash
+uv run --locked --extra training -m main predict-speaker audio.wav
+uv run --locked --extra training -m main predict-speaker dialogue.mp3 --segments timeline.jsonl
+```
+
+时间轴文件每行是一条 JSON，包含毫秒级的 `startMs`、`endMs`，以及可选的 `text`。调用按输入顺序返回预测记录。
 
 ```json
 {
@@ -60,4 +74,4 @@ uv run --extra alignment -m main split-dialogues
 }
 ```
 
-无法确认角色时，`speakerEn` 为空。可用音频和台词的数据格式见[语音采集与标注](./voice-collection.md)。
+`speakerEn` 为空表示待确认。短于 1 秒的片段同时返回空的 `confidence`。较长片段返回最高类别置信度，低于配置阈值时保留待确认状态。剧情录音使用已有时间轴，逐句边界与台词由调用方提供。

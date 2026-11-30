@@ -12,6 +12,8 @@
 | `uv run --extra quality -m main analyze-quality` | 检查语音数据并生成质量报告 |
 | `uv run --extra quality -m main prepare-samples` | 构造正式说话人样本并划分数据集 |
 | `uv run --locked --extra analysis -m main analyze-data` | 分析正式样本并导出图表 |
+| `uv run --locked --extra training -m main train-speaker` | 训练和评估说话人 CNN |
+| `uv run --locked --extra training -m main predict-speaker AUDIO` | 调用最佳模型识别说话人 |
 
 ## 帮助
 
@@ -77,3 +79,19 @@ uv run --extra alignment -m main split-dialogues --output-dir outputs/trial_segm
 `analyze-data` 支持帮助参数，运行需要 uv 的 `--extra analysis`。命令读取正式样本清单及其配套摘要，根据 SHA-256 核对版本，再按集合和来源计算样本数量、角色覆盖、时长和角色分布差异。分布差异使用总变差距离，即各角色占比绝对差之和的二分之一。
 
 默认在 `outputs/figures/data_analysis/` 导出样本规模、角色样本量、时长和来源构成四张图。在 `outputs/data_analysis.json` 保存统计、输入指纹和图表路径。输出根目录可在[运行配置](./configuration.md#本地产物)中设置。成功返回 `0`，清单不可读、校验失败或写入失败时返回 `1`。
+
+## 说话人训练与调用
+
+两条命令使用 uv 的 `--extra training`。PyTorch、TorchAudio 及绘图和解码依赖均随 `uv.lock` 固定。训练参数来自 [YAML 配置](./configuration.md#说话人训练配置)。
+
+| 命令 | 参数 | 默认值及用途 |
+| --- | --- | --- |
+| `train-speaker` | `--resume PATH` | 省略时启动新运行。指定某次运行的 `last.pt` 时，从最后完整轮次续训 |
+| `predict-speaker` | `AUDIO` | 必填。待识别的 WAV 或 MP3 文件 |
+| `predict-speaker` | `--segments PATH` | 省略时识别整条单段录音。提供 JSONL 时按已有时间轴识别每句 |
+| `predict-speaker` | `--checkpoint PATH` | 省略时加载最近完成训练的最佳权重。也可直接指定某次运行的 `best.pt` |
+
+预测结果使用 JSON。时间轴格式、训练曲线和报告位置见[逐句说话人识别](./speaker-recognition.md#训练与模型调用)。
+
+已用 `uv.lock` 核对并安装同版本 CUDA wheel 的环境，可以在 `uv run` 后加
+`--no-sync` 直接使用现有虚拟环境。此选项适用于官方索引下载不稳定时手动验证过的环境。

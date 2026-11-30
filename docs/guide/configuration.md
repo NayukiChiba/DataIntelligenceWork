@@ -124,3 +124,24 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 | `seed` | `42` | 整数。固定输入下使各组划分顺序可复现 |
 
 训练集的目标比例等于 1 减去验证集和测试集的比例。两者之和须小于 1。音频处理沿用 `quality.decode_workers` 与 `quality.decode_timeout_seconds`。输入、输出与分组方法见[数据处理与样本构造](./sample-preparation.md)。
+
+## 说话人训练配置
+
+`configs/app.yaml` 的 `speaker_training` 配置节定义 Log-Mel、训练轮次和预测置信度。
+
+| 配置项 | 默认值 | 用途 |
+| --- | ---: | --- |
+| `sample_rate_hz` | 16000 | 输入采样率 |
+| `window_seconds` | 4 | 单窗口秒数 |
+| `n_mels` | 64 | Mel 频带数 |
+| `n_fft` | 512 | FFT 点数 |
+| `win_length` | 400 | 分析帧长度，单位为采样点 |
+| `hop_length` | 160 | 相邻帧间隔，单位为采样点 |
+| `seed` | 42 | 初始化、打乱和裁剪的随机种子 |
+| `batch_size` | 32 | 每批窗口数 |
+| `epochs` | 40 | 最大训练轮次 |
+| `patience` | 8 | 验证 Macro-F1 连续无提升的早停轮次数 |
+| `learning_rate` | 0.0003 | AdamW 初始学习率 |
+| `weight_decay` | 0.0001 | AdamW 权重衰减 |
+| `confidence_threshold` | 0.50 | 接受角色预测的最低置信度 |
+| `device` | `auto` | 优先使用 CUDA，亦可明确指定 `cuda` 或 `cpu` |
