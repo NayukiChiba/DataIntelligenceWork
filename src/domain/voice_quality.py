@@ -44,11 +44,13 @@ class VoiceManifest:
         sha256: 原始清单内容的 SHA-256。
         rows: 已解析的对象和对应行号。
         issues: 无法解析为对象的行。
+        path: 相对于数据集根目录的清单路径。
     """
 
     sha256: str
     rows: list[tuple[int, Fields]]
     issues: list[QualityIssue]
+    path: PurePosixPath
 
 
 @dataclass(frozen=True)
@@ -59,11 +61,15 @@ class QualityRecord:
         manifest: 记录所在的清单。
         line: 清单内的一基行号。
         fields: 原始字段，保留数据集的命名契约。
+        manifest_dir: 相对于数据集根目录的当前清单目录。
+        source_dir: 相对于数据集根目录的原始语音清单目录。
     """
 
     manifest: ManifestKind
     line: int
     fields: Fields
+    manifest_dir: PurePosixPath
+    source_dir: PurePosixPath
 
     @property
     def voice_id(self) -> str | None:
@@ -91,15 +97,17 @@ class QualityRecord:
     def issue(self, rule: str, **details: Any) -> QualityIssue:
         """构造可定位到本行的质量问题。"""
         path = get_text(self.fields, "audioPath")
-        if path and self.manifest == "segments" and rule != "invalid_audio_path":
-            path = (PurePosixPath("segments") / path).as_posix()
+        if path and rule != "invalid_audio_path":
+            path = (self.manifest_dir / path).as_posix()
+        elif not path and (source_path := get_text(self.fields, "sourceAudioPath")):
+            path = (self.source_dir / source_path).as_posix()
         return QualityIssue(
             rule,
             self.manifest,
             self.voice_id,
             self.turn_index,
             self.speaker,
-            path or get_text(self.fields, "sourceAudioPath"),
+            path,
             self.line,
             details,
         )

@@ -5,7 +5,7 @@ import io
 import json
 from dataclasses import asdict
 from hashlib import sha256
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from src.application.quality_review import REVIEW_VERDICTS
 from src.domain.voice_quality import (
@@ -36,7 +36,9 @@ QUEUE_COLUMNS = (
 RESULT_COLUMNS = ("sample_id", "verdict", "notes")
 
 
-def read_voice_manifest(path: Path, kind: ManifestKind) -> VoiceManifest:
+def read_voice_manifest(
+    path: Path, dataset_dir: Path, kind: ManifestKind
+) -> VoiceManifest:
     """以同一份输入字节计算指纹，保留异常行号并继续检查其他行。"""
     data = path.read_bytes()
     rows = []
@@ -63,7 +65,8 @@ def read_voice_manifest(path: Path, kind: ManifestKind) -> VoiceManifest:
             )
         else:
             rows.append((line, fields))
-    return VoiceManifest(sha256(data).hexdigest(), rows, issues)
+    relative_path = PurePosixPath(path.relative_to(dataset_dir).as_posix())
+    return VoiceManifest(sha256(data).hexdigest(), rows, issues, relative_path)
 
 
 def write_quality_report(report: QualityReport, output_dir: Path) -> None:

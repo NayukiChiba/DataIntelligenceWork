@@ -109,7 +109,7 @@ def prepare_source(project: Path) -> tuple[Path, Path, bytes]:
             ]
         },
     )
-    dataset_dir = project / "datasets" / "voice_samples"
+    dataset_dir = project / "datasets" / "voice_samples" / "raw"
     cache_dir = dataset_dir / ".cache"
     cache_dir.mkdir(parents=True)
     (cache_dir / "character_names.json").write_text('{"伊法":"Ifa"}', encoding="utf-8")

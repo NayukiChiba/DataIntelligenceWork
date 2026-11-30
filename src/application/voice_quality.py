@@ -36,9 +36,14 @@ def analyze_voice_quality(
     alignment: AlignmentConfig,
 ) -> QualityReport:
     """统计原始录音和逐轮切片，附上可定位的问题与试听任务。"""
-    raw_rows = [QualityRecord("voices", line, fields) for line, fields in voices.rows]
+    raw_dir = voices.path.parent
+    raw_rows = [
+        QualityRecord("voices", line, fields, raw_dir, raw_dir)
+        for line, fields in voices.rows
+    ]
     segment_rows = [
-        QualityRecord("segments", line, fields) for line, fields in segments.rows
+        QualityRecord("segments", line, fields, segments.path.parent, raw_dir)
+        for line, fields in segments.rows
     ]
     probes = inspect_audio(
         ref for row in (*raw_rows, *segment_rows) if (ref := row.audio_ref)
@@ -128,8 +133,8 @@ def analyze_voice_quality(
     return QualityReport(
         {
             "input_sha256": {
-                "voices.jsonl": voices.sha256,
-                "segments/turns.jsonl": segments.sha256,
+                voices.path.as_posix(): voices.sha256,
+                segments.path.as_posix(): segments.sha256,
             },
             "voices": {
                 "rows": len(raw_rows) + len(voices.issues),
@@ -199,7 +204,8 @@ def check_raw(row: QualityRecord, audio: AudioCheck | None) -> Iterable[QualityI
         if (
             audio
             and row.speaker
-            and PurePosixPath(audio.path).parts[1:2] != (row.speaker,)
+            and PurePosixPath(audio.path).parent
+            != row.manifest_dir / "audio" / row.speaker
         ):
             yield row.issue("speaker_path_mismatch", expected_speaker=row.speaker)
     if mode == "mixed":
@@ -214,7 +220,9 @@ def check_raw(row: QualityRecord, audio: AudioCheck | None) -> Iterable[QualityI
             yield row.issue("speaker_label_mismatch", reason="duplicate_mixed_label")
         if row.speaker or not get_text(fields, "dialogueGroupId"):
             yield row.issue("mixed_recording_label_mismatch")
-        if audio and PurePosixPath(audio.path).parts[1:2] != ("_dialogues",):
+        if audio and not PurePosixPath(audio.path).is_relative_to(
+            row.manifest_dir / "audio" / "_dialogues"
+        ):
             yield row.issue("mixed_audio_path_mismatch")
     status = fields.get("audioStatus")
     if status == "not_provided":
@@ -392,7 +400,9 @@ def check_segment(
                 or audio.wav_sample_width != 2
             ):
                 yield row.issue("invalid_segment_audio_format")
-            if row.speaker and PurePosixPath(audio.path).parts[2:3] != (row.speaker,):
+            if row.speaker and PurePosixPath(audio.path).parent != (
+                row.manifest_dir / "audio" / row.speaker
+            ):
                 yield row.issue("speaker_path_mismatch", expected_speaker=row.speaker)
     else:
         yield row.issue("invalid_segment_status")

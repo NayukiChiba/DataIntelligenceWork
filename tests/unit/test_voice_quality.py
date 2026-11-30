@@ -1,10 +1,10 @@
 """验证质量问题定位、样本去重和分层抽样。"""
 
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import pytest
 
-from configs.configs import APP_CONFIG
+from configs.configs import APP_CONFIG, VoiceDataPaths
 from src.application.quality_review import select_review_queue
 from src.application.voice_quality import analyze_voice_quality, check_dialogue_groups
 from src.domain.voice_models import AudioAsset
@@ -37,6 +37,7 @@ def test_audit_reports_duplicate_ids_conflicting_labels_and_bounds() -> None:
             (3, {"id": "missing", "speakerEn": "Paimon", "audioPath": missing}),
         ],
         [],
+        PurePosixPath("raw/voices.jsonl"),
     )
     segment = {
         "sourceVoiceId": "source",
@@ -48,12 +49,19 @@ def test_audit_reports_duplicate_ids_conflicting_labels_and_bounds() -> None:
         "startMs": 0,
         "endMs": 600,
     }
-    turns = VoiceManifest("segments", [(1, segment), (2, segment)], [])
+    turns = VoiceManifest(
+        "segments",
+        [(1, segment), (2, segment)],
+        [],
+        PurePosixPath("interim/segments/turns.jsonl"),
+    )
     audio = {
-        ("voices", first): AudioCheck(first, asset, decoded_duration_ms=500),
-        ("voices", second): AudioCheck(second, asset),
-        ("voices", missing): AudioCheck(missing, problem="missing_audio_file"),
-        ("segments", cut): AudioCheck(f"segments/{cut}", asset, wav_duration_ms=500),
+        ("voices", first): AudioCheck(f"raw/{first}", asset, decoded_duration_ms=500),
+        ("voices", second): AudioCheck(f"raw/{second}", asset),
+        ("voices", missing): AudioCheck(f"raw/{missing}", problem="missing_audio_file"),
+        ("segments", cut): AudioCheck(
+            f"interim/segments/{cut}", asset, wav_duration_ms=500
+        ),
     }
 
     result = analyze_voice_quality(
@@ -67,6 +75,9 @@ def test_audit_reports_duplicate_ids_conflicting_labels_and_bounds() -> None:
     assert ("segment_out_of_bounds", "source", 1) in issues
     assert ("segment_duration_mismatch", "source", 1) in issues
     assert result.summary["duplicates"]["label_conflicts"] == 1
+    assert next(
+        issue.path for issue in result.issues if issue.rule == "segment_out_of_bounds"
+    ) == ("interim/segments/audio/Aether/cut.wav")
 
 
 @pytest.mark.parametrize(
@@ -75,7 +86,18 @@ def test_audit_reports_duplicate_ids_conflicting_labels_and_bounds() -> None:
 def test_audit_rejects_path_outside_audio_directory(tmp_path: Path, value: str) -> None:
     """清单路径不能跳出音频目录。"""
     with pytest.raises(ValueError, match="音频路径"):
-        resolve_audio(tmp_path, ("voices", value))
+        resolve_audio(VoiceDataPaths(tmp_path), ("voices", value))
+
+
+def test_audit_resolves_audio_relative_to_each_manifest(tmp_path: Path) -> None:
+    """原始录音和切片可以使用相同的相对路径。"""
+    layout = VoiceDataPaths(tmp_path)
+    audio_ref = "audio/Aether/example.wav"
+    assert resolve_audio(layout, ("voices", audio_ref)) == layout.raw_dir / audio_ref
+    assert (
+        resolve_audio(layout, ("segments", audio_ref))
+        == layout.segments_dir / audio_ref
+    )
 
 
 def test_review_sampling_stable_and_tracks_shortfall() -> None:
@@ -139,6 +161,8 @@ def test_dialogue_groups_distinguish_aligned_and_unaligned_shared_text() -> None
                 "text": text,
                 "status": status,
             },
+            PurePosixPath("interim/segments"),
+            PurePosixPath("raw"),
         )
         for line, (variant, index, text, status) in enumerate(
             [

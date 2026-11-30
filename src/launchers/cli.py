@@ -43,9 +43,13 @@ def run_collection(args: argparse.Namespace) -> int:
     from configs.configs import PATHS
     from src.api import CollectionBusy, VoiceSourceError, create_voice_service
 
-    output_dir = (
-        args.output_dir if args.output_dir is not None else PATHS.voice_dataset_dir
-    )
+    layout = PATHS.voice_data
+    output_dir = (args.output_dir or layout.raw_dir).resolve()
+    if output_dir.is_relative_to(layout.root_dir) and not output_dir.is_relative_to(
+        layout.raw_dir
+    ):
+        print("数据集内的采集输出目录必须位于 raw/。", file=sys.stderr)
+        return 1
     try:
         result = create_voice_service(output_dir).collect(
             offline_pages=args.offline_pages,

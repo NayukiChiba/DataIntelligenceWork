@@ -8,7 +8,7 @@ from pathlib import Path
 
 from filelock import FileLock
 
-from configs.configs import APP_CONFIG, PATHS
+from configs.configs import APP_CONFIG, PATHS, VoiceDataPaths
 from src.application.voice_quality import analyze_voice_quality
 from src.domain.voice_quality import QualityReport
 from src.infrastructure.quality_audio import inspect_audio
@@ -31,15 +31,19 @@ def run_voice_quality(
     """
     from imageio_ffmpeg import get_ffmpeg_exe
 
-    root = Path(dataset_dir or PATHS.voice_dataset_dir).resolve()
-    output_dir = root / "quality"
+    layout = VoiceDataPaths(Path(dataset_dir or PATHS.voice_dataset_dir).resolve())
+    output_dir = layout.quality_dir
     if output_dir.resolve() != output_dir:
-        raise ValueError("质量报告目录必须直接位于数据目录的 quality/ 内")
+        raise ValueError("质量报告目录必须直接位于数据集的 interim/quality/ 内")
     settings = APP_CONFIG.quality
     alignment = APP_CONFIG.alignment
     notify = notify or (lambda _message: None)
-    voices = read_voice_manifest(root / "voices.jsonl", "voices")
-    segments = read_voice_manifest(root / "segments" / "turns.jsonl", "segments")
+    voices = read_voice_manifest(
+        layout.raw_dir / "voices.jsonl", layout.root_dir, "voices"
+    )
+    segments = read_voice_manifest(
+        layout.segments_dir / "turns.jsonl", layout.root_dir, "segments"
+    )
     executable = get_ffmpeg_exe()
     version = subprocess.run(
         [executable, "-version"],
@@ -60,7 +64,7 @@ def run_voice_quality(
             segments,
             partial(
                 inspect_audio,
-                root,
+                layout,
                 executable=executable,
                 workers=settings.decode_workers,
                 timeout=settings.decode_timeout_seconds,

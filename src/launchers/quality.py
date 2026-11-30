@@ -36,5 +36,5 @@ def run_quality() -> int:
         f"已分析 {summary['voices']['rows']} 条原始语音和 {summary['segments']['rows']} 轮对话，"
         f"生成 {len(result.issues)} 条检查发现和 {len(result.review_queue)} 条试听任务。"
     )
-    print(f"质量报告：{PATHS.voice_dataset_dir / 'quality' / 'summary.json'}")
+    print(f"质量报告：{PATHS.voice_data.quality_dir / 'summary.json'}")
     return 0

@@ -16,12 +16,17 @@ from src.infrastructure.dialogue_audio import ParaformerRecognizer, write_wav
 
 def run_dialogue_split(output_dir: Path | None, limit: int | None) -> int:
     """运行本地对话切分并写出独立的标注文件。"""
-    dataset_dir = PATHS.voice_dataset_dir
-    destination = (output_dir or dataset_dir / "segments").resolve()
-    if destination == dataset_dir or destination.is_relative_to(dataset_dir / "audio"):
-        print("切片输出目录必须和原始语音数据分开。", file=sys.stderr)
+    layout = PATHS.voice_data
+    destination = (output_dir or layout.segments_dir).resolve()
+    if destination.is_relative_to(layout.root_dir) and not (
+        destination.is_relative_to(layout.interim_dir)
+        and destination != layout.interim_dir
+        and not destination.is_relative_to(layout.quality_dir)
+        and not destination.is_relative_to(layout.interim_dir / ".cache")
+    ):
+        print("数据集内的切片输出必须使用 interim/ 下的独立目录。", file=sys.stderr)
         return 1
-    cache = dataset_dir / ".cache"
+    cache = layout.interim_dir / ".cache"
     try:
         destination.mkdir(parents=True, exist_ok=True)
         with FileLock(destination / "split.lock", timeout=0):

@@ -34,7 +34,7 @@ def create_voice_service(output_dir: Path | None = None) -> VoiceService:
     from src.infrastructure.observatory_voice_source import ObservatoryVoiceSource
 
     dataset = FileVoiceDataset(
-        output_dir if output_dir is not None else PATHS.voice_dataset_dir,
+        output_dir if output_dir is not None else PATHS.voice_data.raw_dir,
         APP_CONFIG.voices,
     )
     source = ObservatoryVoiceSource(

@@ -24,7 +24,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     collect = commands.add_parser("collect", help="采集和整理中文角色语音")
     collect.add_argument(
-        "--output-dir", type=Path, help="输出目录，默认使用 paths.yaml 中的语音数据目录"
+        "--output-dir", type=Path, help="采集输出目录，默认为数据集的 raw/"
     )
     collect.add_argument(
         "--offline-pages", action="store_true", help="只使用本地观测枢词条缓存"
@@ -38,7 +38,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     split = commands.add_parser("split-dialogues", help="切分旅行者和派蒙的中文对话")
     split.add_argument(
-        "--output-dir", type=Path, help="切片输出目录，默认为数据目录内的 segments"
+        "--output-dir", type=Path, help="切片输出目录，默认为数据集的 interim/segments/"
     )
     split.add_argument("--limit", type=parse_dialogue_limit, help="仅测试前若干段对话")
     commands.add_parser("analyze-quality", help="检查语音清单和音频，生成质量报告")

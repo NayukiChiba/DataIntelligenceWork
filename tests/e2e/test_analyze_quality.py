@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from configs.configs import PATHS
+from configs.configs import PATHS, VoiceDataPaths
 from src.api import quality as quality_api
 from src.infrastructure.audio_format import read_audio_asset
 from src.launchers import quality as quality_launcher
@@ -21,7 +21,8 @@ def test_analyze_quality_writes_reports_and_preserves_reviews(
 ) -> None:
     """检查完整解码、JSONL 异常行追踪和人工记录重跑合并。"""
     pytest.importorskip("imageio_ffmpeg")
-    source_audio = tmp_path / "audio" / "Paimon"
+    layout = VoiceDataPaths(tmp_path)
+    source_audio = layout.raw_dir / "audio" / "Paimon"
     source_audio.mkdir(parents=True)
     wav_path = source_audio / "voice.wav"
     with wave.open(str(wav_path), "wb") as audio:
@@ -29,7 +30,7 @@ def test_analyze_quality_writes_reports_and_preserves_reviews(
         audio.writeframes(b"\x01\x00" * 4000)
     corrupt = source_audio / "corrupt.wav"
     corrupt.write_bytes(b"not audio")
-    asset = read_audio_asset(wav_path, tmp_path)
+    asset = read_audio_asset(wav_path, layout.raw_dir)
     raw = {
         "id": "source",
         "schemaVersion": 2,
@@ -56,7 +57,7 @@ def test_analyze_quality_writes_reports_and_preserves_reviews(
         },
         "training": {"eligible": True, "speaker": "Paimon", "groupId": asset.sha256},
     }
-    source = tmp_path / "voices.jsonl"
+    source = layout.raw_dir / "voices.jsonl"
     source.write_text(
         json.dumps(raw)
         + "\n{malformed}\n"
@@ -64,15 +65,15 @@ def test_analyze_quality_writes_reports_and_preserves_reviews(
             {
                 **raw,
                 "id": "corrupt",
-                "audioPath": corrupt.relative_to(tmp_path).as_posix(),
+                "audioPath": corrupt.relative_to(layout.raw_dir).as_posix(),
                 "training": {"eligible": False},
             }
         )
         + "\n",
         encoding="utf-8",
     )
-    segments = tmp_path / "segments" / "turns.jsonl"
-    segments.parent.mkdir()
+    segments = layout.segments_dir / "turns.jsonl"
+    segments.parent.mkdir(parents=True)
     segments.touch()
     path_values = replace(PATHS, voice_dataset_dir=tmp_path)
     monkeypatch.setattr(quality_api, "PATHS", path_values)
@@ -80,7 +81,7 @@ def test_analyze_quality_writes_reports_and_preserves_reviews(
     previous_input = source.read_bytes()
 
     assert main(["analyze-quality"]) == 0
-    quality = tmp_path / "quality"
+    quality = layout.quality_dir
     summary_path = quality / "summary.json"
     summary = json.loads(summary_path.read_bytes())
     assert summary["voices"]["rows"] == 3
@@ -97,7 +98,11 @@ def test_analyze_quality_writes_reports_and_preserves_reviews(
     with (quality / "review_queue.csv").open(encoding="utf-8-sig", newline="") as file:
         task = next(csv.DictReader(file))
     assert task["source_voice_id"] == "source"
-    assert task["source_audio_path"] == "audio/Paimon/voice.wav"
+    assert task["source_audio_path"] == "raw/audio/Paimon/voice.wav"
+    assert set(summary["input_sha256"]) == {
+        "raw/voices.jsonl",
+        "interim/segments/turns.jsonl",
+    }
     results = quality / "review_results.csv"
     results.write_text(
         "sample_id,verdict,notes\n" + task["sample_id"] + ",pass,人工已试听\n",

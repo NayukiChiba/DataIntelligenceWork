@@ -7,12 +7,13 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path, PureWindowsPath
 
+from configs.configs import VoiceDataPaths
 from src.domain.voice_quality import AudioCheck, AudioRef
 from src.infrastructure.audio_format import identify_audio, read_audio_asset
 
 
 def inspect_audio(
-    dataset_dir: Path,
+    layout: VoiceDataPaths,
     refs: Iterable[AudioRef],
     executable: str,
     workers: int,
@@ -24,7 +25,7 @@ def inspect_audio(
     results = {}
     for ref in sorted(set(refs)):
         try:
-            path = resolve_audio(dataset_dir, ref)
+            path = resolve_audio(layout, ref)
         except (OSError, ValueError) as error:
             results[ref] = AudioCheck(
                 ref[1], problem="invalid_audio_path", detail=str(error)
@@ -33,7 +34,7 @@ def inspect_audio(
             pending.setdefault(path, []).append(ref)
 
     def check(path: Path) -> AudioCheck:
-        return inspect_file(dataset_dir, path, executable, timeout)
+        return inspect_file(layout.root_dir, path, executable, timeout)
 
     with ThreadPoolExecutor(max_workers=workers) as executor:
         for index, (path, result) in enumerate(
@@ -46,7 +47,7 @@ def inspect_audio(
     return results
 
 
-def resolve_audio(dataset_dir: Path, ref: AudioRef) -> Path:
+def resolve_audio(layout: VoiceDataPaths, ref: AudioRef) -> Path:
     """把标注内的相对路径限制在对应清单的音频目录内。"""
     kind, value = ref
     relative = Path(value)
@@ -60,7 +61,7 @@ def resolve_audio(dataset_dir: Path, ref: AudioRef) -> Path:
         or "\0" in value
     ):
         raise ValueError("音频路径必须位于清单所在目录的 audio/ 内")
-    base = dataset_dir if kind == "voices" else dataset_dir / "segments"
+    base = layout.raw_dir if kind == "voices" else layout.segments_dir
     path = (base / relative).resolve()
     if path == base / "audio" or not path.is_relative_to(base / "audio"):
         raise ValueError("音频路径指向音频目录外部")
