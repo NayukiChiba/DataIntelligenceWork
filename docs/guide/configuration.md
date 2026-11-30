@@ -105,7 +105,7 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 | `min_duration_ms` | `1000` | 正整数。接受的最短解码时长，单位为毫秒 |
 | `clip_match_threshold` | `0.90` | 0 到 1。切片的整段文字匹配率下限 |
 | `turn_match_threshold` | `0.90` | 0 到 1。切片的逐轮文字匹配率下限 |
-| `validation_ratio` | `0.10` | 正数。验证集目标比例 |
+| `validation_ratio` | `0.20` | 正数。验证集目标比例 |
 | `test_ratio` | `0.10` | 正数。测试集目标比例 |
 | `seed` | `42` | 整数。固定输入下使各组划分顺序可复现 |
 
