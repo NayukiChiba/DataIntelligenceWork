@@ -378,5 +378,4 @@ temp/
 debug/
 release/
 
-uv.lock
 .playwright-mcp
