@@ -68,6 +68,7 @@ dependencies = [
 # 可选依赖组（兼容 pip install ".[dev]" 方式安装）
 [project.optional-dependencies]
 quality = ["imageio-ffmpeg>=0.6,<1"]
+analysis = ["matplotlib>=3.10,<4"]
 alignment = [
     "miniaudio>=1.61,<2",
     "numpy>=1.26,<3",
