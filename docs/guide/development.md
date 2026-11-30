@@ -27,14 +27,26 @@ uv run ruff format --check .
 | 位置 | 职责 |
 | --- | --- |
 | `main.py` | uv 统一启动入口 |
-| `src/launchers/` | CLI、TUI、Web 和命令参数 |
+| `src/launchers/` | `cli.py`、`tui.py` 和 `web.py` 三个启动入口 |
+| `src/launchers/arguments/` | 命令注册、Web 监听参数、数据命令参数及校验 |
 | `src/api/` | Python 接口导出、FastAPI 应用和 HTTP 路由 |
 | `src/domain/` | 语音数据模型和说话人规则 |
 | `src/application/` | 采集和查询用例，以及依赖的抽象接口 |
 | `src/infrastructure/` | 观测枢采集和本地数据存储 |
 | `configs/` | YAML 运行配置和 Python 配置接口 |
 
-项目采用洋葱架构。应用层依赖领域层，并定义用例所需的抽象接口。基础设施层实现这些接口，语音服务由 `src.api` 组装。子命令注册、参数定义和校验集中在 `src/launchers/arguments.py`。
+项目采用洋葱架构。应用层依赖领域层，并定义用例所需的抽象接口。基础设施层实现这些接口，由 `src.api` 组装可调用的语音用例。CLI 调用 `src.launchers.arguments.build_parser` 解析参数，负责命令分发、终端输出与退出码。
+
+### 采集与训练的数据边界
+
+| 模块 | 职责 |
+| --- | --- |
+| `src/domain/acquisition/` | 把站点词条转换为语音标注，确定归档目录和候选资格 |
+| `src/application/acquisition/` | 定义采集接口、结果及异常，执行采集和本地查询 |
+| `src/infrastructure/acquisition/` | 获取观测枢词条、角色名称及音频，归档原始数据 |
+| `src/api/acquisition.py` | 组装上述模块，通过 `src.api.create_voice_service` 提供统一入口 |
+
+切分通过原始语音只读接口获取标注和音频。质检和样本构造读取数据集清单和本地文件。训练阶段以 `processed/samples.jsonl` 和其引用的 WAV 为输入，按 `split` 字段选择训练、验证或测试集。[样本清单和字段说明](./sample-preparation.md#读取结果)
 
 ## 本地预览文档
 

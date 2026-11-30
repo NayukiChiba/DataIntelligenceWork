@@ -40,6 +40,24 @@ result = service.collect(
 
 `collect()` 返回 `CollectionResult`，其中 `complete` 表示本次采集是否完整，`coverage` 保存覆盖结果。同一数据目录已有任务时抛出 `CollectionBusy`，语音索引无法读取或解析时抛出 `VoiceSourceError`。缺少部分角色页面时，详情记录在覆盖结果中。
 
+## 导出旅行者与派蒙的对话切片
+
+安装 `alignment` 可选依赖后，可从 Python 调用对话切分。
+
+```python
+from pathlib import Path
+
+from src.api import export_dialogue_segments
+
+result = export_dialogue_segments(
+    output_dir=Path("outputs/trial_segments"),
+    limit=2,
+    notify=print,
+)
+```
+
+`output_dir` 省略时取 `PATHS.voice_data.segments_dir`。`limit` 是可选的正整数，用于试切前若干段录音，省略时处理全部录音。`notify` 接收进度消息。返回值 `DialogueSplitResult` 提供 `output_dir` 和 `coverage`，输出格式见[逐句说话人识别](../guide/speaker-recognition.md#切分已有旅行者和派蒙的对话)。
+
 ## 检查语音数据质量
 
 安装 `quality` 可选依赖后，可以在 Python 中调用同一套检查流程。

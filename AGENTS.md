@@ -10,7 +10,7 @@
 main.py                  # uv 统一启动入口
 src/
 ├── api/                 # Python 接口导出与 FastAPI 路由
-├── launchers/           # CLI、TUI 和 Web 启动逻辑与命令参数
+├── launchers/           # CLI、TUI 和 Web 入口及 arguments/ 参数包
 ├── domain/              # 领域模型与核心业务规则
 ├── application/         # 应用用例和用例依赖的抽象接口
 └── infrastructure/      # 文件、数据库、外部服务等接口实现
@@ -21,9 +21,10 @@ configs/
 ```
 
 - `domain` 保持独立。`application` 依赖 `domain`，并声明用例需要的存储或外部服务接口。`infrastructure` 实现这些接口，由服务入口组装后注入用例。
+- 语音采集按职责放在各层的 `acquisition/` 包中，由 `src/api/acquisition.py` 组装。切分、质检和样本构造使用已保存的本地数据。新增训练用例从 `processed/samples.jsonl` 和对应音频读取训练、验证及测试输入。
 - 接口层统一放在 `src/api/`。`src/api/__init__.py` 集中导出供 Python 调用的服务工厂、结果类型和异常。FastAPI 路由、请求和响应模型、输入校验及响应转换也放在这一层，业务处理通过 `src/application/` 的用例执行。
 - 根目录的 `main.py` 是统一启动入口。`uv run -m main` 启动服务，`uv run -m main -h` 查看命令和参数，`uv run -m main tui` 打开终端界面。
-- CLI、TUI 和 Web 的启动逻辑集中在 `src/launchers/`。命令注册、参数定义和参数校验统一在 `src/launchers/arguments.py` 中维护。
+- `src/launchers/` 的启动入口是 `cli.py`、`tui.py` 和 `web.py`。命令注册、参数定义和参数校验统一在 `src/launchers/arguments/` 中维护，应用用例由 `src/api/` 组装。
 - `src/api/main.py` 注册 FastAPI 路由并暴露 ASGI 应用 `src.api.main:app`。服务启动后须提供已注册的 HTTP 接口。
 - `README.md` 记录课程原始结课要求。启动方式、配置、API 和其他项目说明在 `docs/` 中维护。
 
@@ -37,7 +38,7 @@ configs/
 
 ## 命名规范
 
-- Python 包、模块、函数、方法、参数、属性和变量统一使用 `snake_case`，例如 `voice_collection.py` 和 `create_voice_service`。项目维护的 YAML 配置键和数据集目录名沿用同一规则。
+- Python 包、模块、函数、方法、参数、属性和变量统一使用 `snake_case`，例如 `raw_voices.py` 和 `create_voice_service`。项目维护的 YAML 配置键和数据集目录名沿用同一规则。
 - FastAPI 路由名称和路径占位符使用 `snake_case`。路由名称默认取处理函数名。
 - 类名和类型别名使用大驼峰 `PascalCase`，例如 `VoiceService` 和 `VoiceRecord`。常量使用全大写下划线 `UPPER_SNAKE_CASE`，例如 `APP_CONFIG`。
 - 已发布的 HTTP 参数、JSON 字段和文件格式字段沿用各自的接口契约。Python 代码需要访问这些字段时，使用显式别名或序列化映射。
