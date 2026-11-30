@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from src.api.quality import run_voice_quality
 from src.application.voice_collection import (
     CollectionBusy,
     CollectionResult,
@@ -10,15 +11,18 @@ from src.application.voice_collection import (
     VoiceSourceError,
 )
 from src.domain.voice_models import VoiceRecord
+from src.domain.voice_quality import QualityReport
 
 __all__ = [
     "CollectionBusy",
     "CollectionResult",
+    "QualityReport",
     "VoiceCoverage",
     "VoiceRecord",
     "VoiceService",
     "VoiceSourceError",
     "create_voice_service",
+    "run_voice_quality",
 ]
 
 

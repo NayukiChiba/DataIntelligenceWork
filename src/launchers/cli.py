@@ -12,6 +12,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "collect":
         return run_collection(args)
+    if args.command == "analyze-quality":
+        from src.launchers.quality import run_quality
+
+        return run_quality()
     if args.command == "split-dialogues":
         try:
             from src.launchers.dialogue_split import run_dialogue_split

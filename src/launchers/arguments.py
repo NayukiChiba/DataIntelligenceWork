@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """注册 Web、TUI、采集和对话切分的命令参数。"""
+    """注册 Web、TUI 和各数据处理命令的参数。"""
     server_options = argparse.ArgumentParser(
         add_help=False, argument_default=argparse.SUPPRESS
     )
@@ -41,6 +41,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--output-dir", type=Path, help="切片输出目录，默认为数据目录内的 segments"
     )
     split.add_argument("--limit", type=parse_dialogue_limit, help="仅测试前若干段对话")
+    commands.add_parser("analyze-quality", help="检查语音清单和音频，生成质量报告")
     return parser
 
 
