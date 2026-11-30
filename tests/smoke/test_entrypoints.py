@@ -37,6 +37,8 @@ def test_cli_help_lists_subcommands() -> None:
             "analyze-quality",
             "prepare-samples",
             "analyze-data",
+            "train-speaker",
+            "predict-speaker",
         )
     )
 
