@@ -35,9 +35,9 @@ explicit = true # 仅当指定索引时才使用，避免干扰其他包的安�
 
 # 镜像源不好用，尽量使用官方源，或者根据需要选择其他可靠的镜像源
 [tool.uv.sources]
-torch = { index = "pytorch-cu128-original" }
+torch = [{ index = "pytorch-cu128-original", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
 torchvision = { index = "pytorch-cu128-original" }
-torchaudio = { index = "pytorch-cu128-original" }
+torchaudio = [{ index = "pytorch-cu128-original", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
 
 # --------------- 项目信息配置 ---------------
 [project]
@@ -57,11 +57,17 @@ dependencies = [
     "beautifulsoup4>=4.12,<5",
     "fastapi>=0.115,<1",
     "filelock>=3.16,<4",
+    "matplotlib>=3.11.2",
     "mutagen>=1.47,<2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
     "pydantic>=2,<3",
     "pyyaml>=6,<7",
     "rich>=13",
     "textual>=1,<9",
+    "torch>=2.10.0",
+    "torchvision>=0.25.0",
+    "tqdm>=4.70.1",
     "uvicorn>=0.34,<1",
 ]
 
