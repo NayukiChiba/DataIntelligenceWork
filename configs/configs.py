@@ -150,6 +150,53 @@ class AlignmentConfig:
 
 
 @dataclass(frozen=True)
+class QualityConfig:
+    """全量音频检查和分层试听抽样的配置。
+
+    Attributes:
+        seed: 可复现抽样使用的随机种子。
+        raw_samples: 原始单人录音的试听名额。
+        aligned_samples_per_bucket: 每个角色在每类对齐切片中的试听名额。
+        review_samples_per_reason: 每类待复核原因的试听名额。
+        short_duration_thresholds_ms: 递增的累计短音频统计阈值，单位为毫秒。
+        decode_workers: 同时运行的音频解码进程数。
+        decode_timeout_seconds: 单个音频的解码超时时间，单位为秒。
+    """
+
+    seed: int
+    raw_samples: int
+    aligned_samples_per_bucket: int
+    review_samples_per_reason: int
+    short_duration_thresholds_ms: tuple[int, ...]
+    decode_workers: int
+    decode_timeout_seconds: int
+
+    def __post_init__(self) -> None:
+        """校验抽样名额、统计阈值和解码资源参数。"""
+        counts = (
+            self.raw_samples,
+            self.aligned_samples_per_bucket,
+            self.review_samples_per_reason,
+        )
+        thresholds = self.short_duration_thresholds_ms
+        if type(self.seed) is not int or any(
+            type(value) is not int or value < 0 for value in counts
+        ):
+            raise ValueError("质量分析的种子必须是整数，抽样名额必须是非负整数")
+        if not thresholds or any(
+            type(value) is not int or value <= 0 for value in thresholds
+        ):
+            raise ValueError("短音频统计阈值必须是正整数毫秒")
+        if tuple(sorted(set(thresholds))) != thresholds:
+            raise ValueError("短音频统计阈值必须严格递增")
+        if any(
+            type(value) is not int or value <= 0
+            for value in (self.decode_workers, self.decode_timeout_seconds)
+        ):
+            raise ValueError("质量分析的解码进程数和超时必须是正整数")
+
+
+@dataclass(frozen=True)
 class AppConfig:
     """从应用 YAML 读取的运行时配置。
 
@@ -157,11 +204,13 @@ class AppConfig:
         api: HTTP 服务的监听配置。
         voices: 角色词条、英文名和音频的采集配置。
         alignment: 对话对齐和音频切分配置。
+        quality: 音频质量分析和试听抽样配置。
     """
 
     api: ApiConfig
     voices: VoiceConfig
     alignment: AlignmentConfig
+    quality: QualityConfig
 
 
 def load_yaml(filename: str) -> dict[str, Any]:
@@ -190,10 +239,15 @@ def load_app_config() -> AppConfig:
     config = load_yaml("app.yaml")
     voices = config["voices"]
     voices["blocked_statuses"] = tuple(voices["blocked_statuses"])
+    quality = config["quality"]
+    quality["short_duration_thresholds_ms"] = tuple(
+        quality["short_duration_thresholds_ms"]
+    )
     return AppConfig(
         api=ApiConfig(**config["api"]),
         voices=VoiceConfig(**voices),
         alignment=AlignmentConfig(**config["alignment"]),
+        quality=QualityConfig(**quality),
     )
 
 
