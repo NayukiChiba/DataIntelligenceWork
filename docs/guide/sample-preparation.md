@@ -3,7 +3,7 @@
 在仓库根目录运行以下命令。处理参数集中在 [`app.yaml`](./configuration.md#样本构造配置)。
 
 ```bash
-uv run --extra quality -m main prepare-samples
+uv run -m main prepare-samples
 ```
 
 ## 筛选和标准化
@@ -31,7 +31,7 @@ uv run --extra quality -m main prepare-samples
 
 每个样本含 `sample_id`、`speaker`、`audio_path`、`duration_ms`、`split`、`group_id`。音频路径以 `processed/` 为基准。用 `source_voice_id`、`turn_index`、`source_audio_path` 和指纹关联原始录音或切片，`source_audio_path` 以数据集根目录为基准。重跑后以发布的 `samples.jsonl` 确定当前有效的音频。
 
-复现同一份样本清单需要相同的原始标注、切片、音频，以及报告中 `review_sha256` 对应的已采用复核文件。转码文件仅在当次运行中暂存。可用 `uv run --locked --extra quality -m main prepare-samples` 按锁定依赖复跑，再对比 `processed/summary.json` 的 `manifest_sha256`。
+复现同一份样本清单需要相同的原始标注、切片、音频，以及报告中 `review_sha256` 对应的已采用复核文件。转码文件仅在当次运行中暂存。可用 `uv run --locked -m main prepare-samples` 按锁定依赖复跑，再对比 `processed/summary.json` 的 `manifest_sha256`。
 
 `summary.json` 中各集合的 `target_samples` 是整数目标条数，`sample_delta` 是实际值减去目标值。
 

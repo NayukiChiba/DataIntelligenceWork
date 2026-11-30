@@ -13,6 +13,8 @@ from filelock import Timeout
 
 from src.launchers.arguments import build_parser
 
+SYNC_DEPENDENCIES_HINT = "请先运行 uv sync --locked 安装项目依赖。"
+
 
 def main(argv: Sequence[str] | None = None) -> int:
     """解析参数并启动对应模式。"""
@@ -85,10 +87,7 @@ def run_dialogue_split(output_dir: Path | None, limit: int | None) -> int:
             notify=lambda message: print(message, flush=True),
         )
     except ImportError:
-        print(
-            "请使用 uv run --extra alignment -m main split-dialogues 启动切分。",
-            file=sys.stderr,
-        )
+        print(SYNC_DEPENDENCIES_HINT, file=sys.stderr)
         return 1
     except (OSError, Timeout, ValueError) as error:
         print(f"切分失败：{error}", file=sys.stderr)
@@ -111,9 +110,7 @@ def run_quality() -> int:
     except ModuleNotFoundError as error:
         if error.name != "imageio_ffmpeg":
             raise
-        print(
-            "请使用 uv run --extra quality -m main analyze-quality。", file=sys.stderr
-        )
+        print(SYNC_DEPENDENCIES_HINT, file=sys.stderr)
         return 1
     except (
         OSError,
@@ -146,9 +143,7 @@ def run_sample_preparation() -> int:
     except ModuleNotFoundError as error:
         if error.name != "imageio_ffmpeg":
             raise
-        print(
-            "请使用 uv run --extra quality -m main prepare-samples。", file=sys.stderr
-        )
+        print(SYNC_DEPENDENCIES_HINT, file=sys.stderr)
         return 1
     except (
         OSError,
@@ -179,10 +174,7 @@ def run_data_analysis() -> int:
     except ModuleNotFoundError as error:
         if error.name != "matplotlib":
             raise
-        print(
-            "请使用 uv run --locked --extra analysis -m main analyze-data。",
-            file=sys.stderr,
-        )
+        print(SYNC_DEPENDENCIES_HINT, file=sys.stderr)
         return 1
     except (OSError, ValueError, RuntimeError, Timeout) as error:
         print(f"数据分析失败：{error}", file=sys.stderr)
@@ -207,10 +199,7 @@ def run_speaker_training(resume: Path | None) -> int:
     except ModuleNotFoundError as error:
         if error.name not in {"torch", "torchaudio", "matplotlib"}:
             raise
-        print(
-            "请使用 uv run --locked --extra training -m main train-speaker。",
-            file=sys.stderr,
-        )
+        print(SYNC_DEPENDENCIES_HINT, file=sys.stderr)
         return 1
     except (OSError, ValueError, RuntimeError, Timeout, wave.Error) as error:
         print(f"说话人训练失败：{error}", file=sys.stderr)
@@ -235,10 +224,7 @@ def run_speaker_prediction(
     except ModuleNotFoundError as error:
         if error.name not in {"torch", "torchaudio", "imageio_ffmpeg"}:
             raise
-        print(
-            "请使用 uv run --locked --extra training -m main predict-speaker。",
-            file=sys.stderr,
-        )
+        print(SYNC_DEPENDENCIES_HINT, file=sys.stderr)
         return 1
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         print(f"说话人调用失败：{error}", file=sys.stderr)

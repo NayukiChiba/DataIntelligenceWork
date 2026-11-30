@@ -33,11 +33,11 @@ name = "pytorch-cu128-original"
 url = "https://download.pytorch.org/whl/cu128"
 explicit = true # 仅当指定索引时才使用，避免干扰其他包的安装
 
-# 镜像源不好用，尽量使用官方源，或者根据需要选择其他可靠的镜像源
+# CUDA 版 PyTorch 和 TorchAudio 使用官方 cu128 索引。
 [tool.uv.sources]
-torch = [{ index = "pytorch-cu128-original", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
-torchvision = { index = "pytorch-cu128-original" }
-torchaudio = [{ index = "pytorch-cu128-original", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+torch = { index = "pytorch-cu128-original" }
+torchvision = { index = "tsinghua" }
+torchaudio = { index = "pytorch-cu128-original" }
 
 # --------------- 项目信息配置 ---------------
 [project]
@@ -57,42 +57,26 @@ dependencies = [
     "beautifulsoup4>=4.12,<5",
     "fastapi>=0.115,<1",
     "filelock>=3.16,<4",
-    "matplotlib>=3.11.2",
+    "imageio-ffmpeg>=0.6,<1",
+    "matplotlib>=3.10,<4",
+    "miniaudio>=1.61,<2",
     "mutagen>=1.47,<2",
-    "numpy>=2.5.5",
-    "pandas>=3.1.1",
+    "numpy>=1.26,<3",
     "pydantic>=2,<3",
     "pyyaml>=6,<7",
+    "rapidfuzz>=3,<4",
     "rich>=13",
-    "textual>=1,<9",
-    "torch>=2.10.0",
-    "torchvision>=0.25.0",
-    "tqdm>=4.70.1",
-    "uvicorn>=0.34,<1",
-]
-
-# 可选依赖组（兼容 pip install ".[dev]" 方式安装）
-[project.optional-dependencies]
-quality = ["imageio-ffmpeg>=0.6,<1"]
-analysis = ["matplotlib>=3.10,<4"]
-alignment = [
-    "miniaudio>=1.61,<2",
-    "numpy>=1.26,<3",
-    "rapidfuzz>=3,<4",
     "sherpa-onnx>=1.12,<3",
-]
-dev = [
-    "pytest>=9.0.3",
-    "rapidfuzz>=3,<4",
-    "ruff>=0.15.12",
-    "pre-commit>=4.6.0",
+    "textual>=1,<9",
+    "torch==2.10.0+cu128",
+    "torchaudio==2.10.0+cu128",
+    "uvicorn>=0.34,<1",
 ]
 
 # PEP 735 依赖组（uv add --dev 写入此处，uv sync 自动安装）
 [dependency-groups]
 dev = [
     "pytest>=9.0.3",
-    "rapidfuzz>=3,<4",
     "ruff>=0.15.12",
     "pre-commit>=4.6.0",
     "ipykernel>=7.2.0",

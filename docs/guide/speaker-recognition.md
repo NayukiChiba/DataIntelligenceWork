@@ -7,7 +7,7 @@
 观测枢的多人录音已经附有逐轮说话人标签。切分命令在本地识别汉字及其时间戳，再把识别文字与原台词对齐，按原标注的角色导出每一轮。模型使用带时间戳的中文 Paraformer。[Paraformer 模型说明](https://k2-fsa.github.io/sherpa/onnx/pretrained_models/offline-paraformer/paraformer-models.html)
 
 ```bash
-uv run --extra alignment -m main split-dialogues
+uv run -m main split-dialogues
 ```
 
 命令从数据集的 `raw/` 读取原录音和标注，默认写入 `interim/segments/`。
@@ -46,7 +46,7 @@ uv run --extra alignment -m main split-dialogues
 在仓库根目录执行以下命令。Windows 和 Linux 使用指定的 CUDA 12.8 PyTorch 源，运行时优先选择 CUDA。模型参数见[说话人训练配置](./configuration.md#说话人训练配置)。
 
 ```bash
-uv run --locked --extra training -m main train-speaker
+uv run --locked -m main train-speaker
 ```
 
 三层时频卷积提取 Log-Mel 特征，有效帧的均值和标准差由全连接层映射为角色 logits。每轮遍历固定训练集，长录音按种子裁剪。验证与测试覆盖整段录音。以验证 Macro-F1 选定最佳轮次，再运行固定测试集评估。续训使用 `--resume` 指向对应运行的 `last.pt`。
@@ -58,8 +58,8 @@ uv run --locked --extra training -m main train-speaker
 | `outputs/reports/speaker_cnn/<run_id>/` | Markdown 报告、逐轮统计、测试指标和完整混淆矩阵 |
 
 ```bash
-uv run --locked --extra training -m main predict-speaker audio.wav
-uv run --locked --extra training -m main predict-speaker dialogue.mp3 --segments timeline.jsonl
+uv run --locked -m main predict-speaker audio.wav
+uv run --locked -m main predict-speaker dialogue.mp3 --segments timeline.jsonl
 ```
 
 时间轴文件每行是一条 JSON，包含毫秒级的 `startMs`、`endMs`，以及可选的 `text`。调用按输入顺序返回预测记录。

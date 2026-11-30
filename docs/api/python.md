@@ -42,7 +42,7 @@ result = service.collect(
 
 ## 导出旅行者与派蒙的对话切片
 
-安装 `alignment` 可选依赖后，可从 Python 调用对话切分。
+从 Python 调用对话切分。
 
 ```python
 from pathlib import Path
@@ -60,7 +60,7 @@ result = export_dialogue_segments(
 
 ## 检查语音数据质量
 
-安装 `quality` 可选依赖后，可以在 Python 中调用同一套检查流程。
+从 Python 调用质量检查流程。
 
 ```python
 from src.api import run_voice_quality
@@ -72,7 +72,7 @@ report = run_voice_quality(notify=print)
 
 ## 构造说话人样本
 
-安装 `quality` 可选依赖后，可在 Python 中调用样本构造流程。
+从 Python 调用样本构造流程。
 
 ```python
 from src.api import prepare_voice_samples
@@ -84,7 +84,7 @@ result = prepare_voice_samples(notify=print)
 
 ## 分析正式样本
 
-安装 `analysis` 可选依赖后，可从 Python 调用样本分析。
+从 Python 调用样本分析。
 
 ```python
 from src.api import analyze_prepared_samples
@@ -96,7 +96,7 @@ result = analyze_prepared_samples()
 
 ## 训练和调用说话人模型
 
-安装 `training` 可选依赖后，通过统一接口访问训练与预测。
+通过统一接口访问训练与预测。
 
 ```python
 from pathlib import Path

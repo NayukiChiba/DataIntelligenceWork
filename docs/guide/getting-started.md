@@ -9,7 +9,7 @@
 | `uv run -m main tui` | 在终端浏览语音标注和整理本地数据 |
 | `uv run -m main collect -h` | 查看采集参数 |
 
-所有命令、可选依赖和参数见[命令行参数](./command-line.md)。
+运行 `uv sync --locked` 可安装项目运行依赖和默认的 `dev` 开发依赖。启动方式和参数见[命令行参数](./command-line.md)。
 
 ## Web 服务
 

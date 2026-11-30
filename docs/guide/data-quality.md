@@ -5,7 +5,7 @@
 ## 运行检查
 
 ```bash
-uv run --extra quality -m main analyze-quality
+uv run -m main analyze-quality
 ```
 
 命令读取数据集的 `raw/voices.jsonl`、`interim/segments/turns.jsonl` 和清单引用的音频。原始清单与音频只读，结果写入 `interim/quality/`。分析时用 FFmpeg 将每个可读取的音频完整解码到空输出。输入与抽样设置见[命令行参数](./command-line.md#质量分析)及[运行配置](./configuration.md#质量分析配置)。
