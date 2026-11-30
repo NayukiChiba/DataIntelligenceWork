@@ -8,10 +8,10 @@ from pathlib import Path
 
 import pytest
 
+from configs import configs as runtime_configs
 from configs.configs import PATHS, VoiceDataPaths
 from src.api import quality as quality_api
 from src.infrastructure.audio_format import read_audio_asset
-from src.launchers import quality as quality_launcher
 from src.launchers.cli import main
 
 
@@ -77,7 +77,7 @@ def test_analyze_quality_writes_reports_and_preserves_reviews(
     segments.touch()
     path_values = replace(PATHS, voice_dataset_dir=tmp_path)
     monkeypatch.setattr(quality_api, "PATHS", path_values)
-    monkeypatch.setattr(quality_launcher, "PATHS", path_values)
+    monkeypatch.setattr(runtime_configs, "PATHS", path_values)
     previous_input = source.read_bytes()
 
     assert main(["analyze-quality"]) == 0

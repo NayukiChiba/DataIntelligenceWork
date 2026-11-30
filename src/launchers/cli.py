@@ -1,8 +1,13 @@
-"""分发启动命令并执行命令行采集。"""
+"""分发启动命令并处理命令行输入输出。"""
 
 import argparse
+import csv
+import subprocess
 import sys
 from collections.abc import Sequence
+from pathlib import Path
+
+from filelock import Timeout
 
 from src.launchers.arguments import build_parser
 
@@ -13,22 +18,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "collect":
         return run_collection(args)
     if args.command == "analyze-quality":
-        from src.launchers.quality import run_quality
-
         return run_quality()
     if args.command == "prepare-samples":
-        from src.launchers.samples import run_sample_preparation
-
         return run_sample_preparation()
     if args.command == "split-dialogues":
-        try:
-            from src.launchers.dialogue_split import run_dialogue_split
-        except ImportError:
-            print(
-                "请使用 uv run --extra alignment -m main split-dialogues 启动切分。",
-                file=sys.stderr,
-            )
-            return 1
         return run_dialogue_split(args.output_dir, args.limit)
     if args.command == "tui":
         from src.launchers.tui import run_tui
@@ -71,3 +64,99 @@ def run_collection(args: argparse.Namespace) -> int:
     )
     print(f"覆盖报告：{output_dir / 'coverage.json'}")
     return 0 if result.complete else 2
+
+
+def run_dialogue_split(output_dir: Path | None, limit: int | None) -> int:
+    """执行切分并向终端报告导出结果。"""
+    from src.api import export_dialogue_segments
+
+    try:
+        result = export_dialogue_segments(
+            output_dir=output_dir,
+            limit=limit,
+            notify=lambda message: print(message, flush=True),
+        )
+    except ImportError:
+        print(
+            "请使用 uv run --extra alignment -m main split-dialogues 启动切分。",
+            file=sys.stderr,
+        )
+        return 1
+    except (OSError, Timeout, ValueError) as error:
+        print(f"切分失败：{error}", file=sys.stderr)
+        return 1
+    report = result.coverage
+    print(
+        f"已导出 {report['exportedSegments']}/{report['turns']} 轮台词。"
+        f"结果目录：{result.output_dir}"
+    )
+    return 0
+
+
+def run_quality() -> int:
+    """输出质量检查进度，并返回对应的命令退出码。"""
+    from configs.configs import PATHS
+    from src.api import run_voice_quality
+
+    try:
+        result = run_voice_quality(notify=lambda message: print(message, flush=True))
+    except ModuleNotFoundError as error:
+        if error.name != "imageio_ffmpeg":
+            raise
+        print(
+            "请使用 uv run --extra quality -m main analyze-quality。", file=sys.stderr
+        )
+        return 1
+    except (
+        OSError,
+        ValueError,
+        RuntimeError,
+        subprocess.SubprocessError,
+        csv.Error,
+        Timeout,
+    ) as error:
+        print(f"质量分析失败：{error}", file=sys.stderr)
+        return 1
+    summary = result.summary
+    print(
+        f"已分析 {summary['voices']['rows']} 条原始语音和 {summary['segments']['rows']} 轮对话，"
+        f"生成 {len(result.issues)} 条检查发现和 {len(result.review_queue)} 条试听任务。"
+    )
+    print(f"质量报告：{PATHS.voice_data.quality_dir / 'summary.json'}")
+    return 0
+
+
+def run_sample_preparation() -> int:
+    """执行样本构造并输出各集合的实际数量。"""
+    from configs.configs import PATHS
+    from src.api import prepare_voice_samples
+
+    try:
+        result = prepare_voice_samples(
+            notify=lambda message: print(message, flush=True)
+        )
+    except ModuleNotFoundError as error:
+        if error.name != "imageio_ffmpeg":
+            raise
+        print(
+            "请使用 uv run --extra quality -m main prepare-samples。", file=sys.stderr
+        )
+        return 1
+    except (
+        OSError,
+        ValueError,
+        RuntimeError,
+        subprocess.SubprocessError,
+        csv.Error,
+        Timeout,
+    ) as error:
+        print(f"样本构造失败：{error}", file=sys.stderr)
+        return 1
+    splits = result.summary["splits"]
+    print(
+        f"已构造 {result.summary['samples']} 条样本，覆盖 {result.summary['speakers']} 个说话人。"
+        f"训练 {splits['train']['samples']}、验证 {splits['validation']['samples']}、"
+        f"测试 {splits['test']['samples']}。"
+    )
+    print(f"样本清单：{PATHS.voice_data.processed_dir / 'samples.jsonl'}")
+    return 0

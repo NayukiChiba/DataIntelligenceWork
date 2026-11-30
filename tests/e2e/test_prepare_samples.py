@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
+from configs import configs as runtime_configs
 from configs.configs import PATHS, VoiceDataPaths
 from src.api import samples as samples_api
-from src.launchers import samples as samples_launcher
 from src.launchers.cli import main
 
 
@@ -32,7 +32,7 @@ def test_prepare_samples_publishes_normalized_deduplicated_audio(
     layout = VoiceDataPaths(tmp_path)
     path_values = replace(PATHS, voice_dataset_dir=tmp_path)
     monkeypatch.setattr(samples_api, "PATHS", path_values)
-    monkeypatch.setattr(samples_launcher, "PATHS", path_values)
+    monkeypatch.setattr(runtime_configs, "PATHS", path_values)
     raw_rows = []
     for name, value, frames in (
         ("a", 300, 10000),

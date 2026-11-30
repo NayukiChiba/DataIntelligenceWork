@@ -1,6 +1,7 @@
 """项目对内提供的 Python 接口。"""
 
 from src.api.acquisition import create_voice_service
+from src.api.dialogues import DialogueSplitResult, export_dialogue_segments
 from src.api.quality import run_voice_quality
 from src.api.samples import prepare_voice_samples
 from src.application.acquisition.contracts import (
@@ -16,6 +17,7 @@ from src.domain.voice_quality import QualityReport
 __all__ = [
     "CollectionBusy",
     "CollectionResult",
+    "DialogueSplitResult",
     "QualityReport",
     "SampleBuild",
     "VoiceCoverage",
@@ -23,6 +25,7 @@ __all__ = [
     "VoiceService",
     "VoiceSourceError",
     "create_voice_service",
+    "export_dialogue_segments",
     "prepare_voice_samples",
     "run_voice_quality",
 ]

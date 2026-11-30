@@ -10,6 +10,7 @@ from textual.widgets import DataTable
 from configs.configs import PROJECT_ROOT
 from src.api import create_voice_service
 from src.api.main import create_app
+from src.launchers.arguments import build_parser
 from src.launchers.tui import VoiceTui
 
 
@@ -36,6 +37,19 @@ def test_cli_help_lists_subcommands() -> None:
             "analyze-quality",
             "prepare-samples",
         )
+    )
+
+
+def test_default_and_explicit_web_forms_share_options() -> None:
+    """默认 Web 入口和 serve 子命令使用同一套监听参数。"""
+    parser = build_parser()
+    implicit = parser.parse_args(["--host", "localhost", "--port", "9000"])
+    explicit = parser.parse_args(["--host", "localhost", "serve", "--port", "9000"])
+    assert (implicit.command, implicit.host, implicit.port) == (None, "localhost", 9000)
+    assert (explicit.command, explicit.host, explicit.port) == (
+        "serve",
+        "localhost",
+        9000,
     )
 
 
