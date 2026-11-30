@@ -16,6 +16,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         from src.launchers.quality import run_quality
 
         return run_quality()
+    if args.command == "prepare-samples":
+        from src.launchers.samples import run_sample_preparation
+
+        return run_sample_preparation()
     if args.command == "split-dialogues":
         try:
             from src.launchers.dialogue_split import run_dialogue_split

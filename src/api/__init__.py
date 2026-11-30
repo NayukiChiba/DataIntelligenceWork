@@ -3,6 +3,8 @@
 from pathlib import Path
 
 from src.api.quality import run_voice_quality
+from src.api.samples import prepare_voice_samples
+from src.application.sample_preparation import SampleBuild
 from src.application.voice_collection import (
     CollectionBusy,
     CollectionResult,
@@ -17,11 +19,13 @@ __all__ = [
     "CollectionBusy",
     "CollectionResult",
     "QualityReport",
+    "SampleBuild",
     "VoiceCoverage",
     "VoiceRecord",
     "VoiceService",
     "VoiceSourceError",
     "create_voice_service",
+    "prepare_voice_samples",
     "run_voice_quality",
 ]
 

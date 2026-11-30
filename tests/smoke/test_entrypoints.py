@@ -28,7 +28,14 @@ def test_cli_help_lists_subcommands() -> None:
     assert result.returncode == 0, result.stderr
     assert all(
         command in result.stdout
-        for command in ("serve", "tui", "collect", "split-dialogues", "analyze-quality")
+        for command in (
+            "serve",
+            "tui",
+            "collect",
+            "split-dialogues",
+            "analyze-quality",
+            "prepare-samples",
+        )
     )
 
 

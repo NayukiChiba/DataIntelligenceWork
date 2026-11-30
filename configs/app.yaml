@@ -35,3 +35,12 @@ quality:
   short_duration_thresholds_ms: [500, 1000, 2000]
   decode_workers: 6
   decode_timeout_seconds: 60
+
+sample_preparation:
+  sample_rate_hz: 16000
+  min_duration_ms: 1000
+  clip_match_threshold: 0.90
+  turn_match_threshold: 0.90
+  validation_ratio: 0.10
+  test_ratio: 0.10
+  seed: 42

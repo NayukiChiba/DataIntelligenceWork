@@ -42,6 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     split.add_argument("--limit", type=parse_dialogue_limit, help="仅测试前若干段对话")
     commands.add_parser("analyze-quality", help="检查语音清单和音频，生成质量报告")
+    commands.add_parser("prepare-samples", help="筛选、标准化并划分说话人样本")
     return parser
 
 

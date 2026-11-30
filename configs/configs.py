@@ -239,6 +239,48 @@ class QualityConfig:
 
 
 @dataclass(frozen=True)
+class SamplePreparationConfig:
+    """说话人识别样本的筛选、标准化和划分配置。
+
+    Attributes:
+        sample_rate_hz: 导出音频的采样率，单位为赫兹。
+        min_duration_ms: 音频的最短允许时长，单位为毫秒。
+        clip_match_threshold: 对齐候选的整段文字匹配率下限。
+        turn_match_threshold: 对齐候选的逐轮文字匹配率下限。
+        validation_ratio: 验证集的目标样本比例。
+        test_ratio: 测试集的目标样本比例。
+        seed: 控制同等候选划分顺序的随机种子。
+    """
+
+    sample_rate_hz: int
+    min_duration_ms: int
+    clip_match_threshold: float
+    turn_match_threshold: float
+    validation_ratio: float
+    test_ratio: float
+    seed: int
+
+    def __post_init__(self) -> None:
+        """校验音频参数、匹配门槛和划分目标。"""
+        integers = (self.sample_rate_hz, self.min_duration_ms)
+        if any(type(value) is not int or value <= 0 for value in integers):
+            raise ValueError("样本采样率和最短时长必须是正整数")
+        if type(self.seed) is not int:
+            raise ValueError("样本划分种子必须是整数")
+        if not all(
+            0 <= value <= 1
+            for value in (self.clip_match_threshold, self.turn_match_threshold)
+        ):
+            raise ValueError("样本对齐门槛必须在 [0, 1] 内")
+        if not (
+            0 < self.validation_ratio < 1
+            and 0 < self.test_ratio < 1
+            and self.validation_ratio + self.test_ratio < 1
+        ):
+            raise ValueError("验证集、测试集目标比例须为正，且总和小于 1")
+
+
+@dataclass(frozen=True)
 class AppConfig:
     """从应用 YAML 读取的运行时配置。
 
@@ -247,12 +289,14 @@ class AppConfig:
         voices: 角色词条、英文名和音频的采集配置。
         alignment: 对话对齐和音频切分配置。
         quality: 音频质量分析和试听抽样配置。
+        sample_preparation: 说话人识别样本的处理配置。
     """
 
     api: ApiConfig
     voices: VoiceConfig
     alignment: AlignmentConfig
     quality: QualityConfig
+    sample_preparation: SamplePreparationConfig
 
 
 def load_yaml(filename: str) -> dict[str, Any]:
@@ -290,6 +334,7 @@ def load_app_config() -> AppConfig:
         voices=VoiceConfig(**voices),
         alignment=AlignmentConfig(**config["alignment"]),
         quality=QualityConfig(**quality),
+        sample_preparation=SamplePreparationConfig(**config["sample_preparation"]),
     )
 
 

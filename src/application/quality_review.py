@@ -48,7 +48,7 @@ def make_candidate(
         source.asset.sha256 if source.asset else None,
         audio.asset.sha256 if audio and audio.asset else None,
     )
-    fingerprint = sha256(json.dumps(key, ensure_ascii=False).encode()).hexdigest()
+    fingerprint = review_sample_id(*key)
     return {
         "sample_id": fingerprint,
         "source_voice_id": record.voice_id,
@@ -64,6 +64,11 @@ def make_candidate(
         "turn_match_ratio": row.get("turnMatchRatio"),
         "reason": row.get("reason"),
     }
+
+
+def review_sample_id(*fields: object) -> str:
+    """使用来源、标签、边界和内容指纹计算稳定的复核 ID。"""
+    return sha256(json.dumps(fields, ensure_ascii=False).encode()).hexdigest()
 
 
 def select_review_queue(
