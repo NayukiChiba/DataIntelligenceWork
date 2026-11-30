@@ -2,8 +2,10 @@
 
 import argparse
 import csv
+import json
 import subprocess
 import sys
+import wave
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -23,6 +25,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return run_sample_preparation()
     if args.command == "analyze-data":
         return run_data_analysis()
+    if args.command == "train-speaker":
+        return run_speaker_training(args.resume)
+    if args.command == "predict-speaker":
+        return run_speaker_prediction(args.audio, args.segments, args.checkpoint)
     if args.command == "split-dialogues":
         return run_dialogue_split(args.output_dir, args.limit)
     if args.command == "tui":
@@ -187,4 +193,55 @@ def run_data_analysis() -> int:
     )
     print(f"{len(result.figure_paths)} 张图表已写入 {result.figure_paths[0].parent}")
     print(f"统计：{result.summary_path}")
+    return 0
+
+
+def run_speaker_training(resume: Path | None) -> int:
+    """启动训练并显示数据集评估结果。"""
+    from src.api import train_speaker_model
+
+    try:
+        result = train_speaker_model(
+            resume=resume, notify=lambda message: print(message, flush=True)
+        )
+    except ModuleNotFoundError as error:
+        if error.name not in {"torch", "torchaudio", "matplotlib"}:
+            raise
+        print(
+            "请使用 uv run --locked --extra training -m main train-speaker。",
+            file=sys.stderr,
+        )
+        return 1
+    except (OSError, ValueError, RuntimeError, Timeout, wave.Error) as error:
+        print(f"说话人训练失败：{error}", file=sys.stderr)
+        return 1
+    print(
+        f"最佳轮次 {result.best_epoch}，测试 Accuracy {result.test_metrics['accuracy']:.2%}，"
+        f"Macro-F1 {result.test_metrics['macro_f1']:.4f}。"
+    )
+    print(f"权重 {result.checkpoint_path}")
+    print(f"报告 {result.report_path}")
+    return 0
+
+
+def run_speaker_prediction(
+    audio: Path, segments: Path | None, checkpoint: Path | None
+) -> int:
+    """调用模型并在标准输出发布 JSON。"""
+    from src.api import predict_speakers
+
+    try:
+        predictions = predict_speakers(audio, segments=segments, checkpoint=checkpoint)
+    except ModuleNotFoundError as error:
+        if error.name not in {"torch", "torchaudio", "imageio_ffmpeg"}:
+            raise
+        print(
+            "请使用 uv run --locked --extra training -m main predict-speaker。",
+            file=sys.stderr,
+        )
+        return 1
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        print(f"说话人调用失败：{error}", file=sys.stderr)
+        return 1
+    print(json.dumps(predictions, ensure_ascii=False, indent=2))
     return 0

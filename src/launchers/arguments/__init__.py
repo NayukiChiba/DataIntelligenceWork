@@ -3,6 +3,10 @@
 import argparse
 
 from src.launchers.arguments.data import add_collect_arguments, add_split_arguments
+from src.launchers.arguments.speaker import (
+    add_prediction_arguments,
+    add_training_arguments,
+)
 from src.launchers.arguments.web import build_web_options
 
 __all__ = ["build_parser"]
@@ -27,4 +31,10 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser("analyze-quality", help="检查语音清单和音频，生成质量报告")
     commands.add_parser("prepare-samples", help="筛选、标准化并划分说话人样本")
     commands.add_parser("analyze-data", help="分析正式样本并导出图表")
+    train = commands.add_parser("train-speaker", help="训练、验证和评估说话人 CNN")
+    add_training_arguments(train)
+    predict = commands.add_parser(
+        "predict-speaker", help="识别单段录音或已有时间轴的说话人"
+    )
+    add_prediction_arguments(predict)
     return parser
