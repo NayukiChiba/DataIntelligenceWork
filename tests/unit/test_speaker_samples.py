@@ -1,5 +1,7 @@
 """验证同源分组、稀有角色保护和复核结论。"""
 
+from collections import Counter
+
 from src.application.quality_review import review_sample_id
 from src.application.sample_preparation import has_multiple_credits, review_exclusion
 from src.domain.speaker_samples import (
@@ -8,6 +10,7 @@ from src.domain.speaker_samples import (
     PreparedSample,
     group_samples,
     split_samples,
+    split_target_counts,
 )
 
 
@@ -33,9 +36,14 @@ def test_groups_connect_same_source_dialogue_and_audio() -> None:
     ]
     groups = group_samples(rows)
     assert len(groups) == 1
-    assigned, rare = split_samples(groups, 0.1, 0.1, 42)
+    assigned, rare = split_samples(groups, 0.20, 0.10, 42)
     assert assigned[0][1:] == ("train", rows)
     assert rare == ["Aether", "Paimon"]
+    assert split_target_counts(len(rows), 0.20, 0.10) == {
+        "train": 3,
+        "validation": 1,
+        "test": 0,
+    }
 
 
 def test_sample_split_is_reproducible_and_covers_common_speaker() -> None:
@@ -50,10 +58,58 @@ def test_sample_split_is_reproducible_and_covers_common_speaker() -> None:
         for index in range(10)
     ]
     groups = group_samples(rows)
-    result = split_samples(groups, 0.1, 0.1, 42)
-    assert split_samples(list(reversed(groups)), 0.1, 0.1, 42) == result
-    assert {split for _, split, _ in result[0]} == {"train", "validation", "test"}
+    result = split_samples(groups, 0.20, 0.10, 42)
+    assert split_samples(list(reversed(groups)), 0.20, 0.10, 42) == result
+    assert Counter(split for _, split, _ in result[0]) == {
+        "train": 7,
+        "validation": 2,
+        "test": 1,
+    }
     assert result[1] == []
+
+
+def test_largest_remainder_assigns_all_sample_slots_deterministically() -> None:
+    """余数相同时按固定集合顺序分配。"""
+    assert split_target_counts(9_623, 0.20, 0.10) == {
+        "train": 6_736,
+        "validation": 1_925,
+        "test": 962,
+    }
+    assert split_target_counts(5, 0.20, 0.10) == {
+        "train": 4,
+        "validation": 1,
+        "test": 0,
+    }
+
+
+def test_global_quota_adjustment_preserves_existing_speaker_coverage() -> None:
+    """按每个角色取整产生的全局偏差可以通过移动独立组纠正。"""
+    rows = []
+    for speaker in ("Aether", "Lumine"):
+        for index in range(8):
+            key = f"{speaker}_{index}"
+            rows.append(
+                PreparedSample(
+                    Candidate(
+                        ("voices", f"audio/{key}"), key, speaker, "台词", None, None
+                    ),
+                    NormalizedAudio(key, key, 1000),
+                )
+            )
+    assignments, rare = split_samples(group_samples(rows), 0.20, 0.10, 42)
+    assert not rare
+    assert Counter(split for _, split, _ in assignments) == {
+        "train": 11,
+        "validation": 3,
+        "test": 2,
+    }
+    for split in ("train", "validation", "test"):
+        assert {
+            sample.candidate.speaker
+            for _, assigned_split, group in assignments
+            if assigned_split == split
+            for sample in group
+        } == {"Aether", "Lumine"}
 
 
 def test_review_exclusion_uses_content_and_human_precedence() -> None:

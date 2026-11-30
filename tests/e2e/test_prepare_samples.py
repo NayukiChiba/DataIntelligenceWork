@@ -76,6 +76,15 @@ def test_prepare_samples_publishes_normalized_deduplicated_audio(
     summary = json.loads((layout.processed_dir / "summary.json").read_bytes())
     assert summary["manifest_sha256"] == sha256(original).hexdigest()
     assert summary["excluded"] == {"duplicate_audio": 1, "too_short": 1}
+    assert summary["settings"]["validation_ratio"] == 0.20
+    assert {
+        name: split["target_samples"] for name, split in summary["splits"].items()
+    } == {
+        "train": 1,
+        "validation": 0,
+        "test": 0,
+    }
+    assert all(split["sample_delta"] == 0 for split in summary["splits"].values())
     assert main(["prepare-samples"]) == 0
     assert manifest.read_bytes() == original
     assert source.read_bytes() == previous_input
