@@ -9,6 +9,8 @@
 | `uv run -m main tui` | 在终端浏览语音标注和整理本地数据 |
 | `uv run -m main collect -h` | 查看采集参数 |
 
+所有命令、可选依赖和参数见[命令行参数](./command-line.md)。
+
 ## Web 服务
 
 FastAPI 服务默认监听 `127.0.0.1:8000`，提供语音采集、查询和播放接口。

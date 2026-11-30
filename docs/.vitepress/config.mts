@@ -17,9 +17,11 @@ export default defineConfig({
         text: '使用指南',
         items: [
           { text: '启动项目', link: '/guide/getting-started' },
+          { text: '命令行参数', link: '/guide/command-line' },
           { text: '运行配置', link: '/guide/configuration' },
           { text: '语音采集与标注', link: '/guide/voice-collection' },
           { text: '逐句说话人识别', link: '/guide/speaker-recognition' },
+          { text: '语音数据质量分析', link: '/guide/data-quality' },
           { text: '开发与文档', link: '/guide/development' }
         ]
       },

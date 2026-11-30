@@ -51,3 +51,19 @@ port = APP_CONFIG.api.port
 模型和时间戳分别缓存在语音数据目录的 `.cache/alignment_models/` 和 `.cache/dialogue_timestamps/` 中。
 
 运行和输出说明见[逐句说话人识别](./speaker-recognition.md)。
+
+## 质量分析配置
+
+`configs/app.yaml` 的 `quality` 配置节控制全量解码和分层抽样。
+
+| 配置项 | 默认值 | 取值和用途 |
+| --- | --- | --- |
+| `seed` | `42` | 整数。让相同输入和配置得到相同的试听任务 |
+| `raw_samples` | `20` | 非负整数。原始单人录音的总名额，分为少样本说话人、短录音、长录音 |
+| `aligned_samples_per_bucket` | `3` | 非负整数。空、荧和派蒙每人每个对齐分层的名额 |
+| `review_samples_per_reason` | `4` | 非负整数。文字不匹配、边界不明、片段太短三个待复核分层各自的名额 |
+| `short_duration_thresholds_ms` | `[500, 1000, 2000]` | 递增的正整数毫秒列表。每项统计严格短于该时长的录音数 |
+| `decode_workers` | `6` | 正整数。并行解码的最大进程数 |
+| `decode_timeout_seconds` | `60` | 正整数。每个音频的解码时限，单位为秒 |
+
+对齐切片的抽样参照 `alignment` 的 `clip_match_threshold` 和 `turn_match_threshold`。输出位置和复核方法见[语音数据质量分析](./data-quality.md)。

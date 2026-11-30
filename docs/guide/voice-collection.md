@@ -18,12 +18,7 @@ uv run -m main collect
 uv run -m main collect --offline-pages --metadata-only
 ```
 
-| 参数 | 作用 |
-| --- | --- |
-| `--output-dir` | 指定输出目录，默认取 `configs/paths.yaml` 的 `voice_dataset_dir` |
-| `--saved-pages` | 导入词条 JSON，文件名为 `<词条 ID>.json`，例如 `90.json` |
-| `--offline-pages` | 词条只从缓存或导入目录读取，音频仍可下载 |
-| `--metadata-only` | 生成标注和覆盖报告，并复用已有音频文件 |
+参数、默认值和使用限制见[命令行参数](./command-line.md#语音采集)。
 
 采集可能产出部分结果。采集程序使用 `0` 表示完成，`2` 表示存在缺项，`1` 表示执行失败。具体缺项见覆盖报告。
 

@@ -12,6 +12,8 @@ uv run --extra alignment -m main split-dialogues
 
 默认输出到 `datasets/genshin_observatory_voices/segments/`。若配置了其他语音数据目录，切片会写入该目录的 `segments/` 子目录。
 
+指定试切条数和输出目录的方法见[命令行参数](./command-line.md#对话切分)。
+
 | 路径 | 内容 |
 | --- | --- |
 | `audio/Aether/`、`audio/Lumine/`、`audio/Paimon/` | 按角色输出的 16 kHz 单声道 WAV，每轮台词一个片段 |

@@ -12,6 +12,8 @@
 ## 接口与开发
 
 - [HTTP API](./api/http.md)提供服务端点、请求参数和调用示例。
+- [命令行参数](./guide/command-line.md)列出启动、采集、切分和质量分析的全部参数。
+- [语音数据质量分析](./guide/data-quality.md)记录全量检查和试听复核进度。
 - [Python API](./api/python.md)说明项目内的统一导入方式和语音用例。
 - [开发与文档](./guide/development.md)介绍代码目录、检查命令及文档构建和发布。
 
