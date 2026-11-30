@@ -319,6 +319,75 @@ class SamplePreparationConfig:
 
 
 @dataclass(frozen=True)
+class SpeakerTrainingConfig:
+    """说话人 CNN 的特征、优化和调用配置。
+
+    Attributes:
+        sample_rate_hz: 输入音频的采样率，单位为赫兹。
+        window_seconds: 模型处理的窗口长度，单位为秒。
+        n_mels: Mel 频带数。
+        n_fft: FFT 点数。
+        win_length: 分析帧的采样点数。
+        hop_length: 相邻帧的采样点间隔。
+        seed: 初始化、打乱及音频裁剪的随机种子。
+        batch_size: 每批窗口数。
+        epochs: 最大训练轮次。
+        patience: 验证 Macro-F1 连续不提升时允许的轮次数。
+        learning_rate: AdamW 初始学习率。
+        weight_decay: AdamW 权重衰减。
+        confidence_threshold: 调用时接受角色预测的最低置信度。
+        device: 计算设备，可为 auto、cuda 或 cpu。
+    """
+
+    sample_rate_hz: int
+    window_seconds: int
+    n_mels: int
+    n_fft: int
+    win_length: int
+    hop_length: int
+    seed: int
+    batch_size: int
+    epochs: int
+    patience: int
+    learning_rate: float
+    weight_decay: float
+    confidence_threshold: float
+    device: str
+
+    def __post_init__(self) -> None:
+        """校验卷积输入、训练轮次和置信度参数。"""
+        integers = (
+            self.sample_rate_hz,
+            self.window_seconds,
+            self.n_mels,
+            self.n_fft,
+            self.win_length,
+            self.hop_length,
+            self.batch_size,
+            self.epochs,
+            self.patience,
+        )
+        if any(type(value) is not int or value <= 0 for value in integers):
+            raise ValueError("说话人训练的特征尺寸及轮次必须为正整数")
+        if not (
+            0 < self.hop_length <= self.win_length <= self.n_fft
+            and self.n_mels >= 8
+            and self.sample_rate_hz >= self.n_fft + 7 * self.hop_length
+        ):
+            raise ValueError("Log-Mel 参数不满足三层卷积的输入要求")
+        if type(self.seed) is not int or self.seed < 0:
+            raise ValueError("训练种子必须为非负整数")
+        if not (self.learning_rate > 0 and self.weight_decay >= 0):
+            raise ValueError("学习率须为正，权重衰减须为非负")
+        if not 0 <= self.confidence_threshold <= 1 or self.device not in (
+            "auto",
+            "cuda",
+            "cpu",
+        ):
+            raise ValueError("置信度须在 [0, 1] 内，设备须为 auto、cuda 或 cpu")
+
+
+@dataclass(frozen=True)
 class AppConfig:
     """从应用 YAML 读取的运行时配置。
 
@@ -328,6 +397,7 @@ class AppConfig:
         alignment: 对话对齐和音频切分配置。
         quality: 音频质量分析和试听抽样配置。
         sample_preparation: 说话人识别样本的处理配置。
+        speaker_training: 说话人 CNN 的训练和调用配置。
     """
 
     api: ApiConfig
@@ -335,6 +405,7 @@ class AppConfig:
     alignment: AlignmentConfig
     quality: QualityConfig
     sample_preparation: SamplePreparationConfig
+    speaker_training: SpeakerTrainingConfig
 
 
 def load_yaml(filename: str) -> dict[str, Any]:
@@ -373,6 +444,7 @@ def load_app_config() -> AppConfig:
         alignment=AlignmentConfig(**config["alignment"]),
         quality=QualityConfig(**quality),
         sample_preparation=SamplePreparationConfig(**config["sample_preparation"]),
+        speaker_training=SpeakerTrainingConfig(**config["speaker_training"]),
     )
 
 
