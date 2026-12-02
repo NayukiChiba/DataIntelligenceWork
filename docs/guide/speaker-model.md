@@ -49,6 +49,8 @@ uv run --locked -m main evaluate-custom-speaker <ensemble_run>
 
 启用 `frequency_consistency_weight` 时，在同一窗口构造两种轻微频响变化。变化后的角色预测越不稳定，融合分数的整体缩放越大。拒识阈值用缩放后的验证得分重新校准，角色排名来自原窗口。
 
+启用 `same_actor_precision` 时，从观测枢快照识别同配音演员角色。校准在验证集预测为这些角色的样本中进行，使用独立于全局阈值的接受门槛。实时窗口、音频文件和固定验收共用这一规则。
+
 ## 产物
 
 | 位置 | 内容 |
