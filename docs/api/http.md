@@ -1,6 +1,6 @@
 # HTTP API
 
-运行 `uv run -m main` 后，FastAPI 默认监听 `127.0.0.1:8000`，ASGI 应用为 `src.api.main:app`。服务的 `/docs` 提供自动生成的 Swagger 调试界面，`/openapi.json` 提供接口定义。
+运行 `uv run -m main` 后，FastAPI 默认监听 `127.0.0.1:8000`，ASGI 应用为 `src.api.asgi:app`。服务的 `/docs` 提供自动生成的 Swagger 调试界面，`/openapi.json` 提供接口定义。
 
 将前端构建产物放到 `configs/paths.yaml` 的 `frontend_dist_dir`。该目录包含 `index.html` 时，Web 服务在同一地址提供页面和 API，前端可使用以下相对路径发出请求。
 

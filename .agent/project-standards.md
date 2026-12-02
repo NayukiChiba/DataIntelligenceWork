@@ -46,6 +46,6 @@
 | `processing/` | 正式样本的筛选、去重、划分和统计分析 |
 | `training/` | 模型训练、评估和调用 |
 
-阶段之间通过输入数据契约或用例接口衔接。训练用例由接口层注入正式清单读取和模型后端。API 的稳定导出位于 `src/api/__init__.py`，HTTP 应用入口位于 `src/api/main.py`。
+阶段之间通过输入数据契约或用例接口衔接。训练用例由接口层注入正式清单读取和模型后端。API 的稳定导出位于 `src/api/__init__.py`。仓库唯一的 `main.py` 位于根目录，FastAPI 应用在 `src/api/asgi.py` 中组装。
 
 详见 [对外接口与兼容性](interfaces.md) 和 [配置管理](configuration.md)。

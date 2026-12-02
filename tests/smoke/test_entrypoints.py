@@ -9,7 +9,7 @@ from textual.widgets import DataTable
 
 from configs.configs import PROJECT_ROOT
 from src.api import create_voice_service
-from src.api.main import create_app
+from src.api.asgi import create_app
 from src.launchers.arguments import build_parser
 from src.launchers.tui import VoiceTui
 
