@@ -96,15 +96,14 @@ result = analyze_prepared_samples()
 
 ## 训练和调用说话人模型
 
-通过统一接口访问训练与预测。
-
 ```python
 from pathlib import Path
 
-from src.api import predict_speakers, train_speaker_model
+from src.api import predict_speakers, train_cam_speaker, train_custom_speaker
 
-result = train_speaker_model(notify=print)
-predictions = predict_speakers(Path("audio.wav"), checkpoint=result.checkpoint_path)
+baseline = train_cam_speaker(notify=print)
+result = train_custom_speaker(notify=print)
+predictions = predict_speakers(Path("audio.wav"))
 ```
 
-训练可指定 `dataset_dir`、`outputs_dir`、`resume` 和进度回调 `notify`。结果含最佳轮次、验证 Macro-F1、测试指标和产物路径。调用可通过 `segments` 提供时间轴，`checkpoint` 省略时取 `outputs_dir` 下最近一次完整训练的最佳权重。数据格式见[模型调用](../guide/speaker-inference.md)，产物位置见[模型设计与训练](../guide/speaker-model.md)。
+自研训练可指定 `dataset_dir`、`outputs_dir` 和进度回调 `notify`。调用可以通过 `segments` 提供时间轴，并使用 `checkpoint` 验证指定自研权重。默认选择与实时 API 相同。命令、产物与验收见[模型设计与训练](../guide/speaker-model.md)。

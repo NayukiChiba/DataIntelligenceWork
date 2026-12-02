@@ -12,8 +12,9 @@
 | `uv run -m main analyze-quality` | 检查语音数据并生成质量报告 |
 | `uv run -m main prepare-samples` | 构造正式说话人样本并划分数据集 |
 | `uv run --locked -m main analyze-data` | 分析正式样本并导出图表 |
-| `uv run --locked -m main train-speaker` | 训练和评估说话人 CNN |
-| `uv run -m main train-live-speaker` | 训练并发布实时识别使用的 CAM++ 分类头 |
+| `uv run --locked -m main train-custom-speaker` | 从随机初始化训练自研模型 |
+| `uv run --locked -m main train-cam-speaker` | 拟合 CAM++ 基线分类头 |
+| `uv run --locked -m main evaluate-custom-speaker RUN_ID` | 评估自研模型并在达标后切换实时识别 |
 | `uv run --locked -m main predict-speaker AUDIO` | 调用最佳模型识别说话人 |
 
 ## 帮助
@@ -85,10 +86,11 @@ PyTorch、TorchAudio 及绘图和解码库是项目运行依赖，均随 `uv.loc
 
 | 命令 | 参数 | 默认值及用途 |
 | --- | --- | --- |
-| `train-speaker` | `--resume PATH` | 省略时启动新运行。指定某次运行的 `last.pt` 时，从最后完整轮次续训 |
 | `predict-speaker` | `AUDIO` | 必填。待识别的 WAV 或 MP3 文件 |
 | `predict-speaker` | `--segments PATH` | 省略时识别整条单段录音。提供 JSONL 时按已有时间轴识别每句 |
-| `predict-speaker` | `--checkpoint PATH` | 省略时加载最近完成训练的最佳权重。也可直接指定某次运行的 `best.pt` |
+| `predict-speaker` | `--checkpoint PATH` | 省略时使用当前实时模型。也可直接指定自研运行的 `best.pt` |
+
+`train-live-speaker` 是 `train-cam-speaker` 的别名，`train-speaker` 是 `train-custom-speaker` 的别名。
 
 时间轴格式见[模型调用](./speaker-inference.md)，训练曲线和报告位置见[模型设计与训练](./speaker-model.md)。
 

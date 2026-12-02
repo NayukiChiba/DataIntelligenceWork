@@ -51,6 +51,7 @@ configs/
 
 - `domain` 保持独立。`application` 依赖 `domain`，并声明用例需要的存储或外部服务接口。`infrastructure` 实现这些接口，由服务入口组装后注入用例。
 - 领域、应用、基础设施和接口层按同一阶段拆包。`acquisition/` 负责采集，`preprocessing/` 负责切分和质检，`processing/` 负责样本构造和分析，`training/` 负责训练、评估和调用。训练用例从 `processed/samples.jsonl` 和对应音频读取训练、验证及测试输入。
+- `src/infrastructure/training/` 按模型拆为 `cam/` 和 `custom/`，分别维护 CAM++ 基线和自研模型的训练与推理。`shared/` 提供公用的音频、样本、评分和产物接口。
 - 接口层统一放在 `src/api/`。`src/api/__init__.py` 集中导出供 Python 调用的服务工厂、结果类型和异常。FastAPI 路由、请求和响应模型、输入校验及响应转换也放在这一层，业务处理通过 `src/application/` 的用例执行。
 - 仓库只在根目录保留一个 `main.py`。`uv run -m main` 在 Windows 上启动悬浮窗及本地 API，其他平台默认启动 Web 服务。`uv run -m main serve` 启动独立 Web 服务，`uv run -m main tui` 打开终端界面。
 - `src/launchers/` 下的 `cli.py` 分发命令，`desktop.py`、`tui.py` 和 `web.py` 分别管理桌面、终端和 Web 启动。命令注册、参数定义和参数校验统一在 `src/launchers/arguments/` 中维护，应用用例由 `src/api/` 组装。

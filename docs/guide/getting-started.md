@@ -50,7 +50,8 @@ uv run -m main tui
 | 数据预处理 | `uv run -m main analyze-quality` | 检查原始语音和切片，在 `interim/quality/` 写出质量报告 |
 | 数据处理 | `uv run -m main prepare-samples` | 使用原始标注、切片和复核结果，在 `processed/` 生成训练、验证和测试集 |
 | 数据处理 | `uv run -m main analyze-data` | 读取正式样本，输出统计和图表 |
-| 模型训练 | `uv run -m main train-speaker` | 读取正式样本，在 `outputs/` 写出最佳权重、指标和曲线 |
+| CAM++ 基线 | `uv run -m main train-cam-speaker` | 从正式样本拟合并发布基线分类头 |
+| 自研模型训练 | `uv run -m main train-custom-speaker` | 读取正式样本，在 `outputs/` 写出权重、指标和曲线 |
 | 模型调用 | `uv run -m main predict-speaker path/to/audio.wav` | 默认加载最近一次完整训练的最佳权重，输出角色和置信度 |
 
 数据与产物目录可在 [运行配置](./configuration.md) 中查看。模型调用支持已有逐句时间轴，输入格式见[模型调用指南](./speaker-inference.md)。

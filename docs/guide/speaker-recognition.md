@@ -43,5 +43,5 @@ uv run -m main split-dialogues
 
 ## 训练与模型调用
 
-- [模型设计与训练](./speaker-model.md)介绍 Log-Mel、CNN、训练与验证流程、SwanLab 记录及恢复方式。
+- [模型设计与训练](./speaker-model.md)介绍 CAM++ 基线、自研模型、训练与验收流程及 SwanLab 记录。
 - [模型调用](./speaker-inference.md)介绍单段和时间轴输入、权重选择、置信度及预测结果。

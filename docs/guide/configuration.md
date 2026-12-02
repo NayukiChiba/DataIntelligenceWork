@@ -145,12 +145,12 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 
 ## 说话人训练配置
 
-`configs/speaker_training.yaml` 定义 Log-Mel、训练轮次和预测置信度。
+`configs/speaker_training.yaml` 定义 Log-Mel、优化默认值和预测置信度。`configs/custom_speaker_training.yaml` 为自研模型提供训练和增强配置。
 
 | 配置项 | 默认值 | 用途 |
 | --- | ---: | --- |
 | `sample_rate_hz` | 16000 | 输入采样率 |
-| `window_seconds` | 4 | 单窗口秒数 |
+| `window_seconds` | 3 | 自研模型的窗口秒数 |
 | `n_mels` | 64 | Mel 频带数 |
 | `n_fft` | 512 | FFT 点数 |
 | `win_length` | 400 | 分析帧长度，单位为采样点 |
@@ -189,4 +189,4 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 
 将 `.env.example` 作为模板，在被 Git 忽略的 `.env` 中填写 `DATA_INTELLIGENCE_SWANLAB_API_KEY`，也可以通过进程环境设置。在线记录使用官方 SwanLab 服务。每轮记录训练和验证的 Loss、Accuracy、Macro-F1、学习率及耗时，评估完成后记录测试指标。
 
-本地 SwanLab 日志位于 `outputs/reports/speaker_cnn/<run_id>/swanlab/`，在线续训按同一训练标识续接实验。训练的检查点及 `history.jsonl` 仍是本地续训依据。
+自研模型的 SwanLab 日志位于 `outputs/reports/speaker_custom/<run_id>/swanlab/`，本地图表由同一运行的 `history.json` 生成。

@@ -48,4 +48,6 @@
 
 阶段之间通过输入数据契约或用例接口衔接。训练用例由接口层注入正式清单读取和模型后端。API 的稳定导出位于 `src/api/__init__.py`。仓库唯一的 `main.py` 位于根目录，FastAPI 应用在 `src/api/asgi.py` 中组装。
 
+训练基础设施按模型放在 `training/cam/` 和 `training/custom/`，共用的处理放在 `training/shared/`。训练与评估的 API 按模型组装，录音与实时路由统一选择已验收模型。
+
 详见 [对外接口与兼容性](interfaces.md) 和 [配置管理](configuration.md)。

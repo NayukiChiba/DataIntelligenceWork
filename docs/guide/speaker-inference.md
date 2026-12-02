@@ -9,7 +9,7 @@ uv run --locked -m main predict-speaker audio.wav
 uv run --locked -m main predict-speaker dialogue.mp3 --segments timeline.jsonl
 ```
 
-默认读取 `outputs/weights/speaker_cnn/latest.json` 指向的已完成训练。指定 `--checkpoint` 加上某次运行的 `best.pt` 路径，可固定调用版本。
+文件调用与悬浮窗共用模型选择。默认使用已验收的自研模型，验收前使用 CAM++ 分类头。指定 `--checkpoint` 加上自研运行的 `best.pt` 可单独验证候选权重。长录音和长句按三秒窗口聚合分类分数。
 
 时间轴文件每行是一条 JSON。时间范围使用整数毫秒，满足 `0 <= startMs < endMs`，结束时间在解码后的录音长度内。`text` 由调用方提供，可省略。
 
@@ -36,18 +36,3 @@ predictions = predict_speakers(
 ```
 
 模型设计、训练曲线和测试产物见[说话人模型设计与训练](./speaker-model.md)。
-
-## 2026-12-02 调用实测
-
-使用运行 `20261202T092608Z_84e30c49` 的最佳权重。相同的 MP3 和时间轴分别经 CLI 显式指定权重、Python API 自动选择默认权重，返回一致的角色和时间范围。
-
-| 输入 | 模型输出 | 置信度 |
-| --- | --- | ---: |
-| 单人 WAV | Klee（可莉） | 99.75% |
-| 剧情 MP3 第 1 句 | Paimon（派蒙） | 99.36% |
-| 剧情 MP3 第 2 句 | Paimon（派蒙） | 98.19% |
-| 剧情 MP3 第 3 句 | Aether（空） | 99.62% |
-| 剧情 MP3 第 4 句 | Paimon（派蒙） | 98.67% |
-| 低置信度 WAV | `null` | 47.58% |
-
-实测时间轴 `demo_timeline.jsonl` 和完整调用结果 `prediction_examples.json` 保存在 `outputs/reports/speaker_cnn/20261202T092608Z_84e30c49/`。
