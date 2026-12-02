@@ -1,4 +1,4 @@
-"""识别语音文件的实际容器格式。"""
+"""读取音频容器信息及对话时间轴所用的 PCM。"""
 
 from hashlib import file_digest
 from pathlib import Path
@@ -9,6 +9,37 @@ from mutagen.oggopus import OggOpus
 from src.domain.voice_models import AudioAsset
 
 AUDIO_EXTENSIONS = {".mp3", ".ogg", ".wav", ".opus", ".m4a", ".flac"}
+
+
+def decode_dialogue_pcm(path: Path, sample_rate_hz: int) -> bytes:
+    """解码生成时间轴与按时间轴取样共用的单声道 PCM。
+
+    Args:
+        path: 要解码的本地音频文件。
+        sample_rate_hz: 目标采样率，单位为赫兹。
+    Returns:
+        小端 16 位单声道 PCM 数据。
+    Raises:
+        FileNotFoundError: 音频文件不存在。
+        ValueError: 音频无法解码或没有采样点。
+    """
+    import miniaudio
+    import numpy as np
+
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    try:
+        audio = miniaudio.decode_file(
+            str(path),
+            output_format=miniaudio.SampleFormat.SIGNED16,
+            nchannels=1,
+            sample_rate=sample_rate_hz,
+        )
+    except miniaudio.DecodeError as error:
+        raise ValueError(f"无法解码音频：{path.name}") from error
+    if not audio.samples:
+        raise ValueError(f"音频没有采样点：{path.name}")
+    return np.asarray(audio.samples, dtype="<i2").tobytes()
 
 
 def read_audio_asset(path: Path, output_dir: Path) -> AudioAsset:

@@ -34,7 +34,12 @@ def predict_recording(
         raise ValueError("模型调用请选择 best.pt")
     settings = SpeakerTrainingConfig(**checkpoint["settings"])
     labels = checkpoint["labels"]
-    pcm = decode_inference_audio(audio_path, settings.sample_rate_hz, timeout)
+    pcm = decode_inference_audio(
+        audio_path,
+        settings.sample_rate_hz,
+        timeout,
+        use_timeline_decoder=segments_path is not None,
+    )
     duration_ms = (len(pcm) // 2) * 1000 // settings.sample_rate_hz
     segments = read_timeline(segments_path, duration_ms)
     device = select_device(requested_device)

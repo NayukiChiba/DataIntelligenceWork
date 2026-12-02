@@ -11,6 +11,7 @@ from torch import nn
 from torchaudio.transforms import MelSpectrogram
 
 from configs.configs import SpeakerTrainingConfig
+from src.infrastructure.audio_format import decode_dialogue_pcm
 
 
 class LogMelFrontend(nn.Module):
@@ -106,14 +107,33 @@ def validate_wave(audio: wave.Wave_read, path: Path, sample_rate: int) -> int:
     return audio.getnframes()
 
 
-def decode_inference_audio(path: Path, sample_rate: int, timeout: int) -> bytes:
-    """用 FFmpeg 把待识别录音转换为统一采样率的单声道 PCM。"""
-    from imageio_ffmpeg import get_ffmpeg_exe
+def decode_inference_audio(
+    path: Path, sample_rate: int, timeout: int, *, use_timeline_decoder: bool = False
+) -> bytes:
+    """按调用类型将录音转换为统一采样率的单声道 PCM。
+
+    Args:
+        path: 要识别的 WAV 或 MP3 文件。
+        sample_rate: 目标采样率，单位为赫兹。
+        timeout: 单段模式下 FFmpeg 的超时时间，单位为秒。
+        use_timeline_decoder: 是否沿用生成对话时间轴时的解码方式。
+    Returns:
+        小端 16 位单声道 PCM 数据。
+    Raises:
+        FileNotFoundError: 录音文件不存在。
+        ValueError: 文件类型不支持或音频数据无效。
+        subprocess.TimeoutExpired: 单段录音的解码超时。
+    """
 
     if not path.is_file():
         raise FileNotFoundError(path)
     if path.suffix.lower() not in {".wav", ".mp3"}:
         raise ValueError("模型调用支持 WAV 或 MP3 录音")
+    if use_timeline_decoder:
+        return decode_dialogue_pcm(path, sample_rate)
+
+    from imageio_ffmpeg import get_ffmpeg_exe
+
     result = subprocess.run(
         [
             get_ffmpeg_exe(),

@@ -8,7 +8,6 @@ from pathlib import Path
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
-import miniaudio
 import numpy as np
 import sherpa_onnx
 from filelock import FileLock
@@ -22,6 +21,7 @@ from src.domain.dialogue_alignment import (
     normalize_text,
 )
 from src.infrastructure.atomic_file import write_file
+from src.infrastructure.audio_format import decode_dialogue_pcm
 
 RANGE_SIZE = 8 * 1024 * 1024
 MODEL_NAME = "model.int8.onnx"
@@ -64,29 +64,24 @@ class ParaformerRecognizer:
         pending = []
         for index, path in enumerate(paths):
             try:
-                audio = miniaudio.decode_file(
-                    str(path),
-                    output_format=miniaudio.SampleFormat.SIGNED16,
-                    nchannels=1,
-                    sample_rate=SAMPLE_RATE_HZ,
-                )
-                samples = np.asarray(audio.samples, dtype="<i2")
+                pcm = decode_dialogue_pcm(path, SAMPLE_RATE_HZ)
+                samples = np.frombuffer(pcm, dtype="<i2")
                 stream = self.recognizer.create_stream()
                 stream.accept_waveform(
                     SAMPLE_RATE_HZ, samples.astype(np.float32) / 32768.0
                 )
-                pending.append((index, samples, stream))
-            except (miniaudio.DecodeError, OSError, ValueError) as error:
+                pending.append((index, pcm, stream))
+            except (OSError, ValueError) as error:
                 items[index] = AnalyzedDialogue(b"", [], str(error))
         if pending:
             self.recognizer.decode_streams([item[2] for item in pending])
-        for index, samples, stream in pending:
+        for index, pcm, stream in pending:
             result = stream.result
-            duration_ms = len(samples) * 1000 // SAMPLE_RATE_HZ
+            duration_ms = len(pcm) * 1000 // (SAMPLE_WIDTH_BYTES * SAMPLE_RATE_HZ)
             chars = build_character_timeline(
                 list(result.tokens), list(result.timestamps), duration_ms
             )
-            items[index] = AnalyzedDialogue(samples.tobytes(), chars)
+            items[index] = AnalyzedDialogue(pcm, chars)
         return [
             item if item is not None else AnalyzedDialogue(b"", [], "识别无结果")
             for item in items
