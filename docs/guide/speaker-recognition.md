@@ -43,37 +43,5 @@ uv run -m main split-dialogues
 
 ## 训练与模型调用
 
-在仓库根目录执行以下命令。Windows 和 Linux 使用指定的 CUDA 12.8 PyTorch 源，运行时优先选择 CUDA。模型参数见[说话人训练配置](./configuration.md#说话人训练配置)。
-
-```bash
-uv run --locked -m main train-speaker
-```
-
-三层时频卷积提取 Log-Mel 特征，有效帧的均值和标准差由全连接层映射为角色 logits。每轮遍历固定训练集，长录音按种子裁剪。验证与测试覆盖整段录音。以验证 Macro-F1 选定最佳轮次，再运行固定测试集评估。续训使用 `--resume` 指向对应运行的 `last.pt`。
-
-训练会把逐轮指标同步到 SwanLab 或记录到本地实验日志。密钥和模式见[SwanLab 实验记录](./configuration.md#swanlab-实验记录)。
-
-| 目录 | 内容 |
-| --- | --- |
-| `outputs/weights/speaker_cnn/<run_id>/` | `best.pt` 和 `last.pt` |
-| `outputs/figures/speaker_cnn/<run_id>/` | Loss、Accuracy、Macro-F1、学习率曲线和测试误分图 |
-| `outputs/reports/speaker_cnn/<run_id>/` | Markdown 报告、逐轮统计、测试指标和完整混淆矩阵 |
-
-```bash
-uv run --locked -m main predict-speaker audio.wav
-uv run --locked -m main predict-speaker dialogue.mp3 --segments timeline.jsonl
-```
-
-时间轴文件每行是一条 JSON，包含毫秒级的 `startMs`、`endMs`，以及可选的 `text`。调用按输入顺序返回预测记录。
-
-```json
-{
-  "startMs": 1200,
-  "endMs": 3400,
-  "text": "识别出的剧情台词",
-  "speakerEn": "Furina",
-  "confidence": 0.94
-}
-```
-
-`speakerEn` 为空表示待确认。短于 1 秒的片段同时返回空的 `confidence`。较长片段返回最高类别置信度，低于配置阈值时保留待确认状态。剧情录音使用已有时间轴，逐句边界与台词由调用方提供。
+- [模型设计与训练](./speaker-model.md)介绍 Log-Mel、CNN、训练与验证流程、SwanLab 记录及恢复方式。
+- [模型调用](./speaker-inference.md)介绍单段和时间轴输入、权重选择、置信度及预测结果。

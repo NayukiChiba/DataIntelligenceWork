@@ -89,7 +89,7 @@ PyTorch、TorchAudio 及绘图和解码库是项目运行依赖，均随 `uv.loc
 | `predict-speaker` | `--segments PATH` | 省略时识别整条单段录音。提供 JSONL 时按已有时间轴识别每句 |
 | `predict-speaker` | `--checkpoint PATH` | 省略时加载最近完成训练的最佳权重。也可直接指定某次运行的 `best.pt` |
 
-预测结果使用 JSON。时间轴格式、训练曲线和报告位置见[逐句说话人识别](./speaker-recognition.md#训练与模型调用)。
+时间轴格式见[模型调用](./speaker-inference.md)，训练曲线和报告位置见[模型设计与训练](./speaker-model.md)。
 
 已用 `uv.lock` 核对并安装同版本 CUDA wheel 的环境，可以在 `uv run` 后加
 `--no-sync` 直接使用现有虚拟环境。此选项适用于官方索引下载不稳定时手动验证过的环境。

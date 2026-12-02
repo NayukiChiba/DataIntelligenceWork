@@ -107,4 +107,4 @@ result = train_speaker_model(notify=print)
 predictions = predict_speakers(Path("audio.wav"), checkpoint=result.checkpoint_path)
 ```
 
-训练可指定 `dataset_dir`、`outputs_dir`、`resume` 和进度回调 `notify`。结果含最佳轮次、验证 Macro-F1、测试指标和产物路径。调用可通过 `segments` 提供时间轴，`checkpoint` 省略时取 `outputs_dir` 下最近一次完整训练的最佳权重。数据格式和导出位置见[训练与模型调用](../guide/speaker-recognition.md#训练与模型调用)。
+训练可指定 `dataset_dir`、`outputs_dir`、`resume` 和进度回调 `notify`。结果含最佳轮次、验证 Macro-F1、测试指标和产物路径。调用可通过 `segments` 提供时间轴，`checkpoint` 省略时取 `outputs_dir` 下最近一次完整训练的最佳权重。数据格式见[模型调用](../guide/speaker-inference.md)，产物位置见[模型设计与训练](../guide/speaker-model.md)。
