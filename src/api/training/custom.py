@@ -168,6 +168,7 @@ def evaluate_custom_speaker(run_id: str, notify: Callable[[str], None]) -> Field
     import json
 
     from configs import live_speaker_config
+    from src.api.training.model_registry import SpeakerModels
     from src.infrastructure.processing.analysis_files import read_processed_samples
     from src.infrastructure.training.custom.inference import CustomSpeakerScorer
     from src.infrastructure.training.custom.story_evaluation import (
@@ -251,11 +252,15 @@ def evaluate_custom_speaker(run_id: str, notify: Callable[[str], None]) -> Field
     )
     if scorer.run_id != run_id:
         raise ValueError("检查点与测试报告的运行标识不一致")
+    baseline_scorer = SpeakerModels(paths.outputs).select_cam()
+    if baseline_scorer.run_id != calibration["run_id"]:
+        raise ValueError("CAM++ 权重与固定基线报告的运行标识不一致")
     notify("正在复测第 2、4、48 集的 46 个固定剧情窗口")
     story, windows, story_baselines = evaluate_story(
         reports / "speaker_story_eval" / "external_story_windows.json",
         scorer,
         live_speaker_config.rms_floor,
+        baseline_scorer,
     )
     checks = promotion_checks(metrics, story)
     result = {
@@ -264,7 +269,8 @@ def evaluate_custom_speaker(run_id: str, notify: Callable[[str], None]) -> Field
         "promoted": all(checks.values()),
         "baseline_test": calibration["test"],
         "custom_test": metrics["test"],
-        "baseline_story": story_baselines["campp"],
+        "baseline_story": story_baselines["campp_recorded"],
+        "baseline_story_replayed": story_baselines["campp"],
         "custom_story": story,
         "story_windows": windows,
     }

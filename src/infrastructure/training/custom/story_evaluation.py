@@ -13,8 +13,8 @@ import numpy as np
 
 from src.domain.common import Fields
 from src.domain.training.speaker_evaluation import speaker_metrics
-from src.infrastructure.training.custom.inference import CustomSpeakerScorer
 from src.infrastructure.training.shared.artifacts import write_json
+from src.infrastructure.training.shared.scoring import SpeakerScorer, best_label
 
 STORY_BVID = "BV1G44y1t7EY"
 STORY_REFERRER = f"https://www.bilibili.com/video/{STORY_BVID}/"
@@ -100,38 +100,44 @@ def promotion_checks(metrics: Fields, story: Fields) -> dict[str, bool]:
     }
 
 
-def _story_counts(rows: list[Fields]) -> Fields:
+def _story_counts(rows: list[Fields], prediction_key: str) -> Fields:
     known = [row for row in rows if row["truth"] is not None]
     # 剧情宏平均限于实际有标注的角色，分母不会涵盖未出现的角色。
     truth_labels = sorted({row["truth"] for row in known})
-    labels = sorted({*truth_labels, *(row["custom"]["top1"] for row in known)})
+    labels = sorted({*truth_labels, *(row[prediction_key]["top1"] for row in known)})
     index = {label: i for i, label in enumerate(labels)}
     confusion = [[0 for _ in labels] for _ in labels]
     for row in known:
-        confusion[index[row["truth"]]][index[row["custom"]["top1"]]] += 1
+        confusion[index[row["truth"]]][index[row[prediction_key]["top1"]]] += 1
     metrics = speaker_metrics(confusion, labels, 0.0)["by_speaker"]
-    accepted = [row for row in known if row["custom"]["accepted_label"] is not None]
-    correct = sum(row["truth"] == row["custom"]["accepted_label"] for row in accepted)
+    accepted = [
+        row for row in known if row[prediction_key]["accepted_label"] is not None
+    ]
+    correct = sum(
+        row["truth"] == row[prediction_key]["accepted_label"] for row in accepted
+    )
     true_counts = Counter(row["truth"] for row in known)
     true_positives = Counter(
         row["truth"]
         for row in accepted
-        if row["truth"] == row["custom"]["accepted_label"]
+        if row["truth"] == row[prediction_key]["accepted_label"]
     )
     false_positives = Counter(
-        row["custom"]["accepted_label"]
+        row[prediction_key]["accepted_label"]
         for row in accepted
-        if row["truth"] != row["custom"]["accepted_label"]
+        if row["truth"] != row[prediction_key]["accepted_label"]
     )
-    control = [row["custom"]["accepted_label"] for row in rows if row["truth"] is None]
+    control = [
+        row[prediction_key]["accepted_label"] for row in rows if row["truth"] is None
+    ]
+    top1_correct = sum(row["truth"] == row[prediction_key]["top1"] for row in known)
     return {
         "known": len(known),
         "correct": correct,
         "wrong": len(accepted) - correct,
         "rejected": len(known) - len(accepted),
-        "top1_correct": sum(row["truth"] == row["custom"]["top1"] for row in known),
-        "top1_accuracy": sum(row["truth"] == row["custom"]["top1"] for row in known)
-        / len(known),
+        "top1_correct": top1_correct,
+        "top1_accuracy": top1_correct / len(known),
         "macro_f1": sum(metrics[label]["f1"] for label in truth_labels)
         / len(truth_labels),
         "coverage": len(accepted) / len(known),
@@ -149,9 +155,21 @@ def _story_counts(rows: list[Fields]) -> Fields:
 
 
 def evaluate_story(
-    baseline_path: Path, scorer: CustomSpeakerScorer, silence_threshold: float
+    baseline_path: Path,
+    scorer: SpeakerScorer,
+    silence_threshold: float,
+    baseline_scorer: SpeakerScorer,
 ) -> tuple[Fields, list[Fields], Fields]:
-    """重放同一批带字幕标注的窗口，并在内存中执行推理。"""
+    """使用同一段内存音频评估自研模型和 CAM++。
+
+    Args:
+        baseline_path: 固定的剧情标注和历史基线。
+        scorer: 已校准的自研候选。
+        silence_threshold: 下限均方根音量。
+        baseline_scorer: 已发布的 CAM++ 基线。
+    Returns:
+        自研指标、逐条重放记录及 CAM++ 当次重放与历史指标。
+    """
     baseline = json.loads(baseline_path.read_bytes())
     rows = baseline["windows"]
     if (
@@ -181,14 +199,25 @@ def evaluate_story(
         offset = round((at - key[1]) * 16_000) * 2
         pcm = audio[key][offset : offset + 3 * BYTES_PER_SECOND]
         if len(pcm) != 3 * BYTES_PER_SECOND or (
-            row["truth"] and row["truth"] not in scorer.labels
+            row["truth"]
+            and (
+                row["truth"] not in scorer.labels
+                or row["truth"] not in baseline_scorer.labels
+            )
         ):
             raise ValueError(f"剧情窗口无法与当前模型匹配：P{page} {at}s")
         waveform = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768
         rms = float(np.sqrt(np.mean(waveform * waveform)))
-        top, accepted, confidence = scorer.predict(pcm)
-        if rms < silence_threshold:
-            accepted = None
+        predictions = {}
+        for key, model in (("custom", scorer), ("campp_replayed", baseline_scorer)):
+            top, confidence = best_label(model.logits(pcm), model.labels)
+            predictions[key] = {
+                "top1": top,
+                "accepted_label": top
+                if rms >= silence_threshold and confidence >= model.threshold
+                else None,
+                "confidence": confidence,
+            }
         results.append(
             {
                 **{
@@ -203,14 +232,17 @@ def evaluate_story(
                     )
                 },
                 "rms": rms,
-                "custom": {
-                    "top1": top,
-                    "accepted_label": accepted,
-                    "confidence": confidence,
-                },
+                **predictions,
             }
         )
-    return _story_counts(results), results, baseline["summary"]["original_volume"]
+    return (
+        _story_counts(results, "custom"),
+        results,
+        {
+            "campp": _story_counts(results, "campp_replayed"),
+            "campp_recorded": baseline["summary"]["original_volume"]["campp"],
+        },
+    )
 
 
 def validate_run_id(run_id: str) -> None:

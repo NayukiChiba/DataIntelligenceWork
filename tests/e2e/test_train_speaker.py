@@ -8,12 +8,14 @@ from contextlib import contextmanager
 from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from configs import speaker_training_config
 from src.api.training import custom as custom_api
 from src.api.training import speaker as speaker_api
+from src.api.training.model_registry import SpeakerModels
 
 
 def make_dataset(dataset: Path) -> Path:
@@ -115,6 +117,7 @@ def test_custom_training_and_recording_use_separate_checkpoints(
         baseline.write_text(
             json.dumps(
                 {
+                    "run_id": "cam-test-fixture",
                     "manifest_sha256": result["manifest_sha256"],
                     "test": {name: {"samples": 962} for name in ("clean", "noisy")},
                 }
@@ -122,14 +125,22 @@ def test_custom_training_and_recording_use_separate_checkpoints(
             encoding="utf-8",
         )
         story = {"known": 43, "correct": 28, "wrong": 1}
-        monkeypatch.setattr(
-            "src.infrastructure.training.custom.story_evaluation.evaluate_story",
-            lambda *_args: (story, [], {"campp": {}}),
-        )
-        evaluation = custom_api.evaluate_custom_speaker(run_id, lambda _: None)
-        assert evaluation["custom_test"]["mixed"]["samples"] == 2
-        assert not evaluation["promoted"]
-        assert custom_api.evaluate_custom_speaker(run_id, lambda _: None) == evaluation
+        with monkeypatch.context() as evaluation_setup:
+            evaluation_setup.setattr(
+                SpeakerModels,
+                "select_cam",
+                lambda _self: SimpleNamespace(run_id="cam-test-fixture"),
+            )
+            evaluation_setup.setattr(
+                "src.infrastructure.training.custom.story_evaluation.evaluate_story",
+                lambda *_args: (story, [], {"campp": {}, "campp_recorded": {}}),
+            )
+            evaluation = custom_api.evaluate_custom_speaker(run_id, lambda _: None)
+            assert evaluation["custom_test"]["mixed"]["samples"] == 2
+            assert not evaluation["promoted"]
+            assert (
+                custom_api.evaluate_custom_speaker(run_id, lambda _: None) == evaluation
+            )
         assert [step for _, step, _ in recorded_steps] == [1, 2, 3]
         monkeypatch.setattr(
             custom_api,

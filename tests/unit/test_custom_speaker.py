@@ -1,11 +1,15 @@
-"""验证自研模型的时序掩码、可复现增强和发布门槛。"""
+"""验证自研时序掩码、可复现增强和固定剧情验收。"""
 
+import json
 from pathlib import Path
 from random import Random
+from types import SimpleNamespace
 
+import numpy as np
 import pytest
 import torch
 
+from src.infrastructure.training.custom import story_evaluation
 from src.infrastructure.training.custom.augmentation import shorten_training_window
 from src.infrastructure.training.custom.contrastive import (
     paired_batches,
@@ -121,3 +125,58 @@ def test_promotion_requires_all_gates(tmp_path: Path) -> None:
     checks = promotion_checks(metrics, {"known": 43, "correct": 29, "wrong": 1})
     assert publish_if_passed(tmp_path, run_id, checks)
     assert run_id in (tmp_path / "live.json").read_text(encoding="utf-8")
+
+
+def test_story_replays_identical_pcm_for_baseline_and_candidate(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    history = {"correct": 29, "wrong": 1}
+    manifest = tmp_path / "story.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "source_bvid": story_evaluation.STORY_BVID,
+                "summary": {"original_volume": {"campp": history}},
+                "windows": [
+                    {
+                        "page": 2,
+                        "start_seconds": index * 3,
+                        "end_seconds": index * 3 + 3,
+                        "truth": "Paimon" if index < 43 else None,
+                        "source": "fixture",
+                        "campp": {"confidence": 0.5},
+                    }
+                    for index in range(46)
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    speech = b"\x00\x06" * (48_000 * 43)
+    silence = bytes(96_000 * 3)
+    monkeypatch.setattr(story_evaluation, "STORY_INTERVALS", ((2, 0, 138),))
+    monkeypatch.setattr(story_evaluation, "_story_pcm", lambda *_args: speech + silence)
+    monkeypatch.setattr(
+        story_evaluation,
+        "_public_bilibili_data",
+        lambda *_args: {"pages": [{"page": 2, "cid": 1}]},
+    )
+    candidate_audio: list[bytes] = []
+    baseline_audio: list[bytes] = []
+
+    def scorer(received: list[bytes], threshold: float) -> SimpleNamespace:
+        def logits(pcm: bytes) -> np.ndarray:
+            received.append(pcm)
+            return np.array([1.0, 0.0], dtype=np.float32)
+
+        return SimpleNamespace(
+            labels=["Paimon", "Lumine"], logits=logits, threshold=threshold
+        )
+
+    metrics, windows, baseline = story_evaluation.evaluate_story(
+        manifest, scorer(candidate_audio, 0.5), 0.003, scorer(baseline_audio, 0.99)
+    )
+    assert candidate_audio == baseline_audio and len(candidate_audio) == 46
+    assert metrics["correct"] == 43 and metrics["no_dialogue_predictions"] == [None] * 3
+    assert baseline["campp"]["rejected"] == 43 and baseline["campp_recorded"] == history
+    assert windows[0]["campp_replayed"]["top1"] == "Paimon"

@@ -36,7 +36,7 @@ class SpeakerModels:
             raise ValueError("CAM++ 和自研模型都需要 16 kHz 音频")
         if checkpoint is not None:
             return self._load_custom(checkpoint)
-        return self._promoted_custom() or self._load_cam()
+        return self._promoted_custom() or self.select_cam()
 
     def _load_custom(self, checkpoint: Path) -> CustomSpeakerScorer:
         from src.infrastructure.training.custom.inference import CustomSpeakerScorer
@@ -62,7 +62,14 @@ class SpeakerModels:
             self._custom = loaded
         return self._custom
 
-    def _load_cam(self) -> LiveEmbeddingScorer:
+    def select_cam(self) -> LiveEmbeddingScorer:
+        """加载评估使用的 CAM++ 基线，或复用已加载的同一权重。
+
+        Returns:
+            已校验的 CAM++ 声纹编码器及分类头。
+        Raises:
+            FileNotFoundError: 基线权重尚未生成。
+        """
         from src.infrastructure.training.cam.inference import (
             LIVE_EMBEDDING_HEAD,
             LiveEmbeddingScorer,
