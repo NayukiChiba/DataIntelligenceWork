@@ -15,20 +15,25 @@ def write_custom_figures(
 ) -> None:
     """将同一份本地逐轮记录绘制为独立的 PNG 图。"""
     epochs = [row["step"] for row in history]
-    for key, title in (
+    curves = [
         ("loss", "Cross-entropy loss"),
         ("accuracy", "Accuracy"),
         ("macro_f1", "Macro-F1"),
         ("coverage", "Acceptance coverage at 0.5"),
         ("learning_rate", "Learning rate"),
         ("epoch_seconds", "Epoch duration (s)"),
-    ):
+    ]
+    if "train/contrastive_loss" in history[0]["metrics"]:
+        curves.append(("contrastive_loss", "Supervised contrastive loss"))
+    for key, title in curves:
         figure = Figure(figsize=(8, 4.4), layout="constrained")
         axis = figure.subplots()
-        columns = (
-            ((key, title),)
-            if key in ("learning_rate", "epoch_seconds")
-            else tuple(
+        if key in ("learning_rate", "epoch_seconds"):
+            columns = ((key, title),)
+        elif key == "contrastive_loss":
+            columns = (("train/contrastive_loss", "Train"),)
+        else:
+            columns = tuple(
                 (f"{split}/{key}", name)
                 for split, name in (
                     ("train", "Train"),
@@ -36,7 +41,6 @@ def write_custom_figures(
                     ("validation_mixed", "Validation mixed"),
                 )
             )
-        )
         for column, name in columns:
             axis.plot(epochs, [row["metrics"][column] for row in history], label=name)
         axis.axvline(

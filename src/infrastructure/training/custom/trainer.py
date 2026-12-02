@@ -22,11 +22,16 @@ from src.application.training.tracking import TrainingTracker
 from src.domain.common import Fields
 from src.domain.training.speaker_evaluation import speaker_metrics
 from src.infrastructure.training.custom.augmentation import shorten_training_window
+from src.infrastructure.training.custom.contrastive import (
+    paired_batches,
+    supervised_contrastive_loss,
+)
 from src.infrastructure.training.custom.model import build_custom_model
 from src.infrastructure.training.custom.results import write_custom_figures
 from src.infrastructure.training.custom.spectral_model import (
     COSINE_SCALE,
     SPECTRAL_ARCHITECTURE,
+    SpectralSpeaker,
 )
 from src.infrastructure.training.shared.artifacts import (
     MODEL_VERSION,
@@ -305,11 +310,15 @@ def train_custom(
     torch.backends.cudnn.benchmark = False
     architecture = augmentation["architecture"]
     margin = augmentation["cosine_margin"]
-    if margin and architecture != SPECTRAL_ARCHITECTURE:
-        raise ValueError("余弦边距仅适用于带归一化分类头的时频模型")
+    contrastive_weight = augmentation["contrastive_weight"]
+    if (margin or contrastive_weight) and architecture != SPECTRAL_ARCHITECTURE:
+        raise ValueError("余弦边距和对比学习需要带归一化声纹的时频模型")
     model = build_custom_model(architecture, settings.n_mels, len(labels)).to(device)
     if architecture == SPECTRAL_ARCHITECTURE and device.type == "cuda":
         model = model.to(memory_format=torch.channels_last)
+    contrastive_model = (
+        model if contrastive_weight and isinstance(model, SpectralSpeaker) else None
+    )
     initialization = None
     if initial_checkpoint is not None:
         initial = load_checkpoint(initial_checkpoint)
@@ -407,10 +416,16 @@ def train_custom(
             model.train()
             train_logits = []
             train_targets = []
-            for batch in batched(
-                random.sample(splits["train"], len(splits["train"])),
-                settings.batch_size,
-            ):
+            contrastive_losses = []
+            training = splits["train"]
+            batches = (
+                paired_batches(training, settings.batch_size, random)
+                if contrastive_model is not None
+                else batched(
+                    random.sample(training, len(training)), settings.batch_size
+                )
+            )
+            for batch in batches:
                 windows = [
                     mix_training_window(
                         shorten_training_window(
@@ -438,7 +453,15 @@ def train_custom(
                 )
                 targets = torch.tensor([ex.label for ex in batch], device=device)
                 optimizer.zero_grad(set_to_none=True)
-                logits = _logits(model, features, frames, device)
+                embeddings = None
+                with torch.autocast(
+                    device.type, dtype=torch.float16, enabled=device.type == "cuda"
+                ):
+                    if contrastive_model is not None:
+                        embeddings = contrastive_model.encode(features, frames)
+                        logits = contrastive_model.classify(embeddings).float()
+                    else:
+                        logits = model(features, frames).float()
                 objective = (
                     logits
                     - F.one_hot(targets, num_classes=len(labels))
@@ -447,6 +470,12 @@ def train_custom(
                     else logits
                 )
                 loss = F.cross_entropy(objective, targets, weight=weights)
+                if embeddings is not None:
+                    contrastive_loss = supervised_contrastive_loss(
+                        embeddings, targets, augmentation["contrastive_temperature"]
+                    )
+                    loss = loss + contrastive_weight * contrastive_loss
+                    contrastive_losses.append(contrastive_loss.detach())
                 scaler.scale(loss).backward()
                 scaler.step(optimizer)
                 scaler.update()
@@ -484,6 +513,10 @@ def train_custom(
                 learning_rate=optimizer.param_groups[0]["lr"],
                 epoch_seconds=round(perf_counter() - started, 3),
             )
+            if contrastive_losses:
+                metrics["train/contrastive_loss"] = (
+                    torch.stack(contrastive_losses).mean().item()
+                )
             history.append({"step": epoch, "metrics": metrics})
             write_json(report_dir / "history.json", history)
             if score > best_score:

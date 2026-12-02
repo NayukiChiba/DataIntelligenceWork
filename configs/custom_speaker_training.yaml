@@ -1,6 +1,8 @@
 window_seconds: 3
 architecture: spectral_residual_cosine_v2
 cosine_margin: 0.12
+contrastive_weight: 0.0
+contrastive_temperature: 0.1
 warmup_epochs: 4
 ema_decay: 0.99
 validation_precision: 0.95

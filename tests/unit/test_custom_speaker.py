@@ -7,6 +7,10 @@ import pytest
 import torch
 
 from src.infrastructure.training.custom.augmentation import shorten_training_window
+from src.infrastructure.training.custom.contrastive import (
+    paired_batches,
+    supervised_contrastive_loss,
+)
 from src.infrastructure.training.custom.model import CustomSpeaker
 from src.infrastructure.training.custom.spectral_model import SpectralSpeaker
 from src.infrastructure.training.custom.story_evaluation import (
@@ -17,6 +21,7 @@ from src.infrastructure.training.custom.trainer import (
     make_background_bank,
     mix_training_window,
 )
+from src.infrastructure.training.shared.dataset import SpeakerExample
 
 
 @pytest.mark.parametrize("model_type", [CustomSpeaker, SpectralSpeaker])
@@ -58,6 +63,32 @@ def test_shorten_training_window_keeps_padding_and_seed() -> None:
     assert torch.all(first[:length] > 0)
     untouched, size = shorten_training_window((original, 96), Random(8), 0.0, 28, 64)
     assert untouched is original and size == 96
+
+
+def test_contrastive_pairs_keep_all_samples_and_prefer_matching_roles() -> None:
+    examples = [
+        SpeakerExample(str(index), Path(str(index)), index // 2) for index in range(6)
+    ]
+    batches = list(paired_batches(examples, 4, Random(12)))
+    assert {example for batch in batches for example in batch} == set(examples)
+    assert sum(map(len, batches)) == len(examples)
+    assert batches == list(paired_batches(examples, 4, Random(12)))
+    assert all(
+        batch[index].label == batch[index + 1].label
+        for batch in batches
+        for index in range(0, len(batch), 2)
+    )
+
+    embeddings = torch.tensor(
+        [[1.0, 0], [1.0, 0], [-1.0, 0], [-1.0, 0]], requires_grad=True
+    )
+    aligned = supervised_contrastive_loss(embeddings, torch.tensor([0, 0, 1, 1]), 0.1)
+    mixed = supervised_contrastive_loss(embeddings, torch.tensor([0, 1, 0, 1]), 0.1)
+    assert 0 <= aligned < mixed
+    empty = supervised_contrastive_loss(embeddings, torch.arange(4), 0.1)
+    assert empty == 0
+    (mixed + empty).backward()
+    assert torch.isfinite(embeddings.grad).all()
 
 
 def test_promotion_requires_all_gates(tmp_path: Path) -> None:

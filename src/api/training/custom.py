@@ -54,6 +54,8 @@ def train_custom_speaker(
             "frequency_mask_bands",
             "architecture",
             "cosine_margin",
+            "contrastive_weight",
+            "contrastive_temperature",
             "warmup_epochs",
             "ema_decay",
             "validation_precision",
@@ -97,6 +99,12 @@ def train_custom_speaker(
         raise ValueError("验证集接受准确率须介于 0.5 和 1 之间")
     if augmentation["checkpoint_metric"] not in ("balanced_macro_f1", "clean_accuracy"):
         raise ValueError("最佳权重的验证指标配置无效")
+    if not (
+        0 <= augmentation["contrastive_weight"] <= 1
+        and 0 < augmentation["contrastive_temperature"] <= 1
+        and (not augmentation["contrastive_weight"] or settings.batch_size >= 2)
+    ):
+        raise ValueError("对比学习的权重、温度或批量大小无效")
     dataset = VoiceDataPaths((dataset_dir or paths.voice_dataset_dir).resolve())
     outputs = OutputPaths((outputs_dir or paths.outputs_dir).resolve())
     if outputs.root_dir.is_relative_to(dataset.root_dir):

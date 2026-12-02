@@ -128,6 +128,17 @@ class SpectralSpeaker(nn.Module):
         Returns:
             按批次和角色索引排列的分类 logits。
         """
+        return self.classify(self.encode(features, frames))
+
+    def encode(self, features: torch.Tensor, frames: torch.Tensor) -> torch.Tensor:
+        """从有效时频帧提取归一化的声纹。
+
+        Args:
+            features: 批量 Log-Mel 特征。
+            frames: 各样本的有效时间帧数。
+        Returns:
+            每条语音的单位长度声纹向量。
+        """
         hidden = self.stem(
             features.masked_fill(~_mask(features, frames), 0).contiguous(
                 memory_format=torch.channels_last
@@ -151,9 +162,19 @@ class SpectralSpeaker(nn.Module):
         embedding = self.embedding(
             torch.cat((mean, variance.clamp_min(1e-6).sqrt()), dim=1)
         )
+        return F.normalize(embedding.float())
+
+    def classify(self, embedding: torch.Tensor) -> torch.Tensor:
+        """按声纹与角色原型的余弦相似度分类。
+
+        Args:
+            embedding: 归一化的批量声纹向量。
+        Returns:
+            按批次和角色索引排列的分类 logits。
+        """
         return (
             F.linear(
-                F.normalize(embedding.float()),
+                embedding,
                 F.normalize(self.classifier.weight.float()),
             )
             * COSINE_SCALE
