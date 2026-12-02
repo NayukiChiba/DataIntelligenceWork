@@ -33,6 +33,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser("analyze-data", help="分析正式样本并导出图表")
     train = commands.add_parser("train-speaker", help="训练、验证和评估说话人 CNN")
     add_training_arguments(train)
+    commands.add_parser("train-live-speaker", help="训练实时说话人识别的 CAM++ 分类头")
     predict = commands.add_parser(
         "predict-speaker", help="识别单段录音或已有时间轴的说话人"
     )

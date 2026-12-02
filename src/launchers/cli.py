@@ -29,6 +29,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return run_data_analysis()
     if args.command == "train-speaker":
         return run_speaker_training(args.resume)
+    if args.command == "train-live-speaker":
+        return run_live_speaker_training()
     if args.command == "predict-speaker":
         return run_speaker_prediction(args.audio, args.segments, args.checkpoint)
     if args.command == "split-dialogues":
@@ -241,4 +243,21 @@ def run_speaker_prediction(
         print(f"说话人调用失败：{error}", file=sys.stderr)
         return 1
     print(json.dumps(predictions, ensure_ascii=False, indent=2))
+    return 0
+
+
+def run_live_speaker_training() -> int:
+    """训练用于系统音频识别的声纹分类头。"""
+    from src.api.training.live_reference import train_live_reference
+
+    try:
+        result = train_live_reference(lambda message: print(message, flush=True))
+    except (OSError, ValueError, RuntimeError, Timeout, wave.Error) as error:
+        print(f"实时说话人训练失败：{error}", file=sys.stderr)
+        return 1
+    clean = result["test"]["clean"]
+    noisy = result["test"]["noisy"]
+    print(
+        f"实时分类头 {result['run_id']}。固定测试集准确率 {clean['accuracy']:.2%}，模拟混音 {noisy['accuracy']:.2%}。"
+    )
     return 0

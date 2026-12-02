@@ -224,11 +224,17 @@ class LiveSpeakerConfig:
         window_ms: 送给模型的一窗播放音频，单位为毫秒。
         hop_ms: 两次桌面端推理之间的步进时长，单位为毫秒。
         rms_floor: 归一化 PCM 的有效值低于该阈值时判为无声。
+        embedding_model: 相对于数据集模型目录的 CAM++ 权重路径。
+        embedding_sha256: CAM++ 权重的 SHA-256 指纹。
+        embedding_threads: 实时声纹提取使用的 CPU 线程数。
     """
 
     window_ms: int
     hop_ms: int
     rms_floor: float
+    embedding_model: str
+    embedding_sha256: str
+    embedding_threads: int
 
     def __post_init__(self) -> None:
         """校验实时窗口、步长与静音阈值。"""
@@ -238,6 +244,12 @@ class LiveSpeakerConfig:
             raise ValueError("实时识别步长必须至少 100 毫秒且不超过窗口长度")
         if not 0 < self.rms_floor < 1:
             raise ValueError("实时识别的静音阈值须位于 (0, 1)")
+        if len(self.embedding_sha256) != 64 or any(
+            char not in "0123456789abcdef" for char in self.embedding_sha256
+        ):
+            raise ValueError("CAM++ 模型需要有效的 SHA-256 指纹")
+        if type(self.embedding_threads) is not int or self.embedding_threads <= 0:
+            raise ValueError("实时声纹模型的 CPU 线程数必须为正整数")
 
 
 @dataclass(frozen=True)

@@ -4,3 +4,8 @@ hop_ms: 1000
 
 # 归一化到 [-1, 1] 的 PCM 有效值下限，用于无声片段判定。
 rms_floor: 0.003
+
+# 可选的 CAM++ 实时声纹模型，路径相对于 interim/models/。
+embedding_model: campplus/3dspeaker_speech_campplus_sv_zh-cn_16k-common.onnx
+embedding_sha256: e6af4d4c444f3dab01d991bb9b7d5af98eb979e329f6c8880a19d5553561ed25
+embedding_threads: 3
