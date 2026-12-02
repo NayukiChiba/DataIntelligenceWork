@@ -75,6 +75,7 @@ class PreparedSample:
 
 def group_samples(samples: list[PreparedSample]) -> list[list[PreparedSample]]:
     """按同源录音、对话组和音频指纹合并所有相连的记录。"""
+    # 并查集保留间接同源关系，防止同一录音的样本落进不同集合。
     parents = list(range(len(samples)))
     first_index = {}
 
@@ -132,6 +133,7 @@ def split_samples(
     weighted.sort(key=lambda entry: min(sample.candidate.key for sample in entry[0]))
     random = Random(seed)
     random.shuffle(weighted)
+    # 优先划分涉及多个角色的大组，同等优先级沿用固定种子的打乱顺序。
     weighted.sort(key=lambda entry: (-len(entry[1]), -len(entry[0])))
     assigned = {split: Counter() for split in SPLITS}
     remaining = group_counts.copy()

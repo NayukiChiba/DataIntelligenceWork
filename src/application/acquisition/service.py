@@ -202,6 +202,7 @@ class VoiceService:
                 }
             )
 
+        # 首次采集先发布可查询的台词，音频下载完成后再补齐文件和状态。
         self.dataset.seed_manifest(records)
         layout = build_audio_layout(records)
         audio = self.dataset.collect_audio(layout, metadata_only, notify)

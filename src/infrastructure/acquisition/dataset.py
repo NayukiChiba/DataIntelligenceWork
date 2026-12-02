@@ -134,6 +134,7 @@ class FileVoiceDataset(FileRawVoiceReader):
             ValueError: 生成的目标路径越出音频目录。
         """
         raw_audio = self.output_dir / "audio"
+        # 用 URL 指纹查找已有音频，角色目录调整后仍可复用原文件。
         by_url_hash = {}
         for path in sorted(raw_audio.rglob("*")):
             if (

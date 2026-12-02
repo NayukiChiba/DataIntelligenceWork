@@ -133,6 +133,7 @@ def publish_samples(layout: VoiceDataPaths, staging: Path, result: SampleBuild) 
         staged_audio.unlink()
 
     manifest = encode_jsonl(result.rows)
+    # 下游用摘要中的指纹校验清单版本，避免使用分步发布时混配的结果。
     result.summary["manifest_sha256"] = sha256(manifest.encode("utf-8")).hexdigest()
     write_file(
         layout.interim_dir / "sample_preparation" / "exclusions.jsonl",

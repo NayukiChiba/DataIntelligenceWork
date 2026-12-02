@@ -66,10 +66,21 @@ def build_samples(
     machine_reviews: dict[str, str],
     settings: SamplePreparationConfig,
 ) -> SampleBuild:
-    """应用样本规则，在所有转换、去重和分组完成后返回正式清单。"""
+    """应用筛选规则，构造可复现的训练、验证和测试清单。
+
+    Args:
+        raw: 原始语音清单。
+        segments: 对齐后的对话切片清单。
+        prepare_audio: 将候选音频标准化，返回音频元数据或排除原因。
+        human_reviews: 按试听任务标识保存的人工复核结论。
+        machine_reviews: 按试听任务标识保存的自动复核结论。
+        settings: 样本门槛、采样率和划分比例。
+    Returns:
+        正式样本、被排除记录和处理摘要。
+    """
     candidates, exclusions = select_candidates(raw, segments, settings)
     prepared = []
-    blocked_hashes = set()
+    excluded_audio_hashes = set()
     for candidate, audio in prepare_audio(candidates):
         if isinstance(audio, str):
             exclusions.append(excluded(candidate, audio))
@@ -90,20 +101,22 @@ def build_samples(
             continue
         reason = review_exclusion(candidate, audio, human_reviews, machine_reviews)
         if reason:
-            blocked_hashes.add(audio.sha256)
+            # 将复核结论应用到内容相同的音频，避免通过重复标注绕过排除。
+            excluded_audio_hashes.add(audio.sha256)
             exclusions.append(excluded(candidate, reason))
         elif audio.duration_ms < settings.min_duration_ms:
             exclusions.append(excluded(candidate, "too_short"))
         else:
             prepared.append(PreparedSample(candidate, audio))
 
-    speakers_by_audio = defaultdict(set)
+    speakers_by_hash = defaultdict(set)
     for sample in prepared:
-        speakers_by_audio[sample.audio.sha256].add(sample.candidate.speaker)
+        speakers_by_hash[sample.audio.sha256].add(sample.candidate.speaker)
     groups = []
+    # 先保留完整的同源分组关系，再在每组内筛选和去重。
     for group in group_samples(prepared):
         accepted = []
-        used = set()
+        accepted_hashes = set()
         for sample in sorted(
             group,
             key=lambda item: (
@@ -112,15 +125,15 @@ def build_samples(
             ),
         ):
             digest = sample.audio.sha256
-            if digest in blocked_hashes:
+            if digest in excluded_audio_hashes:
                 reason = "review_excluded_duplicate"
-            elif len(speakers_by_audio[digest]) > 1:
+            elif len(speakers_by_hash[digest]) > 1:
                 reason = "conflicting_speaker_labels"
-            elif digest in used:
+            elif digest in accepted_hashes:
                 reason = "duplicate_audio"
             else:
                 accepted.append(sample)
-                used.add(digest)
+                accepted_hashes.add(digest)
                 continue
             exclusions.append(excluded(sample.candidate, reason))
         if accepted:

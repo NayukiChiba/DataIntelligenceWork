@@ -43,7 +43,18 @@ def split_traveler_dialogues(
     notify: Callable[[str], None],
     limit: int | None = None,
 ) -> tuple[list[SegmentRecord], dict[str, Any]]:
-    """生成旅行者、派蒙的独立片段与逐轮标注。"""
+    """生成旅行者与派蒙的独立片段和逐轮复核记录。
+
+    Args:
+        dataset: 提供原始语音标注和音频路径。
+        recognizer: 批量返回 PCM 与带时间戳的文字。
+        write_audio: 保存合格片段并返回其相对路径。
+        settings: 控制批量大小、对齐阈值和切分边界。
+        notify: 接收对齐进度的回调。
+        limit: 最多处理的对话数，省略时处理全部符合条件的对话。
+    Returns:
+        逐句标注和覆盖报告。缺少音频或对齐失败的句子保留复核原因。
+    """
     sources = [
         row
         for row in dataset.read_voices()
@@ -53,18 +64,16 @@ def split_traveler_dialogues(
     for index, batch in enumerate(batched(sources, settings.batch_size), 1):
         ready = []
         for source in batch:
+            audio_path = source["audioPath"]
+            if not audio_path:
+                segments.extend(review_source(source, "audio_not_provided"))
+                continue
             try:
-                path = (
-                    dataset.resolve_audio(source["audioPath"])
-                    if source["audioPath"]
-                    else None
-                )
-                if path is None:
-                    segments.extend(review_source(source, "audio_not_provided"))
-                else:
-                    ready.append((source, path))
+                path = dataset.resolve_audio(audio_path)
             except FileNotFoundError:
                 segments.extend(review_source(source, "audio_file_missing"))
+            else:
+                ready.append((source, path))
         analyzed = (
             recognizer.analyze_batch([path for _, path in ready]) if ready else []
         )
@@ -126,6 +135,7 @@ def split_one(
         if not speaker or turn["speaker"] not in {source["travelerVariant"], "派蒙"}:
             reason = "unknown_or_other_speaker"
         if reason is None and window.start_ms is not None and window.end_ms is not None:
+            # 先由毫秒换算到采样点，再按位宽切出 PCM 字节。
             start_frame = window.start_ms * SAMPLE_RATE_HZ // 1000
             end_frame = window.end_ms * SAMPLE_RATE_HZ // 1000
             audio = result.pcm[

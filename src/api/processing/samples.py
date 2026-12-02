@@ -57,6 +57,7 @@ def prepare_voice_samples(
             raise ValueError(f"样本处理目录经过重定向：{path}")
     layout.raw_dir.mkdir(parents=True, exist_ok=True)
     output.mkdir(parents=True, exist_ok=True)
+    # 锁住两个上游清单，确保样本与摘要引用的是同一次读取的数据版本。
     with (
         FileLock(output / ".build.lock", timeout=0),
         FileLock(layout.raw_dir / RAW_VOICES_LOCK_NAME, timeout=0),

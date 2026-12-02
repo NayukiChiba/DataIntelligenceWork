@@ -48,6 +48,7 @@ def analyze_voice_quality(
         QualityRecord("segments", line, fields, segments.path.parent, raw_dir)
         for line, fields in segments.rows
     ]
+    # 一次收集两份清单引用的音频，便于质检后端按真实文件路径复用解码结果。
     probes = inspect_audio(
         ref for row in (*raw_rows, *segment_rows) if (ref := row.audio_ref)
     )
@@ -76,6 +77,7 @@ def analyze_voice_quality(
             if voice_id and row.speaker and playable(audio) and audio.asset.duration_ms:
                 raw_review.append(make_candidate(row, audio, audio))
 
+    # 先建立原始语音与轮次索引，切片检查据此核对说话人、边界和原录音。
     aligned_rows = []
     aligned_review = []
     needs_review = []
