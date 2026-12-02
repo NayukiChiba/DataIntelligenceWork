@@ -14,7 +14,7 @@ let reading = false
 const status_text = computed(() => ({
   starting: '正在连接',
   listening: '监听中',
-  silence: '监听中',
+  silence: '音量过低',
   unknown: '待确认',
   detected: '已识别',
   paused: '已暂停',
@@ -28,7 +28,7 @@ const headline = computed(() => {
   return {
     starting: '正在启动识别',
     listening: '等待系统播放',
-    silence: '等待系统播放',
+    silence: '静音或音量过低',
     unknown: '说话人待确认',
     paused: '已暂停识别',
     error: '识别暂不可用',
@@ -41,6 +41,7 @@ const detail = computed(() => {
   if (result.state === 'error') return result.detail || '请检查本地模型服务'
   if (result.state === 'detected' && result.speaker_name) return result.speaker_en
   if (result.state === 'browser') return '在桌面悬浮窗中读取系统播放音频'
+  if (result.state === 'silence') return '已收到音频帧，音量低于识别门槛'
   if (result.state === 'paused') return '点击继续识别'
   return '默认播放设备'
 })

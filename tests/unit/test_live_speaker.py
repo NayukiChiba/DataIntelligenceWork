@@ -2,6 +2,7 @@
 
 from struct import pack
 
+from configs._loader import load_yaml
 from src.application.training.live_speaker import recognize_live_pcm
 
 
@@ -12,11 +13,26 @@ def test_silent_audio_does_not_load_speaker_model() -> None:
         raise AssertionError("静音窗口不应调用角色模型")
 
     result = recognize_live_pcm(
-        bytes(32_000), rms_floor=0.008, threshold=0.5, score=score
+        bytes(32_000),
+        rms_floor=load_yaml("live_speaker.yaml")["rms_floor"],
+        threshold=0.5,
+        score=score,
     )
     assert result.state == "silence"
     assert result.speaker_en is None
     assert result.confidence is None
+
+
+def test_quiet_playback_reaches_model_with_default_threshold() -> None:
+    """有效值约 0.0055 的音频达到默认静音门槛。"""
+    pcm = pack("<hh", 180, -180) * 8_000
+    result = recognize_live_pcm(
+        pcm,
+        rms_floor=load_yaml("live_speaker.yaml")["rms_floor"],
+        threshold=0.5,
+        score=lambda _: ("Paimon", 0.8, "run"),
+    )
+    assert (result.state, result.speaker_en) == ("detected", "Paimon")
 
 
 def test_live_speaker_preserves_confidence_for_uncertain_audio() -> None:

@@ -43,9 +43,9 @@ h1 { font-size: 13px; margin: 0; font-weight: 700; white-space: nowrap; }
   white-space: nowrap;
 }
 .status i { width: 5px; height: 5px; background: currentColor; border-radius: 50%; }
-.status.detected, .status.listening, .status.silence { color: var(--accent); background: #1e393b; }
+.status.detected, .status.listening { color: var(--accent); background: #1e393b; }
 .status.error { color: #ffc2ba; background: #442933; }
-.status.unknown { color: #ffcaa1; background: #473830; }
+.status.unknown, .status.silence { color: #ffcaa1; background: #473830; }
 .controls { display: flex; align-items: center; gap: 2px; }
 .controls button {
   width: 27px;
