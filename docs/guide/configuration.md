@@ -175,10 +175,11 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 | `warmup_epochs` | 4 | 线性增加学习率的轮次，之后使用余弦衰减 |
 | `ema_decay` | 0.99 | 验证用参数滑动平均的衰减系数，`0` 关闭 |
 | `validation_precision` | 0.95 | 选择拒识阈值时，验证集中已接受样本的最低准确率 |
-| `checkpoint_metric` | `balanced_macro_f1` | 使用干净与混音的平均 Macro-F1 选权重。`clean_accuracy` 优先选干净准确率，干净相同时选混音准确率 |
+| `checkpoint_metric` | `balanced_macro_f1` | 使用干净与混音的平均 Macro-F1 选权重。`clean_accuracy` 优先比较干净准确率。`same_actor_accuracy` 优先比较同演员角色在两种条件下的平均准确率 |
 | `cosine_margin` | 0.12 | 训练时从目标类余弦分数扣除的边距 |
 | `contrastive_weight` | 0.0 | 同角色对比损失与交叉熵联合训练时的权重，`0` 关闭 |
 | `contrastive_temperature` | 0.1 | 对比学习的余弦相似度温度 |
+| `same_actor_loss_weight` | 0.0 | 同一配音演员的角色之间的条件交叉熵权重，`0` 关闭 |
 | `mix_probability` | 0.75 | 训练窗口混入背景声的概率 |
 | `background_context_probability` | 0.0 | 短台词命中混音时，将它放入完整背景窗口的概率，`0` 关闭 |
 | `snr_min_db`、`snr_max_db` | 0、22 | 随机背景混音的信噪比范围，单位为 dB |
