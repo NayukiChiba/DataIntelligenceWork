@@ -35,10 +35,13 @@ def build_parser() -> argparse.ArgumentParser:
         aliases=["train-live-speaker"],
         help="拟合 CAM++ 基线分类头",
     )
-    commands.add_parser(
+    custom = commands.add_parser(
         "train-custom-speaker",
         aliases=["train-speaker"],
         help="从随机初始化训练自研说话人模型",
+    )
+    custom.add_argument(
+        "--validation-only", action="store_true", help="选型实验暂不运行固定测试"
     )
     evaluate_custom = commands.add_parser(
         "evaluate-custom-speaker", help="评估自研模型并按门槛发布"

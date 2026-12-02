@@ -3,9 +3,11 @@
 from pathlib import Path
 from random import Random
 
+import pytest
 import torch
 
 from src.infrastructure.training.custom.model import CustomSpeaker
+from src.infrastructure.training.custom.spectral_model import SpectralSpeaker
 from src.infrastructure.training.custom.story_evaluation import (
     promotion_checks,
     publish_if_passed,
@@ -16,8 +18,9 @@ from src.infrastructure.training.custom.trainer import (
 )
 
 
-def test_custom_model_excludes_padding() -> None:
-    model = CustomSpeaker(64, 4).eval()
+@pytest.mark.parametrize("model_type", [CustomSpeaker, SpectralSpeaker])
+def test_custom_model_excludes_padding(model_type: type[torch.nn.Module]) -> None:
+    model = model_type(64, 4).eval()
     frames = torch.tensor([13])
     clean = torch.randn(1, 1, 64, 13)
     padded = torch.cat((clean, torch.randn(1, 1, 64, 16) * 10), dim=-1)

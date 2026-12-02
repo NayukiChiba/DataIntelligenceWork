@@ -7,8 +7,12 @@ from functools import partial
 from pathlib import Path
 from uuid import uuid4
 
-from configs import paths, speaker_training_config, swanlab_config
-from configs._loader import load_config
+from configs import (
+    custom_speaker_training_config,
+    paths,
+    speaker_training_config,
+    swanlab_config,
+)
 from configs.configs import OutputPaths, VoiceDataPaths
 from src.domain.common import Fields
 
@@ -18,6 +22,7 @@ def train_custom_speaker(
     *,
     dataset_dir: Path | None = None,
     outputs_dir: Path | None = None,
+    validation_only: bool = False,
 ) -> Fields:
     """按固定数据划分训练自研模型并发布评估产物。
 
@@ -25,25 +30,17 @@ def train_custom_speaker(
         notify: 接收训练进度的通知函数。
         dataset_dir: 可选的语音数据集根目录。
         outputs_dir: 可选的权重和评估产物目录。
+        validation_only: 选型期间只评估验证集。
     Returns:
-        运行标识、校准参数和测试评估。
+        运行标识、校准参数和验证评估。完整训练还返回测试评估。
     """
-    import json
-
     from src.application.processing.data_analysis import analyze_samples
     from src.infrastructure.processing.analysis_files import read_processed_samples
-    from src.infrastructure.training.custom.results import write_custom_figures
     from src.infrastructure.training.custom.trainer import train_custom
     from src.infrastructure.training.shared.dataset import load_examples
     from src.infrastructure.training.shared.swanlab_tracking import track_training
 
-    config = dict(
-        load_config(
-            "custom_speaker_training.yaml",
-            paths=paths,
-            env_prefix="DATA_INTELLIGENCE_CUSTOM_SPEAKER_",
-        )
-    )
+    config = dict(custom_speaker_training_config)
     augmentation = {
         name: config.pop(name)
         for name in (
@@ -52,6 +49,10 @@ def train_custom_speaker(
             "snr_max_db",
             "time_mask_frames",
             "frequency_mask_bands",
+            "architecture",
+            "cosine_margin",
+            "warmup_epochs",
+            "ema_decay",
         )
     }
     settings = replace(speaker_training_config, **config)
@@ -67,6 +68,13 @@ def train_custom_speaker(
         for key in ("time_mask_frames", "frequency_mask_bands")
     ):
         raise ValueError("遮挡宽度须为非负整数")
+    if not (
+        0 <= augmentation["cosine_margin"] < 1
+        and 0 <= augmentation["ema_decay"] < 1
+        and type(augmentation["warmup_epochs"]) is int
+        and augmentation["warmup_epochs"] >= 0
+    ):
+        raise ValueError("自研模型的分类边距、预热或滑动平均配置无效")
     dataset = VoiceDataPaths((dataset_dir or paths.voice_dataset_dir).resolve())
     outputs = OutputPaths((outputs_dir or paths.outputs_dir).resolve())
     if outputs.root_dir.is_relative_to(dataset.root_dir):
@@ -78,7 +86,7 @@ def train_custom_speaker(
     splits, labels = load_examples(processed, rows)
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid4().hex[:8]
     reports = outputs.reports_dir / "speaker_custom" / run_id
-    result = train_custom(
+    return train_custom(
         splits,
         labels,
         settings,
@@ -94,13 +102,9 @@ def train_custom_speaker(
             notify=progress,
         ),
         progress,
+        figures_dir=outputs.figures_dir / "speaker_custom" / run_id,
+        validation_only=validation_only,
     )
-    write_custom_figures(
-        outputs.figures_dir / "speaker_custom" / run_id,
-        json.loads((reports / "history.json").read_bytes()),
-        result["best_epoch"],
-    )
-    return result
 
 
 def evaluate_custom_speaker(run_id: str, notify: Callable[[str], None]) -> Fields:
@@ -115,6 +119,7 @@ def evaluate_custom_speaker(run_id: str, notify: Callable[[str], None]) -> Field
     import json
 
     from configs import live_speaker_config
+    from src.infrastructure.processing.analysis_files import read_processed_samples
     from src.infrastructure.training.custom.inference import CustomSpeakerScorer
     from src.infrastructure.training.custom.story_evaluation import (
         evaluate_story,
@@ -122,23 +127,80 @@ def evaluate_custom_speaker(run_id: str, notify: Callable[[str], None]) -> Field
         publish_if_passed,
         validate_run_id,
     )
+    from src.infrastructure.training.custom.trainer import (
+        CURVE_METRICS,
+        evaluate_checkpoint_test,
+    )
     from src.infrastructure.training.shared.artifacts import write_json
+    from src.infrastructure.training.shared.dataset import load_examples
+    from src.infrastructure.training.shared.swanlab_tracking import track_training
 
     validate_run_id(run_id)
     reports = paths.outputs.reports_dir
     directory = reports / "speaker_custom" / run_id
     weights = paths.outputs.weights_dir / "speaker_custom"
-    metrics = json.loads((directory / "test_metrics.json").read_bytes())
+    test_metrics = directory / "test_metrics.json"
     comparison_dir = reports / "speaker_realtime_eval"
     calibration = json.loads((comparison_dir / "camplus_calibrated.json").read_bytes())
-    if metrics["manifest_sha256"] != calibration["manifest_sha256"] or any(
-        calibration["test"][name]["samples"] != 962 for name in ("clean", "noisy")
+    if not test_metrics.is_file():
+        validation = json.loads((directory / "validation_metrics.json").read_bytes())
+        processed = paths.voice_data.processed_dir
+        rows, fingerprint, _ = read_processed_samples(processed)
+        if (
+            validation["run_id"] != run_id
+            or validation["manifest_sha256"] != fingerprint
+            or calibration["manifest_sha256"] != fingerprint
+        ):
+            raise ValueError("验证候选、正式清单与 CAM++ 基线不一致")
+        splits, labels = load_examples(processed, rows)
+        notify("验证候选已固定，开始干净和混音测试")
+        scores = evaluate_checkpoint_test(
+            weights / run_id / "best.pt",
+            splits["test"],
+            labels,
+            fingerprint,
+            speaker_training_config.device,
+        )
+        metrics = {**validation, "test": scores}
+        write_json(test_metrics, metrics)
+    else:
+        metrics = json.loads(test_metrics.read_bytes())
+    if (
+        metrics["run_id"] != run_id
+        or metrics["manifest_sha256"] != calibration["manifest_sha256"]
+        or any(
+            calibration["test"][name]["samples"] != 962 for name in ("clean", "noisy")
+        )
     ):
-        raise ValueError("自研测试清单与基线指纹或样本数不一致")
+        raise ValueError("自研测试清单与基线指纹、样本数或运行标识不一致")
+
+    log_path = directory / "swanlab_steps.json"
+    logged = json.loads(log_path.read_bytes())
+    step = metrics["epochs"] + 1
+    if logged[-1]["step"] < step:
+        scalars = {
+            f"test_{condition}/{key}": score[key]
+            for condition, score in metrics["test"].items()
+            for key in CURVE_METRICS
+        }
+        with track_training(
+            run_id,
+            directory / "swanlab",
+            {
+                "architecture": metrics["architecture"],
+                "manifest_sha256": metrics["manifest_sha256"],
+            },
+            settings=swanlab_config,
+            env_file=paths.env_file,
+            notify=notify,
+        ) as log:
+            if log:
+                log(scalars, step)
+        write_json(log_path, [*logged, {"step": step, "metrics": scalars}])
     scorer = CustomSpeakerScorer(
         weights / run_id / "best.pt", speaker_training_config.device
     )
-    if scorer.run_id != run_id or metrics["run_id"] != run_id:
+    if scorer.run_id != run_id:
         raise ValueError("检查点与测试报告的运行标识不一致")
     notify("正在复测第 2、4、48 集的 46 个固定剧情窗口")
     story, windows, story_baselines = evaluate_story(

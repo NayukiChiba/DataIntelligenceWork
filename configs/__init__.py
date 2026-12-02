@@ -43,6 +43,11 @@ speaker_training_config = SpeakerTrainingConfig(
         env_prefix="DATA_INTELLIGENCE_SPEAKER_TRAINING_",
     )
 )
+custom_speaker_training_config = load_config(
+    "custom_speaker_training.yaml",
+    paths=paths,
+    env_prefix="DATA_INTELLIGENCE_CUSTOM_SPEAKER_",
+)
 live_speaker_config = LiveSpeakerConfig(
     **load_config(
         "live_speaker.yaml",
@@ -58,6 +63,7 @@ swanlab_config = load_config(
 __all__ = [
     "acquisition_config",
     "alignment_config",
+    "custom_speaker_training_config",
     "paths",
     "quality_config",
     "sample_preparation_config",

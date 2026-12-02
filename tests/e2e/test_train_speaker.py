@@ -59,8 +59,9 @@ def make_dataset(dataset: Path) -> Path:
     return processed / "audio" / "Paimon" / "test_Paimon.wav"
 
 
+@pytest.mark.parametrize("validation_only", [False, True])
 def test_custom_training_and_recording_use_separate_checkpoints(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, validation_only: bool
 ) -> None:
     """验证小型训练、显式调用自研权重及缺少 CAM++ 的行为。"""
     torch = pytest.importorskip("torch")
@@ -85,20 +86,54 @@ def test_custom_training_and_recording_use_separate_checkpoints(
         "speaker_training_config",
         replace(speaker_training_config, device="cpu"),
     )
-    load_config = custom_api.load_config
-
-    def small_training(*args, **kwargs):
-        return {**load_config(*args, **kwargs), "batch_size": 2, "epochs": 2}
-
-    monkeypatch.setattr(custom_api, "load_config", small_training)
+    monkeypatch.setattr(
+        custom_api,
+        "custom_speaker_training_config",
+        {**custom_api.custom_speaker_training_config, "batch_size": 2, "epochs": 2},
+    )
     dataset, outputs = tmp_path / "dataset", tmp_path / "outputs"
     audio = make_dataset(dataset)
-    result = custom_api.train_custom_speaker(dataset_dir=dataset, outputs_dir=outputs)
+    result = custom_api.train_custom_speaker(
+        dataset_dir=dataset, outputs_dir=outputs, validation_only=validation_only
+    )
     run_id = result["run_id"]
     checkpoint = outputs / "weights" / "speaker_custom" / run_id / "best.pt"
     assert checkpoint.is_file()
-    assert result["test"]["clean"]["samples"] == 2
-    assert [step for _, step, _ in recorded_steps] == [1, 2, 3]
+    report_dir = outputs / "reports" / "speaker_custom" / run_id
+    if validation_only:
+        assert not (report_dir / "test_metrics.json").exists()
+        assert [step for _, step, _ in recorded_steps] == [1, 2]
+        monkeypatch.setattr(
+            custom_api,
+            "paths",
+            replace(custom_api.paths, voice_dataset_dir=dataset, outputs_dir=outputs),
+        )
+        baseline = (
+            outputs / "reports" / "speaker_realtime_eval" / "camplus_calibrated.json"
+        )
+        baseline.parent.mkdir()
+        baseline.write_text(
+            json.dumps(
+                {
+                    "manifest_sha256": result["manifest_sha256"],
+                    "test": {name: {"samples": 962} for name in ("clean", "noisy")},
+                }
+            ),
+            encoding="utf-8",
+        )
+        story = {"known": 43, "correct": 28, "wrong": 1}
+        monkeypatch.setattr(
+            "src.infrastructure.training.custom.story_evaluation.evaluate_story",
+            lambda *_args: (story, [], {"campp": {}}),
+        )
+        evaluation = custom_api.evaluate_custom_speaker(run_id, lambda _: None)
+        assert evaluation["custom_test"]["mixed"]["samples"] == 2
+        assert not evaluation["promoted"]
+        assert custom_api.evaluate_custom_speaker(run_id, lambda _: None) == evaluation
+        assert [step for _, step, _ in recorded_steps] == [1, 2, 3]
+    else:
+        assert result["test"]["clean"]["samples"] == 2
+        assert [step for _, step, _ in recorded_steps] == [1, 2, 3]
     assert (
         len(list((outputs / "figures" / "speaker_custom" / run_id).glob("*.png"))) == 6
     )

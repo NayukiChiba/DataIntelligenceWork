@@ -8,10 +8,7 @@ import torch
 from numpy.typing import NDArray
 
 from configs.configs import SpeakerTrainingConfig
-from src.infrastructure.training.custom.model import (
-    CUSTOM_ARCHITECTURE,
-    CustomSpeaker,
-)
+from src.infrastructure.training.custom.model import build_custom_model
 from src.infrastructure.training.shared.artifacts import load_checkpoint
 from src.infrastructure.training.shared.audio import LogMelFrontend, pad_window
 from src.infrastructure.training.shared.device import select_device
@@ -38,7 +35,7 @@ class CustomSpeakerScorer:
         """
         checkpoint = load_checkpoint(checkpoint_path)
         if (
-            checkpoint.get("architecture") != CUSTOM_ARCHITECTURE
+            not isinstance(checkpoint.get("architecture"), str)
             or checkpoint["kind"] != "best"
         ):
             raise ValueError("需要自研模型的最佳权重")
@@ -55,7 +52,9 @@ class CustomSpeakerScorer:
             raise ValueError("自研模型校准信息无效")
         self._device = select_device(requested_device)
         self._frontend = LogMelFrontend(settings).to(self._device)
-        self._model = CustomSpeaker(settings.n_mels, len(self.labels)).to(self._device)
+        self._model = build_custom_model(
+            checkpoint["architecture"], settings.n_mels, len(self.labels)
+        ).to(self._device)
         self._model.load_state_dict(checkpoint["model"])
         self._model.eval()
 

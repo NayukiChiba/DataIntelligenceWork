@@ -30,7 +30,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command in {"train-cam-speaker", "train-live-speaker"}:
         return run_cam_speaker_training()
     if args.command in {"train-custom-speaker", "train-speaker"}:
-        return run_custom_speaker_training()
+        return run_custom_speaker_training(args.validation_only)
     if args.command == "evaluate-custom-speaker":
         return run_custom_speaker_evaluation(args.run_id)
     if args.command == "predict-speaker":
@@ -240,15 +240,23 @@ def run_cam_speaker_training() -> int:
     return 0
 
 
-def run_custom_speaker_training() -> int:
+def run_custom_speaker_training(validation_only: bool = False) -> int:
     """从随机初始化训练自研模型并输出固定测试指标。"""
     from src.api.training.custom import train_custom_speaker
 
     try:
-        result = train_custom_speaker(lambda message: print(message, flush=True))
+        result = train_custom_speaker(
+            lambda message: print(message, flush=True), validation_only=validation_only
+        )
     except (OSError, ValueError, RuntimeError, wave.Error) as error:
         print(f"自研说话人训练失败：{error}", file=sys.stderr)
         return 1
+    if validation_only:
+        clean, mixed = result["validation"]["clean"], result["validation"]["mixed"]
+        print(
+            f"自研模型 {result['run_id']} | 验证干净 {clean['accuracy']:.2%} | 验证混音 {mixed['accuracy']:.2%}"
+        )
+        return 0
     clean, mixed = result["test"]["clean"], result["test"]["mixed"]
     print(
         f"自研模型 {result['run_id']} | 干净 {clean['correct']}/{clean['samples']} | 混音 {mixed['correct']}/{mixed['samples']}"

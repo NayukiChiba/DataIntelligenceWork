@@ -5,24 +5,30 @@ import wave
 from collections.abc import Callable
 from dataclasses import asdict
 from itertools import batched
+from math import cos, pi
 from pathlib import Path
 from random import Random
 from time import perf_counter
 
 import numpy as np
 import torch
+from torch import nn
 from torch.nn import functional as F
+from torch.optim.swa_utils import AveragedModel, get_ema_multi_avg_fn
 
 from configs.configs import SpeakerTrainingConfig
 from src.application.training.tracking import TrainingTracker
 from src.domain.common import Fields
 from src.domain.training.speaker_evaluation import speaker_metrics
-from src.infrastructure.training.custom.model import (
-    CUSTOM_ARCHITECTURE,
-    CustomSpeaker,
+from src.infrastructure.training.custom.model import build_custom_model
+from src.infrastructure.training.custom.results import write_custom_figures
+from src.infrastructure.training.custom.spectral_model import (
+    COSINE_SCALE,
+    SPECTRAL_ARCHITECTURE,
 )
 from src.infrastructure.training.shared.artifacts import (
     MODEL_VERSION,
+    load_checkpoint,
     save_checkpoint,
     write_json,
 )
@@ -40,6 +46,7 @@ from src.infrastructure.training.shared.dataset import SpeakerExample
 from src.infrastructure.training.shared.device import AudioWindow, select_device
 
 CURVE_METRICS = ("loss", "accuracy", "macro_f1", "coverage")
+FIGURE_UPDATE_INTERVAL = 5
 
 
 def make_background_bank(size: int, rate: int, seed: int) -> np.ndarray:
@@ -47,15 +54,26 @@ def make_background_bank(size: int, rate: int, seed: int) -> np.ndarray:
     rng = np.random.default_rng(seed)
     time = np.arange(size, dtype=np.float32) / rate
     bank = []
-    for _ in range(32):
+    bins = np.fft.rfftfreq(size, 1 / rate)
+    for _ in range(64):
+        count = int(rng.integers(3, 12))
         tones = sum(
             np.sin(2 * np.pi * frequency * time + phase)
             for frequency, phase in zip(
-                rng.uniform(80, 760, 6), rng.uniform(0, 2 * np.pi, 6), strict=True
+                rng.uniform(75, 1800, count),
+                rng.uniform(0, 2 * np.pi, count),
+                strict=True,
             )
         )
         sound = tones * (0.55 + 0.45 * np.sin(2 * np.pi * rng.uniform(0.3, 5) * time))
-        sound += rng.standard_normal(size) * rng.uniform(0.1, 1.0)
+        noise = np.fft.irfft(
+            np.fft.rfft(rng.standard_normal(size))
+            / (1 + bins / 100) ** rng.uniform(0, 0.8),
+            n=size,
+        )
+        noise /= np.sqrt(np.mean(noise * noise))
+        sound *= rng.uniform(0.0, 1.0)
+        sound += noise * rng.uniform(0.06, 1.4)
         bank.append(sound / np.sqrt(np.mean(sound * sound)))
     return np.asarray(bank, dtype=np.float32)
 
@@ -156,7 +174,7 @@ def _evaluation_features(
 
 
 def _logits(
-    model: CustomSpeaker,
+    model: nn.Module,
     features: torch.Tensor,
     frames: torch.Tensor,
     device: torch.device,
@@ -169,7 +187,7 @@ def _logits(
 
 @torch.inference_mode()
 def _evaluate(
-    model: CustomSpeaker,
+    model: nn.Module,
     batches: list[tuple[torch.Tensor, torch.Tensor]],
     device: torch.device,
 ) -> torch.Tensor:
@@ -243,25 +261,66 @@ def train_custom(
     report_dir: Path,
     tracker: TrainingTracker,
     notify: Callable[[str], None],
+    *,
+    figures_dir: Path,
+    validation_only: bool = False,
 ) -> Fields:
-    """完成独立自研模型训练并写入逐轮记录与固定测试结果。"""
+    """训练自研模型，更新本地图表并保存已校准的最佳轮次。
+
+    Args:
+        splits: 固定的训练、验证和测试样本。
+        labels: 与样本类别索引一致的角色表。
+        settings: 音频格式与优化参数。
+        augmentation: 架构、训练策略及随机增强配置。
+        fingerprint: 正式样本清单的 SHA-256。
+        run_id: 本次训练的运行标识。
+        weights_dir: 本次训练的检查点目录。
+        report_dir: 本次训练的结构化指标目录。
+        tracker: SwanLab 记录器工厂。
+        notify: 接收进度文本的回调。
+        figures_dir: 本次训练的曲线目录。
+        validation_only: 仅用训练集和验证集选出候选权重。
+    Returns:
+        最佳轮次、置信度校准与已执行的评估结果。
+    """
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     device = select_device(settings.device)
     torch.set_num_threads(min(torch.get_num_threads(), 4))
     torch.manual_seed(settings.seed)
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
-    model = CustomSpeaker(settings.n_mels, len(labels)).to(device)
+    architecture = augmentation["architecture"]
+    margin = augmentation["cosine_margin"]
+    if margin and architecture != SPECTRAL_ARCHITECTURE:
+        raise ValueError("余弦边距仅适用于带归一化分类头的时频模型")
+    model = build_custom_model(architecture, settings.n_mels, len(labels)).to(device)
+    if architecture == SPECTRAL_ARCHITECTURE and device.type == "cuda":
+        model = model.to(memory_format=torch.channels_last)
     frontend = LogMelFrontend(settings).to(device)
     optimizer = torch.optim.AdamW(
         model.parameters(),
         lr=settings.learning_rate,
         weight_decay=settings.weight_decay,
     )
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
-        optimizer, T_max=settings.epochs, eta_min=settings.learning_rate / 30
-    )
+    warmup = min(augmentation["warmup_epochs"], settings.epochs - 1)
+
+    def learning_rate_factor(epoch: int) -> float:
+        if epoch < warmup:
+            return (epoch + 1) / warmup
+        progress = (epoch - warmup) / (settings.epochs - warmup)
+        return 1 / 30 + (29 / 60) * (1 + cos(pi * progress))
+
+    scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, learning_rate_factor)
     scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
+    ema = (
+        AveragedModel(
+            model,
+            multi_avg_fn=get_ema_multi_avg_fn(augmentation["ema_decay"]),
+            use_buffers=True,
+        )
+        if augmentation["ema_decay"]
+        else None
+    )
     counts = torch.bincount(
         torch.tensor([example.label for example in splits["train"]]),
         minlength=len(labels),
@@ -274,7 +333,7 @@ def train_custom(
     best_score = -1.0
     best_epoch = 0
     metadata = {
-        "architecture": CUSTOM_ARCHITECTURE,
+        "architecture": architecture,
         "schema_version": MODEL_VERSION,
         "settings": asdict(settings),
         "augmentation": augmentation,
@@ -324,10 +383,19 @@ def train_custom(
                 targets = torch.tensor([ex.label for ex in batch], device=device)
                 optimizer.zero_grad(set_to_none=True)
                 logits = _logits(model, features, frames, device)
-                loss = F.cross_entropy(logits, targets, weight=weights)
+                objective = (
+                    logits
+                    - F.one_hot(targets, num_classes=len(labels))
+                    * (margin * COSINE_SCALE)
+                    if margin
+                    else logits
+                )
+                loss = F.cross_entropy(objective, targets, weight=weights)
                 scaler.scale(loss).backward()
                 scaler.step(optimizer)
                 scaler.update()
+                if ema is not None and epoch > warmup:
+                    ema.update_parameters(model)
                 train_logits.append(logits.detach().cpu())
                 train_targets.append(targets.cpu())
             stats = {
@@ -335,9 +403,10 @@ def train_custom(
                     torch.cat(train_logits), torch.cat(train_targets), labels, 0.5
                 )
             }
+            evaluated = ema.module if ema is not None and epoch > warmup else model
             for condition, batches in validation.items():
                 stats[f"validation_{condition}"] = _measure(
-                    _evaluate(model, batches, device), val_targets, labels, 0.5
+                    _evaluate(evaluated, batches, device), val_targets, labels, 0.5
                 )
             score = (
                 stats["validation_clean"]["macro_f1"]
@@ -362,12 +431,14 @@ def train_custom(
                         **metadata,
                         "kind": "best",
                         "epoch": epoch,
-                        "model": model.state_dict(),
+                        "model": evaluated.state_dict(),
                         "labels": labels,
                     },
                 )
             if log:
                 log(metrics, epoch)
+            if epoch == 1 or epoch % FIGURE_UPDATE_INTERVAL == 0:
+                write_custom_figures(figures_dir, history, best_epoch)
             scheduler.step()
             notify(
                 f"Epoch {epoch:02}/{settings.epochs} | val clean {stats['validation_clean']['accuracy']:.2%} | "
@@ -387,6 +458,32 @@ def train_custom(
             validation_logits, val_targets.repeat(2)
         )
         del validation
+        result = {
+            **metadata,
+            "epochs": len(history),
+            "best_epoch": best_epoch,
+            "temperature": temperature,
+            "threshold": threshold,
+            "calibrated": calibrated,
+            "validation": {
+                key: _measure(data / temperature, val_targets, labels, threshold)
+                for key, data in zip(
+                    ("clean", "mixed"),
+                    validation_logits.split(len(val_targets)),
+                    strict=True,
+                )
+            },
+        }
+        save_checkpoint(
+            weights_dir / "best.pt",
+            {**best, "temperature": temperature, "threshold": threshold},
+        )
+        write_json(report_dir / "validation_metrics.json", result)
+        if len(history) != 1 and len(history) % FIGURE_UPDATE_INTERVAL:
+            write_custom_figures(figures_dir, history, best_epoch)
+        if validation_only:
+            write_json(report_dir / "swanlab_steps.json", history)
+            return result
         test, targets = _evaluation_features(splits["test"], frontend, settings, device)
         scores = {
             condition: _measure(
@@ -397,19 +494,7 @@ def train_custom(
             )
             for condition, batches in test.items()
         }
-        result = {
-            **metadata,
-            "epochs": len(history),
-            "best_epoch": best_epoch,
-            "temperature": temperature,
-            "threshold": threshold,
-            "calibrated": calibrated,
-            "test": scores,
-        }
-        save_checkpoint(
-            weights_dir / "best.pt",
-            {**best, "temperature": temperature, "threshold": threshold},
-        )
+        result["test"] = scores
         write_json(report_dir / "test_metrics.json", result)
         metrics = {
             f"test_{condition}/{key}": score[key]
@@ -430,3 +515,40 @@ def confusion_counts(
 ) -> torch.Tensor:
     """计算扁平混淆矩阵，真值在行、预测在列。"""
     return torch.bincount(targets * classes + predicted, minlength=classes * classes)
+
+
+def evaluate_checkpoint_test(
+    checkpoint_path: Path,
+    examples: list[SpeakerExample],
+    labels: list[str],
+    fingerprint: str,
+    requested_device: str,
+) -> Fields:
+    """对已选定的验证候选执行一次固定测试。"""
+    checkpoint = load_checkpoint(checkpoint_path)
+    if (
+        checkpoint["kind"] != "best"
+        or checkpoint["manifest_sha256"] != fingerprint
+        or checkpoint["labels"] != labels
+    ):
+        raise ValueError("待评估检查点与固定数据清单不一致")
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+    device = select_device(requested_device)
+    settings = SpeakerTrainingConfig(**checkpoint["settings"])
+    model = build_custom_model(
+        checkpoint["architecture"], settings.n_mels, len(labels)
+    ).to(device)
+    if checkpoint["architecture"] == SPECTRAL_ARCHITECTURE and device.type == "cuda":
+        model = model.to(memory_format=torch.channels_last)
+    model.load_state_dict(checkpoint["model"])
+    frontend = LogMelFrontend(settings).to(device)
+    batches, targets = _evaluation_features(examples, frontend, settings, device)
+    return {
+        condition: _measure(
+            _evaluate(model, condition_batches, device) / checkpoint["temperature"],
+            targets,
+            labels,
+            checkpoint["threshold"],
+        )
+        for condition, condition_batches in batches.items()
+    }

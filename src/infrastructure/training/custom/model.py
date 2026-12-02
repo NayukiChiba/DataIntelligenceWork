@@ -6,6 +6,20 @@ from torch import nn
 CUSTOM_ARCHITECTURE = "residual_tdnn_attention_v1"
 
 
+def build_custom_model(architecture: str, n_mels: int, num_speakers: int) -> nn.Module:
+    """按检查点架构版本构建自研模型。"""
+    from src.infrastructure.training.custom.spectral_model import (
+        SPECTRAL_ARCHITECTURE,
+        SpectralSpeaker,
+    )
+
+    if architecture == CUSTOM_ARCHITECTURE:
+        return CustomSpeaker(n_mels, num_speakers)
+    if architecture == SPECTRAL_ARCHITECTURE:
+        return SpectralSpeaker(n_mels, num_speakers)
+    raise ValueError(f"未知自研模型架构：{architecture}")
+
+
 class TemporalResidual(nn.Module):
     """对有效语音帧做带扩张率的时序卷积。"""
 
