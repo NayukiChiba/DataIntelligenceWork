@@ -1,0 +1,279 @@
+% !TeX program = xelatex
+% WHUExperiment.cls 取自 Nagico/WHUExperiment 的固定版本，来源见 README.md。
+\documentclass{WHUExperiment}
+\usepackage{tabularx}
+\usepackage{array}
+\setmainfont{Times New Roman}
+\setCJKmainfont[BoldFont=SimHei]{SimSun}
+\setCJKsansfont{SimHei}
+\setCJKfamilyfont{reportsong}[AutoFakeBold=2.5]{SimSun}
+\renewcommand{\usefonttimes}{\rmfamily}
+\geometry{a4paper,top=25mm,bottom=20mm,left=30mm,right=30mm,headheight=14pt}
+\hypersetup{hidelinks, pdftitle={原神中文角色实时语音识别}}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\setlength{\cftbeforechapskip}{0pt}
+\setcitestyle{super,square,comma}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\captionsetup{labelsep=space,justification=centering}
+\ctexset{
+  chapter={format={\centering\heiti\zihao{-2}},name={,},number=\arabic{chapter},
+    beforeskip=18.4bp,afterskip=11.5bp},
+  section={format={\heiti\zihao{4}},beforeskip=11.5bp,afterskip=11.5bp},
+  subsection={format={\heiti\zihao{-4}},beforeskip=11.5bp,afterskip=11.5bp},
+  contentsname={目录}
+}
+\fancyhf{}
+\fancyhead[C]{\songti\zihao{5}武汉大学课程设计报告}
+\fancyfoot[C]{\rmfamily\zihao{5}\thepage}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[C]{\songti\zihao{5}武汉大学课程设计报告}
+  \fancyfoot[C]{\rmfamily\zihao{5}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+\renewcommand{\headrulewidth}{0pt}
+\graphicspath{{figures/}}
+\newcommand{\reporttitle}{原神中文角色实时语音识别}
+\newcommand{\reportdate}{2026年12月2日}
+\newcommand{\studentname}{}
+\newcommand{\studentid}{}
+\newcommand{\studentmajor}{}
+\newcommand{\supervisorname}{}
+\newcommand{\coverfield}[2]{\makebox[3cm][l]{#1} &
+  \underline{\makebox[6cm][c]{#2}}\\[1.05em]}
+\newcommand{\bodyfont}{\songti\fontsize{12bp}{23bp}\selectfont}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{25mm}
+  {\songti\zihao{1} 武汉大学课程设计报告\par}
+  \vspace{24mm}
+  {\heiti\zihao{2}\reporttitle\par}
+  \vfill
+  {\songti\zihao{-3}
+    \begin{tabular}{@{}ll@{}}
+      \coverfield{课程名称}{从数据到智能}
+      \coverfield{专业名称}{\studentmajor}
+      \coverfield{指导教师}{\supervisorname}
+      \coverfield{学生学号}{\studentid}
+      \coverfield{学生姓名}{\studentname}
+    \end{tabular}
+  \par}
+  \vfill
+  {\songti\zihao{-3}\reportdate\par}
+  \vspace*{18mm}
+\end{titlepage}
+
+\clearpage
+\thispagestyle{empty}
+\vspace*{17mm}
+\begin{center}
+  {\CJKfamily{reportsong}\bfseries\zihao{2} 郑重声明}
+\end{center}
+\vspace{12mm}
+{\songti\fontsize{14bp}{23bp}\selectfont
+提交者签署前应核查实验过程、数据、图表和引用来源，并按课程要求如实说明项目中的协作与工具使用。本文所列实验数值应与已保存的训练记录和固定验收结果一致。
+\par\vspace{20mm}
+\noindent 本人签名 \rule{42mm}{0.4pt}\hfill 日期 \rule{42mm}{0.4pt}\par}
+
+\clearpage
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+\chapter*{摘要}
+\bodyfont
+本项目研究如何从中文游戏音频识别《原神》角色，并在 Windows 系统音频悬浮窗中输出可靠的识别结果。采集米游社观测枢的配音后，对空、荧和派蒙的共同对话逐轮切分，执行解码、边界和重复检查，再按来源分组划分。正式数据含 127 个角色和 9,623 条样本。基线冻结 CAM++ 编码器并拟合角色分类头。自研模型由两条从随机参数开始训练的时频卷积网络组成，在验证集选择等权融合和同配音角色的拒识阈值。固定测试中自研模型认对 890/962 个干净窗口和 841/962 个混音窗口。43 个有标注的剧情窗口中接受且正确 29 个，误判 1 个，待确认 13 个。三项发布门槛均通过。已接受的剧情结果与 CAM++ 的计数相同。自研模型的剧情最高分角色准确率较低，且其中一个无对白对照产生误报。
+
+\vspace{\baselineskip}
+\noindent{\heiti 关键词}\quad 角色识别；说话人声纹；置信度校准；实时音频
+
+\chapter*{Abstract}
+\bodyfont
+This project identifies characters from Mandarin audio in Genshin Impact and displays accepted predictions in a Windows overlay. The dataset contains 9,623 standardized samples across 127 characters. Dialogue segmentation, audio checks and source-level grouping precede a fixed train, validation and test split. The baseline uses a frozen CAM++ encoder with a fitted classifier. Two independently initialized spectro-temporal classifiers are combined. The validation split determines the ensemble ratio and a stricter acceptance threshold for characters sharing a voice actor. The ensemble identifies 890 of 962 clean windows and 841 of 962 synthetic mixtures. It accepts 29 correct predictions and one incorrect prediction over 43 annotated story windows, with 13 abstentions. The model meets the three release criteria. Story top-1 accuracy remains below that of CAM++, and one of three non-dialogue controls produces a false positive.
+
+\vspace{\baselineskip}
+\noindent\textbf{Keywords}\quad character recognition, speaker embedding, calibration, real-time audio
+
+\clearpage
+\begingroup
+\setlength{\baselineskip}{18bp}
+\tableofcontents
+\endgroup
+\clearpage
+\bodyfont
+
+\chapter{任务与数据来源}
+\section{任务定义}
+系统从音频预测角色标签。输入包括待识别的本地录音、给定时间轴的剧情切片及 Windows 播放设备的实时混音。悬浮窗以三秒窗口工作，每收到一秒新采样便尝试更新。当信号低于音量阈值或模型分数未达到对应角色的接受阈值时，界面返回待确认。固定类别覆盖以正式清单中的 127 个角色为准。
+
+\section{数据来源与标注}
+数据取自米游社观测枢的角色词条和配音展示\cite{observatory}。采集阶段保存原始 JSON、来源 URL、角色英文名、台词和可用音频。名称映射与公开词条快照一起归档，音频按英文名组织。旅行者的空、荧和派蒙在同一原录音中轮流说话。切分时使用台词标注和本地语音识别定位时间边界，保存逐轮角色标签，并保留原录音与对话组编号以便追溯。
+
+\section{对照目的}
+固定验证集选择结构、权重组合和接受阈值。发布验收同时检查干净音频、模拟混音和真实剧情。三项门槛固定为干净正确数至少 885/962、混音正确数至少 814/962，以及 43 个已标注剧情窗口中接受且正确至少 29 个、误判至多 1 个。真实剧情的标注与正式音频样本清单分别维护。
+
+\chapter{质量检查与样本构造}
+\section{质量检查}
+FFmpeg 完整解码 9,254 个原始录音和 2,744 个切片。原始标注共 9,256 条。切片以 WAV 帧数核对时长，以来源范围和内容指纹定位重复。机器复核发现一条标为单人的录音实际含阿乔与基尼奇。台词或角色证据不足的片段进入复核。
+
+\section{筛选与标准化}
+正式集合包含 7,748 条单人录音和 1,875 条对齐切片，统一为 16 kHz 单声道 16 位 PCM WAV。整段与逐轮文字匹配用于核对标签。排除项包括 1,186 条不足一秒的音频、40 条重复音频、747 条低匹配和 402 条未对齐记录。
+
+\section{防止集合交叉}
+同一原录音、对话组或音频 SHA-256 形成划分约束。空和荧对应版本随组划分。按 70\%/20\%/10\% 配额移动整组，保留角色覆盖。最终共 9,623 条、约 25.34 小时，跨集合组数为零。
+
+\begin{table}[H]
+  \centering\caption{正式样本分组与划分}
+  \begin{tabular}{lrrr}
+    \toprule
+    集合 & 样本 & 角色 & 组数\\
+    \midrule
+    训练 & 6,736 & 127 & 5,531\\
+    验证 & 1,925 & 127 & 1,577\\
+    测试 & 962 & 127 & 790\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\chapter{数据分析}
+\section{时长与角色分布}
+正式样本时长中位数为 5.852 秒，P90 为 22.169 秒。模型窗口比多数录音短，训练随机截取窗口，短录音补齐并保存有效长度。派蒙有 1,000 条样本，训练集占 698 条。用角色样本数的逆平方根对全体角色交叉熵加权，减少大量样本角色在损失中占据的比重。
+
+\section{短样本验证}
+短段误判集中在 1 至 2 秒。验证集该时长区间有 301 条，最初自研时频模型的第 49 轮快照认对 214 条。80 Mel 独立训练的第 49 轮快照认对 238 条，CAM++ 认对 229 条。至少三秒的干净音频有 1,389 条，独立自研快照与 CAM++ 均认对 1,355 条。短台词重复采样和新的时频配置同时使用，实验结果反映其联合效果。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.91\linewidth]{validation_by_duration.png}
+  \caption{按时长分组的验证准确率}
+\end{figure}
+
+\chapter{基线与自研模型}
+\section{基线}
+CAM++ 是基于时延网络和上下文掩码的声纹网络\cite{campp}。项目冻结预训练 ONNX 编码器，在正式训练集的声纹向量上拟合候选分类头，在验证集选择 LDA 分类头、分数缩放和接受阈值。CAM++ 作为固定比较基线，并在本地尚无通过验收的自研权重时提供备用模型。
+
+\section{自研时频网络}
+两条自研网络从随机参数训练。输入为 Log-Mel 频谱与每段有效帧数。二维残差卷积提取局部时频模式，掩码随时间下采样更新。沿有效时间帧通过注意力加权均值和标准差形成 192 维归一化声纹，使用带余弦边距的分类头训练。两份候选分别使用 64 Mel 与 80 Mel。训练包含时频遮挡、随机背景混入、短台词裁剪和参数滑动平均。
+
+64 Mel 组件的背景增强运行选择第 5 轮，继承的整个自研训练链始于随机参数。80 Mel 组件来自独立启动的随机训练，第 70 轮早停并选择第 55 轮。对训练清单中较短的原始录音进行重复采样，每次独立增强。正式训练样本仍为 6,736 条，每轮处理 7,761 个窗口。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.87\linewidth]{independent_accuracy.png}
+  \caption{独立模型的逐轮准确率}
+\end{figure}
+
+\section{融合和拒识}
+两份权重对同一窗口分别使用自己的前端。验证集在参考权重比例 0.35、0.50 和 0.65 中选出等权方案。令两模型原始得分为 \(s_{64}(x)\) 和 \(s_{80}(x)\)，温度为 \(T\)，则预测标签为最高概率类别，置信度由下式给出。
+\begin{equation}
+  p(x)=\operatorname{softmax}\left(\frac{s_{64}(x)+s_{80}(x)}{2T}\right).
+\end{equation}
+
+全局阈值从干净和混音验证集校准，目标为已接受结果正确率至少 98\%。从原始词条确定 18 个同演员分组，共 38 个角色。对验证集中预测落入这些角色的记录重新选取接受阈值，目标为 99.5\%。模型取 \(T=1\)，全局阈值为 0.7595，同演员分组阈值为 0.9806。分组验证接受 642 个正确结果和 3 个错误结果。该规则用于录音、实时窗口和固定剧情测试。
+
+\chapter{实验结果与错误分析}
+\section{固定评估协议}
+固定音频测试均采用首个最多三秒的窗口。模拟混音使用同一固定背景和 \(+3\) dB 信噪比。剧情从公开合集第 2、4、48 集重放\cite{story}，共有 46 个窗口，同一份解码 PCM 交给两个模型。其中 43 个有角色标注，3 个无对白窗口单独统计。最高分准确率统计全部标注样本，覆盖率统计得到明确角色预测的比例。
+
+\begin{table}[H]
+  \centering\caption{固定测试与剧情验收结果}
+  \begin{tabular}{lrr}
+    \toprule
+    指标 & CAM++ & 自研融合\\
+    \midrule
+    干净正确数 & 885/962 & \textbf{890/962}\\
+    混音正确数 & 814/962 & \textbf{841/962}\\
+    干净 Macro-F1 & 90.95\% & 90.11\%\\
+    混音 Macro-F1 & 84.08\% & 84.33\%\\
+    干净覆盖率 & 90.54\% & 86.07\%\\
+    混音覆盖率 & 82.12\% & 76.30\%\\
+    接受后干净准确率 & 97.82\% & 98.91\%\\
+    接受后混音准确率 & 92.66\% & 98.09\%\\
+    剧情正确 / 误判 / 待确认 & 29 / 1 / 13 & 29 / 1 / 13\\
+    剧情最高分角色正确 & 40/43 & 33/43\\
+    无对白对照误报 & 0/3 & 1/3\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+自研模型三项发布检查同时通过。干净与混音分类准确率分别为 92.52\% 和 87.42\%。剧情中的两种模型均接受 30 个预测，其中 29 个正确。自研融合在混音上的覆盖率较低，已接受结果准确率更高。其干净 Macro-F1 和剧情最高分角色准确率低于基线。三个无对白对照中出现一次环境声误报。
+
+\section{对比迭代}
+最初时频模型干净认对 868/962，混音认对 820/962，剧情有 32 个正确和 5 个误判。干净优先选权重使干净正确数到 878。完整背景增强使剧情误判降到 3 个。独立训练和等权融合解决了两项音频门槛，剧情仍有 2 个误判。频响一致性和韵律模板在独立验证上有诊断价值，两者在固定剧情中仍有 2 个误判。同演员分组校准以减少一个接受错误及一个正确预测的代价通过剧情检查。
+
+\section{错误案例}
+\subsection{同配音角色}
+第 48 集 58.95 秒的玛拉妮被多莉取得最高分，置信度为 0.9752，经分组阈值返回待确认。第 63.72 秒的同类混淆分数为 0.9922，仍被接受。官方资料显示两位角色的中文配音均为王晓彤\cite{mualani,dori}。同一演员的发声特征可能相近，模型仍需学习角色表演差异。这里的同演员信息来自原始观测枢快照，覆盖全部可唯一分组的标签，校准使用正式验证集。
+
+\subsection{低置信度混淆与无对白}
+第 4 集芭芭拉的五处错误最高分均低于全局阈值，因此未显示错误角色。三条无对白对照中仍有一条报为菲林斯。静音阈值可过滤低音量窗口，配乐和环境声仍可能产生有声纹特征。后续评价应增加具有独立标注的重叠对白、背景声和未收录角色。
+
+\chapter{从数据到智能与推理}
+\section{阶段衔接}
+原始层、中间层和正式层分别保存来源录音、对话切片与标准化样本。类别权重处理长尾，短窗增强覆盖短录音，真实剧情中的同配音混淆由分组拒识控制。在仓库根目录执行 \texttt{uv sync --locked}，再运行下列命令。
+\begin{lstlisting}[basicstyle=\ttfamily\small\setlength{\baselineskip}{13pt}]
+uv run --locked -m main collect
+uv run --locked -m main split-dialogues
+uv run --locked -m main analyze-quality
+uv run --locked -m main prepare-samples
+uv run --locked -m main analyze-data
+uv run --locked -m main train-cam-speaker
+\end{lstlisting}
+
+自研训练用 \texttt{train-custom-speaker --validation-only}。使用两份来源权重复现融合时设置分组目标。
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true,columns=flexible]
+$env:DATA_INTELLIGENCE_CUSTOM_ENSEMBLE_SAME_ACTOR_PRECISION = '0.995'
+\end{lstlisting}
+依次执行 \texttt{combine-custom-speaker} 和 \texttt{evaluate-custom-speaker}。三项检查通过后发布权重。指标在本地保存并同步到 SwanLab。
+
+\section{实时调用}
+运行 \texttt{uv run -m main} 启动 Windows 悬浮窗和本地 API。Rust 通过 WASAPI 获取系统混音，FastAPI 接收 PCM，Vue/Tauri 显示结果。派蒙验证音频调用 \path{/api/speaker/live} 后，返回 \texttt{Paimon} 与发布版本。预热后在 RTX 4060 上对同一三秒窗口评分 30 次，模型耗时中位数为 11.23 毫秒，P95 为 14.74 毫秒。
+
+\chapter*{结论}
+\addcontentsline{toc}{chapter}{结论}
+\bodyfont
+项目实现了从中文配音采集到实时角色识别的链路。自研融合在固定干净、混音和真实剧情上同时达到预先约定的门槛，已用于本地悬浮窗。分组拒识降低了发布验收中的剧情误判数，尚有一处高置信度同演员混淆及无对白误报。保留声音来源、分组、模型运行和逐窗口证据，便于继续定位误判和复现实验。
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{参考文献}
+\bibliographystyle{gbt7714-2005-numerical}
+\bibliography{course_references}
+
+\appendix
+\chapter{版本与运行记录}
+\section{数据与模型指纹}
+正式清单的 SHA-256 为
+
+\noindent\texttt{741bd87802695a1e055580dfde777fbd4216b7a9d5dc446a6f4b1da7d077c184}
+
+\noindent 最终自研权重的 SHA-256 为
+
+\noindent\texttt{a840ee2a454d2cb6d336fb4544cfa0db5c6591efd14fa9abf8ac4b4458f0d017}
+
+\begin{table}[H]
+  \centering\caption{参与发布的运行标识}
+  \begin{tabular}{llr}
+    \toprule
+    用途 & 运行 & 轮次\\
+    \midrule
+    64 Mel 组件 & \texttt{20261202T133943Z\_3689aaa9} & 5\\
+    80 Mel 组件 & \texttt{20261202T134644Z\_50623012} & 55\\
+    发布融合版本 & \texttt{20261202T145919Z\_ef1823b1} & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{验收图与实验记录}
+发布运行的 \path{benchmark.json} 保存逐窗口结果。SwanLab 保存五个验证点、固定测试和剧情指标\cite{swanlab}。报告使用公开的武汉大学实验报告模板\cite{whutemplate}。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.93\linewidth]{fixed_benchmark_margin.png}
+  \caption{自研候选相对固定验收门槛的差距}
+\end{figure}
+
+\end{document}

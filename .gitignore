@@ -220,6 +220,7 @@ datasets/
 /outputs/*
 !/outputs/figures/
 !/outputs/reports/
+!/outputs/whu-reports/
 /outputs/reports/**/swanlab/
 
 # 日志

@@ -62,3 +62,5 @@ uv run --locked -m main evaluate-custom-speaker <新生成的运行标识>
 验收通过后，用 `uv run -m main` 启动 Windows 悬浮窗和本地 API。`POST /api/speaker/live` 接收内存 PCM，返回角色标签、置信度及实际模型版本。本次用派蒙的验证音频调用，返回 `Paimon` 和版本 `20261202T145919Z_ef1823b1`。[实时说话人接口](../api/http.md#实时说话人识别)
 
 逐轮曲线、融合比例图和固定测试状态分别位于 `outputs/figures/speaker_custom/` 和 `outputs/reports/speaker_custom/`。最终的 `benchmark.json` 保存三项检查、两模型在同一音轨的逐窗口输出和发布决定。SwanLab 中的融合验证点、测试和剧情计数与同一运行的 `swanlab_steps.json` 对应。
+
+武汉大学课程报告的 LaTeX 源码位于 `outputs/whu-reports/`，编译后的 PDF 位于 `outputs/whu-reports/build/course_report.pdf`。
