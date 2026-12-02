@@ -2,6 +2,17 @@
 
 「从数据到智能」课程结课实践项目。Python 3.12，用 uv 管理依赖，Ruff 负责 lint 与格式化，文档位于 `docs/`（VitePress）。
 
+开始处理任务前，阅读与改动相关的规范。目录和运行命令以本项目约定为准。
+
+| 规范 | 适用事项 |
+| --- | --- |
+| [项目架构与组织](.agent/project-standards.md) | 模块职责、依赖方向和启动入口 |
+| [对外接口与兼容性](.agent/interfaces.md) | 公开入口、输入输出和错误处理 |
+| [配置管理](.agent/configuration.md) | 模块配置、加载顺序和路径解析 |
+| [命名规范](.agent/naming.md) | 代码标识符、目录和外部字段 |
+| [文档与代码注释](.agent/documentation.md) | 公开成员说明、文档字符串和注释 |
+| [Git 提交规范](.agent/git-commits.md) | 提交主题、正文和页脚 |
+
 ## 项目架构
 
 项目采用洋葱架构。新增功能按职责放入对应层，依赖从外层指向内层，便于独立扩展业务、存储和对外接口。
@@ -16,8 +27,10 @@ src/
 └── infrastructure/      # 文件、数据库、外部服务等接口实现
 configs/
 ├── paths.yaml           # 数据、模型、输出等路径
-├── app.yaml             # 应用、API 服务及其他运行参数
-└── configs.py           # 统一加载 YAML，提供 Python 配置接口
+├── app.yaml             # 已有应用、API 与模型参数
+├── swanlab.yaml         # 训练实验记录配置
+├── configs.py           # 已有类型化配置接口
+└── __init__.py          # 导出新的模块配置
 ```
 
 - `domain` 保持独立。`application` 依赖 `domain`，并声明用例需要的存储或外部服务接口。`infrastructure` 实现这些接口，由服务入口组装后注入用例。
@@ -30,9 +43,9 @@ configs/
 
 ## 配置管理
 
-- 运行时配置统一放在仓库根目录的 `configs/`，使用 YAML 管理。路径集中到 `paths.yaml`，应用和服务参数集中到 `app.yaml`，其他配置可按领域增加 YAML 文件。
-- `configs/configs.py` 统一加载 YAML 并以 Python 接口导出全部配置，例如 `PATHS` 和 `APP_CONFIG`。`src/` 中需要配置的模块直接从 `configs.configs` 导入所需项。领域规则所需的配置值由调用方传入。
-- 配置值在 YAML 中维护，YAML 的读取、校验和路径解析集中在 `configs.py`。相对路径由 `pathlib` 基于项目根目录解析，保证从不同工作目录启动时指向同一位置。
+- 运行时配置统一放在仓库根目录的 `configs/`，使用 YAML 管理。公共路径集中到 `paths.yaml`，新增配置按模块职责拆分，由 `configs/__init__.py` 显式导出。
+- 已有调用可继续从 `configs.configs` 使用 `PATHS` 和 `APP_CONFIG`。新增模块配置从 `configs` 导入，按 YAML、`.env`、进程环境变量的顺序读取。密钥从 Git 忽略的 `.env` 或进程环境读取。
+- 相对路径由 `pathlib` 基于项目根目录解析，保证从不同工作目录启动时指向同一位置。
 - 语音数据集根目录由 `voice_dataset_dir` 配置。各阶段路径从 `PATHS.voice_data` 获取。采集快照和音频归入 `raw/`，切片、质检报告和校验过的模型归入 `interim/`，正式样本及训练、验证、测试清单归入 `processed/`。
 - 数据命令从配置、原始快照、声明的模型和前一阶段的输出重放。随项目保留 `uv.lock`。识别和转码使用当次计算，临时文件随运行结束清理。
 - 运行依赖统一写在 `[project]` 的 `dependencies` 中，开发工具写在 `[dependency-groups]` 的 `dev` 组中。使用 `uv sync --locked` 同步依赖。

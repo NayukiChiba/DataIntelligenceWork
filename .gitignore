@@ -231,12 +231,10 @@ results/
 .claude/
 .github/prompt
 .github/skills
-.agent/
 .trae/
 .tools/
 .kiro
 .antigravity/
-.vscode/
 .shared/
 .idea/
 
