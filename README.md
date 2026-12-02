@@ -2,6 +2,17 @@
 
 「从数据到智能」课程结课实践项目。
 
+## 一般启动方式
+
+在仓库根目录使用 Python 3.12 和 uv。
+
+```bash
+uv sync --locked
+uv run -m main
+```
+
+`uv run -m main -h` 查看命令行入口和参数，`uv run -m main tui` 启动终端界面。安装要求、服务地址和各阶段命令见[详细启动指南](docs/guide/getting-started.md)。
+
 ## 结课要求
 
 **任务**：完成一个完整的"从数据到智能"实践项目。
