@@ -37,6 +37,7 @@ def train_custom_speaker(
         运行标识、校准参数和验证评估。完整训练还返回测试评估。
     """
     from src.application.processing.data_analysis import analyze_samples
+    from src.infrastructure.acquisition.voice_cast import read_shared_voice_cast
     from src.infrastructure.processing.analysis_files import read_processed_samples
     from src.infrastructure.training.custom.story_evaluation import validate_run_id
     from src.infrastructure.training.custom.trainer import train_custom
@@ -57,6 +58,7 @@ def train_custom_speaker(
             "cosine_margin",
             "contrastive_weight",
             "contrastive_temperature",
+            "same_actor_loss_weight",
             "warmup_epochs",
             "ema_decay",
             "validation_precision",
@@ -110,8 +112,14 @@ def train_custom_speaker(
         and short_sample_maximum > 0
     ):
         raise ValueError("原始短台词的重复次数或时长配置无效")
-    if augmentation["checkpoint_metric"] not in ("balanced_macro_f1", "clean_accuracy"):
+    if augmentation["checkpoint_metric"] not in (
+        "balanced_macro_f1",
+        "clean_accuracy",
+        "same_actor_accuracy",
+    ):
         raise ValueError("最佳权重的验证指标配置无效")
+    if not 0 <= augmentation["same_actor_loss_weight"] <= 1:
+        raise ValueError("同演员角色损失权重须在 0 和 1 之间")
     if not (
         0 <= augmentation["contrastive_weight"] <= 1
         and 0 < augmentation["contrastive_temperature"] <= 1
@@ -132,6 +140,12 @@ def train_custom_speaker(
     rows, fingerprint, excluded = read_processed_samples(processed)
     analyze_samples(rows, fingerprint, excluded)
     splits, labels = load_examples(processed, rows)
+    cast = (
+        read_shared_voice_cast(dataset.raw_dir / "sources", labels)
+        if augmentation["same_actor_loss_weight"]
+        or augmentation["checkpoint_metric"] == "same_actor_accuracy"
+        else None
+    )
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid4().hex[:8]
     reports = outputs.reports_dir / "speaker_custom" / run_id
     return train_custom(
@@ -153,6 +167,7 @@ def train_custom_speaker(
         figures_dir=outputs.figures_dir / "speaker_custom" / run_id,
         validation_only=validation_only,
         initial_checkpoint=initial_checkpoint,
+        voice_cast=cast,
     )
 
 

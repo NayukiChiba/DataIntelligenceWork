@@ -150,6 +150,28 @@ def test_custom_training_and_recording_use_separate_checkpoints(
         assert [step for _, step, _ in recorded_steps] == [1, 2, 3]
         assert recorded_steps[-1][2]["story/correct"] == 28
         assert recorded_steps[-1][2]["campp_story/correct"] == 29
+        sources = dataset / "raw" / "sources"
+        snapshots = sources / "observatory"
+        snapshots.mkdir(parents=True)
+        names = {"空": "Aether", "派蒙": "Paimon"}
+        (sources / "character_names.json").write_text(
+            json.dumps(names), encoding="utf-8"
+        )
+        for index, name in enumerate(names, 1):
+            payload = {
+                "name": name,
+                "modules": [
+                    {
+                        "name": "角色CV",
+                        "components": [
+                            {"data": json.dumps({"rich_text": "<p>中：同演员</p>"})}
+                        ],
+                    }
+                ],
+            }
+            (snapshots / f"{index}.json").write_text(
+                json.dumps(payload), encoding="utf-8"
+            )
         monkeypatch.setattr(
             custom_api,
             "custom_speaker_training_config",
@@ -157,6 +179,7 @@ def test_custom_training_and_recording_use_separate_checkpoints(
                 **custom_api.custom_speaker_training_config,
                 "checkpoint_metric": "clean_accuracy",
                 "contrastive_weight": 0.1,
+                "same_actor_loss_weight": 0.4,
                 "short_sample_repeats": 2,
             },
         )
@@ -173,6 +196,11 @@ def test_custom_training_and_recording_use_separate_checkpoints(
         continued_report = outputs / "reports" / "speaker_custom" / continued["run_id"]
         first_epoch = json.loads((continued_report / "history.json").read_bytes())[0]
         assert "train/contrastive_loss" in first_epoch["metrics"]
+        assert "train/same_actor_loss" in first_epoch["metrics"]
+        assert continued["shared_voice_cast"] == {
+            "同演员": {"Aether": [1], "Paimon": [2]}
+        }
+        assert continued["validation"]["clean"]["same_actor_accuracy"] >= 0
         assert continued["initialized_from"] == {
             "run_id": run_id,
             "epoch": result["best_epoch"],

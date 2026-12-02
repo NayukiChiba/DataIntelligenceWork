@@ -25,13 +25,22 @@ def write_custom_figures(
     ]
     if "train/contrastive_loss" in history[0]["metrics"]:
         curves.append(("contrastive_loss", "Supervised contrastive loss"))
+    if "train/same_actor_loss" in history[0]["metrics"]:
+        curves.append(("same_actor_loss", "Same-actor classification loss"))
+    if "validation_clean/same_actor_accuracy" in history[0]["metrics"]:
+        curves.append(("same_actor_accuracy", "Same-actor validation accuracy"))
     for key, title in curves:
         figure = Figure(figsize=(8, 4.4), layout="constrained")
         axis = figure.subplots()
         if key in ("learning_rate", "epoch_seconds"):
             columns = ((key, title),)
-        elif key == "contrastive_loss":
-            columns = (("train/contrastive_loss", "Train"),)
+        elif key in ("contrastive_loss", "same_actor_loss"):
+            columns = ((f"train/{key}", "Train"),)
+        elif key == "same_actor_accuracy":
+            columns = (
+                (f"validation_clean/{key}", "Validation clean"),
+                (f"validation_mixed/{key}", "Validation mixed"),
+            )
         else:
             columns = tuple(
                 (f"{split}/{key}", name)
@@ -50,7 +59,7 @@ def write_custom_figures(
             label=f"Best epoch {best_epoch}",
         )
         axis.set(title=title, xlabel="Epoch", ylabel=title)
-        if key in ("accuracy", "macro_f1", "coverage"):
+        if key in ("accuracy", "macro_f1", "coverage", "same_actor_accuracy"):
             axis.set_ylim(0, 1)
             axis.yaxis.set_major_formatter(PercentFormatter(1))
         axis.xaxis.set_major_locator(MaxNLocator(integer=True))

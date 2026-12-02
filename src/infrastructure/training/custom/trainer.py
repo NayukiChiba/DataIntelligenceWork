@@ -21,6 +21,11 @@ from configs.configs import SpeakerTrainingConfig
 from src.application.training.tracking import TrainingTracker
 from src.domain.common import Fields
 from src.domain.training.speaker_evaluation import speaker_metrics
+from src.infrastructure.acquisition.voice_cast import SharedVoiceCast
+from src.infrastructure.training.custom.actor_style import (
+    actor_role_mask,
+    same_actor_role_loss,
+)
 from src.infrastructure.training.custom.augmentation import shorten_training_window
 from src.infrastructure.training.custom.contrastive import (
     paired_batches,
@@ -344,6 +349,7 @@ def train_custom(
     figures_dir: Path,
     validation_only: bool = False,
     initial_checkpoint: Path | None = None,
+    voice_cast: SharedVoiceCast | None = None,
 ) -> Fields:
     """训练自研模型，更新本地图表并保存已校准的最佳轮次。
 
@@ -361,6 +367,7 @@ def train_custom(
         figures_dir: 本次训练的曲线目录。
         validation_only: 仅用训练集和验证集选出候选权重。
         initial_checkpoint: 可选的同源自研最佳权重，优化器重新初始化。
+        voice_cast: 同演员角色分组及原始词条信息。
     Returns:
         最佳轮次、置信度校准与已执行的评估结果。
     """
@@ -373,6 +380,8 @@ def train_custom(
     architecture = augmentation["architecture"]
     margin = augmentation["cosine_margin"]
     contrastive_weight = augmentation["contrastive_weight"]
+    same_actor_weight = augmentation["same_actor_loss_weight"]
+    actor_mask = actor_role_mask(labels, voice_cast).to(device) if voice_cast else None
     if (margin or contrastive_weight) and architecture != SPECTRAL_ARCHITECTURE:
         raise ValueError("余弦边距和对比学习需要带归一化声纹的时频模型")
     model = build_custom_model(architecture, settings.n_mels, len(labels)).to(device)
@@ -472,12 +481,20 @@ def train_custom(
     }
     if initialization is not None:
         metadata["initialized_from"] = initialization
+    if voice_cast is not None:
+        metadata["shared_voice_cast"] = voice_cast
     notify(
         f"{run_id} | {torch.cuda.get_device_name(device) if device.type == 'cuda' else 'CPU'} | 准备验证集"
     )
     validation, val_targets = _evaluation_features(
         splits["validation"], frontend, settings, device
     )
+    val_shared = None
+    if actor_mask is not None:
+        val_shared = (actor_mask.sum(1).cpu() > 1)[val_targets]
+        if not val_shared.any():
+            raise ValueError("验证集缺少可比较的同演员角色")
+        metadata["validation_same_actor_samples"] = int(val_shared.sum())
     with tracker(run_id, report_dir / "swanlab", metadata) as log:
         for epoch in range(1, settings.epochs + 1):
             started = perf_counter()
@@ -489,6 +506,7 @@ def train_custom(
             train_logits = []
             train_targets = []
             contrastive_losses = []
+            actor_losses = []
             batches = (
                 paired_batches(training, settings.batch_size, random)
                 if contrastive_model is not None
@@ -541,6 +559,10 @@ def train_custom(
                     else logits
                 )
                 loss = F.cross_entropy(objective, targets, weight=weights)
+                if actor_mask is not None and same_actor_weight:
+                    actor_loss = same_actor_role_loss(objective, targets, actor_mask)
+                    loss = loss + same_actor_weight * actor_loss
+                    actor_losses.append(actor_loss.detach())
                 if embeddings is not None:
                     contrastive_loss = supervised_contrastive_loss(
                         embeddings, targets, augmentation["contrastive_temperature"]
@@ -561,20 +583,34 @@ def train_custom(
             }
             evaluated = ema.module if ema is not None and epoch > warmup else model
             for condition, batches in validation.items():
-                stats[f"validation_{condition}"] = _measure(
-                    _evaluate(evaluated, batches, device), val_targets, labels, 0.5
-                )
+                logits = _evaluate(evaluated, batches, device)
+                condition_stats = _measure(logits, val_targets, labels, 0.5)
+                if val_shared is not None:
+                    hits = logits.argmax(1) == val_targets
+                    condition_stats["same_actor_accuracy"] = (
+                        hits[val_shared].float().mean().item()
+                    )
+                stats[f"validation_{condition}"] = condition_stats
             mean_f1 = (
                 stats["validation_clean"]["macro_f1"]
                 + stats["validation_mixed"]["macro_f1"]
             ) / 2
             clean_accuracy = stats["validation_clean"]["accuracy"]
             mixed_accuracy = stats["validation_mixed"]["accuracy"]
-            score = (
-                (clean_accuracy, mixed_accuracy)
-                if augmentation["checkpoint_metric"] == "clean_accuracy"
-                else (mean_f1, clean_accuracy)
-            )
+            selection = augmentation["checkpoint_metric"]
+            if selection == "clean_accuracy":
+                score = clean_accuracy, mixed_accuracy
+            elif selection == "same_actor_accuracy":
+                score = (
+                    (
+                        stats["validation_clean"]["same_actor_accuracy"]
+                        + stats["validation_mixed"]["same_actor_accuracy"]
+                    )
+                    / 2,
+                    clean_accuracy,
+                )
+            else:
+                score = mean_f1, clean_accuracy
             metrics = {
                 f"{split}/{key}": data[key]
                 for split, data in stats.items()
@@ -588,6 +624,15 @@ def train_custom(
                 metrics["train/contrastive_loss"] = (
                     torch.stack(contrastive_losses).mean().item()
                 )
+            if actor_losses:
+                metrics["train/same_actor_loss"] = (
+                    torch.stack(actor_losses).mean().item()
+                )
+            if val_shared is not None:
+                for name in ("validation_clean", "validation_mixed"):
+                    metrics[f"{name}/same_actor_accuracy"] = stats[name][
+                        "same_actor_accuracy"
+                    ]
             history.append({"step": epoch, "metrics": metrics})
             write_json(report_dir / "history.json", history)
             if score > best_score:
@@ -643,6 +688,16 @@ def train_custom(
                 )
             },
         }
+        if val_shared is not None:
+            for condition, scores in zip(
+                result["validation"],
+                validation_logits.split(len(val_targets)),
+                strict=True,
+            ):
+                hits = scores.argmax(1) == val_targets
+                result["validation"][condition]["same_actor_accuracy"] = (
+                    hits[val_shared].float().mean().item()
+                )
         save_checkpoint(
             weights_dir / "best.pt",
             {**best, "temperature": temperature, "threshold": threshold},

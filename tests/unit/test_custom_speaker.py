@@ -10,6 +10,10 @@ import pytest
 import torch
 
 from src.infrastructure.training.custom import story_evaluation
+from src.infrastructure.training.custom.actor_style import (
+    actor_role_mask,
+    same_actor_role_loss,
+)
 from src.infrastructure.training.custom.augmentation import shorten_training_window
 from src.infrastructure.training.custom.contrastive import (
     paired_batches,
@@ -136,6 +140,19 @@ def test_frequency_consistency_scales_scores_using_agreement() -> None:
     torch.testing.assert_close(scaled[0], scores[0])
     torch.testing.assert_close(scaled[1], scores[1] * 0.775)
     assert torch.equal(scaled.argmax(1), scores.argmax(1))
+
+
+def test_same_actor_loss_only_compares_roles_in_the_same_group() -> None:
+    labels = ["Dori", "Mualani", "Paimon"]
+    mask = actor_role_mask(labels, {"演员": {"Dori": [1], "Mualani": [2]}})
+    scores = torch.tensor([[2.0, 0.0, 100.0], [40.0, 40.0, 0.0]], requires_grad=True)
+    loss = same_actor_role_loss(scores, torch.tensor([0, 2]), mask)
+    expected = torch.nn.functional.cross_entropy(
+        scores.detach()[:1, :2], torch.tensor([0])
+    )
+    torch.testing.assert_close(loss, expected)
+    loss.backward()
+    assert torch.count_nonzero(scores.grad[1]) == 0
 
 
 def test_story_replays_identical_pcm_for_baseline_and_candidate(
