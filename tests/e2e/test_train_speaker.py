@@ -131,6 +131,18 @@ def test_custom_training_and_recording_use_separate_checkpoints(
         assert not evaluation["promoted"]
         assert custom_api.evaluate_custom_speaker(run_id, lambda _: None) == evaluation
         assert [step for _, step, _ in recorded_steps] == [1, 2, 3]
+        continued = custom_api.train_custom_speaker(
+            dataset_dir=dataset,
+            outputs_dir=outputs,
+            validation_only=True,
+            initialize_from=run_id,
+        )
+        assert continued["run_id"] != run_id
+        assert continued["initialized_from"] == {
+            "run_id": run_id,
+            "epoch": result["best_epoch"],
+            "sha256": sha256(checkpoint.read_bytes()).hexdigest(),
+        }
     else:
         assert result["test"]["clean"]["samples"] == 2
         assert [step for _, step, _ in recorded_steps] == [1, 2, 3]

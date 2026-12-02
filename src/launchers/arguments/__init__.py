@@ -38,10 +38,15 @@ def build_parser() -> argparse.ArgumentParser:
     custom = commands.add_parser(
         "train-custom-speaker",
         aliases=["train-speaker"],
-        help="从随机初始化训练自研说话人模型",
+        help="训练自研说话人模型",
     )
     custom.add_argument(
         "--validation-only", action="store_true", help="选型实验暂不运行固定测试"
+    )
+    custom.add_argument(
+        "--initialize-from",
+        metavar="RUN_ID",
+        help="从已完成的同源自研权重初始化，重新训练优化器",
     )
     evaluate_custom = commands.add_parser(
         "evaluate-custom-speaker", help="评估自研模型并按门槛发布"

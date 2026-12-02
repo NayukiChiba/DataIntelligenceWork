@@ -23,6 +23,7 @@ def train_custom_speaker(
     dataset_dir: Path | None = None,
     outputs_dir: Path | None = None,
     validation_only: bool = False,
+    initialize_from: str | None = None,
 ) -> Fields:
     """按固定数据划分训练自研模型并发布评估产物。
 
@@ -31,11 +32,13 @@ def train_custom_speaker(
         dataset_dir: 可选的语音数据集根目录。
         outputs_dir: 可选的权重和评估产物目录。
         validation_only: 选型期间只评估验证集。
+        initialize_from: 可选的同源自研训练运行标识。
     Returns:
         运行标识、校准参数和验证评估。完整训练还返回测试评估。
     """
     from src.application.processing.data_analysis import analyze_samples
     from src.infrastructure.processing.analysis_files import read_processed_samples
+    from src.infrastructure.training.custom.story_evaluation import validate_run_id
     from src.infrastructure.training.custom.trainer import train_custom
     from src.infrastructure.training.shared.dataset import load_examples
     from src.infrastructure.training.shared.swanlab_tracking import track_training
@@ -53,6 +56,10 @@ def train_custom_speaker(
             "cosine_margin",
             "warmup_epochs",
             "ema_decay",
+            "validation_precision",
+            "short_window_probability",
+            "short_window_min_ms",
+            "short_window_max_ms",
         )
     }
     settings = replace(speaker_training_config, **config)
@@ -75,10 +82,27 @@ def train_custom_speaker(
         and augmentation["warmup_epochs"] >= 0
     ):
         raise ValueError("自研模型的分类边距、预热或滑动平均配置无效")
+    minimum_ms = augmentation["short_window_min_ms"]
+    maximum_ms = augmentation["short_window_max_ms"]
+    if not (
+        0 <= augmentation["short_window_probability"] <= 1
+        and type(minimum_ms) is int
+        and type(maximum_ms) is int
+        and 0 < minimum_ms <= maximum_ms <= settings.window_seconds * 1000
+        and minimum_ms * settings.sample_rate_hz >= settings.n_fft * 1000
+    ):
+        raise ValueError("训练短窗口的概率或时长配置无效")
+    if not 0.5 <= augmentation["validation_precision"] < 1:
+        raise ValueError("验证集接受准确率须介于 0.5 和 1 之间")
     dataset = VoiceDataPaths((dataset_dir or paths.voice_dataset_dir).resolve())
     outputs = OutputPaths((outputs_dir or paths.outputs_dir).resolve())
     if outputs.root_dir.is_relative_to(dataset.root_dir):
         raise ValueError("训练产物目录必须位于数据集之外")
+    weights = outputs.weights_dir / "speaker_custom"
+    initial_checkpoint = None
+    if initialize_from is not None:
+        validate_run_id(initialize_from)
+        initial_checkpoint = weights / initialize_from / "best.pt"
     progress = notify if notify is not None else lambda _message: None
     processed = dataset.processed_dir
     rows, fingerprint, excluded = read_processed_samples(processed)
@@ -93,7 +117,7 @@ def train_custom_speaker(
         augmentation,
         fingerprint,
         run_id,
-        outputs.weights_dir / "speaker_custom" / run_id,
+        weights / run_id,
         reports,
         partial(
             track_training,
@@ -104,6 +128,7 @@ def train_custom_speaker(
         progress,
         figures_dir=outputs.figures_dir / "speaker_custom" / run_id,
         validation_only=validation_only,
+        initial_checkpoint=initial_checkpoint,
     )
 
 

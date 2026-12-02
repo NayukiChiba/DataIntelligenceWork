@@ -3,6 +3,7 @@ architecture: spectral_residual_cosine_v2
 cosine_margin: 0.12
 warmup_epochs: 4
 ema_decay: 0.99
+validation_precision: 0.95
 seed: 42
 batch_size: 32
 epochs: 80
@@ -14,3 +15,7 @@ snr_min_db: 0
 snr_max_db: 22
 time_mask_frames: 15
 frequency_mask_bands: 6
+# 仅在训练时随机截短长样本，验证和测试始终保留原窗口。
+short_window_probability: 0.0
+short_window_min_ms: 1050
+short_window_max_ms: 2200

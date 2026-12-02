@@ -4,6 +4,7 @@ import os
 import wave
 from collections.abc import Callable
 from dataclasses import asdict
+from hashlib import sha256
 from itertools import batched
 from math import cos, pi
 from pathlib import Path
@@ -20,6 +21,7 @@ from configs.configs import SpeakerTrainingConfig
 from src.application.training.tracking import TrainingTracker
 from src.domain.common import Fields
 from src.domain.training.speaker_evaluation import speaker_metrics
+from src.infrastructure.training.custom.augmentation import shorten_training_window
 from src.infrastructure.training.custom.model import build_custom_model
 from src.infrastructure.training.custom.results import write_custom_figures
 from src.infrastructure.training.custom.spectral_model import (
@@ -224,8 +226,18 @@ def _measure(
     return metrics
 
 
-def calibrate(logits: torch.Tensor, targets: torch.Tensor) -> tuple[float, float, bool]:
-    """按验证 NLL 选温度，再在至少 95% 已接受准确率下最大化覆盖率。"""
+def calibrate(
+    logits: torch.Tensor, targets: torch.Tensor, target_precision: float = 0.95
+) -> tuple[float, float, bool]:
+    """按验证 NLL 选温度，在目标接受准确率下最大化覆盖率。
+
+    Args:
+        logits: 干净和混音验证样本的分类得分。
+        targets: 每个验证样本的角色索引。
+        target_precision: 验证集中已接受样本的最低准确率。
+    Returns:
+        温度、接受阈值和是否达到目标准确率。
+    """
     temperature = min(
         (0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0),
         key=lambda candidate: F.cross_entropy(logits / candidate, targets).item(),
@@ -243,7 +255,7 @@ def calibrate(logits: torch.Tensor, targets: torch.Tensor) -> tuple[float, float
         boundaries
         & (sorted_scores >= 0.5)
         & (count >= 30)
-        & (cumulative >= 0.95 * count)
+        & (cumulative >= target_precision * count)
     )
     if valid.any():
         return temperature, float(sorted_scores[valid][-1]), True
@@ -264,6 +276,7 @@ def train_custom(
     *,
     figures_dir: Path,
     validation_only: bool = False,
+    initial_checkpoint: Path | None = None,
 ) -> Fields:
     """训练自研模型，更新本地图表并保存已校准的最佳轮次。
 
@@ -280,6 +293,7 @@ def train_custom(
         notify: 接收进度文本的回调。
         figures_dir: 本次训练的曲线目录。
         validation_only: 仅用训练集和验证集选出候选权重。
+        initial_checkpoint: 可选的同源自研最佳权重，优化器重新初始化。
     Returns:
         最佳轮次、置信度校准与已执行的评估结果。
     """
@@ -296,6 +310,38 @@ def train_custom(
     model = build_custom_model(architecture, settings.n_mels, len(labels)).to(device)
     if architecture == SPECTRAL_ARCHITECTURE and device.type == "cuda":
         model = model.to(memory_format=torch.channels_last)
+    initialization = None
+    if initial_checkpoint is not None:
+        initial = load_checkpoint(initial_checkpoint)
+        feature_keys = (
+            "sample_rate_hz",
+            "window_seconds",
+            "n_mels",
+            "n_fft",
+            "win_length",
+            "hop_length",
+        )
+        if (
+            initial["kind"] != "best"
+            or initial.get("run_id") != initial_checkpoint.parent.name
+            or initial.get("manifest_sha256") != fingerprint
+            or initial.get("architecture") != architecture
+            or initial["labels"] != labels
+            or "temperature" not in initial
+            or any(
+                initial["settings"][key] != getattr(settings, key)
+                for key in feature_keys
+            )
+        ):
+            raise ValueError(
+                "初始化权重必须来自同一清单、架构及特征配置的已完成自研训练"
+            )
+        model.load_state_dict(initial["model"])
+        initialization = {
+            "run_id": initial["run_id"],
+            "epoch": initial["epoch"],
+            "sha256": sha256(initial_checkpoint.read_bytes()).hexdigest(),
+        }
     frontend = LogMelFrontend(settings).to(device)
     optimizer = torch.optim.AdamW(
         model.parameters(),
@@ -328,6 +374,8 @@ def train_custom(
     weights = counts.float().rsqrt().to(device)
     weights /= weights.mean()
     size = settings.sample_rate_hz * settings.window_seconds
+    short_min = augmentation["short_window_min_ms"] * settings.sample_rate_hz // 1000
+    short_max = augmentation["short_window_max_ms"] * settings.sample_rate_hz // 1000
     bank = make_background_bank(size, settings.sample_rate_hz, settings.seed)
     history = []
     best_score = -1.0
@@ -341,6 +389,8 @@ def train_custom(
         "run_id": run_id,
         "device": str(device),
     }
+    if initialization is not None:
+        metadata["initialized_from"] = initialization
     notify(
         f"{run_id} | {torch.cuda.get_device_name(device) if device.type == 'cuda' else 'CPU'} | 准备验证集"
     )
@@ -363,8 +413,14 @@ def train_custom(
             ):
                 windows = [
                     mix_training_window(
-                        read_window(
-                            ex.audio_path, settings.sample_rate_hz, size, random
+                        shorten_training_window(
+                            read_window(
+                                ex.audio_path, settings.sample_rate_hz, size, random
+                            ),
+                            random,
+                            augmentation["short_window_probability"],
+                            short_min,
+                            short_max,
                         ),
                         bank,
                         random,
@@ -455,7 +511,9 @@ def train_custom(
             [_evaluate(model, batches, device) for batches in validation.values()]
         )
         temperature, threshold, calibrated = calibrate(
-            validation_logits, val_targets.repeat(2)
+            validation_logits,
+            val_targets.repeat(2),
+            augmentation["validation_precision"],
         )
         del validation
         result = {

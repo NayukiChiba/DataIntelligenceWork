@@ -6,6 +6,7 @@ from random import Random
 import pytest
 import torch
 
+from src.infrastructure.training.custom.augmentation import shorten_training_window
 from src.infrastructure.training.custom.model import CustomSpeaker
 from src.infrastructure.training.custom.spectral_model import SpectralSpeaker
 from src.infrastructure.training.custom.story_evaluation import (
@@ -41,6 +42,22 @@ def test_background_uses_seed_and_leaves_padding() -> None:
     torch.testing.assert_close(first, second)
     assert not torch.equal(first[:96], original[:96])
     assert torch.equal(first[96:], original[96:])
+
+
+def test_shorten_training_window_keeps_padding_and_seed() -> None:
+    original = torch.cat((torch.linspace(0.5, 1, 96), torch.zeros(32)))
+    first, length = shorten_training_window(
+        (original.clone(), 96), Random(8), 1.0, 28, 64
+    )
+    second, repeated = shorten_training_window(
+        (original.clone(), 96), Random(8), 1.0, 28, 64
+    )
+    assert 28 <= length == repeated <= 64
+    torch.testing.assert_close(first, second)
+    assert torch.count_nonzero(first[length:]) == 0
+    assert torch.all(first[:length] > 0)
+    untouched, size = shorten_training_window((original, 96), Random(8), 0.0, 28, 64)
+    assert untouched is original and size == 96
 
 
 def test_promotion_requires_all_gates(tmp_path: Path) -> None:

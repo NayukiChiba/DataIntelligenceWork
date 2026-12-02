@@ -30,7 +30,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command in {"train-cam-speaker", "train-live-speaker"}:
         return run_cam_speaker_training()
     if args.command in {"train-custom-speaker", "train-speaker"}:
-        return run_custom_speaker_training(args.validation_only)
+        return run_custom_speaker_training(args.validation_only, args.initialize_from)
     if args.command == "evaluate-custom-speaker":
         return run_custom_speaker_evaluation(args.run_id)
     if args.command == "predict-speaker":
@@ -240,13 +240,24 @@ def run_cam_speaker_training() -> int:
     return 0
 
 
-def run_custom_speaker_training(validation_only: bool = False) -> int:
-    """从随机初始化训练自研模型并输出固定测试指标。"""
+def run_custom_speaker_training(
+    validation_only: bool, initialize_from: str | None
+) -> int:
+    """运行自研训练并输出验证或测试指标。
+
+    Args:
+        validation_only: 只评估验证集时为真。
+        initialize_from: 可选的自研权重运行标识。
+    Returns:
+        训练进程的退出码。
+    """
     from src.api.training.custom import train_custom_speaker
 
     try:
         result = train_custom_speaker(
-            lambda message: print(message, flush=True), validation_only=validation_only
+            lambda message: print(message, flush=True),
+            validation_only=validation_only,
+            initialize_from=initialize_from,
         )
     except (OSError, ValueError, RuntimeError, wave.Error) as error:
         print(f"自研说话人训练失败：{error}", file=sys.stderr)
