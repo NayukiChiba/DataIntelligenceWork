@@ -13,6 +13,7 @@
 | `uv run -m main prepare-samples` | 构造正式说话人样本并划分数据集 |
 | `uv run --locked -m main analyze-data` | 分析正式样本并导出图表 |
 | `uv run --locked -m main train-speaker` | 训练和评估说话人 CNN |
+| `uv run -m main train-live-speaker` | 训练并发布实时识别使用的 CAM++ 分类头 |
 | `uv run --locked -m main predict-speaker AUDIO` | 调用最佳模型识别说话人 |
 
 ## 帮助

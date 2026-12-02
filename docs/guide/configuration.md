@@ -166,13 +166,16 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 
 ## 实时说话人配置
 
-`configs/live_speaker.yaml` 设置悬浮窗的采集节奏。角色置信度阈值和模型设备沿用说话人训练配置。
+`configs/live_speaker.yaml` 设置悬浮窗的采集节奏和 CAM++ 模型来源。CAM++ 分类头的拒识阈值由验证集选定，实时接口同时应用说话人训练配置的最低分数。
 
 | 配置项 | 默认值 | 用途 |
 | --- | ---: | --- |
 | `window_ms` | 3000 | 单次识别的音频窗口，范围为 1000 至 4000 毫秒 |
 | `hop_ms` | 1000 | 相邻窗口的播放音频增量，至少 100 毫秒且不超过窗口长度 |
-| `rms_floor` | 0.008 | 归一化 PCM 的最低有效值，低于此值时跳过模型 |
+| `rms_floor` | 0.003 | 归一化 PCM 的最低有效值，低于此值时跳过模型 |
+| `embedding_model` | `campplus/3dspeaker_speech_campplus_sv_zh-cn_16k-common.onnx` | 相对于数据集 `interim/models/` 的预训练权重路径 |
+| `embedding_sha256` | 见 YAML | 预训练权重校验指纹 |
+| `embedding_threads` | 3 | CAM++ 声纹提取使用的 CPU 线程数 |
 
 ## SwanLab 实验记录
 
