@@ -1,0 +1,896 @@
+{
+  "schema_version": 1,
+  "input_manifest_sha256": "741bd87802695a1e055580dfde777fbd4216b7a9d5dc446a6f4b1da7d077c184",
+  "samples": 9623,
+  "speakers": 127,
+  "duration": {
+    "total_ms": 91206763,
+    "minimum_ms": 1000,
+    "median_ms": 5852,
+    "p90_ms": 22169.0,
+    "maximum_ms": 82260
+  },
+  "splits": {
+    "train": {
+      "samples": 6736,
+      "speakers": 127,
+      "groups": 5531,
+      "duration": {
+        "total_ms": 63895751,
+        "minimum_ms": 1000,
+        "median_ms": 5840.0,
+        "p90_ms": 22154.0,
+        "maximum_ms": 70561
+      },
+      "sources": {
+        "raw": 5427,
+        "aligned": 1309
+      }
+    },
+    "validation": {
+      "samples": 1925,
+      "speakers": 127,
+      "groups": 1577,
+      "duration": {
+        "total_ms": 18219756,
+        "minimum_ms": 1001,
+        "median_ms": 6060,
+        "p90_ms": 22138.0,
+        "maximum_ms": 82260
+      },
+      "sources": {
+        "raw": 1546,
+        "aligned": 379
+      }
+    },
+    "test": {
+      "samples": 962,
+      "speakers": 127,
+      "groups": 790,
+      "duration": {
+        "total_ms": 9091256,
+        "minimum_ms": 1002,
+        "median_ms": 5653.5,
+        "p90_ms": 22521.4,
+        "maximum_ms": 49722
+      },
+      "sources": {
+        "raw": 775,
+        "aligned": 187
+      }
+    }
+  },
+  "sources": {
+    "raw": {
+      "samples": 7748,
+      "duration": {
+        "total_ms": 82669790,
+        "minimum_ms": 1000,
+        "median_ms": 7443.5,
+        "p90_ms": 23786.7,
+        "maximum_ms": 82260
+      }
+    },
+    "aligned": {
+      "samples": 1875,
+      "duration": {
+        "total_ms": 8536973,
+        "minimum_ms": 1000,
+        "median_ms": 4120,
+        "p90_ms": 7450.0,
+        "maximum_ms": 23540
+      }
+    }
+  },
+  "speaker_distribution": {
+    "minimum": 5,
+    "median": 64,
+    "maximum": 1000,
+    "below_20_samples": 2,
+    "most_common": [
+      "Paimon",
+      1000
+    ],
+    "least_common": [
+      "Oz",
+      5
+    ]
+  },
+  "by_speaker": {
+    "Aether": {
+      "samples": 455,
+      "train": 318,
+      "validation": 91,
+      "test": 46
+    },
+    "Aino": {
+      "samples": 67,
+      "train": 47,
+      "validation": 13,
+      "test": 7
+    },
+    "Ajaw": {
+      "samples": 11,
+      "train": 8,
+      "validation": 2,
+      "test": 1
+    },
+    "Albedo": {
+      "samples": 58,
+      "train": 40,
+      "validation": 12,
+      "test": 6
+    },
+    "Alhaitham": {
+      "samples": 48,
+      "train": 33,
+      "validation": 10,
+      "test": 5
+    },
+    "Aloy": {
+      "samples": 50,
+      "train": 35,
+      "validation": 10,
+      "test": 5
+    },
+    "Alyosha": {
+      "samples": 55,
+      "train": 38,
+      "validation": 11,
+      "test": 6
+    },
+    "Amber": {
+      "samples": 66,
+      "train": 46,
+      "validation": 13,
+      "test": 7
+    },
+    "Arataki Itto": {
+      "samples": 63,
+      "train": 45,
+      "validation": 12,
+      "test": 6
+    },
+    "Arlecchino": {
+      "samples": 66,
+      "train": 46,
+      "validation": 13,
+      "test": 7
+    },
+    "Baizhu": {
+      "samples": 58,
+      "train": 40,
+      "validation": 12,
+      "test": 6
+    },
+    "Barbara": {
+      "samples": 63,
+      "train": 44,
+      "validation": 13,
+      "test": 6
+    },
+    "Beidou": {
+      "samples": 63,
+      "train": 44,
+      "validation": 13,
+      "test": 6
+    },
+    "Bennett": {
+      "samples": 60,
+      "train": 42,
+      "validation": 12,
+      "test": 6
+    },
+    "Candace": {
+      "samples": 59,
+      "train": 41,
+      "validation": 12,
+      "test": 6
+    },
+    "Charlotte": {
+      "samples": 61,
+      "train": 43,
+      "validation": 12,
+      "test": 6
+    },
+    "Chasca": {
+      "samples": 58,
+      "train": 40,
+      "validation": 12,
+      "test": 6
+    },
+    "Chevreuse": {
+      "samples": 59,
+      "train": 41,
+      "validation": 12,
+      "test": 6
+    },
+    "Chiori": {
+      "samples": 63,
+      "train": 44,
+      "validation": 13,
+      "test": 6
+    },
+    "Chongyun": {
+      "samples": 58,
+      "train": 40,
+      "validation": 12,
+      "test": 6
+    },
+    "Citlali": {
+      "samples": 65,
+      "train": 46,
+      "validation": 13,
+      "test": 6
+    },
+    "Clorinde": {
+      "samples": 62,
+      "train": 44,
+      "validation": 12,
+      "test": 6
+    },
+    "Collei": {
+      "samples": 61,
+      "train": 44,
+      "validation": 11,
+      "test": 6
+    },
+    "Columbina": {
+      "samples": 73,
+      "train": 51,
+      "validation": 15,
+      "test": 7
+    },
+    "Cyno": {
+      "samples": 61,
+      "train": 43,
+      "validation": 12,
+      "test": 6
+    },
+    "Dahlia": {
+      "samples": 58,
+      "train": 40,
+      "validation": 12,
+      "test": 6
+    },
+    "Dehya": {
+      "samples": 60,
+      "train": 42,
+      "validation": 12,
+      "test": 6
+    },
+    "Diluc": {
+      "samples": 60,
+      "train": 42,
+      "validation": 12,
+      "test": 6
+    },
+    "Diona": {
+      "samples": 70,
+      "train": 49,
+      "validation": 14,
+      "test": 7
+    },
+    "Dori": {
+      "samples": 66,
+      "train": 46,
+      "validation": 13,
+      "test": 7
+    },
+    "Durin": {
+      "samples": 70,
+      "train": 49,
+      "validation": 14,
+      "test": 7
+    },
+    "Emilie": {
+      "samples": 60,
+      "train": 42,
+      "validation": 12,
+      "test": 6
+    },
+    "Escoffier": {
+      "samples": 71,
+      "train": 50,
+      "validation": 14,
+      "test": 7
+    },
+    "Eula": {
+      "samples": 67,
+      "train": 47,
+      "validation": 13,
+      "test": 7
+    },
+    "Faruzan": {
+      "samples": 65,
+      "train": 46,
+      "validation": 13,
+      "test": 6
+    },
+    "Fischl": {
+      "samples": 31,
+      "train": 22,
+      "validation": 6,
+      "test": 3
+    },
+    "Flins": {
+      "samples": 60,
+      "train": 42,
+      "validation": 12,
+      "test": 6
+    },
+    "Freminet": {
+      "samples": 66,
+      "train": 46,
+      "validation": 13,
+      "test": 7
+    },
+    "Furina": {
+      "samples": 64,
+      "train": 45,
+      "validation": 13,
+      "test": 6
+    },
+    "Gaming": {
+      "samples": 67,
+      "train": 47,
+      "validation": 13,
+      "test": 7
+    },
+    "Ganyu": {
+      "samples": 71,
+      "train": 50,
+      "validation": 14,
+      "test": 7
+    },
+    "Gorou": {
+      "samples": 56,
+      "train": 39,
+      "validation": 11,
+      "test": 6
+    },
+    "Hu Tao": {
+      "samples": 66,
+      "train": 46,
+      "validation": 13,
+      "test": 7
+    },
+    "Iansan": {
+      "samples": 68,
+      "train": 47,
+      "validation": 14,
+      "test": 7
+    },
+    "Ifa": {
+      "samples": 56,
+      "train": 39,
+      "validation": 11,
+      "test": 6
+    },
+    "Illuga": {
+      "samples": 62,
+      "train": 44,
+      "validation": 12,
+      "test": 6
+    },
+    "Ineffa": {
+      "samples": 67,
+      "train": 47,
+      "validation": 13,
+      "test": 7
+    },
+    "Jahoda": {
+      "samples": 54,
+      "train": 38,
+      "validation": 11,
+      "test": 5
+    },
+    "Jean": {
+      "samples": 64,
+      "train": 45,
+      "validation": 13,
+      "test": 6
+    },
+    "Kachina": {
+      "samples": 62,
+      "train": 44,
+      "validation": 12,
+      "test": 6
+    },
+    "Kaedehara Kazuha": {
+      "samples": 64,
+      "train": 45,
+      "validation": 13,
+      "test": 6
+    },
+    "Kaeya": {
+      "samples": 68,
+      "train": 47,
+      "validation": 14,
+      "test": 7
+    },
+    "Kamisato Ayaka": {
+      "samples": 64,
+      "train": 45,
+      "validation": 13,
+      "test": 6
+    },
+    "Kamisato Ayato": {
+      "samples": 65,
+      "train": 46,
+      "validation": 13,
+      "test": 6
+    },
+    "Kaveh": {
+      "samples": 57,
+      "train": 40,
+      "validation": 11,
+      "test": 6
+    },
+    "Keqing": {
+      "samples": 70,
+      "train": 49,
+      "validation": 14,
+      "test": 7
+    },
+    "Kinich": {
+      "samples": 35,
+      "train": 25,
+      "validation": 6,
+      "test": 4
+    },
+    "Kirara": {
+      "samples": 60,
+      "train": 42,
+      "validation": 12,
+      "test": 6
+    },
+    "Klee": {
+      "samples": 70,
+      "train": 49,
+      "validation": 14,
+      "test": 7
+    },
+    "Kujou Sara": {
+      "samples": 65,
+      "train": 46,
+      "validation": 13,
+      "test": 6
+    },
+    "Kuki Shinobu": {
+      "samples": 56,
+      "train": 39,
+      "validation": 11,
+      "test": 6
+    },
+    "Lan Yan": {
+      "samples": 59,
+      "train": 41,
+      "validation": 12,
+      "test": 6
+    },
+    "Lauma": {
+      "samples": 66,
+      "train": 46,
+      "validation": 13,
+      "test": 7
+    },
+    "Layla": {
+      "samples": 63,
+      "train": 44,
+      "validation": 13,
+      "test": 6
+    },
+    "Linnea": {
+      "samples": 60,
+      "train": 42,
+      "validation": 12,
+      "test": 6
+    },
+    "Lisa": {
+      "samples": 68,
+      "train": 47,
+      "validation": 14,
+      "test": 7
+    },
+    "Lohen": {
+      "samples": 68,
+      "train": 47,
+      "validation": 14,
+      "test": 7
+    },
+    "Lumine": {
+      "samples": 443,
+      "train": 310,
+      "validation": 89,
+      "test": 44
+    },
+    "Lynette": {
+      "samples": 58,
+      "train": 40,
+      "validation": 12,
+      "test": 6
+    },
+    "Lyney": {
+      "samples": 67,
+      "train": 47,
+      "validation": 13,
+      "test": 7
+    },
+    "Mavuika": {
+      "samples": 64,
+      "train": 45,
+      "validation": 13,
+      "test": 6
+    },
+    "Mika": {
+      "samples": 61,
+      "train": 43,
+      "validation": 12,
+      "test": 6
+    },
+    "Mitya": {
+      "samples": 62,
+      "train": 45,
+      "validation": 11,
+      "test": 6
+    },
+    "Mona": {
+      "samples": 66,
+      "train": 46,
+      "validation": 13,
+      "test": 7
+    },
+    "Mualani": {
+      "samples": 68,
+      "train": 47,
+      "validation": 14,
+      "test": 7
+    },
+    "Nahida": {
+      "samples": 69,
+      "train": 48,
+      "validation": 14,
+      "test": 7
+    },
+    "Navia": {
+      "samples": 65,
+      "train": 46,
+      "validation": 13,
+      "test": 6
+    },
+    "Nefer": {
+      "samples": 68,
+      "train": 48,
+      "validation": 14,
+      "test": 6
+    },
+    "Neuvillette": {
+      "samples": 68,
+      "train": 47,
+      "validation": 14,
+      "test": 7
+    },
+    "Nicole": {
+      "samples": 56,
+      "train": 39,
+      "validation": 11,
+      "test": 6
+    },
+    "Nilou": {
+      "samples": 62,
+      "train": 44,
+      "validation": 12,
+      "test": 6
+    },
+    "Ningguang": {
+      "samples": 73,
+      "train": 51,
+      "validation": 15,
+      "test": 7
+    },
+    "Noelle": {
+      "samples": 65,
+      "train": 46,
+      "validation": 13,
+      "test": 6
+    },
+    "Odette": {
+      "samples": 61,
+      "train": 43,
+      "validation": 12,
+      "test": 6
+    },
+    "Ororon": {
+      "samples": 55,
+      "train": 38,
+      "validation": 11,
+      "test": 6
+    },
+    "Oz": {
+      "samples": 5,
+      "train": 3,
+      "validation": 1,
+      "test": 1
+    },
+    "Paimon": {
+      "samples": 1000,
+      "train": 698,
+      "validation": 203,
+      "test": 99
+    },
+    "Prune": {
+      "samples": 67,
+      "train": 47,
+      "validation": 13,
+      "test": 7
+    },
+    "Qiqi": {
+      "samples": 59,
+      "train": 41,
+      "validation": 12,
+      "test": 6
+    },
+    "Raiden Shogun": {
+      "samples": 68,
+      "train": 47,
+      "validation": 14,
+      "test": 7
+    },
+    "Razor": {
+      "samples": 55,
+      "train": 38,
+      "validation": 11,
+      "test": 6
+    },
+    "Rosaria": {
+      "samples": 64,
+      "train": 45,
+      "validation": 13,
+      "test": 6
+    },
+    "Sandrone": {
+      "samples": 67,
+      "train": 47,
+      "validation": 13,
+      "test": 7
+    },
+    "Sangonomiya Kokomi": {
+      "samples": 63,
+      "train": 44,
+      "validation": 13,
+      "test": 6
+    },
+    "Sayu": {
+      "samples": 74,
+      "train": 52,
+      "validation": 15,
+      "test": 7
+    },
+    "Sethos": {
+      "samples": 57,
+      "train": 40,
+      "validation": 11,
+      "test": 6
+    },
+    "Shenhe": {
+      "samples": 59,
+      "train": 42,
+      "validation": 12,
+      "test": 5
+    },
+    "Shikanoin Heizou": {
+      "samples": 58,
+      "train": 40,
+      "validation": 12,
+      "test": 6
+    },
+    "Sigewinne": {
+      "samples": 70,
+      "train": 49,
+      "validation": 14,
+      "test": 7
+    },
+    "Skirk": {
+      "samples": 54,
+      "train": 38,
+      "validation": 11,
+      "test": 5
+    },
+    "Sucrose": {
+      "samples": 69,
+      "train": 48,
+      "validation": 14,
+      "test": 7
+    },
+    "Tartaglia": {
+      "samples": 72,
+      "train": 52,
+      "validation": 13,
+      "test": 7
+    },
+    "Thoma": {
+      "samples": 64,
+      "train": 45,
+      "validation": 13,
+      "test": 6
+    },
+    "Tighnari": {
+      "samples": 66,
+      "train": 46,
+      "validation": 13,
+      "test": 7
+    },
+    "Valeriy": {
+      "samples": 60,
+      "train": 42,
+      "validation": 12,
+      "test": 6
+    },
+    "Varesa": {
+      "samples": 78,
+      "train": 54,
+      "validation": 16,
+      "test": 8
+    },
+    "Varka": {
+      "samples": 78,
+      "train": 54,
+      "validation": 16,
+      "test": 8
+    },
+    "Venti": {
+      "samples": 67,
+      "train": 47,
+      "validation": 13,
+      "test": 7
+    },
+    "Vesna": {
+      "samples": 67,
+      "train": 48,
+      "validation": 13,
+      "test": 6
+    },
+    "Vodyanitsa": {
+      "samples": 72,
+      "train": 51,
+      "validation": 14,
+      "test": 7
+    },
+    "Wanderer": {
+      "samples": 76,
+      "train": 53,
+      "validation": 15,
+      "test": 8
+    },
+    "Wriothesley": {
+      "samples": 54,
+      "train": 38,
+      "validation": 11,
+      "test": 5
+    },
+    "Xiangling": {
+      "samples": 67,
+      "train": 47,
+      "validation": 13,
+      "test": 7
+    },
+    "Xianyun": {
+      "samples": 64,
+      "train": 45,
+      "validation": 13,
+      "test": 6
+    },
+    "Xiao": {
+      "samples": 62,
+      "train": 44,
+      "validation": 12,
+      "test": 6
+    },
+    "Xilonen": {
+      "samples": 59,
+      "train": 41,
+      "validation": 12,
+      "test": 6
+    },
+    "Xingqiu": {
+      "samples": 68,
+      "train": 47,
+      "validation": 14,
+      "test": 7
+    },
+    "Xinyan": {
+      "samples": 68,
+      "train": 47,
+      "validation": 14,
+      "test": 7
+    },
+    "Yae Miko": {
+      "samples": 67,
+      "train": 47,
+      "validation": 13,
+      "test": 7
+    },
+    "Yanfei": {
+      "samples": 60,
+      "train": 42,
+      "validation": 12,
+      "test": 6
+    },
+    "Yaoyao": {
+      "samples": 68,
+      "train": 47,
+      "validation": 14,
+      "test": 7
+    },
+    "Yelan": {
+      "samples": 62,
+      "train": 44,
+      "validation": 12,
+      "test": 6
+    },
+    "Yoimiya": {
+      "samples": 65,
+      "train": 46,
+      "validation": 13,
+      "test": 6
+    },
+    "Yumemizuki Mizuki": {
+      "samples": 66,
+      "train": 46,
+      "validation": 13,
+      "test": 7
+    },
+    "Yun Jin": {
+      "samples": 56,
+      "train": 39,
+      "validation": 11,
+      "test": 6
+    },
+    "Zhongli": {
+      "samples": 72,
+      "train": 51,
+      "validation": 14,
+      "test": 7
+    },
+    "Zibai": {
+      "samples": 63,
+      "train": 44,
+      "validation": 13,
+      "test": 6
+    }
+  },
+  "speaker_distribution_difference": {
+    "validation": {
+      "total_variation": 0.01212674,
+      "largest_difference": {
+        "speaker": "Paimon",
+        "percentage_points": 0.1832
+      }
+    },
+    "test": {
+      "total_variation": 0.02079681,
+      "largest_difference": {
+        "speaker": "Shenhe",
+        "percentage_points": -0.1038
+      }
+    }
+  },
+  "excluded": {
+    "alignment_below_threshold": 747,
+    "audio_unavailable": 2,
+    "duplicate_audio": 40,
+    "machine_transcript_uncertain": 2,
+    "mixed_speakers": 369,
+    "multiple_credited_speakers": 31,
+    "segment_not_aligned": 402,
+    "too_short": 1186
+  },
+  "cross_split_groups": 0,
+  "figures": [
+    "figures/data_analysis/split_overview.png",
+    "figures/data_analysis/speaker_distribution.png",
+    "figures/data_analysis/duration_by_source.png",
+    "figures/data_analysis/source_mix.png"
+  ]
+}
