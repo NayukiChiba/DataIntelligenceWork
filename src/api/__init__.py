@@ -1,21 +1,24 @@
 """项目对内提供的 Python 接口。"""
 
-from src.api.acquisition import create_voice_service
-from src.api.analysis import DataAnalysisResult, analyze_prepared_samples
-from src.api.dialogues import DialogueSplitResult, export_dialogue_segments
-from src.api.quality import run_voice_quality
-from src.api.samples import prepare_voice_samples
-from src.api.speaker import predict_speakers, train_speaker_model
+from src.api.acquisition.service import create_voice_service
+from src.api.preprocessing.dialogues import (
+    DialogueSplitResult,
+    export_dialogue_segments,
+)
+from src.api.preprocessing.quality import run_voice_quality
+from src.api.processing.analysis import DataAnalysisResult, analyze_prepared_samples
+from src.api.processing.samples import prepare_voice_samples
+from src.api.training.speaker import predict_speakers, train_speaker_model
 from src.application.acquisition.contracts import (
     CollectionBusy,
     CollectionResult,
     VoiceSourceError,
 )
 from src.application.acquisition.service import VoiceService
-from src.application.sample_preparation import SampleBuild
-from src.domain.speaker_evaluation import SpeakerTrainingResult
-from src.domain.voice_models import VoiceCoverage, VoiceRecord
-from src.domain.voice_quality import QualityReport
+from src.application.processing.sample_preparation import SampleBuild
+from src.domain.acquisition.voice_models import VoiceCoverage, VoiceRecord
+from src.domain.preprocessing.voice_quality import QualityReport
+from src.domain.training.speaker_evaluation import SpeakerTrainingResult
 
 __all__ = [
     "CollectionBusy",

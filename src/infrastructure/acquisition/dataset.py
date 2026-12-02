@@ -18,14 +18,17 @@ from filelock import FileLock, Timeout
 
 from configs.configs import VoiceConfig
 from src.application.acquisition.contracts import AudioBatch, CollectionBusy
-from src.domain.voice_models import AudioAsset, VoiceCoverage, VoiceRecord
-from src.infrastructure.atomic_file import write_file
-from src.infrastructure.audio_format import (
+from src.domain.acquisition.voice_models import AudioAsset, VoiceCoverage, VoiceRecord
+from src.infrastructure.acquisition.raw_voices import (
+    RAW_VOICES_LOCK_NAME,
+    FileRawVoiceReader,
+)
+from src.infrastructure.common.atomic_file import write_file
+from src.infrastructure.common.audio_format import (
     AUDIO_EXTENSIONS,
     identify_audio,
     read_audio_asset,
 )
-from src.infrastructure.raw_voices import RAW_VOICES_LOCK_NAME, FileRawVoiceReader
 
 
 class FileVoiceDataset(FileRawVoiceReader):

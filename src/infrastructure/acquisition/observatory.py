@@ -20,8 +20,8 @@ from src.domain.acquisition.records import (
     VoiceLine,
     VoicePage,
 )
-from src.infrastructure.atomic_file import write_file
-from src.infrastructure.audio_format import AUDIO_EXTENSIONS
+from src.infrastructure.common.atomic_file import write_file
+from src.infrastructure.common.audio_format import AUDIO_EXTENSIONS
 
 OBSERVATORY_ENTRY = "https://baike.mihoyo.com/ys/obc/content/{entry_id}/detail"
 

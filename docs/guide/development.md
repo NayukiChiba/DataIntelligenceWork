@@ -30,23 +30,25 @@ uv run ruff format --check .
 | `src/launchers/` | `cli.py`、`tui.py` 和 `web.py` 三个启动入口 |
 | `src/launchers/arguments/` | 命令注册、Web 监听参数、数据命令参数及校验 |
 | `src/api/` | Python 接口导出、FastAPI 应用和 HTTP 路由 |
-| `src/domain/` | 语音数据模型和说话人规则 |
-| `src/application/` | 采集和查询用例，以及依赖的抽象接口 |
-| `src/infrastructure/` | 观测枢采集和本地数据存储 |
+| `src/domain/` | 数据契约、业务规则和领域指标 |
+| `src/application/` | 各阶段用例及其依赖接口 |
+| `src/infrastructure/` | 数据源、文件存储、音频工具和模型后端 |
 | `configs/` | YAML 运行配置和 Python 配置接口 |
 
 项目采用洋葱架构。应用层依赖领域层，并定义用例所需的抽象接口。基础设施层实现这些接口，由 `src.api` 组装可调用的语音用例。CLI 调用 `src.launchers.arguments.build_parser` 解析参数，负责命令分发、终端输出与退出码。
 
-### 采集与训练的数据边界
+### 按阶段组织的子包
 
-| 模块 | 职责 |
-| --- | --- |
-| `src/domain/acquisition/` | 把站点词条转换为语音标注，确定归档目录和候选资格 |
-| `src/application/acquisition/` | 定义采集接口、结果及异常，执行采集和本地查询 |
-| `src/infrastructure/acquisition/` | 获取观测枢词条、角色名称及音频，归档原始数据 |
-| `src/api/acquisition.py` | 组装上述模块，通过 `src.api.create_voice_service` 提供统一入口 |
+`domain`、`application`、`infrastructure` 和 `api` 都有下列子包。调用方从 `src.api` 导入公开函数。
 
-切分通过原始语音只读接口获取标注和音频。质检和样本构造读取数据集清单和本地文件。训练阶段以 `processed/samples.jsonl` 和其引用的 WAV 为输入，按 `split` 字段选择训练、验证或测试集。[样本清单和字段说明](./sample-preparation.md#读取结果)
+| 子包 | 职责 | 阶段输入和输出 |
+| --- | --- | --- |
+| `acquisition/` | 采集观测枢词条、角色英文名和语音，提供原始语音查询 | 上游词条或本地快照 → `raw/` |
+| `preprocessing/` | 对话切片、对齐校验、音频质检和试听抽样 | `raw/` → `interim/segments/`、`interim/quality/` |
+| `processing/` | 构造训练样本和集合，分析正式样本分布 | `raw/` 和 `interim/` → `processed/`、`outputs/` |
+| `training/` | 训练、评估并调用说话人模型 | `processed/samples.jsonl` 和 WAV → 权重、训练曲线与预测 |
+
+训练时，接口层将清单读取和 PyTorch 后端注入应用用例。应用层先校验正式样本及固定划分，再交给训练后端。推理沿用同一公开入口和时间轴契约。[样本清单和字段说明](./sample-preparation.md#读取结果) · [模型调用](./speaker-inference.md)
 
 ## 本地预览文档
 

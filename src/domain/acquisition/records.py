@@ -5,7 +5,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 
-from src.domain.voice_models import (
+from src.domain.acquisition.voice_models import (
     LANGUAGE,
     SCHEMA_VERSION,
     SPEAKER_PREFIX,

@@ -2,9 +2,12 @@
 
 from collections import Counter
 
-from src.application.quality_review import review_sample_id
-from src.application.sample_preparation import has_multiple_credits, review_exclusion
-from src.domain.speaker_samples import (
+from src.application.preprocessing.quality_review import review_sample_id
+from src.application.processing.sample_preparation import (
+    has_multiple_credits,
+    review_exclusion,
+)
+from src.domain.processing.speaker_samples import (
     Candidate,
     NormalizedAudio,
     PreparedSample,

@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from src.application.data_analysis import analyze_samples
-from src.domain.voice_quality import Fields
-from src.infrastructure.analysis_files import read_processed_samples
+from src.application.processing.data_analysis import analyze_samples
+from src.domain.common import Fields
+from src.infrastructure.processing.analysis_files import read_processed_samples
 
 
 def sample(key: str, speaker: str, split: str, duration: int) -> Fields:

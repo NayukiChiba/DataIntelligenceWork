@@ -13,8 +13,8 @@ def test_log_mel_masks_padding_and_matches_classifier_shape() -> None:
     """输入长度影响有效帧，三层卷积保留固定分类维度。"""
     torch = pytest.importorskip("torch")
     pytest.importorskip("torchaudio")
-    from src.infrastructure.speaker_cnn import SpeakerCnn
-    from src.infrastructure.speaker_features import (
+    from src.infrastructure.training.speaker_cnn import SpeakerCnn
+    from src.infrastructure.training.speaker_features import (
         LogMelFrontend,
         pad_window,
         window_offsets,
@@ -41,8 +41,8 @@ def test_timeline_inference_uses_dialogue_decoder(
     """按时间轴识别时复用生成切片的解码配置。"""
     pytest.importorskip("torch")
     pytest.importorskip("torchaudio")
-    from src.infrastructure.audio_format import decode_dialogue_pcm
-    from src.infrastructure.speaker_features import decode_inference_audio
+    from src.infrastructure.common.audio_format import decode_dialogue_pcm
+    from src.infrastructure.training.speaker_features import decode_inference_audio
 
     source = tmp_path / "dialogue.wav"
     with wave.open(str(source), "wb") as stream:
@@ -53,7 +53,7 @@ def test_timeline_inference_uses_dialogue_decoder(
         pytest.fail("时间轴调用应沿用对话切片的解码器")
 
     monkeypatch.setattr(
-        "src.infrastructure.speaker_features.subprocess.run", reject_ffmpeg
+        "src.infrastructure.training.speaker_features.subprocess.run", reject_ffmpeg
     )
     expected = decode_dialogue_pcm(source, 16000)
     assert expected

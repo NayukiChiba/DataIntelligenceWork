@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 
 from configs.configs import VoiceConfig
 from src.application.acquisition.contracts import CharacterNames, VoiceSourceError
-from src.infrastructure.atomic_file import write_file
+from src.infrastructure.common.atomic_file import write_file
 
 SPEAKER_PREFIX = re.compile(r"^\s*([^\n:：]{1,32})\s*[:：]", re.M)
 CHINESE_NAME = re.compile(r"[\u3400-\u9fff·]{1,16}")

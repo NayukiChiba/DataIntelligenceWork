@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.domain.speaker_evaluation import speaker_metrics, top_confusions
+from src.domain.training.speaker_evaluation import speaker_metrics, top_confusions
 
 
 def test_metrics_include_zero_support_classes() -> None:

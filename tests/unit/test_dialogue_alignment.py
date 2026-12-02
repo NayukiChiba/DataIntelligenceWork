@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.domain.dialogue_alignment import (
+from src.domain.preprocessing.dialogue_alignment import (
     TimedCharacter,
     TurnAlignment,
     align_turns,

@@ -1,6 +1,6 @@
 # Python API
 
-项目内通过 `src.api` 统一导入业务接口。`create_voice_service()` 组装观测枢数据源和本地数据集，可传入 `output_dir` 指定原始数据目录。省略时使用 `PATHS.voice_data.raw_dir`。
+项目内通过 `src.api` 统一导入业务接口。`create_voice_service()` 组装观测枢数据源和本地数据集，可传入 `output_dir` 指定原始数据目录。省略时使用 `paths.voice_data.raw_dir`。
 
 ## 查询标注和覆盖报告
 
@@ -24,14 +24,14 @@ coverage = service.get_coverage()
 ## 执行采集
 
 ```python
-from configs.configs import PATHS
+from configs import paths
 from src.api import create_voice_service
 
 service = create_voice_service()
 result = service.collect(
     offline_pages=True,
     metadata_only=True,
-    saved_dir=PATHS.saved_wiki_pages_dir,
+    saved_dir=paths.saved_wiki_pages_dir,
     notify=print,
 )
 ```

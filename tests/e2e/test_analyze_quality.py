@@ -11,8 +11,8 @@ import pytest
 import configs as runtime_configs
 from configs import paths
 from configs.configs import VoiceDataPaths
-from src.api import quality as quality_api
-from src.infrastructure.audio_format import read_audio_asset
+from src.api.preprocessing import quality as quality_api
+from src.infrastructure.common.audio_format import read_audio_asset
 from src.launchers.cli import main
 
 

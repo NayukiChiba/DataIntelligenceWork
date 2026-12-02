@@ -14,7 +14,12 @@ from src.application.acquisition.contracts import (
 )
 from src.domain.acquisition.labeling import apply_audio_metadata, build_audio_layout
 from src.domain.acquisition.records import make_records, observe_dialogue_speakers
-from src.domain.voice_models import LANGUAGE, SCHEMA_VERSION, VoiceCoverage, VoiceRecord
+from src.domain.acquisition.voice_models import (
+    LANGUAGE,
+    SCHEMA_VERSION,
+    VoiceCoverage,
+    VoiceRecord,
+)
 
 
 class VoiceService:

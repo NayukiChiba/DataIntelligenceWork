@@ -6,11 +6,18 @@ import pytest
 
 from configs import alignment_config, quality_config
 from configs.configs import VoiceDataPaths
-from src.application.quality_review import select_review_queue
-from src.application.voice_quality import analyze_voice_quality, check_dialogue_groups
-from src.domain.voice_models import AudioAsset
-from src.domain.voice_quality import AudioCheck, QualityRecord, VoiceManifest
-from src.infrastructure.quality_audio import resolve_audio
+from src.application.preprocessing.quality_review import select_review_queue
+from src.application.preprocessing.voice_quality import (
+    analyze_voice_quality,
+    check_dialogue_groups,
+)
+from src.domain.acquisition.voice_models import AudioAsset
+from src.domain.preprocessing.voice_quality import (
+    AudioCheck,
+    QualityRecord,
+    VoiceManifest,
+)
+from src.infrastructure.preprocessing.quality_audio import resolve_audio
 
 
 def test_audit_reports_duplicate_ids_conflicting_labels_and_bounds() -> None:

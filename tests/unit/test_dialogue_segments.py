@@ -6,13 +6,13 @@ from pathlib import Path
 from unittest.mock import Mock
 
 from configs import alignment_config
-from src.application.dialogue_segments import (
+from src.application.preprocessing.dialogue_segments import (
     DialogueRecognizer,
     split_traveler_dialogues,
 )
 from src.domain.acquisition.records import VoiceLine, VoicePage, make_records
-from src.domain.dialogue_alignment import AnalyzedDialogue, TimedCharacter
-from src.infrastructure.raw_voices import FileRawVoiceReader
+from src.domain.preprocessing.dialogue_alignment import AnalyzedDialogue, TimedCharacter
+from src.infrastructure.acquisition.raw_voices import FileRawVoiceReader
 
 
 def test_split_traveler_dialogues_exports_each_speaker_separately(

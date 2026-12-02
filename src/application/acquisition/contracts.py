@@ -6,9 +6,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
-from src.application.raw_voices import RawVoiceReader
+from src.application.acquisition.raw_voices import RawVoiceReader
 from src.domain.acquisition.records import VoiceLine, VoicePage
-from src.domain.voice_models import AudioAsset, VoiceCoverage, VoiceRecord
+from src.domain.acquisition.voice_models import AudioAsset, VoiceCoverage, VoiceRecord
 
 
 class VoiceSourceError(Exception):

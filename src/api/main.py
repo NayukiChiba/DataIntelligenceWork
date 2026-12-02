@@ -7,8 +7,9 @@ from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from configs import paths
-from src.api import VoiceService, create_voice_service
-from src.api.voice_routes import create_voice_router
+from src.api.acquisition.routes import create_voice_router
+from src.api.acquisition.service import create_voice_service
+from src.application.acquisition.service import VoiceService
 
 
 def create_app(

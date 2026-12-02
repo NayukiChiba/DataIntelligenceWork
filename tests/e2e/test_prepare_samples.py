@@ -11,7 +11,7 @@ import pytest
 import configs as runtime_configs
 from configs import paths
 from configs.configs import VoiceDataPaths
-from src.api import samples as samples_api
+from src.api.processing import samples as samples_api
 from src.launchers.cli import main
 
 

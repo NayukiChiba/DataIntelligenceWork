@@ -3,7 +3,7 @@
 from collections import defaultdict
 from collections.abc import Mapping
 
-from src.domain.voice_models import AudioAsset, VoiceRecord
+from src.domain.acquisition.voice_models import AudioAsset, VoiceRecord
 
 UNSORTED_FOLDER = ("_unlabeled",)
 DIALOGUE_FOLDER = "_dialogues"

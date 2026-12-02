@@ -7,7 +7,7 @@ from src.domain.acquisition.records import (
     make_records,
     observe_dialogue_speakers,
 )
-from src.domain.voice_models import AudioAsset
+from src.domain.acquisition.voice_models import AudioAsset
 
 CHARACTER_NAMES = {"空": "Aether", "派蒙": "Paimon", "伊法": "Ifa", "咔库库": "Cacucu"}
 SOURCE_URL = "https://example.invalid/character"

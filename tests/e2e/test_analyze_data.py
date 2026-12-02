@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from configs import paths
-from src.api import analysis as analysis_api
+from src.api.processing import analysis as analysis_api
 from src.launchers.cli import main
 
 

@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 from configs import speaker_training_config
-from src.api import speaker as speaker_api
+from src.api.training import speaker as speaker_api
 
 
 def make_dataset(dataset: Path) -> Path:
@@ -78,7 +78,7 @@ def test_training_resumes_and_calls_best_weights(
         yield log
 
     monkeypatch.setattr(
-        "src.infrastructure.swanlab_tracking.track_training", record_metrics
+        "src.infrastructure.training.swanlab_tracking.track_training", record_metrics
     )
     dataset, outputs = tmp_path / "dataset", tmp_path / "outputs"
     audio = make_dataset(dataset)
