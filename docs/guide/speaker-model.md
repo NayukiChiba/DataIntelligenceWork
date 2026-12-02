@@ -5,7 +5,7 @@
 | 模型 | 训练方式 | 用途 |
 | --- | --- | --- |
 | CAM++ | 冻结预训练声纹编码器，在本项目的训练集上拟合分类头 | 评估基线和默认实时识别 |
-| 自研时序模型 | 使用 Log-Mel 和从随机参数开始训练的残差时序卷积、注意力统计池化 | 通过评估门槛后用于实时识别 |
+| 自研时频模型 | 使用 Log-Mel、时频残差卷积、注意力统计池化和余弦分类头，从随机参数开始训练 | 通过评估门槛后用于实时识别 |
 
 模型实现位于 `src/infrastructure/training/cam/` 和 `src/infrastructure/training/custom/`。音频解码、基准混音、权重读写和指标记录由 `training/shared/` 提供。早期 CNN 的训练方式可在 [Git 历史中的模型文档](https://github.com/NayukiChiba/DataIntelligenceWork/blob/9bfa7cf/docs/guide/speaker-model.md)查阅。
 
@@ -16,11 +16,13 @@
 ```powershell
 uv sync --locked
 uv run --locked -m main train-cam-speaker
-uv run --locked -m main train-custom-speaker
+uv run --locked -m main train-custom-speaker --validation-only
 uv run --locked -m main evaluate-custom-speaker <run_id>
 ```
 
-CAM++ 权重和配置见[实时说话人配置](./configuration.md#实时说话人配置)。两条路线都从正式样本清单获取训练、验证和测试数据。自研模型使用 16 kHz、最长三秒的音频，从随机初始化开始训练。干净测试、模拟混音和已标注的剧情窗口均与 CAM++ 使用同一套对照数据。
+两条路线都从正式样本清单获取训练、验证和测试数据。自研模型使用 16 kHz、最长三秒的音频，训练时随机裁剪，加上可复现的合成背景与时频遮挡。模型只使用随机初始化的参数和角色标签训练。CAM++ 权重见[实时说话人配置](./configuration.md#实时说话人配置)。
+
+`--validation-only` 按干净和混音验证的平均 Macro-F1 选最佳轮次，并在验证集校准置信度。选定运行后执行 `evaluate-custom-speaker`，对照固定的干净、模拟混音及剧情窗口。剧情评估依赖 `outputs/reports/speaker_story_eval/external_story_windows.json` 中的人工标注时间，在线读取 B 站公开音轨。
 
 门槛为干净测试至少 885／962 正确、模拟混音至少 814／962 正确、43 个剧情窗口至少 29 个正确且至多 1 个误判。评估通过时发布该自研权重，日常识别默认使用已经发布的权重。
 
@@ -32,6 +34,6 @@ CAM++ 权重和配置见[实时说话人配置](./configuration.md#实时说话�
 | `outputs/reports/speaker_realtime_eval/camplus_calibrated.json` | CAM++ 固定评估 |
 | `outputs/weights/speaker_custom/<run_id>/best.pt` | 自研最佳轮次与校准参数 |
 | `outputs/figures/speaker_custom/<run_id>/` | 自研训练与验证曲线 |
-| `outputs/reports/speaker_custom/<run_id>/` | 逐轮记录、固定测试和剧情验收 |
+| `outputs/reports/speaker_custom/<run_id>/` | 逐轮记录与验证报告，执行验收后包含固定测试和剧情评估 |
 
-SwanLab 和本地曲线使用同一份逐轮指标。使用 WAV、MP3 或逐句时间轴的方法见[模型调用](./speaker-inference.md)。
+SwanLab 和本地曲线使用同一份逐轮指标。本地曲线在首轮、每五轮和训练结束时更新。使用 WAV、MP3 或逐句时间轴的方法见[模型调用](./speaker-inference.md)。

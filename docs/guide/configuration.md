@@ -164,6 +164,22 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 | `confidence_threshold` | 0.50 | 接受角色预测的最低置信度 |
 | `device` | `auto` | 优先使用 CUDA，亦可明确指定 `cuda` 或 `cpu` |
 
+`configs/custom_speaker_training.yaml` 中的同名字段覆盖上表默认值。各字段可通过 `DATA_INTELLIGENCE_CUSTOM_SPEAKER_` 加大写字段名覆盖，例如 `DATA_INTELLIGENCE_CUSTOM_SPEAKER_EPOCHS`。
+
+| 配置项 | 自研默认值 | 用途 |
+| --- | ---: | --- |
+| `architecture` | `spectral_residual_cosine_v2` | 时频残差网络与余弦分类头 |
+| `epochs` | 80 | 最大训练轮次 |
+| `patience` | 14 | 干净与混音验证的平均 Macro-F1 连续无提升的早停轮次 |
+| `learning_rate` | 0.0012 | AdamW 峰值学习率 |
+| `warmup_epochs` | 4 | 线性增加学习率的轮次，之后使用余弦衰减 |
+| `ema_decay` | 0.99 | 验证用参数滑动平均的衰减系数，`0` 关闭 |
+| `cosine_margin` | 0.12 | 训练时从目标类余弦分数扣除的边距 |
+| `mix_probability` | 0.75 | 训练窗口混入背景声的概率 |
+| `snr_min_db`、`snr_max_db` | 0、22 | 随机背景混音的信噪比范围，单位为 dB |
+| `time_mask_frames` | 15 | 训练频谱的最大时间遮挡帧数 |
+| `frequency_mask_bands` | 6 | 训练频谱的最大频率遮挡带数 |
+
 ## 实时说话人配置
 
 `configs/live_speaker.yaml` 设置悬浮窗的采集节奏和 CAM++ 模型来源。CAM++ 分类头的拒识阈值由验证集选定，实时接口同时应用说话人训练配置的最低分数。

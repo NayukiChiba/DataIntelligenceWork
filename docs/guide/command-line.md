@@ -86,11 +86,14 @@ PyTorch、TorchAudio 及绘图和解码库是项目运行依赖，均随 `uv.loc
 
 | 命令 | 参数 | 默认值及用途 |
 | --- | --- | --- |
+| `train-custom-speaker` | `--validation-only` | 仅在训练集和验证集上做选型，生成可校准的最佳权重 |
 | `predict-speaker` | `AUDIO` | 必填。待识别的 WAV 或 MP3 文件 |
 | `predict-speaker` | `--segments PATH` | 省略时识别整条单段录音。提供 JSONL 时按已有时间轴识别每句 |
 | `predict-speaker` | `--checkpoint PATH` | 省略时使用当前实时模型。也可直接指定自研运行的 `best.pt` |
 
 `train-live-speaker` 是 `train-cam-speaker` 的别名，`train-speaker` 是 `train-custom-speaker` 的别名。
+
+比较训练配置时使用 `train-custom-speaker --validation-only`。确定运行标识后，用 `evaluate-custom-speaker RUN_ID` 完成固定测试和剧情验收。
 
 时间轴格式见[模型调用](./speaker-inference.md)，训练曲线和报告位置见[模型设计与训练](./speaker-model.md)。
 
