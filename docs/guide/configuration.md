@@ -40,7 +40,7 @@ port = web_config.port
 
 ### 本地产物
 
-`paths.outputs` 提供 `figures_dir`、`weights_dir`、`reports_dir` 和 `videos_dir`。默认的 `outputs/` 由 Git 忽略。
+`paths.outputs` 提供 `figures_dir`、`weights_dir`、`reports_dir` 和 `videos_dir`。默认 `outputs/figures/` 和 `outputs/reports/` 可纳入 Git，权重、录屏和 SwanLab 运行日志由 Git 忽略。
 
 | 目录 | 用途 |
 | --- | --- |

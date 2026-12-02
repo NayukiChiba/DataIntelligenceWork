@@ -216,8 +216,11 @@ plans/
 # 数据集
 datasets/
 
-# 输出
-outputs/
+# 输出。保留课程报告和实验图表的版本控制入口。
+/outputs/*
+!/outputs/figures/
+!/outputs/reports/
+/outputs/reports/**/swanlab/
 
 # 日志
 logs/
