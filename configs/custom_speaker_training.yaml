@@ -1,0 +1,12 @@
+window_seconds: 3
+seed: 42
+batch_size: 32
+epochs: 40
+patience: 8
+learning_rate: 0.0003
+weight_decay: 0.0001
+mix_probability: 0.65
+snr_min_db: 3
+snr_max_db: 20
+time_mask_frames: 15
+frequency_mask_bands: 6

@@ -1,4 +1,4 @@
-"""在小型隔离清单上验证训练、续训和权重调用。"""
+"""在小型隔离清单上验证自研训练、权重调用和基线选择。"""
 
 import json
 import math
@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from configs import speaker_training_config
+from src.api.training import custom as custom_api
 from src.api.training import speaker as speaker_api
 
 
@@ -58,10 +59,10 @@ def make_dataset(dataset: Path) -> Path:
     return processed / "audio" / "Paimon" / "test_Paimon.wav"
 
 
-def test_training_resumes_and_calls_best_weights(
+def test_custom_training_and_recording_use_separate_checkpoints(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """从首轮检查点续训，并对单段和时间轴加载同一权重。"""
+    """验证小型训练、显式调用自研权重及缺少 CAM++ 的行为。"""
     torch = pytest.importorskip("torch")
     pytest.importorskip("torchaudio")
     pytest.importorskip("matplotlib")
@@ -70,70 +71,57 @@ def test_training_resumes_and_calls_best_weights(
 
     @contextmanager
     def record_metrics(run_id, log_dir, metadata, **settings):
-        """捕获由训练用例传出的指标，隔离本机在线凭据。"""
-
         def log(metrics, step):
             recorded_steps.append((run_id, step, metrics))
 
         yield log
 
     monkeypatch.setattr(
-        "src.infrastructure.training.swanlab_tracking.track_training", record_metrics
+        "src.infrastructure.training.shared.swanlab_tracking.track_training",
+        record_metrics,
     )
+    monkeypatch.setattr(
+        custom_api,
+        "speaker_training_config",
+        replace(speaker_training_config, device="cpu"),
+    )
+    load_config = custom_api.load_config
+
+    def small_training(*args, **kwargs):
+        return {**load_config(*args, **kwargs), "batch_size": 2, "epochs": 2}
+
+    monkeypatch.setattr(custom_api, "load_config", small_training)
     dataset, outputs = tmp_path / "dataset", tmp_path / "outputs"
     audio = make_dataset(dataset)
-    settings = replace(
-        speaker_training_config,
-        device="cpu",
-        window_seconds=1,
-        n_mels=16,
-        batch_size=2,
-        epochs=2,
-        confidence_threshold=0,
-    )
-    monkeypatch.setattr(speaker_api, "speaker_training_config", settings)
-
-    def interrupt(message: str) -> None:
-        if message.startswith("Epoch 01/"):
-            raise InterruptedError("simulated interruption")
-
-    with pytest.raises(InterruptedError, match="simulated"):
-        speaker_api.train_speaker_model(
-            dataset_dir=dataset, outputs_dir=outputs, notify=interrupt
-        )
-    (checkpoint,) = (outputs / "weights").rglob("last.pt")
-    result = speaker_api.train_speaker_model(
-        dataset_dir=dataset, outputs_dir=outputs, resume=checkpoint
-    )
-    epochs = [
-        json.loads(line)["epoch"]
-        for line in (result.report_path.parent / "history.jsonl")
-        .read_bytes()
-        .splitlines()
-    ]
-    assert epochs == [1, 2]
+    result = custom_api.train_custom_speaker(dataset_dir=dataset, outputs_dir=outputs)
+    run_id = result["run_id"]
+    checkpoint = outputs / "weights" / "speaker_custom" / run_id / "best.pt"
+    assert checkpoint.is_file()
+    assert result["test"]["clean"]["samples"] == 2
     assert [step for _, step, _ in recorded_steps] == [1, 2, 3]
-    assert {run_id for run_id, _, _ in recorded_steps} == {result.run_id}
-    assert recorded_steps[0][2]["validation/macro_f1"] >= 0
-    assert recorded_steps[-1][2]["test/accuracy"] == result.test_metrics["accuracy"]
-    assert result.test_metrics["samples"] == 2
-    assert result.checkpoint_path.is_file() and result.report_path.is_file()
-    assert len(list(result.figures_dir.glob("*.png"))) == 5
-    single = speaker_api.predict_speakers(audio, outputs_dir=outputs)[0]
-    assert single["speakerEn"] in {"Aether", "Paimon"} and single["endMs"] == 1050
+    assert (
+        len(list((outputs / "figures" / "speaker_custom" / run_id).glob("*.png"))) == 6
+    )
+    assert not (checkpoint.parent.parent / "live.json").exists()
+    with pytest.raises(FileNotFoundError, match="train-cam-speaker"):
+        speaker_api.predict_speakers(audio, outputs_dir=outputs)
+
+    single = speaker_api.predict_speakers(audio, checkpoint=checkpoint)[0]
+    assert single["endMs"] == 1050 and 0 <= single["confidence"] <= 1
     timeline = tmp_path / "timeline.jsonl"
     timeline.write_text(
         '{"startMs":0,"endMs":1000,"text":"台词"}\n{"startMs":1000,"endMs":1050}\n',
         encoding="utf-8",
     )
     predictions = speaker_api.predict_speakers(
-        audio, segments=timeline, outputs_dir=outputs
+        audio, segments=timeline, checkpoint=checkpoint
     )
-    assert predictions[0]["text"] == "台词"
+    assert predictions[0]["text"] == "台词" and predictions[0]["confidence"] is not None
     assert predictions[1]["speakerEn"] is None and predictions[1]["confidence"] is None
     timeline.write_text('{"startMs":0,"endMs":1051}\n', encoding="utf-8")
     with pytest.raises(ValueError, match="范围"):
-        speaker_api.predict_speakers(audio, segments=timeline, outputs_dir=outputs)
+        speaker_api.predict_speakers(audio, segments=timeline, checkpoint=checkpoint)
+
     invalid_checkpoint = tmp_path / "invalid.pt"
     torch.save({"schema_version": 1, "kind": "best"}, invalid_checkpoint)
     with pytest.raises(ValueError, match="检查点缺少"):

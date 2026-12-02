@@ -1,9 +1,7 @@
 """接收本地桌面端的内存 PCM 窗口并返回角色预测。"""
 
 import json
-from pathlib import Path
 from threading import Lock
-from typing import TYPE_CHECKING
 
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
@@ -15,11 +13,8 @@ from configs import (
     paths,
     speaker_training_config,
 )
+from src.api.training.model_registry import SpeakerModels
 from src.application.training.live_speaker import LiveState, recognize_live_pcm
-
-if TYPE_CHECKING:
-    from src.infrastructure.training.live_embedding import LiveEmbeddingScorer
-    from src.infrastructure.training.predictor import PcmSpeakerScorer
 
 PCM_SAMPLE_WIDTH_BYTES = 2
 
@@ -61,73 +56,24 @@ class LiveModel:
 
     def __init__(self) -> None:
         self._lock = Lock()
-        self._checkpoint: Path | None = None
-        self._scorer: PcmSpeakerScorer | None = None
-        self._embedding: LiveEmbeddingScorer | None = None
-        self._head_signature: tuple[int, int] | None = None
+        self._models = SpeakerModels(paths.outputs)
 
     def score(self, pcm: bytes) -> tuple[str | None, float, str]:
-        """优先使用已发布的实时分类头，并保留旧 CNN 的调用入口。"""
+        """对当前窗口调用已验收模型或 CAM++ 基线。"""
+        from src.infrastructure.training.shared.scoring import best_label
+
         if not self._lock.acquire(blocking=False):
             raise HTTPException(status_code=409, detail="模型正在处理另一段音频")
         try:
-            embedding = self._model_for_live_audio()
-            if embedding is not None:
-                label, confidence = embedding.score(pcm)
-                return label, confidence, embedding.run_id
-            return self._score_cnn(pcm)
+            model = self._models.select()
+            label, confidence = best_label(model.logits(pcm), model.labels)
+            return (
+                label if confidence >= model.threshold else None,
+                confidence,
+                model.run_id,
+            )
         finally:
             self._lock.release()
-
-    def _model_for_live_audio(self) -> "LiveEmbeddingScorer | None":
-        """发现并加载与当前采样率配套的实时模型。"""
-        from src.infrastructure.training.live_embedding import (
-            EMBEDDING_SAMPLE_RATE_HZ,
-            LIVE_EMBEDDING_HEAD,
-            LiveEmbeddingScorer,
-            SpeakerEmbeddingEncoder,
-        )
-
-        if speaker_training_config.sample_rate_hz != EMBEDDING_SAMPLE_RATE_HZ:
-            return None
-        path = paths.outputs.weights_dir / LIVE_EMBEDDING_HEAD
-        try:
-            stat = path.stat()
-        except FileNotFoundError:
-            self._embedding = None
-            self._head_signature = None
-            return None
-        signature = (stat.st_mtime_ns, stat.st_size)
-        if self._embedding is None or self._head_signature != signature:
-            settings = live_speaker_config
-            encoder = SpeakerEmbeddingEncoder(
-                paths.voice_data.models_dir / settings.embedding_model,
-                settings.embedding_sha256,
-                settings.embedding_threads,
-            )
-            self._embedding = LiveEmbeddingScorer(encoder, path)
-            self._head_signature = signature
-        return self._embedding
-
-    def _score_cnn(self, pcm: bytes) -> tuple[str, float, str]:
-        """在尚未训练实时分类头时使用原有角色 CNN。"""
-        from src.infrastructure.training.predictor import (
-            PcmSpeakerScorer,
-            load_speaker_checkpoint,
-        )
-        from src.infrastructure.training.speaker_artifacts import latest_checkpoint
-
-        path = latest_checkpoint(paths.outputs)
-        if self._scorer is None or self._checkpoint != path:
-            checkpoint, settings = load_speaker_checkpoint(path)
-            if settings.sample_rate_hz != speaker_training_config.sample_rate_hz:
-                raise ValueError("当前权重的采样率与实时接口配置不一致")
-            self._scorer = PcmSpeakerScorer(
-                checkpoint, settings, speaker_training_config.device
-            )
-            self._checkpoint = path
-        label, confidence = self._scorer.score(pcm)
-        return label, confidence, path.parent.name
 
 
 def create_live_speaker_router() -> APIRouter:
@@ -184,7 +130,7 @@ def create_live_speaker_router() -> APIRouter:
             )
         except (OSError, RuntimeError, ValueError) as error:
             raise HTTPException(
-                status_code=503, detail="实时推理需要可用的本地最佳权重和运行设备"
+                status_code=503, detail="实时推理需要可用的 CAM++ 或已验收自研权重"
             ) from error
         return LiveResponse(
             state=result.state,

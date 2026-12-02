@@ -1,32 +1,6 @@
 """计算说话人分类的准确率、Macro-F1 和角色级指标。"""
 
-from dataclasses import dataclass
-from pathlib import Path
-
 from src.domain.common import Fields
-
-
-@dataclass(frozen=True)
-class SpeakerTrainingResult:
-    """完成一次训练后发布的最佳轮次、测试结果和本地产物。
-
-    Attributes:
-        run_id: 本次训练的运行标识。
-        best_epoch: 按验证 Macro-F1 选择的最佳轮次。
-        best_validation_macro_f1: 最佳验证 Macro-F1。
-        test_metrics: 固定测试集上的实测指标。
-        checkpoint_path: 最佳权重文件。
-        report_path: Markdown 训练报告。
-        figures_dir: 曲线与混淆图目录。
-    """
-
-    run_id: str
-    best_epoch: int
-    best_validation_macro_f1: float
-    test_metrics: Fields
-    checkpoint_path: Path
-    report_path: Path
-    figures_dir: Path
 
 
 def speaker_metrics(

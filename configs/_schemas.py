@@ -254,7 +254,7 @@ class LiveSpeakerConfig:
 
 @dataclass(frozen=True)
 class SpeakerTrainingConfig:
-    """说话人 CNN 的特征、优化和调用配置。
+    """自研说话人模型的特征、优化和调用配置。
 
     Attributes:
         sample_rate_hz: 输入音频的采样率，单位为赫兹。

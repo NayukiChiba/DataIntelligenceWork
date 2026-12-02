@@ -1,0 +1,56 @@
+"""验证自研模型的时序掩码、可复现增强和发布门槛。"""
+
+from pathlib import Path
+from random import Random
+
+import torch
+
+from src.infrastructure.training.custom.model import CustomSpeaker
+from src.infrastructure.training.custom.story_evaluation import (
+    promotion_checks,
+    publish_if_passed,
+)
+from src.infrastructure.training.custom.trainer import (
+    make_background_bank,
+    mix_training_window,
+)
+
+
+def test_custom_model_excludes_padding() -> None:
+    model = CustomSpeaker(64, 4).eval()
+    frames = torch.tensor([13])
+    clean = torch.randn(1, 1, 64, 13)
+    padded = torch.cat((clean, torch.randn(1, 1, 64, 16) * 10), dim=-1)
+    with torch.inference_mode():
+        torch.testing.assert_close(
+            model(clean, frames), model(padded, frames), rtol=1e-5, atol=1e-6
+        )
+
+
+def test_background_uses_seed_and_leaves_padding() -> None:
+    background = make_background_bank(128, 16_000, 42)
+    original = torch.cat((torch.ones(96) * 0.1, torch.zeros(32)))
+    rules = {"mix_probability": 1.0, "snr_min_db": 3, "snr_max_db": 20}
+    first, _ = mix_training_window((original.clone(), 96), background, Random(8), rules)
+    second, _ = mix_training_window(
+        (original.clone(), 96), background, Random(8), rules
+    )
+    torch.testing.assert_close(first, second)
+    assert not torch.equal(first[:96], original[:96])
+    assert torch.equal(first[96:], original[96:])
+
+
+def test_promotion_requires_all_gates(tmp_path: Path) -> None:
+    metrics = {
+        "test": {
+            "clean": {"samples": 962, "correct": 885},
+            "mixed": {"samples": 962, "correct": 814},
+        }
+    }
+    run_id = "20261202T122827Z_758f1434"
+    checks = promotion_checks(metrics, {"known": 43, "correct": 29, "wrong": 2})
+    assert not publish_if_passed(tmp_path, run_id, checks)
+    assert not (tmp_path / "live.json").exists()
+    checks = promotion_checks(metrics, {"known": 43, "correct": 29, "wrong": 1})
+    assert publish_if_passed(tmp_path, run_id, checks)
+    assert run_id in (tmp_path / "live.json").read_text(encoding="utf-8")

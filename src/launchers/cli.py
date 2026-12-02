@@ -27,10 +27,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         return run_sample_preparation()
     if args.command == "analyze-data":
         return run_data_analysis()
-    if args.command == "train-speaker":
-        return run_speaker_training(args.resume)
-    if args.command == "train-live-speaker":
-        return run_live_speaker_training()
+    if args.command in {"train-cam-speaker", "train-live-speaker"}:
+        return run_cam_speaker_training()
+    if args.command in {"train-custom-speaker", "train-speaker"}:
+        return run_custom_speaker_training()
+    if args.command == "evaluate-custom-speaker":
+        return run_custom_speaker_evaluation(args.run_id)
     if args.command == "predict-speaker":
         return run_speaker_prediction(args.audio, args.segments, args.checkpoint)
     if args.command == "split-dialogues":
@@ -201,31 +203,6 @@ def run_data_analysis() -> int:
     return 0
 
 
-def run_speaker_training(resume: Path | None) -> int:
-    """启动训练并显示数据集评估结果。"""
-    from src.api import train_speaker_model
-
-    try:
-        result = train_speaker_model(
-            resume=resume, notify=lambda message: print(message, flush=True)
-        )
-    except ModuleNotFoundError as error:
-        if error.name not in {"torch", "torchaudio", "matplotlib"}:
-            raise
-        print(SYNC_DEPENDENCIES_HINT, file=sys.stderr)
-        return 1
-    except (OSError, ValueError, RuntimeError, Timeout, wave.Error) as error:
-        print(f"说话人训练失败：{error}", file=sys.stderr)
-        return 1
-    print(
-        f"最佳轮次 {result.best_epoch}，测试 Accuracy {result.test_metrics['accuracy']:.2%}，"
-        f"Macro-F1 {result.test_metrics['macro_f1']:.4f}。"
-    )
-    print(f"权重 {result.checkpoint_path}")
-    print(f"报告 {result.report_path}")
-    return 0
-
-
 def run_speaker_prediction(
     audio: Path, segments: Path | None, checkpoint: Path | None
 ) -> int:
@@ -246,12 +223,12 @@ def run_speaker_prediction(
     return 0
 
 
-def run_live_speaker_training() -> int:
+def run_cam_speaker_training() -> int:
     """训练用于系统音频识别的声纹分类头。"""
-    from src.api.training.live_reference import train_live_reference
+    from src.api import train_cam_speaker
 
     try:
-        result = train_live_reference(lambda message: print(message, flush=True))
+        result = train_cam_speaker(lambda message: print(message, flush=True))
     except (OSError, ValueError, RuntimeError, Timeout, wave.Error) as error:
         print(f"实时说话人训练失败：{error}", file=sys.stderr)
         return 1
@@ -259,5 +236,48 @@ def run_live_speaker_training() -> int:
     noisy = result["test"]["noisy"]
     print(
         f"实时分类头 {result['run_id']}。固定测试集准确率 {clean['accuracy']:.2%}，模拟混音 {noisy['accuracy']:.2%}。"
+    )
+    return 0
+
+
+def run_custom_speaker_training() -> int:
+    """从随机初始化训练自研模型并输出固定测试指标。"""
+    from src.api.training.custom import train_custom_speaker
+
+    try:
+        result = train_custom_speaker(lambda message: print(message, flush=True))
+    except (OSError, ValueError, RuntimeError, wave.Error) as error:
+        print(f"自研说话人训练失败：{error}", file=sys.stderr)
+        return 1
+    clean, mixed = result["test"]["clean"], result["test"]["mixed"]
+    print(
+        f"自研模型 {result['run_id']} | 干净 {clean['correct']}/{clean['samples']} | 混音 {mixed['correct']}/{mixed['samples']}"
+    )
+    return 0
+
+
+def run_custom_speaker_evaluation(run_id: str) -> int:
+    """复测自研模型并输出门槛判断。"""
+    from src.api.training.custom import evaluate_custom_speaker
+
+    try:
+        result = evaluate_custom_speaker(
+            run_id, lambda message: print(message, flush=True)
+        )
+    except (
+        OSError,
+        ValueError,
+        RuntimeError,
+        KeyError,
+        subprocess.TimeoutExpired,
+    ) as error:
+        print(f"自研说话人评估失败：{error}", file=sys.stderr)
+        return 1
+    story = result["custom_story"]
+    print(
+        f"剧情正确 {story['correct']}/{story['known']} | 误判 {story['wrong']} | 待确认 {story['rejected']}"
+    )
+    print(
+        "悬浮窗模型：" + ("已发布自研模型" if result["promoted"] else "继续使用 CAM++")
     )
     return 0

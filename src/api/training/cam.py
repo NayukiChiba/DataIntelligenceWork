@@ -10,7 +10,7 @@ from src.domain.common import Fields
 from src.infrastructure.processing.analysis_files import read_processed_samples
 
 
-def train_live_reference(notify: Callable[[str], None]) -> Fields:
+def train_cam_speaker(notify: Callable[[str], None]) -> Fields:
     """训练用于实时识别的 CAM++ 分类头并返回评估报告。
 
     Args:
@@ -18,11 +18,11 @@ def train_live_reference(notify: Callable[[str], None]) -> Fields:
     Returns:
         权重标识、验证选择与固定测试指标。
     """
-    from src.infrastructure.training.live_embedding import (
+    from src.infrastructure.training.cam.inference import (
         LIVE_EMBEDDING_HEAD,
         SpeakerEmbeddingEncoder,
     )
-    from src.infrastructure.training.live_embedding_training import (
+    from src.infrastructure.training.cam.trainer import (
         extract_embeddings,
         publish_live_head,
     )

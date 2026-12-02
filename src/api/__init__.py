@@ -8,7 +8,9 @@ from src.api.preprocessing.dialogues import (
 from src.api.preprocessing.quality import run_voice_quality
 from src.api.processing.analysis import DataAnalysisResult, analyze_prepared_samples
 from src.api.processing.samples import prepare_voice_samples
-from src.api.training.speaker import predict_speakers, train_speaker_model
+from src.api.training.cam import train_cam_speaker
+from src.api.training.custom import train_custom_speaker
+from src.api.training.speaker import predict_speakers
 from src.application.acquisition.contracts import (
     CollectionBusy,
     CollectionResult,
@@ -18,7 +20,6 @@ from src.application.acquisition.service import VoiceService
 from src.application.processing.sample_preparation import SampleBuild
 from src.domain.acquisition.voice_models import VoiceCoverage, VoiceRecord
 from src.domain.preprocessing.voice_quality import QualityReport
-from src.domain.training.speaker_evaluation import SpeakerTrainingResult
 
 __all__ = [
     "CollectionBusy",
@@ -27,7 +28,6 @@ __all__ = [
     "DialogueSplitResult",
     "QualityReport",
     "SampleBuild",
-    "SpeakerTrainingResult",
     "VoiceCoverage",
     "VoiceRecord",
     "VoiceService",
@@ -38,5 +38,6 @@ __all__ = [
     "predict_speakers",
     "prepare_voice_samples",
     "run_voice_quality",
-    "train_speaker_model",
+    "train_cam_speaker",
+    "train_custom_speaker",
 ]

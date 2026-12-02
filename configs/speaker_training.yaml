@@ -1,6 +1,6 @@
 # 采样率和窗口长度决定每次模型输入。FFT、帧长和帧移均使用采样点数。
 sample_rate_hz: 16000
-window_seconds: 4
+window_seconds: 3
 n_mels: 64
 n_fft: 512
 win_length: 400

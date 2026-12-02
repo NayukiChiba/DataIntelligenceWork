@@ -5,7 +5,6 @@ import argparse
 from src.launchers.arguments.data import add_collect_arguments, add_split_arguments
 from src.launchers.arguments.speaker import (
     add_prediction_arguments,
-    add_training_arguments,
 )
 from src.launchers.arguments.web import build_web_options
 
@@ -31,9 +30,20 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser("analyze-quality", help="检查语音清单和音频，生成质量报告")
     commands.add_parser("prepare-samples", help="筛选、标准化并划分说话人样本")
     commands.add_parser("analyze-data", help="分析正式样本并导出图表")
-    train = commands.add_parser("train-speaker", help="训练、验证和评估说话人 CNN")
-    add_training_arguments(train)
-    commands.add_parser("train-live-speaker", help="训练实时说话人识别的 CAM++ 分类头")
+    commands.add_parser(
+        "train-cam-speaker",
+        aliases=["train-live-speaker"],
+        help="拟合 CAM++ 基线分类头",
+    )
+    commands.add_parser(
+        "train-custom-speaker",
+        aliases=["train-speaker"],
+        help="从随机初始化训练自研说话人模型",
+    )
+    evaluate_custom = commands.add_parser(
+        "evaluate-custom-speaker", help="评估自研模型并按门槛发布"
+    )
+    evaluate_custom.add_argument("run_id", help="已完成训练的自研模型运行标识")
     predict = commands.add_parser(
         "predict-speaker", help="识别单段录音或已有时间轴的说话人"
     )

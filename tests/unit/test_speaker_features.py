@@ -10,11 +10,11 @@ from configs import speaker_training_config
 
 
 def test_log_mel_masks_padding_and_matches_classifier_shape() -> None:
-    """输入长度影响有效帧，三层卷积保留固定分类维度。"""
+    """输入长度影响有效帧，自研分类器保留固定分类维度。"""
     torch = pytest.importorskip("torch")
     pytest.importorskip("torchaudio")
-    from src.infrastructure.training.speaker_cnn import SpeakerCnn
-    from src.infrastructure.training.speaker_features import (
+    from src.infrastructure.training.custom.model import CustomSpeaker
+    from src.infrastructure.training.shared.audio import (
         LogMelFrontend,
         pad_window,
         window_offsets,
@@ -29,7 +29,7 @@ def test_log_mel_masks_padding_and_matches_classifier_shape() -> None:
     )
     assert features.shape == (2, 1, 16, 97)
     assert frames.tolist() == [47, 97] and not features[0, ..., 47:].any()
-    logits = SpeakerCnn(16, 3)(features, frames)
+    logits = CustomSpeaker(16, 3)(features, frames)
     assert logits.shape == (2, 3) and torch.isfinite(logits).all()
     assert list(window_offsets(16001, 16000)) == [0, 1]
     assert list(window_offsets(32000, 16000)) == [0, 16000]
@@ -42,7 +42,7 @@ def test_timeline_inference_uses_dialogue_decoder(
     pytest.importorskip("torch")
     pytest.importorskip("torchaudio")
     from src.infrastructure.common.audio_format import decode_dialogue_pcm
-    from src.infrastructure.training.speaker_features import decode_inference_audio
+    from src.infrastructure.training.shared.audio import decode_inference_audio
 
     source = tmp_path / "dialogue.wav"
     with wave.open(str(source), "wb") as stream:
@@ -53,7 +53,7 @@ def test_timeline_inference_uses_dialogue_decoder(
         pytest.fail("时间轴调用应沿用对话切片的解码器")
 
     monkeypatch.setattr(
-        "src.infrastructure.training.speaker_features.subprocess.run", reject_ffmpeg
+        "src.infrastructure.training.shared.audio.subprocess.run", reject_ffmpeg
     )
     expected = decode_dialogue_pcm(source, 16000)
     assert expected

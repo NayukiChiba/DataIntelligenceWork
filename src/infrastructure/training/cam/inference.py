@@ -7,6 +7,8 @@ import numpy as np
 import sherpa_onnx
 from numpy.typing import NDArray
 
+from src.infrastructure.training.shared.scoring import best_label
+
 EMBEDDING_HEAD_VERSION = 1
 EMBEDDING_SAMPLE_RATE_HZ = 16_000
 LIVE_EMBEDDING_HEAD = Path("speaker_live") / "camplus.npz"
@@ -62,6 +64,8 @@ class LiveEmbeddingScorer:
 
     Attributes:
         run_id: 分类头对应的运行标识。
+        labels: 分类索引对应的角色名。
+        threshold: 由验证数据选择的接受阈值。
     """
 
     def __init__(self, encoder: SpeakerEmbeddingEncoder, head_path: Path) -> None:
@@ -91,34 +95,35 @@ class LiveEmbeddingScorer:
             self.run_id = str(head["run_id"].item())
             self._weights = head["weights"].astype(np.float32)
             self._offset = head["offset"].astype(np.float32)
-            self._labels = head["labels"].tolist()
-            self._threshold = float(head["threshold"].item())
+            self.labels = head["labels"].tolist()
+            self.threshold = float(head["threshold"].item())
         if (
-            not isinstance(self._labels, list)
-            or len(self._labels) < 2
-            or not all(isinstance(label, str) and label for label in self._labels)
-            or len(set(self._labels)) != len(self._labels)
-            or self._weights.shape != (encoder.dimensions, len(self._labels))
-            or self._offset.shape != (len(self._labels),)
+            not isinstance(self.labels, list)
+            or len(self.labels) < 2
+            or not all(isinstance(label, str) and label for label in self.labels)
+            or len(set(self.labels)) != len(self.labels)
+            or self._weights.shape != (encoder.dimensions, len(self.labels))
+            or self._offset.shape != (len(self.labels),)
             or not np.isfinite(self._weights).all()
             or not np.isfinite(self._offset).all()
-            or not 0 <= self._threshold <= 1
+            or not 0 <= self.threshold <= 1
         ):
             raise ValueError("实时分类头的权重、角色或阈值无效")
         self._encoder = encoder
 
-    def score(self, pcm: bytes) -> tuple[str | None, float]:
-        """返回通过验证阈值的角色及其最高分数。
+    def logits(self, pcm: bytes) -> NDArray[np.float32]:
+        """为一段音频计算各角色的校准 logits。
 
         Args:
             pcm: 16 kHz、16 位小端的单声道 PCM。
         Returns:
-            通过阈值的英文角色和最高分类概率。分数不足时角色为空。
+            与角色索引顺序一致的分类分数。
         """
         waveform = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
         embedding = self._encoder.encode(waveform)
-        logits = embedding @ self._weights + self._offset
-        index = int(logits.argmax())
-        confidence = float(1 / np.exp(logits - logits[index]).sum())
-        label = self._labels[index] if confidence >= self._threshold else None
-        return label, confidence
+        return embedding @ self._weights + self._offset
+
+    def score(self, pcm: bytes) -> tuple[str | None, float]:
+        """将低于验证阈值的角色预测留待确认。"""
+        label, confidence = best_label(self.logits(pcm), self.labels)
+        return label if confidence >= self.threshold else None, confidence
