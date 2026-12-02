@@ -40,7 +40,7 @@ port = web_config.port
 
 ### 本地产物
 
-`paths.outputs` 提供 `figures_dir`、`weights_dir`、`reports_dir` 和 `videos_dir`。默认 `outputs/figures/`、`outputs/reports/` 和 `outputs/whu-reports/` 中的源文件可纳入 Git。武汉大学报告从 `outputs/whu-reports/figures/` 读取选用的图表，编译输出位于 `outputs/whu-reports/build/`。
+`paths.outputs` 提供 `figures_dir`、`weights_dir`、`reports_dir` 和 `videos_dir`。`outputs/` 下的数据分析统计、图表、实验记录、演示录屏、报告源码和最终 PDF 可纳入 Git。模型权重、SwanLab 运行目录、Word 文档和编译中间文件由 Git 忽略。武汉大学报告从 `outputs/whu-reports/figures/` 读取图表，最终 PDF 位于 `outputs/whu-reports/build/course_report.pdf`。
 
 | 目录 | 用途 |
 | --- | --- |

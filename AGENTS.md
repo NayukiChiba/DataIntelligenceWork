@@ -67,7 +67,7 @@ configs/
 - 语音数据集根目录由 `voice_dataset_dir` 配置。各阶段路径从 `PATHS.voice_data` 获取。采集快照和音频归入 `raw/`，切片、质检报告和校验过的模型归入 `interim/`，正式样本及训练、验证、测试清单归入 `processed/`。
 - 数据命令从配置、原始快照、声明的模型和前一阶段的输出重放。随项目保留 `uv.lock`。识别和转码使用当次计算，临时文件随运行结束清理。
 - 运行依赖统一写在 `[project]` 的 `dependencies` 中，开发工具写在 `[dependency-groups]` 的 `dev` 组中。使用 `uv sync --locked` 同步依赖。
-- 本地产物根目录由 `outputs_dir` 配置，默认 `outputs/`。图表放在 `figures/`，实验记录在 `reports/`，武汉大学课程报告在 `whu-reports/`。报告引用的图表放在其本地 `figures/`。权重、录屏、SwanLab 日志和编译产物由 Git 忽略。
+- 本地产物根目录由 `outputs_dir` 配置，默认 `outputs/`。数据分析统计、图表、实验记录、演示录屏、课程报告源码和最终 PDF 可纳入 Git。模型权重、SwanLab 运行目录、Word 文档和编译中间文件由 Git 忽略。武汉大学报告位于 `whu-reports/`，引用本地 `figures/` 下的图表。
 
 ## 命名规范
 

@@ -216,12 +216,14 @@ plans/
 # 数据集
 datasets/
 
-# 输出。保留课程报告和实验图表的版本控制入口。
-/outputs/*
-!/outputs/figures/
-!/outputs/reports/
-!/outputs/whu-reports/
-/outputs/reports/**/swanlab/
+# 输出。归档实验产物与最终 PDF，保留本地运行文件。
+/outputs/weights/
+/outputs/**/swanlab/
+/outputs/**/*.doc
+/outputs/**/*.docx
+!/outputs/whu-reports/build/
+/outputs/whu-reports/build/*
+!/outputs/whu-reports/build/*.pdf
 
 # 日志
 logs/
