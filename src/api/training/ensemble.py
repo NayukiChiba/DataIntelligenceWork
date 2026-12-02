@@ -51,6 +51,8 @@ def combine_custom_speakers(
         raise ValueError("融合需要两个不同的自研运行")
     ratios = custom_ensemble_config["reference_weights"]
     precision = custom_ensemble_config["validation_precision"]
+    consistency = custom_ensemble_config["frequency_consistency_weight"]
+    strength = custom_ensemble_config["frequency_probe_strength"]
     if (
         not isinstance(ratios, tuple)
         or not ratios
@@ -60,6 +62,10 @@ def combine_custom_speakers(
         or len(set(ratios)) != len(ratios)
         or type(precision) not in (int, float)
         or not 0.5 <= precision < 1
+        or type(consistency) not in (int, float)
+        or not 0 <= consistency < 1
+        or type(strength) not in (int, float)
+        or not 0 < strength < 1
     ):
         raise ValueError("融合比例或验证目标准确率配置无效")
 
@@ -84,6 +90,8 @@ def combine_custom_speakers(
         tuple(sorted(ratios)),
         precision,
         speaker_training_config.device,
+        frequency_consistency_weight=consistency,
+        frequency_probe_strength=strength,
     )
     save_checkpoint(weights / run_id / "best.pt", checkpoint)
     write_json(reports / "validation_metrics.json", result)
@@ -116,6 +124,10 @@ def combine_custom_speakers(
                 "components",
                 "manifest_sha256",
                 "validation_precision",
+                "temperature",
+                "threshold",
+                "frequency_consistency_weight",
+                "frequency_probe_strength",
             )
         },
         settings=swanlab_config,

@@ -214,6 +214,8 @@ def score_evaluation_windows(
     scorers: list[CustomSpeakerScorer],
     examples: list[SpeakerExample],
     settings: SpeakerTrainingConfig,
+    *,
+    frequency_coefficient: float = 0.0,
 ) -> tuple[list[dict[str, torch.Tensor]], torch.Tensor]:
     """将同一批固定窗口交给每个候选模型评分。
 
@@ -221,14 +223,19 @@ def score_evaluation_windows(
         scorers: 验证或测试使用的自研模型。
         examples: 单一固定划分的样本列表。
         settings: 统一的音频格式和批次大小。
+        frequency_coefficient: 本次评估使用的频响扰动系数，默认使用原波形。
     Returns:
         每个模型的干净与混音原始得分，以及统一角色索引。
     """
     batches = [{"clean": [], "mixed": []} for _ in scorers]
     for clean, mixed in _evaluation_windows(examples, settings):
         for scorer, scores in zip(scorers, batches, strict=True):
-            scores["clean"].append(scorer.batch_logits(clean))
-            scores["mixed"].append(scorer.batch_logits(mixed))
+            scores["clean"].append(
+                scorer.batch_logits(clean, frequency_coefficient=frequency_coefficient)
+            )
+            scores["mixed"].append(
+                scorer.batch_logits(mixed, frequency_coefficient=frequency_coefficient)
+            )
     scores = [
         {name: torch.cat(values) for name, values in data.items()} for data in batches
     ]

@@ -283,6 +283,11 @@ def evaluate_custom_speaker(run_id: str, notify: Callable[[str], None]) -> Field
                 "augmentation",
                 "initialized_from",
                 "components",
+                "validation_precision",
+                "temperature",
+                "threshold",
+                "frequency_consistency_weight",
+                "frequency_probe_strength",
             )
             if key in metrics
         }

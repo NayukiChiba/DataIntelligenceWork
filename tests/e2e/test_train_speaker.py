@@ -183,6 +183,14 @@ def test_custom_training_and_recording_use_separate_checkpoints(
             "speaker_training_config",
             replace(speaker_training_config, device="cpu"),
         )
+        monkeypatch.setattr(
+            ensemble_api,
+            "custom_ensemble_config",
+            {
+                **ensemble_api.custom_ensemble_config,
+                "frequency_consistency_weight": 0.45,
+            },
+        )
         combined = ensemble_api.combine_custom_speakers(
             run_id, continued["run_id"], dataset_dir=dataset, outputs_dir=outputs
         )
@@ -195,6 +203,7 @@ def test_custom_training_and_recording_use_separate_checkpoints(
             continued["run_id"],
         ]
         assert combined["validation"]["mixed"]["samples"] == 2
+        assert combined["frequency_consistency_weight"] == 0.45
         assert (
             outputs
             / "figures"

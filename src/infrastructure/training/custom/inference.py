@@ -7,6 +7,7 @@ import numpy as np
 import torch
 from numpy.typing import NDArray
 from torch import nn
+from torch.nn import functional as F
 
 from configs.configs import SpeakerTrainingConfig
 from src.infrastructure.training.custom.model import build_custom_model
@@ -17,6 +18,35 @@ from src.infrastructure.training.shared.scoring import best_label
 
 CUSTOM_MODEL_DIRECTORY = "speaker_custom"
 ENSEMBLE_ARCHITECTURE = "speaker_ensemble_v1"
+
+
+def scale_by_frequency_consistency(
+    scores: torch.Tensor, views: list[torch.Tensor], weight: float
+) -> torch.Tensor:
+    """按轻微频响扰动下的角色一致率缩放融合分数。
+
+    Args:
+        scores: 原始音频的融合得分。
+        views: 两种频响变化后的融合得分。
+        weight: 所有扰动均不支持原排序时的最大缩放幅度。
+    Returns:
+        保持原有角色排序的融合得分。
+    """
+    original = scores.argmax(1)
+    agreements = torch.stack([(view.argmax(1) == original).float() for view in views])
+    return scores * (1 - weight * (1 - agreements.mean(0)[:, None]))
+
+
+def _frequency_view(
+    waveform: torch.Tensor, lengths: torch.Tensor, coefficient: float
+) -> torch.Tensor:
+    """轻微改变频响并清除有效音频之外的填充。"""
+    previous = F.pad(waveform[:, :-1], (1, 0))
+    invalid = (
+        torch.arange(waveform.shape[-1], device=waveform.device)[None, :]
+        >= lengths[:, None]
+    )
+    return (waveform + coefficient * previous).masked_fill(invalid, 0)
 
 
 class CustomSpeakerScorer:
@@ -54,9 +84,18 @@ class CustomSpeakerScorer:
             raise ValueError("自研模型校准信息无效")
         self._device = select_device(requested_device)
         members, weights = [checkpoint], [1.0]
+        self._frequency_weight = 0.0
+        self._frequency_strength = 0.0
         if checkpoint["architecture"] == ENSEMBLE_ARCHITECTURE:
-            members = checkpoint["model"].get("members")
-            weights = checkpoint["model"].get("weights")
+            payload = checkpoint["model"]
+            members = payload.get("members")
+            weights = payload.get("weights")
+            self._frequency_weight = float(
+                payload.get("frequency_consistency_weight", 0.0)
+            )
+            self._frequency_strength = float(
+                payload.get("frequency_probe_strength", 0.0)
+            )
             if (
                 not isinstance(members, list)
                 or not isinstance(weights, list)
@@ -67,6 +106,8 @@ class CustomSpeakerScorer:
                     for weight in weights
                 )
                 or abs(sum(weights) - 1) > 1e-6
+                or not 0 <= self._frequency_weight < 1
+                or (self._frequency_weight and not 0 < self._frequency_strength < 1)
             ):
                 raise ValueError("自研融合权重的成员或比例无效")
         self._members: list[tuple[LogMelFrontend, nn.Module, float]] = []
@@ -93,17 +134,35 @@ class CustomSpeakerScorer:
         return (self.batch_logits([window])[0] / self._temperature).numpy()
 
     @torch.inference_mode()
-    def batch_logits(self, windows: list[AudioWindow]) -> torch.Tensor:
+    def batch_logits(
+        self, windows: list[AudioWindow], *, frequency_coefficient: float = 0.0
+    ) -> torch.Tensor:
         """对固定输入窗口计算未缩放的分类得分。
 
         Args:
             windows: 已补齐的波形与各自有效采样点数。
+            frequency_coefficient: 复用同一波形处理生成单一频响测试视图。
         Returns:
             位于 CPU 的批量分类得分，按角色索引排列。
         """
         audio, lengths = zip(*windows, strict=True)
         waveform = torch.stack(audio).to(self._device)
         valid = torch.tensor(lengths, device=self._device)
+        if frequency_coefficient:
+            waveform = _frequency_view(waveform, valid, frequency_coefficient)
+        scores = self._raw_scores(waveform, valid)
+        if self._frequency_weight:
+            views = [
+                self._raw_scores(_frequency_view(waveform, valid, coefficient), valid)
+                for coefficient in (-self._frequency_strength, self._frequency_strength)
+            ]
+            scores = scale_by_frequency_consistency(
+                scores, views, self._frequency_weight
+            )
+        return scores.cpu()
+
+    def _raw_scores(self, waveform: torch.Tensor, valid: torch.Tensor) -> torch.Tensor:
+        """在当前设备上计算各来源加权后的分类得分。"""
         outputs = []
         for frontend, model, weight in self._members:
             features, frames = frontend(waveform, valid)
@@ -114,7 +173,7 @@ class CustomSpeakerScorer:
             ):
                 logits = model(features, frames)
             outputs.append(weight * logits.float())
-        return torch.stack(outputs).sum(0).cpu()
+        return torch.stack(outputs).sum(0)
 
     def predict(self, pcm: bytes) -> tuple[str, str | None, float]:
         """返回最高分角色、通过阈值的角色和校准置信度。"""

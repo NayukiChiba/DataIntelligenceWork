@@ -1,3 +1,5 @@
 # 两端分别使用 0 和 1 作为单模型对照。中间比例由验证集选择。
 reference_weights: [0.35, 0.5, 0.65]
 validation_precision: 0.98
+frequency_consistency_weight: 0.0
+frequency_probe_strength: 0.38

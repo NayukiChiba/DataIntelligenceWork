@@ -15,6 +15,7 @@ from src.infrastructure.training.custom.contrastive import (
     paired_batches,
     supervised_contrastive_loss,
 )
+from src.infrastructure.training.custom.inference import scale_by_frequency_consistency
 from src.infrastructure.training.custom.model import CustomSpeaker
 from src.infrastructure.training.custom.spectral_model import SpectralSpeaker
 from src.infrastructure.training.custom.story_evaluation import (
@@ -125,6 +126,16 @@ def test_promotion_requires_all_gates(tmp_path: Path) -> None:
     checks = promotion_checks(metrics, {"known": 43, "correct": 29, "wrong": 1})
     assert publish_if_passed(tmp_path, run_id, checks)
     assert run_id in (tmp_path / "live.json").read_text(encoding="utf-8")
+
+
+def test_frequency_consistency_scales_scores_using_agreement() -> None:
+    scores = torch.tensor([[5.0, -2.0], [4.0, 3.0]])
+    first_view = scores.clone()
+    second_view = torch.tensor([[5.0, -3.0], [3.0, 4.0]])
+    scaled = scale_by_frequency_consistency(scores, [first_view, second_view], 0.45)
+    torch.testing.assert_close(scaled[0], scores[0])
+    torch.testing.assert_close(scaled[1], scores[1] * 0.775)
+    assert torch.equal(scaled.argmax(1), scores.argmax(1))
 
 
 def test_story_replays_identical_pcm_for_baseline_and_candidate(
