@@ -1,0 +1,8 @@
+{
+  "known": 43,
+  "correct": 30,
+  "wrong": 2,
+  "rejected": 11,
+  "cut_method": 0.85,
+  "source_model": "20261202T141646Z_79a6d4f6"
+}

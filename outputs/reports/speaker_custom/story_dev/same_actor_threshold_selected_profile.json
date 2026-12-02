@@ -1,0 +1,16 @@
+{
+  "model": "base",
+  "target": 0.995,
+  "global_threshold": 0.7581180334091187,
+  "group_threshold": 0.9806926846504211,
+  "temperature": 1.0,
+  "val_group_right": 642,
+  "val_group_wrong": 3,
+  "dev_right": 104,
+  "dev_wrong": 1,
+  "dev_group_right": 5,
+  "dev_group_all": 23,
+  "dev_unknown": 14,
+  "source_run": "20261202T141646Z_79a6d4f6",
+  "selection_reason": "validation group precision at least 99.5% with over 70% independent known story coverage"
+}

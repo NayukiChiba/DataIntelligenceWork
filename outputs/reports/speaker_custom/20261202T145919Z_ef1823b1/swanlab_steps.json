@@ -1,0 +1,61 @@
+[
+  {
+    "step": 1,
+    "metrics": {
+      "reference_weight": 0.0,
+      "validation_clean/accuracy": 0.9371428571428572,
+      "validation_mixed/accuracy": 0.8576623376623377
+    }
+  },
+  {
+    "step": 2,
+    "metrics": {
+      "reference_weight": 0.35,
+      "validation_clean/accuracy": 0.9428571428571428,
+      "validation_mixed/accuracy": 0.8992207792207793
+    }
+  },
+  {
+    "step": 3,
+    "metrics": {
+      "reference_weight": 0.5,
+      "validation_clean/accuracy": 0.9444155844155844,
+      "validation_mixed/accuracy": 0.9038961038961039
+    }
+  },
+  {
+    "step": 4,
+    "metrics": {
+      "reference_weight": 0.65,
+      "validation_clean/accuracy": 0.9418181818181818,
+      "validation_mixed/accuracy": 0.9023376623376623
+    }
+  },
+  {
+    "step": 5,
+    "metrics": {
+      "reference_weight": 1.0,
+      "validation_clean/accuracy": 0.9335064935064935,
+      "validation_mixed/accuracy": 0.8919480519480519
+    }
+  },
+  {
+    "step": 6,
+    "metrics": {
+      "story/correct": 29,
+      "story/wrong": 1,
+      "story/rejected": 13,
+      "campp_story/correct": 29,
+      "campp_story/wrong": 1,
+      "campp_story/rejected": 13,
+      "test_clean/loss": 0.28627052903175354,
+      "test_clean/accuracy": 0.9251559251559252,
+      "test_clean/macro_f1": 0.9011044834829255,
+      "test_clean/coverage": 0.8607068657875061,
+      "test_mixed/loss": 0.5149184465408325,
+      "test_mixed/accuracy": 0.8742203742203742,
+      "test_mixed/macro_f1": 0.8433121541420601,
+      "test_mixed/coverage": 0.7629937529563904
+    }
+  }
+]

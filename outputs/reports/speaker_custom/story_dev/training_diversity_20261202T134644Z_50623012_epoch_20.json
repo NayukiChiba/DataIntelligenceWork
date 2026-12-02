@@ -1,0 +1,159 @@
+{
+  "run_id": "20261202T134644Z_50623012",
+  "epoch": 20,
+  "known": 77,
+  "unknown": 24,
+  "validation": 1925,
+  "strategies": {
+    "independent": {
+      "clean": 1752,
+      "mixed": 1630,
+      "dev_rows": [
+        {
+          "precision_target": 0.97,
+          "temperature": 1.0,
+          "threshold": 0.7578948736190796,
+          "known_correct": 57,
+          "known_errors": 1,
+          "unknown_errors": 4
+        },
+        {
+          "precision_target": 0.98,
+          "temperature": 1.0,
+          "threshold": 0.8406185507774353,
+          "known_correct": 53,
+          "known_errors": 0,
+          "unknown_errors": 4
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 1.0,
+          "threshold": 0.921849250793457,
+          "known_correct": 44,
+          "known_errors": 0,
+          "unknown_errors": 2
+        }
+      ]
+    },
+    "reference": {
+      "clean": 1797,
+      "mixed": 1717,
+      "dev_rows": [
+        {
+          "precision_target": 0.97,
+          "temperature": 1.25,
+          "threshold": 0.6286868453025818,
+          "known_correct": 66,
+          "known_errors": 0,
+          "unknown_errors": 12
+        },
+        {
+          "precision_target": 0.98,
+          "temperature": 1.25,
+          "threshold": 0.7250645756721497,
+          "known_correct": 63,
+          "known_errors": 0,
+          "unknown_errors": 11
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 1.25,
+          "threshold": 0.8590289950370789,
+          "known_correct": 57,
+          "known_errors": 0,
+          "unknown_errors": 5
+        }
+      ]
+    },
+    "blend_35_independent": {
+      "clean": 1811,
+      "mixed": 1747,
+      "dev_rows": [
+        {
+          "precision_target": 0.97,
+          "temperature": 1.0,
+          "threshold": 0.6630977392196655,
+          "known_correct": 69,
+          "known_errors": 0,
+          "unknown_errors": 12
+        },
+        {
+          "precision_target": 0.98,
+          "temperature": 1.0,
+          "threshold": 0.7807251811027527,
+          "known_correct": 64,
+          "known_errors": 0,
+          "unknown_errors": 12
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 1.0,
+          "threshold": 0.9294516444206238,
+          "known_correct": 58,
+          "known_errors": 0,
+          "unknown_errors": 5
+        }
+      ]
+    },
+    "blend_equal": {
+      "clean": 1807,
+      "mixed": 1748,
+      "dev_rows": [
+        {
+          "precision_target": 0.97,
+          "temperature": 1.0,
+          "threshold": 0.6730766296386719,
+          "known_correct": 67,
+          "known_errors": 0,
+          "unknown_errors": 12
+        },
+        {
+          "precision_target": 0.98,
+          "temperature": 1.0,
+          "threshold": 0.7740111947059631,
+          "known_correct": 64,
+          "known_errors": 0,
+          "unknown_errors": 11
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 1.0,
+          "threshold": 0.9200854897499084,
+          "known_correct": 54,
+          "known_errors": 0,
+          "unknown_errors": 5
+        }
+      ]
+    },
+    "blend_agreement": {
+      "clean": 1811,
+      "mixed": 1747,
+      "dev_rows": [
+        {
+          "precision_target": 0.97,
+          "temperature": 1.0,
+          "threshold": 0.5408063530921936,
+          "known_correct": 70,
+          "known_errors": 2,
+          "unknown_errors": 14
+        },
+        {
+          "precision_target": 0.98,
+          "temperature": 1.0,
+          "threshold": 0.7376546263694763,
+          "known_correct": 60,
+          "known_errors": 0,
+          "unknown_errors": 11
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 1.0,
+          "threshold": 0.9294516444206238,
+          "known_correct": 58,
+          "known_errors": 0,
+          "unknown_errors": 5
+        }
+      ]
+    }
+  }
+}

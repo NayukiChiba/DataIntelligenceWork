@@ -1,0 +1,49 @@
+{
+  "run_id": "20261202T133943Z_3689aaa9",
+  "epoch": 5,
+  "temperature": 1.25,
+  "standard_threshold": 0.5004506707191467,
+  "thresholds": [
+    {
+      "validation_precision_target": 0.95,
+      "threshold": 0.5,
+      "validation_coverage": 0.9231168627738953,
+      "dev_correct": 70,
+      "dev_known_errors": 3,
+      "dev_unknown_errors": 14
+    },
+    {
+      "validation_precision_target": 0.96,
+      "threshold": 0.5169202089309692,
+      "validation_coverage": 0.918181836605072,
+      "dev_correct": 70,
+      "dev_known_errors": 3,
+      "dev_unknown_errors": 13
+    },
+    {
+      "validation_precision_target": 0.97,
+      "threshold": 0.6286868453025818,
+      "validation_coverage": 0.8846753239631653,
+      "dev_correct": 66,
+      "dev_known_errors": 0,
+      "dev_unknown_errors": 12
+    },
+    {
+      "validation_precision_target": 0.98,
+      "threshold": 0.7250645756721497,
+      "validation_coverage": 0.8488311767578125,
+      "dev_correct": 63,
+      "dev_known_errors": 0,
+      "dev_unknown_errors": 11
+    },
+    {
+      "validation_precision_target": 0.99,
+      "threshold": 0.8590289950370789,
+      "validation_coverage": 0.7864934802055359,
+      "dev_correct": 57,
+      "dev_known_errors": 0,
+      "dev_unknown_errors": 5
+    }
+  ],
+  "dev_known_count": 77
+}

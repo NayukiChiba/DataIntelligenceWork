@@ -1,0 +1,895 @@
+{
+  "meta": {
+    "cam": {
+      "run_id": "campp-741bd878-09213a8b",
+      "threshold": 0.5
+    },
+    "v1": {
+      "run_id": "20261202T122827Z_758f1434",
+      "epoch": 37,
+      "threshold": 0.7462790608406067,
+      "calibrated": true
+    },
+    "v2": {
+      "run_id": "20261202T124801Z_0b29ce90",
+      "epoch": 31,
+      "threshold": 0.5,
+      "calibrated": false
+    }
+  },
+  "stats": {
+    "cam": {
+      "known_correct": 30,
+      "incorrect_including_ood": 2,
+      "rejected": 5,
+      "known_top1_correct": 31
+    },
+    "v1": {
+      "known_correct": 8,
+      "incorrect_including_ood": 3,
+      "rejected": 26,
+      "known_top1_correct": 16
+    },
+    "v2": {
+      "known_correct": 28,
+      "incorrect_including_ood": 5,
+      "rejected": 4,
+      "known_top1_correct": 29
+    }
+  },
+  "known": 32,
+  "ood": 5,
+  "windows": [
+    {
+      "page": 3,
+      "start_seconds": 1.6,
+      "label": "Paimon",
+      "rms": 0.018591132014989853,
+      "models": {
+        "cam": {
+          "top1": "Paimon",
+          "confidence": 0.5552847981452942,
+          "accepted": "Paimon"
+        },
+        "v1": {
+          "top1": "Xiangling",
+          "confidence": 0.49862584471702576,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Paimon",
+          "confidence": 0.7225528359413147,
+          "accepted": "Paimon"
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 4.8,
+      "label": "Paimon",
+      "rms": 0.019751904532313347,
+      "models": {
+        "cam": {
+          "top1": "Paimon",
+          "confidence": 0.6662197113037109,
+          "accepted": "Paimon"
+        },
+        "v1": {
+          "top1": "Xiangling",
+          "confidence": 0.44381582736968994,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Paimon",
+          "confidence": 0.8962149024009705,
+          "accepted": "Paimon"
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 10.8,
+      "label": null,
+      "rms": 0.02014976739883423,
+      "models": {
+        "cam": {
+          "top1": "Lisa",
+          "confidence": 0.2687886655330658,
+          "accepted": null
+        },
+        "v1": {
+          "top1": "Lisa",
+          "confidence": 0.7099747061729431,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Lisa",
+          "confidence": 0.6318899989128113,
+          "accepted": "Lisa"
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 16.1,
+      "label": null,
+      "rms": 0.021592624485492706,
+      "models": {
+        "cam": {
+          "top1": "Lisa",
+          "confidence": 0.186915785074234,
+          "accepted": null
+        },
+        "v1": {
+          "top1": "Lisa",
+          "confidence": 0.47562679648399353,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Zibai",
+          "confidence": 0.3907926380634308,
+          "accepted": null
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 20.7,
+      "label": null,
+      "rms": 0.01938498392701149,
+      "models": {
+        "cam": {
+          "top1": "Jean",
+          "confidence": 0.4159630239009857,
+          "accepted": null
+        },
+        "v1": {
+          "top1": "Lisa",
+          "confidence": 0.49104705452919006,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Bennett",
+          "confidence": 0.3603861331939697,
+          "accepted": null
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 31.4,
+      "label": "Jean",
+      "rms": 0.02002323791384697,
+      "models": {
+        "cam": {
+          "top1": "Jean",
+          "confidence": 0.8221620321273804,
+          "accepted": "Jean"
+        },
+        "v1": {
+          "top1": "Yelan",
+          "confidence": 0.8038637042045593,
+          "accepted": "Yelan"
+        },
+        "v2": {
+          "top1": "Jean",
+          "confidence": 0.8036894798278809,
+          "accepted": "Jean"
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 36.1,
+      "label": "Jean",
+      "rms": 0.021577170118689537,
+      "models": {
+        "cam": {
+          "top1": "Jean",
+          "confidence": 0.9529788494110107,
+          "accepted": "Jean"
+        },
+        "v1": {
+          "top1": "Yelan",
+          "confidence": 0.5270581245422363,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Jean",
+          "confidence": 0.8023287057876587,
+          "accepted": "Jean"
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 52.3,
+      "label": null,
+      "rms": 0.02269470877945423,
+      "models": {
+        "cam": {
+          "top1": "Lisa",
+          "confidence": 0.23369455337524414,
+          "accepted": null
+        },
+        "v1": {
+          "top1": "Lisa",
+          "confidence": 0.8590362071990967,
+          "accepted": "Lisa"
+        },
+        "v2": {
+          "top1": "Lisa",
+          "confidence": 0.8932321071624756,
+          "accepted": "Lisa"
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 56.6,
+      "label": null,
+      "rms": 0.0198176521807909,
+      "models": {
+        "cam": {
+          "top1": "Lisa",
+          "confidence": 0.839503288269043,
+          "accepted": "Lisa"
+        },
+        "v1": {
+          "top1": "Lisa",
+          "confidence": 0.888214647769928,
+          "accepted": "Lisa"
+        },
+        "v2": {
+          "top1": "Lisa",
+          "confidence": 0.9726550579071045,
+          "accepted": "Lisa"
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 66.1,
+      "label": "Jean",
+      "rms": 0.019482403993606567,
+      "models": {
+        "cam": {
+          "top1": "Jean",
+          "confidence": 0.9860578179359436,
+          "accepted": "Jean"
+        },
+        "v1": {
+          "top1": "Jean",
+          "confidence": 0.6437525153160095,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Jean",
+          "confidence": 0.8629820942878723,
+          "accepted": "Jean"
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 71.6,
+      "label": "Jean",
+      "rms": 0.023678364232182503,
+      "models": {
+        "cam": {
+          "top1": "Jean",
+          "confidence": 0.9981449842453003,
+          "accepted": "Jean"
+        },
+        "v1": {
+          "top1": "Jean",
+          "confidence": 0.8871366381645203,
+          "accepted": "Jean"
+        },
+        "v2": {
+          "top1": "Jean",
+          "confidence": 0.9761421084403992,
+          "accepted": "Jean"
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 77,
+      "label": "Jean",
+      "rms": 0.021319309249520302,
+      "models": {
+        "cam": {
+          "top1": "Jean",
+          "confidence": 0.9929119944572449,
+          "accepted": "Jean"
+        },
+        "v1": {
+          "top1": "Jean",
+          "confidence": 0.3934127688407898,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Jean",
+          "confidence": 0.9895204305648804,
+          "accepted": "Jean"
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 84,
+      "label": "Paimon",
+      "rms": 0.020474066957831383,
+      "models": {
+        "cam": {
+          "top1": "Paimon",
+          "confidence": 0.5962418913841248,
+          "accepted": "Paimon"
+        },
+        "v1": {
+          "top1": "Paimon",
+          "confidence": 0.6292744278907776,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Paimon",
+          "confidence": 0.9963382482528687,
+          "accepted": "Paimon"
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 90.2,
+      "label": "Jean",
+      "rms": 0.022290637716650963,
+      "models": {
+        "cam": {
+          "top1": "Jean",
+          "confidence": 0.986794650554657,
+          "accepted": "Jean"
+        },
+        "v1": {
+          "top1": "Jean",
+          "confidence": 0.49033620953559875,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Yelan",
+          "confidence": 0.9442952275276184,
+          "accepted": "Yelan"
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 98,
+      "label": "Paimon",
+      "rms": 0.02122347801923752,
+      "models": {
+        "cam": {
+          "top1": "Paimon",
+          "confidence": 0.8649587631225586,
+          "accepted": "Paimon"
+        },
+        "v1": {
+          "top1": "Xiangling",
+          "confidence": 0.36639124155044556,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Paimon",
+          "confidence": 0.9105024933815002,
+          "accepted": "Paimon"
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 107,
+      "label": "Jean",
+      "rms": 0.019350282847881317,
+      "models": {
+        "cam": {
+          "top1": "Jean",
+          "confidence": 0.9407789707183838,
+          "accepted": "Jean"
+        },
+        "v1": {
+          "top1": "Jean",
+          "confidence": 0.6103386282920837,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Jean",
+          "confidence": 0.5319827795028687,
+          "accepted": "Jean"
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 113.8,
+      "label": "Jean",
+      "rms": 0.015747778117656708,
+      "models": {
+        "cam": {
+          "top1": "Jean",
+          "confidence": 0.9248633980751038,
+          "accepted": "Jean"
+        },
+        "v1": {
+          "top1": "Jean",
+          "confidence": 0.7545163631439209,
+          "accepted": "Jean"
+        },
+        "v2": {
+          "top1": "Jean",
+          "confidence": 0.4103846549987793,
+          "accepted": null
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 121.3,
+      "label": "Jean",
+      "rms": 0.021402474492788315,
+      "models": {
+        "cam": {
+          "top1": "Jean",
+          "confidence": 0.9923403263092041,
+          "accepted": "Jean"
+        },
+        "v1": {
+          "top1": "Jean",
+          "confidence": 0.8690128326416016,
+          "accepted": "Jean"
+        },
+        "v2": {
+          "top1": "Jean",
+          "confidence": 0.9858712553977966,
+          "accepted": "Jean"
+        }
+      }
+    },
+    {
+      "page": 3,
+      "start_seconds": 138.8,
+      "label": "Jean",
+      "rms": 0.012261323630809784,
+      "models": {
+        "cam": {
+          "top1": "Jean",
+          "confidence": 0.5782122015953064,
+          "accepted": "Jean"
+        },
+        "v1": {
+          "top1": "Jean",
+          "confidence": 0.7127439379692078,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Jean",
+          "confidence": 0.9709962010383606,
+          "accepted": "Jean"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 4.3,
+      "label": "Paimon",
+      "rms": 0.018523678183555603,
+      "models": {
+        "cam": {
+          "top1": "Paimon",
+          "confidence": 0.8471457958221436,
+          "accepted": "Paimon"
+        },
+        "v1": {
+          "top1": "Xiangling",
+          "confidence": 0.3473426103591919,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Paimon",
+          "confidence": 0.8410005569458008,
+          "accepted": "Paimon"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 10.2,
+      "label": "Paimon",
+      "rms": 0.01755424030125141,
+      "models": {
+        "cam": {
+          "top1": "Paimon",
+          "confidence": 0.8670249581336975,
+          "accepted": "Paimon"
+        },
+        "v1": {
+          "top1": "Xiangling",
+          "confidence": 0.45655807852745056,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Paimon",
+          "confidence": 0.9903234243392944,
+          "accepted": "Paimon"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 16.9,
+      "label": "Paimon",
+      "rms": 0.015543270856142044,
+      "models": {
+        "cam": {
+          "top1": "Paimon",
+          "confidence": 0.6822194457054138,
+          "accepted": "Paimon"
+        },
+        "v1": {
+          "top1": "Xiangling",
+          "confidence": 0.6429750323295593,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Paimon",
+          "confidence": 0.9995203018188477,
+          "accepted": "Paimon"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 23.1,
+      "label": "Paimon",
+      "rms": 0.01636715792119503,
+      "models": {
+        "cam": {
+          "top1": "Paimon",
+          "confidence": 0.6536456346511841,
+          "accepted": "Paimon"
+        },
+        "v1": {
+          "top1": "Noelle",
+          "confidence": 0.2787446677684784,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Paimon",
+          "confidence": 0.987637996673584,
+          "accepted": "Paimon"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 31.8,
+      "label": "Paimon",
+      "rms": 0.01599537953734398,
+      "models": {
+        "cam": {
+          "top1": "Paimon",
+          "confidence": 0.9215111136436462,
+          "accepted": "Paimon"
+        },
+        "v1": {
+          "top1": "Paimon",
+          "confidence": 0.5120843648910522,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Paimon",
+          "confidence": 0.9998070597648621,
+          "accepted": "Paimon"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 37.5,
+      "label": "Paimon",
+      "rms": 0.015117032453417778,
+      "models": {
+        "cam": {
+          "top1": "Paimon",
+          "confidence": 0.5381042957305908,
+          "accepted": "Paimon"
+        },
+        "v1": {
+          "top1": "Klee",
+          "confidence": 0.592877209186554,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Paimon",
+          "confidence": 0.9404302835464478,
+          "accepted": "Paimon"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 48.9,
+      "label": "Paimon",
+      "rms": 0.01864372193813324,
+      "models": {
+        "cam": {
+          "top1": "Paimon",
+          "confidence": 0.6458977460861206,
+          "accepted": "Paimon"
+        },
+        "v1": {
+          "top1": "Aino",
+          "confidence": 0.34830906987190247,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Xiangling",
+          "confidence": 0.36465927958488464,
+          "accepted": null
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 57,
+      "label": "Paimon",
+      "rms": 0.01875300146639347,
+      "models": {
+        "cam": {
+          "top1": "Paimon",
+          "confidence": 0.5709936022758484,
+          "accepted": "Paimon"
+        },
+        "v1": {
+          "top1": "Xiangling",
+          "confidence": 0.6862421631813049,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Aino",
+          "confidence": 0.6043943166732788,
+          "accepted": "Aino"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 68.2,
+      "label": "Dehya",
+      "rms": 0.014673133380711079,
+      "models": {
+        "cam": {
+          "top1": "Dehya",
+          "confidence": 0.9821517467498779,
+          "accepted": "Dehya"
+        },
+        "v1": {
+          "top1": "Dehya",
+          "confidence": 0.3169686794281006,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Dehya",
+          "confidence": 0.9777406454086304,
+          "accepted": "Dehya"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 78.1,
+      "label": "Paimon",
+      "rms": 0.015149150043725967,
+      "models": {
+        "cam": {
+          "top1": "Paimon",
+          "confidence": 0.8534725308418274,
+          "accepted": "Paimon"
+        },
+        "v1": {
+          "top1": "Xiangling",
+          "confidence": 0.6176367998123169,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Paimon",
+          "confidence": 0.9983094930648804,
+          "accepted": "Paimon"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 84.7,
+      "label": "Paimon",
+      "rms": 0.018123144283890724,
+      "models": {
+        "cam": {
+          "top1": "Paimon",
+          "confidence": 0.4130108058452606,
+          "accepted": null
+        },
+        "v1": {
+          "top1": "Klee",
+          "confidence": 0.46640118956565857,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Paimon",
+          "confidence": 0.9997627139091492,
+          "accepted": "Paimon"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 91.3,
+      "label": "Dehya",
+      "rms": 0.013780435547232628,
+      "models": {
+        "cam": {
+          "top1": "Dehya",
+          "confidence": 0.9946324825286865,
+          "accepted": "Dehya"
+        },
+        "v1": {
+          "top1": "Dehya",
+          "confidence": 0.8518216013908386,
+          "accepted": "Dehya"
+        },
+        "v2": {
+          "top1": "Dehya",
+          "confidence": 0.9972043633460999,
+          "accepted": "Dehya"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 96,
+      "label": "Dehya",
+      "rms": 0.010735372081398964,
+      "models": {
+        "cam": {
+          "top1": "Beidou",
+          "confidence": 0.6800082325935364,
+          "accepted": "Beidou"
+        },
+        "v1": {
+          "top1": "Beidou",
+          "confidence": 0.7423379421234131,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Dehya",
+          "confidence": 0.9139360785484314,
+          "accepted": "Dehya"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 100.7,
+      "label": "Dehya",
+      "rms": 0.01864781230688095,
+      "models": {
+        "cam": {
+          "top1": "Dehya",
+          "confidence": 0.9996323585510254,
+          "accepted": "Dehya"
+        },
+        "v1": {
+          "top1": "Dehya",
+          "confidence": 0.8051363825798035,
+          "accepted": "Dehya"
+        },
+        "v2": {
+          "top1": "Dehya",
+          "confidence": 0.9967867136001587,
+          "accepted": "Dehya"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 116.7,
+      "label": "Dehya",
+      "rms": 0.015465246513485909,
+      "models": {
+        "cam": {
+          "top1": "Dehya",
+          "confidence": 0.9998193383216858,
+          "accepted": "Dehya"
+        },
+        "v1": {
+          "top1": "Dehya",
+          "confidence": 0.8338425755500793,
+          "accepted": "Dehya"
+        },
+        "v2": {
+          "top1": "Dehya",
+          "confidence": 0.9833074808120728,
+          "accepted": "Dehya"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 124,
+      "label": "Dehya",
+      "rms": 0.018089715391397476,
+      "models": {
+        "cam": {
+          "top1": "Dehya",
+          "confidence": 0.9986874461174011,
+          "accepted": "Dehya"
+        },
+        "v1": {
+          "top1": "Dehya",
+          "confidence": 0.7946276664733887,
+          "accepted": "Dehya"
+        },
+        "v2": {
+          "top1": "Dehya",
+          "confidence": 0.9949700236320496,
+          "accepted": "Dehya"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 130,
+      "label": "Dehya",
+      "rms": 0.019485069438815117,
+      "models": {
+        "cam": {
+          "top1": "Dehya",
+          "confidence": 0.9988656044006348,
+          "accepted": "Dehya"
+        },
+        "v1": {
+          "top1": "Dehya",
+          "confidence": 0.8842620849609375,
+          "accepted": "Dehya"
+        },
+        "v2": {
+          "top1": "Dehya",
+          "confidence": 0.9867963790893555,
+          "accepted": "Dehya"
+        }
+      }
+    },
+    {
+      "page": 33,
+      "start_seconds": 136.5,
+      "label": "Paimon",
+      "rms": 0.014958956278860569,
+      "models": {
+        "cam": {
+          "top1": "Paimon",
+          "confidence": 0.9261982440948486,
+          "accepted": "Paimon"
+        },
+        "v1": {
+          "top1": "Klee",
+          "confidence": 0.3071453869342804,
+          "accepted": null
+        },
+        "v2": {
+          "top1": "Paimon",
+          "confidence": 0.9983254075050354,
+          "accepted": "Paimon"
+        }
+      }
+    }
+  ]
+}

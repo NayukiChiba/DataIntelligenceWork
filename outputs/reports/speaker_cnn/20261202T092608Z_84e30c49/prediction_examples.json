@@ -1,0 +1,75 @@
+{
+  "run_id": "20261202T092608Z_84e30c49",
+  "python_default_checkpoint_matches_cli": true,
+  "dataset_sha256": "741bd87802695a1e055580dfde777fbd4216b7a9d5dc446a6f4b1da7d077c184",
+  "checkpoint": "weights/speaker_cnn/20261202T092608Z_84e30c49/best.pt",
+  "single": {
+    "sample_id": "ff6ec36859a8c1174e61a496",
+    "audio_path": "processed/audio/Klee/329fd3dba0e7b8bbe84174626a4e0a4d44b9524e3bdd6cd6b33ba98361aaa52b.wav",
+    "expected": "Klee",
+    "predictions": [
+      {
+        "startMs": 0,
+        "endMs": 8557,
+        "text": null,
+        "speakerEn": "Klee",
+        "confidence": 0.9975301623344421
+      }
+    ]
+  },
+  "dialogue": {
+    "source_voice_id": "08ac255f6dead4d39ca4e152",
+    "audio_path": "raw/audio/_dialogues/Aether__Paimon/4854e6cd5450b5f8c202f8a11eed779ebf8c86d31b6ab46403ee1befe8a170eb.mp3",
+    "expected": [
+      "Paimon",
+      "Paimon",
+      "Aether",
+      "Paimon"
+    ],
+    "timeline": "demo_timeline.jsonl",
+    "predictions": [
+      {
+        "startMs": 12670,
+        "endMs": 18570,
+        "text": "千百年来，有许多侠客与剑士，都会选在这个风雅的地方对决。",
+        "speakerEn": "Paimon",
+        "confidence": 0.9935706853866577
+      },
+      {
+        "startMs": 26770,
+        "endMs": 34250,
+        "text": "所以，决斗声势浩大、最终却双双失足溺死的倒霉侠客…其实还挺多的。",
+        "speakerEn": "Paimon",
+        "confidence": 0.981879711151123
+      },
+      {
+        "startMs": 34750,
+        "endMs": 37610,
+        "text": "从这个故事里我们能学到什么呢？",
+        "speakerEn": "Aether",
+        "confidence": 0.9962104558944702
+      },
+      {
+        "startMs": 37930,
+        "endMs": 39270,
+        "text": "不要打架！",
+        "speakerEn": "Paimon",
+        "confidence": 0.986724853515625
+      }
+    ]
+  },
+  "low_confidence": {
+    "sample_id": "3211d1c76aa03183e783952e",
+    "audio_path": "processed/audio/Aether/cb1991e9ffb31b6bd7c9a3acc2c27a69417a33dd6c6af28a355b78516624d5df.wav",
+    "expected": "Aether",
+    "predictions": [
+      {
+        "startMs": 0,
+        "endMs": 2569,
+        "text": null,
+        "speakerEn": null,
+        "confidence": 0.4757649600505829
+      }
+    ]
+  }
+}

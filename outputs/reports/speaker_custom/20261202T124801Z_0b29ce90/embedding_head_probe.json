@@ -1,0 +1,50 @@
+{
+  "train": 6736,
+  "validation": 1925,
+  "run_id": "20261202T124801Z_0b29ce90",
+  "epoch": 31,
+  "conditions": {
+    "clean": {
+      "raw": 1763,
+      "cosine": 1738,
+      "cosine_blend": 1759,
+      "cosine_scale": 20.0,
+      "lda_0.1": 1734,
+      "lda_0.1_blend": 1757,
+      "lda_0.1_scale": 0.3,
+      "lda_0.5": 1739,
+      "lda_0.5_blend": 1763,
+      "lda_0.5_scale": 0.3,
+      "lda_1.0": 1747,
+      "lda_1.0_blend": 1761,
+      "lda_1.0_scale": 0.3,
+      "lda_2.0": 1744,
+      "lda_2.0_blend": 1760,
+      "lda_2.0_scale": 0.3,
+      "lda_5.0": 1740,
+      "lda_5.0_blend": 1762,
+      "lda_5.0_scale": 0.3
+    },
+    "mixed": {
+      "raw": 1647,
+      "cosine": 1634,
+      "cosine_blend": 1646,
+      "cosine_scale": 20.0,
+      "lda_0.1": 1631,
+      "lda_0.1_blend": 1651,
+      "lda_0.1_scale": 0.3,
+      "lda_0.5": 1637,
+      "lda_0.5_blend": 1661,
+      "lda_0.5_scale": 0.3,
+      "lda_1.0": 1637,
+      "lda_1.0_blend": 1657,
+      "lda_1.0_scale": 0.3,
+      "lda_2.0": 1636,
+      "lda_2.0_blend": 1653,
+      "lda_2.0_scale": 0.3,
+      "lda_5.0": 1630,
+      "lda_5.0_blend": 1648,
+      "lda_5.0_scale": 0.3
+    }
+  }
+}

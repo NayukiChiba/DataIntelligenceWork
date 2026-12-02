@@ -1,0 +1,189 @@
+{
+  "run_id": "20261202T134644Z_50623012",
+  "epoch": 55,
+  "known": 77,
+  "unknown": 24,
+  "validation": 1925,
+  "strategies": {
+    "independent": {
+      "clean": 1804,
+      "mixed": 1651,
+      "dev_rows": [
+        {
+          "precision_target": 0.98,
+          "temperature": 1.0,
+          "threshold": 0.8070010542869568,
+          "known_correct": 53,
+          "known_errors": 4,
+          "unknown_errors": 4
+        },
+        {
+          "precision_target": 0.985,
+          "temperature": 1.0,
+          "threshold": 0.8614399433135986,
+          "known_correct": 49,
+          "known_errors": 1,
+          "unknown_errors": 3
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 1.0,
+          "threshold": 0.9195992350578308,
+          "known_correct": 45,
+          "known_errors": 1,
+          "unknown_errors": 3
+        }
+      ]
+    },
+    "reference": {
+      "clean": 1797,
+      "mixed": 1717,
+      "dev_rows": [
+        {
+          "precision_target": 0.98,
+          "temperature": 1.25,
+          "threshold": 0.7250645756721497,
+          "known_correct": 63,
+          "known_errors": 0,
+          "unknown_errors": 11
+        },
+        {
+          "precision_target": 0.985,
+          "temperature": 1.25,
+          "threshold": 0.8026058673858643,
+          "known_correct": 62,
+          "known_errors": 0,
+          "unknown_errors": 9
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 1.25,
+          "threshold": 0.8590289950370789,
+          "known_correct": 57,
+          "known_errors": 0,
+          "unknown_errors": 5
+        }
+      ]
+    },
+    "blend_35_independent": {
+      "clean": 1813,
+      "mixed": 1737,
+      "dev_rows": [
+        {
+          "precision_target": 0.98,
+          "temperature": 1.0,
+          "threshold": 0.7585014700889587,
+          "known_correct": 66,
+          "known_errors": 0,
+          "unknown_errors": 12
+        },
+        {
+          "precision_target": 0.985,
+          "temperature": 1.0,
+          "threshold": 0.8579961061477661,
+          "known_correct": 59,
+          "known_errors": 0,
+          "unknown_errors": 12
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 1.0,
+          "threshold": 0.9149075746536255,
+          "known_correct": 58,
+          "known_errors": 0,
+          "unknown_errors": 7
+        }
+      ]
+    },
+    "blend_equal": {
+      "clean": 1818,
+      "mixed": 1740,
+      "dev_rows": [
+        {
+          "precision_target": 0.98,
+          "temperature": 1.0,
+          "threshold": 0.7581180334091187,
+          "known_correct": 64,
+          "known_errors": 0,
+          "unknown_errors": 11
+        },
+        {
+          "precision_target": 0.985,
+          "temperature": 1.0,
+          "threshold": 0.8276937007904053,
+          "known_correct": 60,
+          "known_errors": 0,
+          "unknown_errors": 10
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 1.0,
+          "threshold": 0.9064647555351257,
+          "known_correct": 54,
+          "known_errors": 0,
+          "unknown_errors": 7
+        }
+      ]
+    },
+    "blend_65_independent": {
+      "clean": 1815,
+      "mixed": 1731,
+      "dev_rows": [
+        {
+          "precision_target": 0.98,
+          "temperature": 1.0,
+          "threshold": 0.7663737535476685,
+          "known_correct": 61,
+          "known_errors": 0,
+          "unknown_errors": 9
+        },
+        {
+          "precision_target": 0.985,
+          "temperature": 1.0,
+          "threshold": 0.8178741335868835,
+          "known_correct": 58,
+          "known_errors": 0,
+          "unknown_errors": 8
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 1.0,
+          "threshold": 0.9000912308692932,
+          "known_correct": 54,
+          "known_errors": 0,
+          "unknown_errors": 6
+        }
+      ]
+    },
+    "blend_agreement": {
+      "clean": 1813,
+      "mixed": 1737,
+      "dev_rows": [
+        {
+          "precision_target": 0.98,
+          "temperature": 1.0,
+          "threshold": 0.7019798755645752,
+          "known_correct": 64,
+          "known_errors": 0,
+          "unknown_errors": 10
+        },
+        {
+          "precision_target": 0.985,
+          "temperature": 1.0,
+          "threshold": 0.8177069425582886,
+          "known_correct": 60,
+          "known_errors": 0,
+          "unknown_errors": 10
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 1.0,
+          "threshold": 0.9101843237876892,
+          "known_correct": 57,
+          "known_errors": 0,
+          "unknown_errors": 7
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "run_id": "20261202T133943Z_3689aaa9",
+  "epoch": 5,
+  "validation_samples": 1925,
+  "dev_known": 77,
+  "dev_unknown": 24,
+  "methods": {
+    "original": {
+      "clean": 1797,
+      "mixed": 1717,
+      "dev": [
+        {
+          "target_precision": 0.97,
+          "accepted_correct": 66,
+          "known_errors": 0,
+          "unknown_errors": 12
+        },
+        {
+          "target_precision": 0.98,
+          "accepted_correct": 63,
+          "known_errors": 0,
+          "unknown_errors": 11
+        },
+        {
+          "target_precision": 0.99,
+          "accepted_correct": 57,
+          "known_errors": 0,
+          "unknown_errors": 5
+        }
+      ]
+    },
+    "relative_support": {
+      "clean": 1797,
+      "mixed": 1717,
+      "dev": [
+        {
+          "target_precision": 0.97,
+          "accepted_correct": 67,
+          "known_errors": 0,
+          "unknown_errors": 12
+        },
+        {
+          "target_precision": 0.98,
+          "accepted_correct": 64,
+          "known_errors": 0,
+          "unknown_errors": 8
+        },
+        {
+          "target_precision": 0.99,
+          "accepted_correct": 57,
+          "known_errors": 0,
+          "unknown_errors": 4
+        }
+      ]
+    },
+    "absolute_support": {
+      "clean": 1797,
+      "mixed": 1717,
+      "dev": [
+        {
+          "target_precision": 0.97,
+          "accepted_correct": 67,
+          "known_errors": 0,
+          "unknown_errors": 12
+        },
+        {
+          "target_precision": 0.98,
+          "accepted_correct": 64,
+          "known_errors": 0,
+          "unknown_errors": 11
+        },
+        {
+          "target_precision": 0.99,
+          "accepted_correct": 59,
+          "known_errors": 0,
+          "unknown_errors": 5
+        }
+      ]
+    },
+    "blend_25": {
+      "clean": 1800,
+      "mixed": 1722,
+      "dev": [
+        {
+          "target_precision": 0.97,
+          "accepted_correct": 67,
+          "known_errors": 0,
+          "unknown_errors": 12
+        },
+        {
+          "target_precision": 0.98,
+          "accepted_correct": 64,
+          "known_errors": 0,
+          "unknown_errors": 10
+        },
+        {
+          "target_precision": 0.99,
+          "accepted_correct": 59,
+          "known_errors": 0,
+          "unknown_errors": 5
+        }
+      ]
+    },
+    "blend_40": {
+      "clean": 1800,
+      "mixed": 1720,
+      "dev": [
+        {
+          "target_precision": 0.97,
+          "accepted_correct": 68,
+          "known_errors": 0,
+          "unknown_errors": 13
+        },
+        {
+          "target_precision": 0.98,
+          "accepted_correct": 64,
+          "known_errors": 0,
+          "unknown_errors": 11
+        },
+        {
+          "target_precision": 0.99,
+          "accepted_correct": 58,
+          "known_errors": 0,
+          "unknown_errors": 5
+        }
+      ]
+    }
+  }
+}

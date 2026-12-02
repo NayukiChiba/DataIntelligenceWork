@@ -1,0 +1,23 @@
+{
+  "run_id": "20261202T124801Z_0b29ce90",
+  "epoch": 20,
+  "split": "validation",
+  "samples": 320,
+  "seed": 8843,
+  "correct": {
+    "clean": {
+      "raw": 295,
+      "filtered_07": 295,
+      "filtered_12": 296,
+      "blended_07": 295,
+      "blended_12": 295
+    },
+    "mixed": {
+      "raw": 276,
+      "filtered_07": 273,
+      "filtered_12": 274,
+      "blended_07": 276,
+      "blended_12": 276
+    }
+  }
+}

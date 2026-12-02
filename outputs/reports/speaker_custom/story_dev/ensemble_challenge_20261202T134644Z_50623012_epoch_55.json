@@ -1,0 +1,243 @@
+{
+  "run_id": "20261202T134644Z_50623012",
+  "epoch": 55,
+  "known": 122,
+  "unknown": 61,
+  "validation": 1925,
+  "strategies": {
+    "raw_average": {
+      "clean": 1818,
+      "mixed": 1740,
+      "dev_rows": [
+        {
+          "precision_target": 0.98,
+          "temperature": 1.0,
+          "threshold": 0.7581180334091187,
+          "known_correct": 98,
+          "known_errors": 1,
+          "unknown_errors": 13,
+          "challenge_correct": 34,
+          "challenge_wrong": 1,
+          "challenge_unknown": 2
+        },
+        {
+          "precision_target": 0.985,
+          "temperature": 1.0,
+          "threshold": 0.8276937007904053,
+          "known_correct": 91,
+          "known_errors": 1,
+          "unknown_errors": 11,
+          "challenge_correct": 31,
+          "challenge_wrong": 1,
+          "challenge_unknown": 1
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 1.0,
+          "threshold": 0.9064647555351257,
+          "known_correct": 82,
+          "known_errors": 0,
+          "unknown_errors": 8,
+          "challenge_correct": 28,
+          "challenge_wrong": 0,
+          "challenge_unknown": 1
+        }
+      ]
+    },
+    "soft_agreement": {
+      "clean": 1818,
+      "mixed": 1740,
+      "dev_rows": [
+        {
+          "precision_target": 0.98,
+          "temperature": 0.75,
+          "threshold": 0.706196665763855,
+          "known_correct": 97,
+          "known_errors": 1,
+          "unknown_errors": 14,
+          "challenge_correct": 34,
+          "challenge_wrong": 1,
+          "challenge_unknown": 3
+        },
+        {
+          "precision_target": 0.985,
+          "temperature": 0.75,
+          "threshold": 0.809773862361908,
+          "known_correct": 93,
+          "known_errors": 1,
+          "unknown_errors": 11,
+          "challenge_correct": 32,
+          "challenge_wrong": 1,
+          "challenge_unknown": 1
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 0.75,
+          "threshold": 0.918873131275177,
+          "known_correct": 86,
+          "known_errors": 0,
+          "unknown_errors": 8,
+          "challenge_correct": 29,
+          "challenge_wrong": 0,
+          "challenge_unknown": 1
+        }
+      ]
+    },
+    "winner_agrees": {
+      "clean": 1818,
+      "mixed": 1740,
+      "dev_rows": [
+        {
+          "precision_target": 0.98,
+          "temperature": 0.75,
+          "threshold": 0.7947033643722534,
+          "known_correct": 98,
+          "known_errors": 1,
+          "unknown_errors": 15,
+          "challenge_correct": 34,
+          "challenge_wrong": 1,
+          "challenge_unknown": 5
+        },
+        {
+          "precision_target": 0.985,
+          "temperature": 0.75,
+          "threshold": 0.912487804889679,
+          "known_correct": 92,
+          "known_errors": 1,
+          "unknown_errors": 12,
+          "challenge_correct": 32,
+          "challenge_wrong": 1,
+          "challenge_unknown": 2
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 0.75,
+          "threshold": 0.9708669781684875,
+          "known_correct": 82,
+          "known_errors": 0,
+          "unknown_errors": 8,
+          "challenge_correct": 28,
+          "challenge_wrong": 0,
+          "challenge_unknown": 1
+        }
+      ]
+    },
+    "crop_agrees": {
+      "clean": 1818,
+      "mixed": 1740,
+      "dev_rows": [
+        {
+          "precision_target": 0.98,
+          "temperature": 1.0,
+          "threshold": 0.7426170110702515,
+          "known_correct": 97,
+          "known_errors": 1,
+          "unknown_errors": 13,
+          "challenge_correct": 34,
+          "challenge_wrong": 1,
+          "challenge_unknown": 2
+        },
+        {
+          "precision_target": 0.985,
+          "temperature": 1.0,
+          "threshold": 0.8152202367782593,
+          "known_correct": 90,
+          "known_errors": 1,
+          "unknown_errors": 11,
+          "challenge_correct": 31,
+          "challenge_wrong": 1,
+          "challenge_unknown": 1
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 1.0,
+          "threshold": 0.894848108291626,
+          "known_correct": 84,
+          "known_errors": 0,
+          "unknown_errors": 8,
+          "challenge_correct": 29,
+          "challenge_wrong": 0,
+          "challenge_unknown": 1
+        }
+      ]
+    },
+    "all_agree": {
+      "clean": 1818,
+      "mixed": 1740,
+      "dev_rows": [
+        {
+          "precision_target": 0.98,
+          "temperature": 1.0,
+          "threshold": 0.6943351626396179,
+          "known_correct": 98,
+          "known_errors": 1,
+          "unknown_errors": 15,
+          "challenge_correct": 34,
+          "challenge_wrong": 1,
+          "challenge_unknown": 5
+        },
+        {
+          "precision_target": 0.985,
+          "temperature": 1.0,
+          "threshold": 0.7952289581298828,
+          "known_correct": 92,
+          "known_errors": 1,
+          "unknown_errors": 10,
+          "challenge_correct": 32,
+          "challenge_wrong": 1,
+          "challenge_unknown": 1
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 1.0,
+          "threshold": 0.9006222486495972,
+          "known_correct": 83,
+          "known_errors": 0,
+          "unknown_errors": 8,
+          "challenge_correct": 28,
+          "challenge_wrong": 0,
+          "challenge_unknown": 1
+        }
+      ]
+    },
+    "crop_supported": {
+      "clean": 1818,
+      "mixed": 1740,
+      "dev_rows": [
+        {
+          "precision_target": 0.98,
+          "temperature": 0.75,
+          "threshold": 0.7644479274749756,
+          "known_correct": 99,
+          "known_errors": 1,
+          "unknown_errors": 14,
+          "challenge_correct": 35,
+          "challenge_wrong": 1,
+          "challenge_unknown": 3
+        },
+        {
+          "precision_target": 0.985,
+          "temperature": 0.75,
+          "threshold": 0.8503391742706299,
+          "known_correct": 92,
+          "known_errors": 1,
+          "unknown_errors": 11,
+          "challenge_correct": 32,
+          "challenge_wrong": 1,
+          "challenge_unknown": 1
+        },
+        {
+          "precision_target": 0.99,
+          "temperature": 0.75,
+          "threshold": 0.9383927583694458,
+          "known_correct": 84,
+          "known_errors": 0,
+          "unknown_errors": 8,
+          "challenge_correct": 28,
+          "challenge_wrong": 0,
+          "challenge_unknown": 1
+        }
+      ]
+    }
+  }
+}

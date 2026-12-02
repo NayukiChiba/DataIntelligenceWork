@@ -1,0 +1,34 @@
+{
+  "style_mass_quantile": 0.85,
+  "eligible_roles": 38,
+  "selection": "largest error reduction among inspected style-support quantiles with no loss of correctly accepted independent story clips",
+  "validation_baseline": {
+    "clean": {
+      "right": 1738,
+      "wrong": 28,
+      "shared_right": 435,
+      "shared_wrong": 10
+    },
+    "mixed": {
+      "right": 1598,
+      "wrong": 40,
+      "shared_right": 392,
+      "shared_wrong": 14
+    }
+  },
+  "validation_selected": {
+    "clean": {
+      "right": 1738,
+      "wrong": 27,
+      "shared_right": 435,
+      "shared_wrong": 9
+    },
+    "mixed": {
+      "right": 1464,
+      "wrong": 32,
+      "shared_right": 258,
+      "shared_wrong": 6
+    }
+  },
+  "manifest_sha256": "741bd87802695a1e055580dfde777fbd4216b7a9d5dc446a6f4b1da7d077c184"
+}

@@ -1,0 +1,310 @@
+{
+  "source": "official observatory acquisition snapshot",
+  "unique_assignments": 116,
+  "groups": {
+    "小敢": [
+      "Navia",
+      "Sucrose"
+    ],
+    "宴宁": [
+      "Noelle",
+      "Prune",
+      "Qiqi"
+    ],
+    "谢莹": [
+      "Gaming",
+      "Keqing",
+      "Skirk"
+    ],
+    "小N": [
+      "Kamisato Ayaka",
+      "Xiangling"
+    ],
+    "Mace": [
+      "Albedo",
+      "Zibai"
+    ],
+    "林簌": [
+      "Ganyu",
+      "Jean"
+    ],
+    "kinsen": [
+      "Chongyun",
+      "Xiao"
+    ],
+    "陶典": [
+      "Durin",
+      "Hu Tao"
+    ],
+    "张安琪": [
+      "Lauma",
+      "Rosaria"
+    ],
+    "杨梦露": [
+      "Columbina",
+      "Kujou Sara"
+    ],
+    "龟娘": [
+      "Sangonomiya Kokomi",
+      "Vesna"
+    ],
+    "唐雅菁": [
+      "Beidou",
+      "Xingqiu"
+    ],
+    "秦紫翼": [
+      "Shenhe",
+      "Xianyun"
+    ],
+    "杜冥鸦": [
+      "Ningguang",
+      "Yae Miko"
+    ],
+    "王晓彤": [
+      "Dori",
+      "Mualani"
+    ],
+    "潘丹妮": [
+      "Chevreuse",
+      "Odette"
+    ],
+    "花玲": [
+      "Klee",
+      "Nahida"
+    ],
+    "锦鲤": [
+      "Freminet",
+      "Lyney"
+    ]
+  },
+  "source_entries": {
+    "Navia": [
+      {
+        "page_id": 500419,
+        "actor": "小敢"
+      }
+    ],
+    "Sucrose": [
+      {
+        "page_id": 1055,
+        "actor": "小敢"
+      }
+    ],
+    "Noelle": [
+      {
+        "page_id": 111,
+        "actor": "宴宁"
+      }
+    ],
+    "Prune": [
+      {
+        "page_id": 508597,
+        "actor": "宴宁"
+      }
+    ],
+    "Qiqi": [
+      {
+        "page_id": 1056,
+        "actor": "宴宁"
+      }
+    ],
+    "Gaming": [
+      {
+        "page_id": 500672,
+        "actor": "谢莹"
+      }
+    ],
+    "Keqing": [
+      {
+        "page_id": 1058,
+        "actor": "谢莹"
+      }
+    ],
+    "Skirk": [
+      {
+        "page_id": 505417,
+        "actor": "谢莹"
+      }
+    ],
+    "Kamisato Ayaka": [
+      {
+        "page_id": 2123,
+        "actor": "小N"
+      }
+    ],
+    "Xiangling": [
+      {
+        "page_id": 112,
+        "actor": "小N"
+      }
+    ],
+    "Albedo": [
+      {
+        "page_id": 1360,
+        "actor": "Mace"
+      }
+    ],
+    "Zibai": [
+      {
+        "page_id": 507503,
+        "actor": "Mace"
+      }
+    ],
+    "Ganyu": [
+      {
+        "page_id": 1433,
+        "actor": "林簌"
+      }
+    ],
+    "Jean": [
+      {
+        "page_id": 59,
+        "actor": "林簌"
+      }
+    ],
+    "Chongyun": [
+      {
+        "page_id": 644,
+        "actor": "kinsen"
+      }
+    ],
+    "Xiao": [
+      {
+        "page_id": 1498,
+        "actor": "kinsen"
+      }
+    ],
+    "Durin": [
+      {
+        "page_id": 507241,
+        "actor": "陶典"
+      }
+    ],
+    "Hu Tao": [
+      {
+        "page_id": 1627,
+        "actor": "陶典"
+      }
+    ],
+    "Lauma": [
+      {
+        "page_id": 505973,
+        "actor": "张安琪"
+      }
+    ],
+    "Rosaria": [
+      {
+        "page_id": 1744,
+        "actor": "张安琪"
+      }
+    ],
+    "Columbina": [
+      {
+        "page_id": 507505,
+        "actor": "杨梦露"
+      }
+    ],
+    "Kujou Sara": [
+      {
+        "page_id": 2402,
+        "actor": "杨梦露"
+      }
+    ],
+    "Sangonomiya Kokomi": [
+      {
+        "page_id": 2403,
+        "actor": "龟娘"
+      }
+    ],
+    "Vesna": [
+      {
+        "page_id": 509803,
+        "actor": "龟娘"
+      }
+    ],
+    "Beidou": [
+      {
+        "page_id": 79,
+        "actor": "唐雅菁"
+      }
+    ],
+    "Xingqiu": [
+      {
+        "page_id": 241,
+        "actor": "唐雅菁"
+      }
+    ],
+    "Shenhe": [
+      {
+        "page_id": 3386,
+        "actor": "秦紫翼"
+      }
+    ],
+    "Xianyun": [
+      {
+        "page_id": 500673,
+        "actor": "秦紫翼"
+      }
+    ],
+    "Ningguang": [
+      {
+        "page_id": 78,
+        "actor": "杜冥鸦"
+      }
+    ],
+    "Yae Miko": [
+      {
+        "page_id": 3564,
+        "actor": "杜冥鸦"
+      }
+    ],
+    "Dori": [
+      {
+        "page_id": 4736,
+        "actor": "王晓彤"
+      }
+    ],
+    "Mualani": [
+      {
+        "page_id": 501625,
+        "actor": "王晓彤"
+      }
+    ],
+    "Chevreuse": [
+      {
+        "page_id": 500605,
+        "actor": "潘丹妮"
+      }
+    ],
+    "Odette": [
+      {
+        "page_id": 509103,
+        "actor": "潘丹妮"
+      }
+    ],
+    "Klee": [
+      {
+        "page_id": 55,
+        "actor": "花玲"
+      }
+    ],
+    "Nahida": [
+      {
+        "page_id": 5111,
+        "actor": "花玲"
+      }
+    ],
+    "Freminet": [
+      {
+        "page_id": 7257,
+        "actor": "锦鲤"
+      }
+    ],
+    "Lyney": [
+      {
+        "page_id": 6937,
+        "actor": "锦鲤"
+      }
+    ]
+  }
+}

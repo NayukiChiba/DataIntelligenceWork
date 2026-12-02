@@ -1,0 +1,23 @@
+{
+  "run_id": "20261202T124801Z_0b29ce90",
+  "epoch": 25,
+  "split": "validation",
+  "samples": 320,
+  "seed": 8843,
+  "correct": {
+    "clean": {
+      "raw": 301,
+      "edge_phase": 300,
+      "central": 292,
+      "phase_ensemble": 302,
+      "voiced_ensemble": 300
+    },
+    "mixed": {
+      "raw": 284,
+      "edge_phase": 284,
+      "central": 275,
+      "phase_ensemble": 285,
+      "voiced_ensemble": 283
+    }
+  }
+}

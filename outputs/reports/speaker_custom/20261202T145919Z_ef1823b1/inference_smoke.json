@@ -1,0 +1,11 @@
+{
+  "run_id": "20261202T145919Z_ef1823b1",
+  "device": "cuda",
+  "sample_id": "02271ea87a1b3bb1216fc114:1",
+  "speaker": "Paimon",
+  "score": 0.9999220371246338,
+  "steady_requests": 30,
+  "median_ms": 11.233350000111386,
+  "p95_ms": 14.73543499560037,
+  "scope": "model scorer, warm single 3-second validation window"
+}

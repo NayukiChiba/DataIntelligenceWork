@@ -1,0 +1,3598 @@
+{
+  "source_bvid": "BV1G44y1t7EY",
+  "window_seconds": 3,
+  "cam_run": "campp-741bd878-09213a8b",
+  "cnn_run": "20261202T092608Z_84e30c49",
+  "cam_weight_sha256_before": "7c387e544626849316df50232b1822da30e90f488e6d63ffcbf26e09ee6bce8a",
+  "cam_weight_sha256_after": "7c387e544626849316df50232b1822da30e90f488e6d63ffcbf26e09ee6bce8a",
+  "sample_selection": "Manually checked Bilibili speaker captions before inference; some windows share a dialogue.",
+  "summary": {
+    "original_volume": {
+      "cnn": {
+        "known": 43,
+        "correct": 16,
+        "wrong": 10,
+        "rejected": 17,
+        "top1_correct": 17,
+        "no_dialogue_predictions": [
+          "Valeriy",
+          null,
+          "Baizhu"
+        ],
+        "targets": {
+          "Lisa": {
+            "truth": 13,
+            "correct": 7,
+            "rejected": 3,
+            "false_positive": 0,
+            "raw_false_positive": 0,
+            "false_positive_sources": {}
+          },
+          "Barbara": {
+            "truth": 8,
+            "correct": 5,
+            "rejected": 3,
+            "false_positive": 1,
+            "raw_false_positive": 1,
+            "false_positive_sources": {
+              "Paimon": 1
+            }
+          }
+        }
+      },
+      "campp": {
+        "known": 43,
+        "correct": 29,
+        "wrong": 1,
+        "rejected": 13,
+        "top1_correct": 40,
+        "no_dialogue_predictions": [
+          null,
+          null,
+          null
+        ],
+        "targets": {
+          "Lisa": {
+            "truth": 13,
+            "correct": 11,
+            "rejected": 2,
+            "false_positive": 0,
+            "raw_false_positive": 0,
+            "false_positive_sources": {}
+          },
+          "Barbara": {
+            "truth": 8,
+            "correct": 4,
+            "rejected": 4,
+            "false_positive": 0,
+            "raw_false_positive": 0,
+            "false_positive_sources": {}
+          }
+        }
+      }
+    },
+    "per_episode": {
+      "p2": {
+        "cnn": {
+          "known": 17,
+          "correct": 9,
+          "wrong": 4,
+          "rejected": 4,
+          "top1_correct": 9,
+          "no_dialogue_predictions": [
+            "Valeriy"
+          ],
+          "targets": {
+            "Lisa": {
+              "truth": 13,
+              "correct": 7,
+              "rejected": 3,
+              "false_positive": 0,
+              "raw_false_positive": 0,
+              "false_positive_sources": {}
+            },
+            "Barbara": {
+              "truth": 0,
+              "correct": 0,
+              "rejected": 0,
+              "false_positive": 1,
+              "raw_false_positive": 1,
+              "false_positive_sources": {
+                "Paimon": 1
+              }
+            }
+          }
+        },
+        "campp": {
+          "known": 17,
+          "correct": 13,
+          "wrong": 0,
+          "rejected": 4,
+          "top1_correct": 16,
+          "no_dialogue_predictions": [
+            null
+          ],
+          "targets": {
+            "Lisa": {
+              "truth": 13,
+              "correct": 11,
+              "rejected": 2,
+              "false_positive": 0,
+              "raw_false_positive": 0,
+              "false_positive_sources": {}
+            },
+            "Barbara": {
+              "truth": 0,
+              "correct": 0,
+              "rejected": 0,
+              "false_positive": 0,
+              "raw_false_positive": 0,
+              "false_positive_sources": {}
+            }
+          }
+        }
+      },
+      "p4": {
+        "cnn": {
+          "known": 11,
+          "correct": 5,
+          "wrong": 0,
+          "rejected": 6,
+          "top1_correct": 6,
+          "no_dialogue_predictions": [],
+          "targets": {
+            "Lisa": {
+              "truth": 0,
+              "correct": 0,
+              "rejected": 0,
+              "false_positive": 0,
+              "raw_false_positive": 0,
+              "false_positive_sources": {}
+            },
+            "Barbara": {
+              "truth": 8,
+              "correct": 5,
+              "rejected": 3,
+              "false_positive": 0,
+              "raw_false_positive": 0,
+              "false_positive_sources": {}
+            }
+          }
+        },
+        "campp": {
+          "known": 11,
+          "correct": 7,
+          "wrong": 0,
+          "rejected": 4,
+          "top1_correct": 11,
+          "no_dialogue_predictions": [],
+          "targets": {
+            "Lisa": {
+              "truth": 0,
+              "correct": 0,
+              "rejected": 0,
+              "false_positive": 0,
+              "raw_false_positive": 0,
+              "false_positive_sources": {}
+            },
+            "Barbara": {
+              "truth": 8,
+              "correct": 4,
+              "rejected": 4,
+              "false_positive": 0,
+              "raw_false_positive": 0,
+              "false_positive_sources": {}
+            }
+          }
+        }
+      },
+      "p48": {
+        "cnn": {
+          "known": 15,
+          "correct": 2,
+          "wrong": 6,
+          "rejected": 7,
+          "top1_correct": 2,
+          "no_dialogue_predictions": [
+            null,
+            "Baizhu"
+          ],
+          "targets": {
+            "Lisa": {
+              "truth": 0,
+              "correct": 0,
+              "rejected": 0,
+              "false_positive": 0,
+              "raw_false_positive": 0,
+              "false_positive_sources": {}
+            },
+            "Barbara": {
+              "truth": 0,
+              "correct": 0,
+              "rejected": 0,
+              "false_positive": 0,
+              "raw_false_positive": 0,
+              "false_positive_sources": {}
+            }
+          }
+        },
+        "campp": {
+          "known": 15,
+          "correct": 9,
+          "wrong": 1,
+          "rejected": 5,
+          "top1_correct": 13,
+          "no_dialogue_predictions": [
+            null,
+            null
+          ],
+          "targets": {
+            "Lisa": {
+              "truth": 0,
+              "correct": 0,
+              "rejected": 0,
+              "false_positive": 0,
+              "raw_false_positive": 0,
+              "false_positive_sources": {}
+            },
+            "Barbara": {
+              "truth": 0,
+              "correct": 0,
+              "rejected": 0,
+              "false_positive": 0,
+              "raw_false_positive": 0,
+              "false_positive_sources": {}
+            }
+          }
+        }
+      }
+    },
+    "simulated_low_volume": {
+      "cnn": {
+        "known": 43,
+        "correct": 18,
+        "wrong": 9,
+        "rejected": 16,
+        "top1_correct": 18,
+        "no_dialogue_predictions": [],
+        "targets": {
+          "Lisa": {
+            "truth": 13,
+            "correct": 7,
+            "rejected": 3,
+            "false_positive": 0,
+            "raw_false_positive": 0,
+            "false_positive_sources": {}
+          },
+          "Barbara": {
+            "truth": 8,
+            "correct": 6,
+            "rejected": 2,
+            "false_positive": 1,
+            "raw_false_positive": 1,
+            "false_positive_sources": {
+              "Paimon": 1
+            }
+          }
+        }
+      },
+      "campp": {
+        "known": 43,
+        "correct": 29,
+        "wrong": 2,
+        "rejected": 12,
+        "top1_correct": 39,
+        "no_dialogue_predictions": [],
+        "targets": {
+          "Lisa": {
+            "truth": 13,
+            "correct": 11,
+            "rejected": 2,
+            "false_positive": 0,
+            "raw_false_positive": 0,
+            "false_positive_sources": {}
+          },
+          "Barbara": {
+            "truth": 8,
+            "correct": 4,
+            "rejected": 4,
+            "false_positive": 0,
+            "raw_false_positive": 0,
+            "false_positive_sources": {}
+          }
+        }
+      }
+    }
+  },
+  "windows": [
+    {
+      "page": 2,
+      "start_seconds": 930.9,
+      "end_seconds": 933.9,
+      "truth": "Lisa",
+      "scope": "subtitle_verified",
+      "rms": 0.026117591187357903,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=930.9",
+      "cnn": {
+        "top1": "Jean",
+        "accepted_label": null,
+        "confidence": 0.4239617586135864
+      },
+      "campp": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.9502906203269958,
+        "top3": [
+          [
+            "Lisa",
+            0.9502906203269958
+          ],
+          [
+            "Ningguang",
+            0.021094880998134613
+          ],
+          [
+            "Yae Miko",
+            0.00891696847975254
+          ]
+        ],
+        "winner_feature_logit": 41.73440933227539,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Jean",
+          "accepted_label": "Jean",
+          "confidence": 0.5056045055389404
+        },
+        "campp": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.9426512122154236,
+          "top3": [
+            [
+              "Lisa",
+              0.9426512122154236
+            ],
+            [
+              "Ningguang",
+              0.02623029425740242
+            ],
+            [
+              "Yae Miko",
+              0.0143379932269454
+            ]
+          ],
+          "winner_feature_logit": 40.21156692504883,
+          "winner_bias": -21.790042877197266,
+          "top1_without_bias": "Lisa"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Jean",
+        "top1": "Jean",
+        "confidence": 0.5064358115196228
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 941.85,
+      "end_seconds": 944.85,
+      "truth": "Lisa",
+      "scope": "subtitle_verified",
+      "rms": 0.025291766971349716,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=941.85",
+      "cnn": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.9606836438179016
+      },
+      "campp": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.9234830737113953,
+        "top3": [
+          [
+            "Lisa",
+            0.9234830737113953
+          ],
+          [
+            "Raiden Shogun",
+            0.027866994962096214
+          ],
+          [
+            "Ningguang",
+            0.008278371766209602
+          ]
+        ],
+        "winner_feature_logit": 41.46321487426758,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.9470488429069519
+        },
+        "campp": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.9060971140861511,
+          "top3": [
+            [
+              "Lisa",
+              0.9060971140861511
+            ],
+            [
+              "Raiden Shogun",
+              0.039517294615507126
+            ],
+            [
+              "Ningguang",
+              0.010189398191869259
+            ]
+          ],
+          "winner_feature_logit": 40.86273956298828,
+          "winner_bias": -21.790042877197266,
+          "top1_without_bias": "Lisa"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Lisa",
+        "top1": "Lisa",
+        "confidence": 0.9587611556053162
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 947.4,
+      "end_seconds": 950.4,
+      "truth": "Lisa",
+      "scope": "subtitle_verified",
+      "rms": 0.024540862068533897,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=947.4",
+      "cnn": {
+        "top1": "Jean",
+        "accepted_label": "Jean",
+        "confidence": 0.5233154892921448
+      },
+      "campp": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.8880375623703003,
+        "top3": [
+          [
+            "Lisa",
+            0.8880375623703003
+          ],
+          [
+            "Jean",
+            0.028880592435598373
+          ],
+          [
+            "Shenhe",
+            0.02243361808359623
+          ]
+        ],
+        "winner_feature_logit": 41.85334777832031,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Jean",
+          "accepted_label": null,
+          "confidence": 0.4940643608570099
+        },
+        "campp": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.8804884552955627,
+          "top3": [
+            [
+              "Lisa",
+              0.8804884552955627
+            ],
+            [
+              "Jean",
+              0.033094968646764755
+            ],
+            [
+              "Shenhe",
+              0.023227021098136902
+            ]
+          ],
+          "winner_feature_logit": 41.03302764892578,
+          "winner_bias": -21.790042877197266,
+          "top1_without_bias": "Lisa"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Jean",
+        "top1": "Jean",
+        "confidence": 0.5698207020759583
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 951,
+      "end_seconds": 954,
+      "truth": "Lisa",
+      "scope": "subtitle_verified",
+      "rms": 0.023801440373063087,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=951",
+      "cnn": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.9824085831642151
+      },
+      "campp": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.9140570759773254,
+        "top3": [
+          [
+            "Lisa",
+            0.9140570759773254
+          ],
+          [
+            "Ningguang",
+            0.04515605419874191
+          ],
+          [
+            "Nefer",
+            0.011408205144107342
+          ]
+        ],
+        "winner_feature_logit": 42.811187744140625,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.9861852526664734
+        },
+        "campp": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.9316050410270691,
+          "top3": [
+            [
+              "Lisa",
+              0.9316050410270691
+            ],
+            [
+              "Ningguang",
+              0.03568514063954353
+            ],
+            [
+              "Nefer",
+              0.008876451291143894
+            ]
+          ],
+          "winner_feature_logit": 42.938690185546875,
+          "winner_bias": -21.790042877197266,
+          "top1_without_bias": "Lisa"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Lisa",
+        "top1": "Lisa",
+        "confidence": 0.9810365438461304
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 957.55,
+      "end_seconds": 960.55,
+      "truth": "Lisa",
+      "scope": "subtitle_verified",
+      "rms": 0.022031188011169434,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=957.55",
+      "cnn": {
+        "top1": "Ningguang",
+        "accepted_label": null,
+        "confidence": 0.24060873687267303
+      },
+      "campp": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.5480304956436157,
+        "top3": [
+          [
+            "Lisa",
+            0.5480304956436157
+          ],
+          [
+            "Yae Miko",
+            0.07248847186565399
+          ],
+          [
+            "Shenhe",
+            0.06286133825778961
+          ]
+        ],
+        "winner_feature_logit": 42.39451599121094,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Kamisato Ayaka",
+          "accepted_label": null,
+          "confidence": 0.4000943601131439
+        },
+        "campp": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.5945561528205872,
+          "top3": [
+            [
+              "Lisa",
+              0.5945561528205872
+            ],
+            [
+              "Yae Miko",
+              0.10475141555070877
+            ],
+            [
+              "Ningguang",
+              0.03765692561864853
+            ]
+          ],
+          "winner_feature_logit": 42.40435791015625,
+          "winner_bias": -21.790042877197266,
+          "top1_without_bias": "Lisa"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": null,
+        "top1": "Ningguang",
+        "confidence": 0.27870362997055054
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 996,
+      "end_seconds": 999,
+      "truth": "Lisa",
+      "scope": "subtitle_verified",
+      "rms": 0.02562863379716873,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=996",
+      "cnn": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.7367244362831116
+      },
+      "campp": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.9505093097686768,
+        "top3": [
+          [
+            "Lisa",
+            0.9505093097686768
+          ],
+          [
+            "Raiden Shogun",
+            0.03162730857729912
+          ],
+          [
+            "Ningguang",
+            0.0057452889159321785
+          ]
+        ],
+        "winner_feature_logit": 42.24608612060547,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.7805884480476379
+        },
+        "campp": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.9445621967315674,
+          "top3": [
+            [
+              "Lisa",
+              0.9445621967315674
+            ],
+            [
+              "Raiden Shogun",
+              0.0382000133395195
+            ],
+            [
+              "Ningguang",
+              0.00543902488425374
+            ]
+          ],
+          "winner_feature_logit": 41.653446197509766,
+          "winner_bias": -21.790042877197266,
+          "top1_without_bias": "Lisa"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Lisa",
+        "top1": "Lisa",
+        "confidence": 0.7019237279891968
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 1273.2,
+      "end_seconds": 1276.2,
+      "truth": "Lisa",
+      "scope": "subtitle_verified",
+      "rms": 0.021030845120549202,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=1273.2",
+      "cnn": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.6793125867843628
+      },
+      "campp": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.9704697728157043,
+        "top3": [
+          [
+            "Lisa",
+            0.9704697728157043
+          ],
+          [
+            "Citlali",
+            0.005706354510039091
+          ],
+          [
+            "Shenhe",
+            0.005362862721085548
+          ]
+        ],
+        "winner_feature_logit": 41.69009780883789,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.7362233996391296
+        },
+        "campp": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.983343243598938,
+          "top3": [
+            [
+              "Lisa",
+              0.983343243598938
+            ],
+            [
+              "Citlali",
+              0.0031540964264422655
+            ],
+            [
+              "Shenhe",
+              0.002367762615904212
+            ]
+          ],
+          "winner_feature_logit": 41.390830993652344,
+          "winner_bias": -21.790042877197266,
+          "top1_without_bias": "Lisa"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Lisa",
+        "top1": "Lisa",
+        "confidence": 0.646464467048645
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 1278.45,
+      "end_seconds": 1281.45,
+      "truth": "Lisa",
+      "scope": "subtitle_verified",
+      "rms": 0.025067152455449104,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=1278.45",
+      "cnn": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.6843026876449585
+      },
+      "campp": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.9892256855964661,
+        "top3": [
+          [
+            "Lisa",
+            0.9892256855964661
+          ],
+          [
+            "Jean",
+            0.0024629058316349983
+          ],
+          [
+            "Mona",
+            0.0016059755580499768
+          ]
+        ],
+        "winner_feature_logit": 41.82426834106445,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.6565108299255371
+        },
+        "campp": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.9897977113723755,
+          "top3": [
+            [
+              "Lisa",
+              0.9897977113723755
+            ],
+            [
+              "Jean",
+              0.0024501197040081024
+            ],
+            [
+              "Mona",
+              0.0014447285793721676
+            ]
+          ],
+          "winner_feature_logit": 40.70123291015625,
+          "winner_bias": -21.790042877197266,
+          "top1_without_bias": "Lisa"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Lisa",
+        "top1": "Lisa",
+        "confidence": 0.6759821176528931
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 1287.72,
+      "end_seconds": 1290.72,
+      "truth": "Lisa",
+      "scope": "subtitle_verified",
+      "rms": 0.02099892497062683,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=1287.72",
+      "cnn": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.5799680948257446
+      },
+      "campp": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.5934380888938904,
+        "top3": [
+          [
+            "Lisa",
+            0.5934380888938904
+          ],
+          [
+            "Yae Miko",
+            0.1867043673992157
+          ],
+          [
+            "Ningguang",
+            0.06686608493328094
+          ]
+        ],
+        "winner_feature_logit": 37.509178161621094,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.6336982250213623
+        },
+        "campp": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.5929998159408569,
+          "top3": [
+            [
+              "Lisa",
+              0.5929998159408569
+            ],
+            [
+              "Yae Miko",
+              0.19935119152069092
+            ],
+            [
+              "Ningguang",
+              0.06208811327815056
+            ]
+          ],
+          "winner_feature_logit": 37.51596450805664,
+          "winner_bias": -21.790042877197266,
+          "top1_without_bias": "Lisa"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Lisa",
+        "top1": "Lisa",
+        "confidence": 0.5466647148132324
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 1309.5,
+      "end_seconds": 1312.5,
+      "truth": "Lisa",
+      "scope": "subtitle_verified",
+      "rms": 0.02337583899497986,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=1309.5",
+      "cnn": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.6011396646499634
+      },
+      "campp": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.6628347039222717,
+        "top3": [
+          [
+            "Lisa",
+            0.6628347039222717
+          ],
+          [
+            "Raiden Shogun",
+            0.29189005494117737
+          ],
+          [
+            "Ningguang",
+            0.013193272054195404
+          ]
+        ],
+        "winner_feature_logit": 37.48040771484375,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Raiden Shogun"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.5496424436569214
+        },
+        "campp": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.6588965058326721,
+          "top3": [
+            [
+              "Lisa",
+              0.6588965058326721
+            ],
+            [
+              "Raiden Shogun",
+              0.3048844337463379
+            ],
+            [
+              "Ningguang",
+              0.010962871834635735
+            ]
+          ],
+          "winner_feature_logit": 37.54583740234375,
+          "winner_bias": -21.790042877197266,
+          "top1_without_bias": "Raiden Shogun"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Lisa",
+        "top1": "Lisa",
+        "confidence": 0.5976945161819458
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 1316.5,
+      "end_seconds": 1319.5,
+      "truth": "Lisa",
+      "scope": "subtitle_verified",
+      "rms": 0.020841727033257484,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=1316.5",
+      "cnn": {
+        "top1": "Xingqiu",
+        "accepted_label": "Xingqiu",
+        "confidence": 0.8678684234619141
+      },
+      "campp": {
+        "top1": "Raiden Shogun",
+        "accepted_label": null,
+        "confidence": 0.3891606628894806,
+        "top3": [
+          [
+            "Raiden Shogun",
+            0.3891606628894806
+          ],
+          [
+            "Lisa",
+            0.3283918797969818
+          ],
+          [
+            "Ningguang",
+            0.09930795431137085
+          ]
+        ],
+        "winner_feature_logit": 41.39371109008789,
+        "winner_bias": -23.166648864746094,
+        "top1_without_bias": "Raiden Shogun"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Xingqiu",
+          "accepted_label": "Xingqiu",
+          "confidence": 0.8425537943840027
+        },
+        "campp": {
+          "top1": "Raiden Shogun",
+          "accepted_label": null,
+          "confidence": 0.4920099973678589,
+          "top3": [
+            [
+              "Raiden Shogun",
+              0.4920099973678589
+            ],
+            [
+              "Lisa",
+              0.31831204891204834
+            ],
+            [
+              "Ningguang",
+              0.06970510631799698
+            ]
+          ],
+          "winner_feature_logit": 42.18984603881836,
+          "winner_bias": -23.166648864746094,
+          "top1_without_bias": "Raiden Shogun"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Xingqiu",
+        "top1": "Xingqiu",
+        "confidence": 0.8392964601516724
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 1326.15,
+      "end_seconds": 1329.15,
+      "truth": "Lisa",
+      "scope": "subtitle_verified",
+      "rms": 0.022322582080960274,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=1326.15",
+      "cnn": {
+        "top1": "Xingqiu",
+        "accepted_label": "Xingqiu",
+        "confidence": 0.8991090059280396
+      },
+      "campp": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.560470700263977,
+        "top3": [
+          [
+            "Lisa",
+            0.560470700263977
+          ],
+          [
+            "Raiden Shogun",
+            0.14884287118911743
+          ],
+          [
+            "Candace",
+            0.06819842010736465
+          ]
+        ],
+        "winner_feature_logit": 38.56694030761719,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Raiden Shogun"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Xingqiu",
+          "accepted_label": "Xingqiu",
+          "confidence": 0.7246208190917969
+        },
+        "campp": {
+          "top1": "Lisa",
+          "accepted_label": "Lisa",
+          "confidence": 0.6314778327941895,
+          "top3": [
+            [
+              "Lisa",
+              0.6314778327941895
+            ],
+            [
+              "Raiden Shogun",
+              0.13589419424533844
+            ],
+            [
+              "Candace",
+              0.05790663883090019
+            ]
+          ],
+          "winner_feature_logit": 39.12471389770508,
+          "winner_bias": -21.790042877197266,
+          "top1_without_bias": "Lisa"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Xingqiu",
+        "top1": "Xingqiu",
+        "confidence": 0.8705374002456665
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 1351.55,
+      "end_seconds": 1354.55,
+      "truth": "Lisa",
+      "scope": "subtitle_verified",
+      "rms": 0.02263333462178707,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=1351.55",
+      "cnn": {
+        "top1": "Ningguang",
+        "accepted_label": null,
+        "confidence": 0.35662350058555603
+      },
+      "campp": {
+        "top1": "Lisa",
+        "accepted_label": null,
+        "confidence": 0.3504108190536499,
+        "top3": [
+          [
+            "Lisa",
+            0.3504108190536499
+          ],
+          [
+            "Ningguang",
+            0.08829088509082794
+          ],
+          [
+            "Jean",
+            0.06705550849437714
+          ]
+        ],
+        "winner_feature_logit": 39.62479019165039,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Keqing"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Jean",
+          "accepted_label": null,
+          "confidence": 0.4401465654373169
+        },
+        "campp": {
+          "top1": "Lisa",
+          "accepted_label": null,
+          "confidence": 0.3476434648036957,
+          "top3": [
+            [
+              "Lisa",
+              0.3476434648036957
+            ],
+            [
+              "Ningguang",
+              0.10908687859773636
+            ],
+            [
+              "Jean",
+              0.0808151438832283
+            ]
+          ],
+          "winner_feature_logit": 39.23332214355469,
+          "winner_bias": -21.790042877197266,
+          "top1_without_bias": "Keqing"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": null,
+        "top1": "Ningguang",
+        "confidence": 0.40615278482437134
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 921.1,
+      "end_seconds": 924.1,
+      "truth": "Jean",
+      "scope": "subtitle_verified",
+      "rms": 0.019127938896417618,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=921.1",
+      "cnn": {
+        "top1": "Jean",
+        "accepted_label": "Jean",
+        "confidence": 0.6616113185882568
+      },
+      "campp": {
+        "top1": "Jean",
+        "accepted_label": "Jean",
+        "confidence": 0.9927854537963867,
+        "top3": [
+          [
+            "Jean",
+            0.9927854537963867
+          ],
+          [
+            "Ningguang",
+            0.002181906485930085
+          ],
+          [
+            "Lisa",
+            0.0018509018700569868
+          ]
+        ],
+        "winner_feature_logit": 44.33742141723633,
+        "winner_bias": -21.391977310180664,
+        "top1_without_bias": "Jean"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Jean",
+          "accepted_label": "Jean",
+          "confidence": 0.8314624428749084
+        },
+        "campp": {
+          "top1": "Jean",
+          "accepted_label": "Jean",
+          "confidence": 0.9938368201255798,
+          "top3": [
+            [
+              "Jean",
+              0.9938368201255798
+            ],
+            [
+              "Ningguang",
+              0.0024035281967371702
+            ],
+            [
+              "Lisa",
+              0.0012897959677502513
+            ]
+          ],
+          "winner_feature_logit": 43.44685745239258,
+          "winner_bias": -21.391977310180664,
+          "top1_without_bias": "Jean"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Jean",
+        "top1": "Jean",
+        "confidence": 0.6846259236335754
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 982.1,
+      "end_seconds": 985.1,
+      "truth": "Jean",
+      "scope": "subtitle_verified",
+      "rms": 0.01927577331662178,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=982.1",
+      "cnn": {
+        "top1": "Jean",
+        "accepted_label": "Jean",
+        "confidence": 0.6582196950912476
+      },
+      "campp": {
+        "top1": "Jean",
+        "accepted_label": "Jean",
+        "confidence": 0.9977300763130188,
+        "top3": [
+          [
+            "Jean",
+            0.9977300763130188
+          ],
+          [
+            "Ningguang",
+            0.0005097201210446656
+          ],
+          [
+            "Yelan",
+            0.00026701248134486377
+          ]
+        ],
+        "winner_feature_logit": 39.34539031982422,
+        "winner_bias": -21.391977310180664,
+        "top1_without_bias": "Jean"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Jean",
+          "accepted_label": "Jean",
+          "confidence": 0.7734439373016357
+        },
+        "campp": {
+          "top1": "Jean",
+          "accepted_label": "Jean",
+          "confidence": 0.9979324340820312,
+          "top3": [
+            [
+              "Jean",
+              0.9979324340820312
+            ],
+            [
+              "Ningguang",
+              0.0005227784276939929
+            ],
+            [
+              "Xingqiu",
+              0.00026913100737147033
+            ]
+          ],
+          "winner_feature_logit": 38.235992431640625,
+          "winner_bias": -21.391977310180664,
+          "top1_without_bias": "Jean"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Jean",
+        "top1": "Jean",
+        "confidence": 0.6951878666877747
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 1406.45,
+      "end_seconds": 1409.45,
+      "truth": "Paimon",
+      "scope": "subtitle_verified",
+      "rms": 0.023073017597198486,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=1406.45",
+      "cnn": {
+        "top1": "Yanfei",
+        "accepted_label": null,
+        "confidence": 0.3853289484977722
+      },
+      "campp": {
+        "top1": "Paimon",
+        "accepted_label": null,
+        "confidence": 0.3787441849708557,
+        "top3": [
+          [
+            "Paimon",
+            0.3787441849708557
+          ],
+          [
+            "Barbara",
+            0.2543122172355652
+          ],
+          [
+            "Yaoyao",
+            0.10725212097167969
+          ]
+        ],
+        "winner_feature_logit": 44.16120147705078,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Yanfei",
+          "accepted_label": null,
+          "confidence": 0.44694727659225464
+        },
+        "campp": {
+          "top1": "Paimon",
+          "accepted_label": null,
+          "confidence": 0.34784331917762756,
+          "top3": [
+            [
+              "Paimon",
+              0.34784331917762756
+            ],
+            [
+              "Barbara",
+              0.28983405232429504
+            ],
+            [
+              "Yaoyao",
+              0.09259553998708725
+            ]
+          ],
+          "winner_feature_logit": 43.57215118408203,
+          "winner_bias": -23.209245681762695,
+          "top1_without_bias": "Paimon"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": null,
+        "top1": "Barbara",
+        "confidence": 0.439403772354126
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 1414.85,
+      "end_seconds": 1417.85,
+      "truth": "Paimon",
+      "scope": "subtitle_verified",
+      "rms": 0.022586701437830925,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=1414.85",
+      "cnn": {
+        "top1": "Barbara",
+        "accepted_label": "Barbara",
+        "confidence": 0.9410067200660706
+      },
+      "campp": {
+        "top1": "Paimon",
+        "accepted_label": null,
+        "confidence": 0.45562899112701416,
+        "top3": [
+          [
+            "Paimon",
+            0.45562899112701416
+          ],
+          [
+            "Diona",
+            0.12430381774902344
+          ],
+          [
+            "Yanfei",
+            0.10641885548830032
+          ]
+        ],
+        "winner_feature_logit": 40.3741340637207,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Barbara",
+          "accepted_label": "Barbara",
+          "confidence": 0.9328979253768921
+        },
+        "campp": {
+          "top1": "Paimon",
+          "accepted_label": null,
+          "confidence": 0.4362947642803192,
+          "top3": [
+            [
+              "Paimon",
+              0.4362947642803192
+            ],
+            [
+              "Diona",
+              0.1349543184041977
+            ],
+            [
+              "Yanfei",
+              0.09770618379116058
+            ]
+          ],
+          "winner_feature_logit": 40.12761688232422,
+          "winner_bias": -23.209245681762695,
+          "top1_without_bias": "Paimon"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Barbara",
+        "top1": "Barbara",
+        "confidence": 0.9592227339744568
+      }
+    },
+    {
+      "page": 4,
+      "start_seconds": 2058.7,
+      "end_seconds": 2061.7,
+      "truth": "Barbara",
+      "scope": "subtitle_verified",
+      "rms": 0.015726307407021523,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=4&t=2058.7",
+      "cnn": {
+        "top1": "Barbara",
+        "accepted_label": "Barbara",
+        "confidence": 0.940743625164032
+      },
+      "campp": {
+        "top1": "Barbara",
+        "accepted_label": null,
+        "confidence": 0.19250613451004028,
+        "top3": [
+          [
+            "Barbara",
+            0.19250613451004028
+          ],
+          [
+            "Sucrose",
+            0.18587011098861694
+          ],
+          [
+            "Sigewinne",
+            0.12320838868618011
+          ]
+        ],
+        "winner_feature_logit": 39.88545608520508,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Sucrose"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Barbara",
+          "accepted_label": "Barbara",
+          "confidence": 0.9230531454086304
+        },
+        "campp": {
+          "top1": "Barbara",
+          "accepted_label": null,
+          "confidence": 0.26167771220207214,
+          "top3": [
+            [
+              "Barbara",
+              0.26167771220207214
+            ],
+            [
+              "Sucrose",
+              0.2436826229095459
+            ],
+            [
+              "Sigewinne",
+              0.10072270780801773
+            ]
+          ],
+          "winner_feature_logit": 39.61935043334961,
+          "winner_bias": -22.07412338256836,
+          "top1_without_bias": "Sucrose"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Barbara",
+        "top1": "Barbara",
+        "confidence": 0.9536005854606628
+      }
+    },
+    {
+      "page": 4,
+      "start_seconds": 2072.1,
+      "end_seconds": 2075.1,
+      "truth": "Barbara",
+      "scope": "subtitle_verified",
+      "rms": 0.019115086644887924,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=4&t=2072.1",
+      "cnn": {
+        "top1": "Xiangling",
+        "accepted_label": null,
+        "confidence": 0.37219539284706116
+      },
+      "campp": {
+        "top1": "Barbara",
+        "accepted_label": "Barbara",
+        "confidence": 0.7606547474861145,
+        "top3": [
+          [
+            "Barbara",
+            0.7606547474861145
+          ],
+          [
+            "Amber",
+            0.03209841623902321
+          ],
+          [
+            "Linnea",
+            0.024821579456329346
+          ]
+        ],
+        "winner_feature_logit": 42.22254943847656,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Barbara"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Xiangling",
+          "accepted_label": null,
+          "confidence": 0.47252383828163147
+        },
+        "campp": {
+          "top1": "Barbara",
+          "accepted_label": "Barbara",
+          "confidence": 0.7763167023658752,
+          "top3": [
+            [
+              "Barbara",
+              0.7763167023658752
+            ],
+            [
+              "Amber",
+              0.0367891900241375
+            ],
+            [
+              "Sayu",
+              0.028083352372050285
+            ]
+          ],
+          "winner_feature_logit": 41.98863983154297,
+          "winner_bias": -22.07412338256836,
+          "top1_without_bias": "Barbara"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": null,
+        "top1": "Xiangling",
+        "confidence": 0.3430010974407196
+      }
+    },
+    {
+      "page": 4,
+      "start_seconds": 2076.35,
+      "end_seconds": 2079.35,
+      "truth": "Barbara",
+      "scope": "subtitle_verified",
+      "rms": 0.02029319480061531,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=4&t=2076.35",
+      "cnn": {
+        "top1": "Barbara",
+        "accepted_label": null,
+        "confidence": 0.49617719650268555
+      },
+      "campp": {
+        "top1": "Barbara",
+        "accepted_label": "Barbara",
+        "confidence": 0.9092251062393188,
+        "top3": [
+          [
+            "Barbara",
+            0.9092251062393188
+          ],
+          [
+            "Sucrose",
+            0.011275232769548893
+          ],
+          [
+            "Amber",
+            0.010586385615170002
+          ]
+        ],
+        "winner_feature_logit": 46.96600341796875,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Barbara"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Barbara",
+          "accepted_label": "Barbara",
+          "confidence": 0.7342110276222229
+        },
+        "campp": {
+          "top1": "Barbara",
+          "accepted_label": "Barbara",
+          "confidence": 0.8992053866386414,
+          "top3": [
+            [
+              "Barbara",
+              0.8992053866386414
+            ],
+            [
+              "Sucrose",
+              0.01318968366831541
+            ],
+            [
+              "Sigewinne",
+              0.010399090126156807
+            ]
+          ],
+          "winner_feature_logit": 46.48463439941406,
+          "winner_bias": -22.07412338256836,
+          "top1_without_bias": "Barbara"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Barbara",
+        "top1": "Barbara",
+        "confidence": 0.5161796808242798
+      }
+    },
+    {
+      "page": 4,
+      "start_seconds": 2081.05,
+      "end_seconds": 2084.05,
+      "truth": "Barbara",
+      "scope": "subtitle_verified",
+      "rms": 0.01947474479675293,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=4&t=2081.05",
+      "cnn": {
+        "top1": "Barbara",
+        "accepted_label": "Barbara",
+        "confidence": 0.9088466167449951
+      },
+      "campp": {
+        "top1": "Barbara",
+        "accepted_label": null,
+        "confidence": 0.4585706889629364,
+        "top3": [
+          [
+            "Barbara",
+            0.4585706889629364
+          ],
+          [
+            "Collei",
+            0.10634745657444
+          ],
+          [
+            "Sucrose",
+            0.09057736396789551
+          ]
+        ],
+        "winner_feature_logit": 41.762935638427734,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Barbara"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Barbara",
+          "accepted_label": "Barbara",
+          "confidence": 0.9261831045150757
+        },
+        "campp": {
+          "top1": "Barbara",
+          "accepted_label": null,
+          "confidence": 0.47451382875442505,
+          "top3": [
+            [
+              "Barbara",
+              0.47451382875442505
+            ],
+            [
+              "Sucrose",
+              0.12779749929904938
+            ],
+            [
+              "Collei",
+              0.09400038421154022
+            ]
+          ],
+          "winner_feature_logit": 41.972076416015625,
+          "winner_bias": -22.07412338256836,
+          "top1_without_bias": "Barbara"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Barbara",
+        "top1": "Barbara",
+        "confidence": 0.9086899161338806
+      }
+    },
+    {
+      "page": 4,
+      "start_seconds": 2084.35,
+      "end_seconds": 2087.35,
+      "truth": "Barbara",
+      "scope": "subtitle_verified",
+      "rms": 0.01912512071430683,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=4&t=2084.35",
+      "cnn": {
+        "top1": "Barbara",
+        "accepted_label": "Barbara",
+        "confidence": 0.9493237137794495
+      },
+      "campp": {
+        "top1": "Barbara",
+        "accepted_label": "Barbara",
+        "confidence": 0.5944533944129944,
+        "top3": [
+          [
+            "Barbara",
+            0.5944533944129944
+          ],
+          [
+            "Charlotte",
+            0.05841808393597603
+          ],
+          [
+            "Collei",
+            0.04642675071954727
+          ]
+        ],
+        "winner_feature_logit": 43.0640869140625,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Barbara"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Barbara",
+          "accepted_label": "Barbara",
+          "confidence": 0.9479436874389648
+        },
+        "campp": {
+          "top1": "Barbara",
+          "accepted_label": "Barbara",
+          "confidence": 0.5583297610282898,
+          "top3": [
+            [
+              "Barbara",
+              0.5583297610282898
+            ],
+            [
+              "Collei",
+              0.0690392255783081
+            ],
+            [
+              "Charlotte",
+              0.0677730143070221
+            ]
+          ],
+          "winner_feature_logit": 42.45390701293945,
+          "winner_bias": -22.07412338256836,
+          "top1_without_bias": "Barbara"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Barbara",
+        "top1": "Barbara",
+        "confidence": 0.9565322399139404
+      }
+    },
+    {
+      "page": 4,
+      "start_seconds": 2089.15,
+      "end_seconds": 2092.15,
+      "truth": "Barbara",
+      "scope": "subtitle_verified",
+      "rms": 0.018374666571617126,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=4&t=2089.15",
+      "cnn": {
+        "top1": "Barbara",
+        "accepted_label": "Barbara",
+        "confidence": 0.8766843676567078
+      },
+      "campp": {
+        "top1": "Barbara",
+        "accepted_label": null,
+        "confidence": 0.2595791816711426,
+        "top3": [
+          [
+            "Barbara",
+            0.2595791816711426
+          ],
+          [
+            "Collei",
+            0.10211088508367538
+          ],
+          [
+            "Linnea",
+            0.08349895477294922
+          ]
+        ],
+        "winner_feature_logit": 38.72435760498047,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Barbara"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Barbara",
+          "accepted_label": "Barbara",
+          "confidence": 0.8761650919914246
+        },
+        "campp": {
+          "top1": "Barbara",
+          "accepted_label": null,
+          "confidence": 0.2528868019580841,
+          "top3": [
+            [
+              "Barbara",
+              0.2528868019580841
+            ],
+            [
+              "Collei",
+              0.10887070000171661
+            ],
+            [
+              "Amber",
+              0.09957452863454819
+            ]
+          ],
+          "winner_feature_logit": 38.524051666259766,
+          "winner_bias": -22.07412338256836,
+          "top1_without_bias": "Barbara"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Barbara",
+        "top1": "Barbara",
+        "confidence": 0.8886176943778992
+      }
+    },
+    {
+      "page": 4,
+      "start_seconds": 2092.35,
+      "end_seconds": 2095.35,
+      "truth": "Barbara",
+      "scope": "subtitle_verified",
+      "rms": 0.020568791776895523,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=4&t=2092.35",
+      "cnn": {
+        "top1": "Barbara",
+        "accepted_label": "Barbara",
+        "confidence": 0.8484375476837158
+      },
+      "campp": {
+        "top1": "Barbara",
+        "accepted_label": null,
+        "confidence": 0.4263985753059387,
+        "top3": [
+          [
+            "Barbara",
+            0.4263985753059387
+          ],
+          [
+            "Amber",
+            0.07687586545944214
+          ],
+          [
+            "Sucrose",
+            0.06538908928632736
+          ]
+        ],
+        "winner_feature_logit": 42.51036834716797,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Barbara"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Barbara",
+          "accepted_label": "Barbara",
+          "confidence": 0.8254794478416443
+        },
+        "campp": {
+          "top1": "Barbara",
+          "accepted_label": null,
+          "confidence": 0.4038378596305847,
+          "top3": [
+            [
+              "Barbara",
+              0.4038378596305847
+            ],
+            [
+              "Sucrose",
+              0.11989632993936539
+            ],
+            [
+              "Amber",
+              0.09436492621898651
+            ]
+          ],
+          "winner_feature_logit": 42.264404296875,
+          "winner_bias": -22.07412338256836,
+          "top1_without_bias": "Barbara"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Barbara",
+        "top1": "Barbara",
+        "confidence": 0.8542937636375427
+      }
+    },
+    {
+      "page": 4,
+      "start_seconds": 2102,
+      "end_seconds": 2105,
+      "truth": "Barbara",
+      "scope": "subtitle_verified",
+      "rms": 0.019334526732563972,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=4&t=2102",
+      "cnn": {
+        "top1": "Keqing",
+        "accepted_label": null,
+        "confidence": 0.3765997886657715
+      },
+      "campp": {
+        "top1": "Barbara",
+        "accepted_label": "Barbara",
+        "confidence": 0.5455004572868347,
+        "top3": [
+          [
+            "Barbara",
+            0.5455004572868347
+          ],
+          [
+            "Amber",
+            0.11118783056735992
+          ],
+          [
+            "Charlotte",
+            0.05407772585749626
+          ]
+        ],
+        "winner_feature_logit": 43.14738845825195,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Barbara"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Diona",
+          "accepted_label": null,
+          "confidence": 0.2280156910419464
+        },
+        "campp": {
+          "top1": "Barbara",
+          "accepted_label": "Barbara",
+          "confidence": 0.6862102746963501,
+          "top3": [
+            [
+              "Barbara",
+              0.6862102746963501
+            ],
+            [
+              "Amber",
+              0.0655612125992775
+            ],
+            [
+              "Charlotte",
+              0.044095881283283234
+            ]
+          ],
+          "winner_feature_logit": 43.27042770385742,
+          "winner_bias": -22.07412338256836,
+          "top1_without_bias": "Barbara"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": null,
+        "top1": "Keqing",
+        "confidence": 0.4152989089488983
+      }
+    },
+    {
+      "page": 4,
+      "start_seconds": 2096.75,
+      "end_seconds": 2099.75,
+      "truth": "Paimon",
+      "scope": "subtitle_verified",
+      "rms": 0.019044600427150726,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=4&t=2096.75",
+      "cnn": {
+        "top1": "Diona",
+        "accepted_label": null,
+        "confidence": 0.4240175783634186
+      },
+      "campp": {
+        "top1": "Paimon",
+        "accepted_label": "Paimon",
+        "confidence": 0.5920448899269104,
+        "top3": [
+          [
+            "Paimon",
+            0.5920448899269104
+          ],
+          [
+            "Yaoyao",
+            0.07881120592355728
+          ],
+          [
+            "Sayu",
+            0.07402513176202774
+          ]
+        ],
+        "winner_feature_logit": 42.92827224731445,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Diona",
+          "accepted_label": null,
+          "confidence": 0.47327449917793274
+        },
+        "campp": {
+          "top1": "Paimon",
+          "accepted_label": "Paimon",
+          "confidence": 0.5178532600402832,
+          "top3": [
+            [
+              "Paimon",
+              0.5178532600402832
+            ],
+            [
+              "Amber",
+              0.10061816871166229
+            ],
+            [
+              "Yaoyao",
+              0.08107520639896393
+            ]
+          ],
+          "winner_feature_logit": 42.52006912231445,
+          "winner_bias": -23.209245681762695,
+          "top1_without_bias": "Paimon"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": null,
+        "top1": "Diona",
+        "confidence": 0.4449899196624756
+      }
+    },
+    {
+      "page": 4,
+      "start_seconds": 2148.5,
+      "end_seconds": 2151.5,
+      "truth": "Venti",
+      "scope": "subtitle_verified",
+      "rms": 0.01677570678293705,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=4&t=2148.5",
+      "cnn": {
+        "top1": "Keqing",
+        "accepted_label": null,
+        "confidence": 0.4545614421367645
+      },
+      "campp": {
+        "top1": "Venti",
+        "accepted_label": "Venti",
+        "confidence": 0.9957666397094727,
+        "top3": [
+          [
+            "Venti",
+            0.9957666397094727
+          ],
+          [
+            "Razor",
+            0.0008099807309918106
+          ],
+          [
+            "Xilonen",
+            0.0006150172557681799
+          ]
+        ],
+        "winner_feature_logit": 44.26300811767578,
+        "winner_bias": -21.729463577270508,
+        "top1_without_bias": "Venti"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Rosaria",
+          "accepted_label": null,
+          "confidence": 0.36732542514801025
+        },
+        "campp": {
+          "top1": "Venti",
+          "accepted_label": "Venti",
+          "confidence": 0.9973787069320679,
+          "top3": [
+            [
+              "Venti",
+              0.9973787069320679
+            ],
+            [
+              "Xilonen",
+              0.0005269117536954582
+            ],
+            [
+              "Keqing",
+              0.0004311715019866824
+            ]
+          ],
+          "winner_feature_logit": 44.08032989501953,
+          "winner_bias": -21.729463577270508,
+          "top1_without_bias": "Venti"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": null,
+        "top1": "Keqing",
+        "confidence": 0.44347453117370605
+      }
+    },
+    {
+      "page": 4,
+      "start_seconds": 2196.5,
+      "end_seconds": 2199.5,
+      "truth": "Paimon",
+      "scope": "subtitle_verified",
+      "rms": 0.020869683474302292,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=4&t=2196.5",
+      "cnn": {
+        "top1": "Yanfei",
+        "accepted_label": null,
+        "confidence": 0.4680296778678894
+      },
+      "campp": {
+        "top1": "Paimon",
+        "accepted_label": "Paimon",
+        "confidence": 0.9761645793914795,
+        "top3": [
+          [
+            "Paimon",
+            0.9761645793914795
+          ],
+          [
+            "Diona",
+            0.009986190125346184
+          ],
+          [
+            "Yaoyao",
+            0.006686367094516754
+          ]
+        ],
+        "winner_feature_logit": 45.69472122192383,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Yanfei",
+          "accepted_label": null,
+          "confidence": 0.4362250566482544
+        },
+        "campp": {
+          "top1": "Paimon",
+          "accepted_label": "Paimon",
+          "confidence": 0.972369909286499,
+          "top3": [
+            [
+              "Paimon",
+              0.972369909286499
+            ],
+            [
+              "Diona",
+              0.010965884663164616
+            ],
+            [
+              "Yaoyao",
+              0.009129282087087631
+            ]
+          ],
+          "winner_feature_logit": 44.834800720214844,
+          "winner_bias": -23.209245681762695,
+          "top1_without_bias": "Paimon"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": null,
+        "top1": "Yanfei",
+        "confidence": 0.3985893130302429
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 9.1,
+      "end_seconds": 12.1,
+      "truth": "Ineffa",
+      "scope": "subtitle_verified",
+      "rms": 0.021394608542323112,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=9.1",
+      "cnn": {
+        "top1": "Escoffier",
+        "accepted_label": null,
+        "confidence": 0.2869732975959778
+      },
+      "campp": {
+        "top1": "Ineffa",
+        "accepted_label": "Ineffa",
+        "confidence": 0.5509607791900635,
+        "top3": [
+          [
+            "Ineffa",
+            0.5509607791900635
+          ],
+          [
+            "Odette",
+            0.11724457144737244
+          ],
+          [
+            "Sangonomiya Kokomi",
+            0.03816981241106987
+          ]
+        ],
+        "winner_feature_logit": 38.491703033447266,
+        "winner_bias": -21.54676055908203,
+        "top1_without_bias": "Ineffa"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Escoffier",
+          "accepted_label": null,
+          "confidence": 0.3384522795677185
+        },
+        "campp": {
+          "top1": "Ineffa",
+          "accepted_label": "Ineffa",
+          "confidence": 0.5364257097244263,
+          "top3": [
+            [
+              "Ineffa",
+              0.5364257097244263
+            ],
+            [
+              "Odette",
+              0.12013554573059082
+            ],
+            [
+              "Sangonomiya Kokomi",
+              0.05406460911035538
+            ]
+          ],
+          "winner_feature_logit": 38.29243850708008,
+          "winner_bias": -21.54676055908203,
+          "top1_without_bias": "Ineffa"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": null,
+        "top1": "Faruzan",
+        "confidence": 0.29482173919677734
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 12.6,
+      "end_seconds": 15.6,
+      "truth": "Ineffa",
+      "scope": "subtitle_verified",
+      "rms": 0.017772404477000237,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=12.6",
+      "cnn": {
+        "top1": "Faruzan",
+        "accepted_label": "Faruzan",
+        "confidence": 0.5367967486381531
+      },
+      "campp": {
+        "top1": "Ineffa",
+        "accepted_label": null,
+        "confidence": 0.13766057789325714,
+        "top3": [
+          [
+            "Ineffa",
+            0.13766057789325714
+          ],
+          [
+            "Sangonomiya Kokomi",
+            0.12238391488790512
+          ],
+          [
+            "Sucrose",
+            0.08669766783714294
+          ]
+        ],
+        "winner_feature_logit": 35.666934967041016,
+        "winner_bias": -21.54676055908203,
+        "top1_without_bias": "Odette"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Faruzan",
+          "accepted_label": null,
+          "confidence": 0.39378994703292847
+        },
+        "campp": {
+          "top1": "Ineffa",
+          "accepted_label": null,
+          "confidence": 0.14725053310394287,
+          "top3": [
+            [
+              "Ineffa",
+              0.14725053310394287
+            ],
+            [
+              "Sangonomiya Kokomi",
+              0.13496319949626923
+            ],
+            [
+              "Sucrose",
+              0.08602064847946167
+            ]
+          ],
+          "winner_feature_logit": 35.819427490234375,
+          "winner_bias": -21.54676055908203,
+          "top1_without_bias": "Odette"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Faruzan",
+        "top1": "Faruzan",
+        "confidence": 0.6141130328178406
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 17.9,
+      "end_seconds": 20.9,
+      "truth": "Paimon",
+      "scope": "subtitle_verified",
+      "rms": 0.02365357056260109,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=17.9",
+      "cnn": {
+        "top1": "Yaoyao",
+        "accepted_label": null,
+        "confidence": 0.48767513036727905
+      },
+      "campp": {
+        "top1": "Paimon",
+        "accepted_label": "Paimon",
+        "confidence": 0.5894861817359924,
+        "top3": [
+          [
+            "Paimon",
+            0.5894861817359924
+          ],
+          [
+            "Diona",
+            0.1165056899189949
+          ],
+          [
+            "Charlotte",
+            0.0503573901951313
+          ]
+        ],
+        "winner_feature_logit": 41.05332565307617,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Paimon",
+          "accepted_label": "Paimon",
+          "confidence": 0.566713809967041
+        },
+        "campp": {
+          "top1": "Paimon",
+          "accepted_label": "Paimon",
+          "confidence": 0.6287015080451965,
+          "top3": [
+            [
+              "Paimon",
+              0.6287015080451965
+            ],
+            [
+              "Diona",
+              0.14814332127571106
+            ],
+            [
+              "Charlotte",
+              0.039719510823488235
+            ]
+          ],
+          "winner_feature_logit": 42.25871276855469,
+          "winner_bias": -23.209245681762695,
+          "top1_without_bias": "Paimon"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Yaoyao",
+        "top1": "Yaoyao",
+        "confidence": 0.5837127566337585
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 25,
+      "end_seconds": 28,
+      "truth": "Paimon",
+      "scope": "subtitle_verified",
+      "rms": 0.028956666588783264,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=25",
+      "cnn": {
+        "top1": "Paimon",
+        "accepted_label": "Paimon",
+        "confidence": 0.7603188753128052
+      },
+      "campp": {
+        "top1": "Paimon",
+        "accepted_label": "Paimon",
+        "confidence": 0.7856264114379883,
+        "top3": [
+          [
+            "Paimon",
+            0.7856264114379883
+          ],
+          [
+            "Aino",
+            0.12672561407089233
+          ],
+          [
+            "Xiangling",
+            0.028692901134490967
+          ]
+        ],
+        "winner_feature_logit": 42.67823028564453,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Paimon",
+          "accepted_label": "Paimon",
+          "confidence": 0.9015175104141235
+        },
+        "campp": {
+          "top1": "Paimon",
+          "accepted_label": "Paimon",
+          "confidence": 0.8446052074432373,
+          "top3": [
+            [
+              "Paimon",
+              0.8446052074432373
+            ],
+            [
+              "Aino",
+              0.07263845205307007
+            ],
+            [
+              "Xiangling",
+              0.02889060229063034
+            ]
+          ],
+          "winner_feature_logit": 42.247703552246094,
+          "winner_bias": -23.209245681762695,
+          "top1_without_bias": "Paimon"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Paimon",
+        "top1": "Paimon",
+        "confidence": 0.7103777527809143
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 30.1,
+      "end_seconds": 33.1,
+      "truth": "Mualani",
+      "scope": "subtitle_verified",
+      "rms": 0.02166365459561348,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=30.1",
+      "cnn": {
+        "top1": "Yoimiya",
+        "accepted_label": "Yoimiya",
+        "confidence": 0.6909139156341553
+      },
+      "campp": {
+        "top1": "Mualani",
+        "accepted_label": null,
+        "confidence": 0.44216135144233704,
+        "top3": [
+          [
+            "Mualani",
+            0.44216135144233704
+          ],
+          [
+            "Dori",
+            0.2425035685300827
+          ],
+          [
+            "Diona",
+            0.10263703763484955
+          ]
+        ],
+        "winner_feature_logit": 40.96692657470703,
+        "winner_bias": -21.406248092651367,
+        "top1_without_bias": "Mualani"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Yoimiya",
+          "accepted_label": "Yoimiya",
+          "confidence": 0.6838107109069824
+        },
+        "campp": {
+          "top1": "Mualani",
+          "accepted_label": null,
+          "confidence": 0.48655641078948975,
+          "top3": [
+            [
+              "Mualani",
+              0.48655641078948975
+            ],
+            [
+              "Dori",
+              0.249150350689888
+            ],
+            [
+              "Diona",
+              0.09414711594581604
+            ]
+          ],
+          "winner_feature_logit": 42.03833770751953,
+          "winner_bias": -21.406248092651367,
+          "top1_without_bias": "Mualani"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Yoimiya",
+        "top1": "Yoimiya",
+        "confidence": 0.6734361052513123
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 34.6,
+      "end_seconds": 37.6,
+      "truth": "Kachina",
+      "scope": "subtitle_verified",
+      "rms": 0.027289574965834618,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=34.6",
+      "cnn": {
+        "top1": "Klee",
+        "accepted_label": null,
+        "confidence": 0.4510630965232849
+      },
+      "campp": {
+        "top1": "Kachina",
+        "accepted_label": null,
+        "confidence": 0.3397537171840668,
+        "top3": [
+          [
+            "Kachina",
+            0.3397537171840668
+          ],
+          [
+            "Diona",
+            0.2850712835788727
+          ],
+          [
+            "Barbara",
+            0.09750459343194962
+          ]
+        ],
+        "winner_feature_logit": 40.22581100463867,
+        "winner_bias": -22.923614501953125,
+        "top1_without_bias": "Kachina"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Klee",
+          "accepted_label": null,
+          "confidence": 0.49523288011550903
+        },
+        "campp": {
+          "top1": "Diona",
+          "accepted_label": null,
+          "confidence": 0.32519134879112244,
+          "top3": [
+            [
+              "Diona",
+              0.32519134879112244
+            ],
+            [
+              "Kachina",
+              0.3103974163532257
+            ],
+            [
+              "Barbara",
+              0.0869617834687233
+            ]
+          ],
+          "winner_feature_logit": 38.12265396118164,
+          "winner_bias": -21.710203170776367,
+          "top1_without_bias": "Kachina"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Noelle",
+        "top1": "Noelle",
+        "confidence": 0.5096410512924194
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 40.7,
+      "end_seconds": 43.7,
+      "truth": "Ajaw",
+      "scope": "subtitle_verified",
+      "rms": 0.02564174495637417,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=40.7",
+      "cnn": {
+        "top1": "Bennett",
+        "accepted_label": "Bennett",
+        "confidence": 0.6537377834320068
+      },
+      "campp": {
+        "top1": "Ajaw",
+        "accepted_label": "Ajaw",
+        "confidence": 0.7571415901184082,
+        "top3": [
+          [
+            "Ajaw",
+            0.7571415901184082
+          ],
+          [
+            "Bennett",
+            0.22580447793006897
+          ],
+          [
+            "Xinyan",
+            0.0054827043786644936
+          ]
+        ],
+        "winner_feature_logit": 32.03390121459961,
+        "winner_bias": -20.29725456237793,
+        "top1_without_bias": "Ajaw"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Bennett",
+          "accepted_label": "Bennett",
+          "confidence": 0.628124475479126
+        },
+        "campp": {
+          "top1": "Ajaw",
+          "accepted_label": "Ajaw",
+          "confidence": 0.8240748643875122,
+          "top3": [
+            [
+              "Ajaw",
+              0.8240748643875122
+            ],
+            [
+              "Bennett",
+              0.1647561937570572
+            ],
+            [
+              "Xinyan",
+              0.0030441901180893183
+            ]
+          ],
+          "winner_feature_logit": 33.332366943359375,
+          "winner_bias": -20.29725456237793,
+          "top1_without_bias": "Ajaw"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Bennett",
+        "top1": "Bennett",
+        "confidence": 0.6963481307029724
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 45.3,
+      "end_seconds": 48.3,
+      "truth": "Kinich",
+      "scope": "subtitle_verified",
+      "rms": 0.024067137390375137,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=45.3",
+      "cnn": {
+        "top1": "Baizhu",
+        "accepted_label": "Baizhu",
+        "confidence": 0.6604445576667786
+      },
+      "campp": {
+        "top1": "Kinich",
+        "accepted_label": "Kinich",
+        "confidence": 0.967376708984375,
+        "top3": [
+          [
+            "Kinich",
+            0.967376708984375
+          ],
+          [
+            "Kaedehara Kazuha",
+            0.028675982728600502
+          ],
+          [
+            "Alyosha",
+            0.0038101314567029476
+          ]
+        ],
+        "winner_feature_logit": 49.78396987915039,
+        "winner_bias": -28.660303115844727,
+        "top1_without_bias": "Kinich"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Zhongli",
+          "accepted_label": "Zhongli",
+          "confidence": 0.6095779538154602
+        },
+        "campp": {
+          "top1": "Kinich",
+          "accepted_label": "Kinich",
+          "confidence": 0.9726970195770264,
+          "top3": [
+            [
+              "Kinich",
+              0.9726970195770264
+            ],
+            [
+              "Kaedehara Kazuha",
+              0.024534491822123528
+            ],
+            [
+              "Alyosha",
+              0.0026303837075829506
+            ]
+          ],
+          "winner_feature_logit": 49.113895416259766,
+          "winner_bias": -28.660303115844727,
+          "top1_without_bias": "Kinich"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Baizhu",
+        "top1": "Baizhu",
+        "confidence": 0.6461513638496399
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 53.1,
+      "end_seconds": 56.1,
+      "truth": "Paimon",
+      "scope": "subtitle_verified",
+      "rms": 0.02280735783278942,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=53.1",
+      "cnn": {
+        "top1": "Paimon",
+        "accepted_label": "Paimon",
+        "confidence": 0.8539124727249146
+      },
+      "campp": {
+        "top1": "Paimon",
+        "accepted_label": "Paimon",
+        "confidence": 0.8517830967903137,
+        "top3": [
+          [
+            "Paimon",
+            0.8517830967903137
+          ],
+          [
+            "Diona",
+            0.07475548982620239
+          ],
+          [
+            "Xiangling",
+            0.024647464975714684
+          ]
+        ],
+        "winner_feature_logit": 45.17341613769531,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Paimon",
+          "accepted_label": "Paimon",
+          "confidence": 0.9518283605575562
+        },
+        "campp": {
+          "top1": "Paimon",
+          "accepted_label": "Paimon",
+          "confidence": 0.8434896469116211,
+          "top3": [
+            [
+              "Paimon",
+              0.8434896469116211
+            ],
+            [
+              "Diona",
+              0.07857535779476166
+            ],
+            [
+              "Xiangling",
+              0.026676209643483162
+            ]
+          ],
+          "winner_feature_logit": 45.7852783203125,
+          "winner_bias": -23.209245681762695,
+          "top1_without_bias": "Paimon"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Paimon",
+        "top1": "Paimon",
+        "confidence": 0.8274569511413574
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 58.95,
+      "end_seconds": 61.95,
+      "truth": "Mualani",
+      "scope": "subtitle_verified",
+      "rms": 0.016958126798272133,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=58.95",
+      "cnn": {
+        "top1": "Dori",
+        "accepted_label": null,
+        "confidence": 0.3391968607902527
+      },
+      "campp": {
+        "top1": "Dori",
+        "accepted_label": "Dori",
+        "confidence": 0.8362114429473877,
+        "top3": [
+          [
+            "Dori",
+            0.8362114429473877
+          ],
+          [
+            "Mualani",
+            0.14397042989730835
+          ],
+          [
+            "Xiangling",
+            0.005507682915776968
+          ]
+        ],
+        "winner_feature_logit": 37.540977478027344,
+        "winner_bias": -20.586965560913086,
+        "top1_without_bias": "Dori"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Dori",
+          "accepted_label": null,
+          "confidence": 0.3019924759864807
+        },
+        "campp": {
+          "top1": "Dori",
+          "accepted_label": "Dori",
+          "confidence": 0.8186514973640442,
+          "top3": [
+            [
+              "Dori",
+              0.8186514973640442
+            ],
+            [
+              "Mualani",
+              0.1543308049440384
+            ],
+            [
+              "Xiangling",
+              0.0076866550371050835
+            ]
+          ],
+          "winner_feature_logit": 36.874916076660156,
+          "winner_bias": -20.586965560913086,
+          "top1_without_bias": "Dori"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": null,
+        "top1": "Dori",
+        "confidence": 0.3431035876274109
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 63.72,
+      "end_seconds": 66.72,
+      "truth": "Mualani",
+      "scope": "subtitle_verified",
+      "rms": 0.02496158331632614,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=63.72",
+      "cnn": {
+        "top1": "Yanfei",
+        "accepted_label": null,
+        "confidence": 0.3064512610435486
+      },
+      "campp": {
+        "top1": "Dori",
+        "accepted_label": null,
+        "confidence": 0.4892003536224365,
+        "top3": [
+          [
+            "Dori",
+            0.4892003536224365
+          ],
+          [
+            "Mualani",
+            0.148990660905838
+          ],
+          [
+            "Aino",
+            0.09762048721313477
+          ]
+        ],
+        "winner_feature_logit": 37.13383483886719,
+        "winner_bias": -20.586965560913086,
+        "top1_without_bias": "Dori"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Yanfei",
+          "accepted_label": null,
+          "confidence": 0.3879937529563904
+        },
+        "campp": {
+          "top1": "Dori",
+          "accepted_label": "Dori",
+          "confidence": 0.5358920097351074,
+          "top3": [
+            [
+              "Dori",
+              0.5358920097351074
+            ],
+            [
+              "Mualani",
+              0.12951061129570007
+            ],
+            [
+              "Aino",
+              0.0865708515048027
+            ]
+          ],
+          "winner_feature_logit": 37.615516662597656,
+          "winner_bias": -20.586965560913086,
+          "top1_without_bias": "Dori"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": null,
+        "top1": "Yanfei",
+        "confidence": 0.2628951966762543
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 69.2,
+      "end_seconds": 72.2,
+      "truth": "Kachina",
+      "scope": "subtitle_verified",
+      "rms": 0.02439326047897339,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=69.2",
+      "cnn": {
+        "top1": "Noelle",
+        "accepted_label": "Noelle",
+        "confidence": 0.5402474999427795
+      },
+      "campp": {
+        "top1": "Kachina",
+        "accepted_label": "Kachina",
+        "confidence": 0.7159008979797363,
+        "top3": [
+          [
+            "Kachina",
+            0.7159008979797363
+          ],
+          [
+            "Aino",
+            0.13562466204166412
+          ],
+          [
+            "Charlotte",
+            0.017028696835041046
+          ]
+        ],
+        "winner_feature_logit": 41.76158142089844,
+        "winner_bias": -22.923614501953125,
+        "top1_without_bias": "Kachina"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Noelle",
+          "accepted_label": "Noelle",
+          "confidence": 0.5666224360466003
+        },
+        "campp": {
+          "top1": "Kachina",
+          "accepted_label": "Kachina",
+          "confidence": 0.7291460037231445,
+          "top3": [
+            [
+              "Kachina",
+              0.7291460037231445
+            ],
+            [
+              "Aino",
+              0.1017288938164711
+            ],
+            [
+              "Diona",
+              0.023990843445062637
+            ]
+          ],
+          "winner_feature_logit": 41.773441314697266,
+          "winner_bias": -22.923614501953125,
+          "top1_without_bias": "Kachina"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Noelle",
+        "top1": "Noelle",
+        "confidence": 0.6954607963562012
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 75.3,
+      "end_seconds": 78.3,
+      "truth": "Ineffa",
+      "scope": "subtitle_verified",
+      "rms": 0.02536916360259056,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=75.3",
+      "cnn": {
+        "top1": "Faruzan",
+        "accepted_label": null,
+        "confidence": 0.3020056486129761
+      },
+      "campp": {
+        "top1": "Ineffa",
+        "accepted_label": null,
+        "confidence": 0.22657258808612823,
+        "top3": [
+          [
+            "Ineffa",
+            0.22657258808612823
+          ],
+          [
+            "Sangonomiya Kokomi",
+            0.10348881781101227
+          ],
+          [
+            "Vodyanitsa",
+            0.08717773854732513
+          ]
+        ],
+        "winner_feature_logit": 35.107025146484375,
+        "winner_bias": -21.54676055908203,
+        "top1_without_bias": "Ineffa"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Faruzan",
+          "accepted_label": null,
+          "confidence": 0.17540885508060455
+        },
+        "campp": {
+          "top1": "Ineffa",
+          "accepted_label": null,
+          "confidence": 0.2408248335123062,
+          "top3": [
+            [
+              "Ineffa",
+              0.2408248335123062
+            ],
+            [
+              "Sangonomiya Kokomi",
+              0.14770349860191345
+            ],
+            [
+              "Charlotte",
+              0.054786648601293564
+            ]
+          ],
+          "winner_feature_logit": 35.321258544921875,
+          "winner_bias": -21.54676055908203,
+          "top1_without_bias": "Ineffa"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": null,
+        "top1": "Faruzan",
+        "confidence": 0.3559441566467285
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 81.4,
+      "end_seconds": 84.4,
+      "truth": "Paimon",
+      "scope": "subtitle_verified",
+      "rms": 0.01731892302632332,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=81.4",
+      "cnn": {
+        "top1": "Xiangling",
+        "accepted_label": null,
+        "confidence": 0.4507001042366028
+      },
+      "campp": {
+        "top1": "Paimon",
+        "accepted_label": "Paimon",
+        "confidence": 0.525959849357605,
+        "top3": [
+          [
+            "Paimon",
+            0.525959849357605
+          ],
+          [
+            "Diona",
+            0.1565990149974823
+          ],
+          [
+            "Sayu",
+            0.08850029855966568
+          ]
+        ],
+        "winner_feature_logit": 42.50531768798828,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Xiangling",
+          "accepted_label": null,
+          "confidence": 0.3378887474536896
+        },
+        "campp": {
+          "top1": "Paimon",
+          "accepted_label": "Paimon",
+          "confidence": 0.5421735644340515,
+          "top3": [
+            [
+              "Paimon",
+              0.5421735644340515
+            ],
+            [
+              "Diona",
+              0.17232993245124817
+            ],
+            [
+              "Sayu",
+              0.08227483183145523
+            ]
+          ],
+          "winner_feature_logit": 42.240840911865234,
+          "winner_bias": -23.209245681762695,
+          "top1_without_bias": "Paimon"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": null,
+        "top1": "Xiangling",
+        "confidence": 0.4152761995792389
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 86.7,
+      "end_seconds": 89.7,
+      "truth": "Kinich",
+      "scope": "subtitle_verified",
+      "rms": 0.020312268286943436,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=86.7",
+      "cnn": {
+        "top1": "Baizhu",
+        "accepted_label": "Baizhu",
+        "confidence": 0.6205868721008301
+      },
+      "campp": {
+        "top1": "Kinich",
+        "accepted_label": "Kinich",
+        "confidence": 0.9720189571380615,
+        "top3": [
+          [
+            "Kinich",
+            0.9720189571380615
+          ],
+          [
+            "Kaedehara Kazuha",
+            0.020597806200385094
+          ],
+          [
+            "Alyosha",
+            0.007353189401328564
+          ]
+        ],
+        "winner_feature_logit": 52.662010192871094,
+        "winner_bias": -28.660303115844727,
+        "top1_without_bias": "Kinich"
+      },
+      "volume_0_006": {
+        "cnn": {
+          "top1": "Baizhu",
+          "accepted_label": "Baizhu",
+          "confidence": 0.547216534614563
+        },
+        "campp": {
+          "top1": "Kinich",
+          "accepted_label": "Kinich",
+          "confidence": 0.9797359704971313,
+          "top3": [
+            [
+              "Kinich",
+              0.9797359704971313
+            ],
+            [
+              "Kaedehara Kazuha",
+              0.016413545235991478
+            ],
+            [
+              "Alyosha",
+              0.0038301676977425814
+            ]
+          ],
+          "winner_feature_logit": 52.33763122558594,
+          "winner_bias": -28.660303115844727,
+          "top1_without_bias": "Kinich"
+        }
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Baizhu",
+        "top1": "Baizhu",
+        "confidence": 0.6353927254676819
+      }
+    },
+    {
+      "page": 2,
+      "start_seconds": 521.5,
+      "end_seconds": 524.5,
+      "truth": null,
+      "scope": "no_attributable_dialogue",
+      "rms": 0.01916757971048355,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=2&t=521.5",
+      "cnn": {
+        "top1": "Valeriy",
+        "accepted_label": "Valeriy",
+        "confidence": 0.5379758477210999
+      },
+      "campp": {
+        "top1": "Fischl",
+        "accepted_label": null,
+        "confidence": 0.1735428422689438,
+        "top3": [
+          [
+            "Fischl",
+            0.1735428422689438
+          ],
+          [
+            "Lynette",
+            0.1140386089682579
+          ],
+          [
+            "Lauma",
+            0.11378569900989532
+          ]
+        ],
+        "winner_feature_logit": 19.230575561523438,
+        "winner_bias": -21.281906127929688,
+        "top1_without_bias": "Fischl"
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Valeriy",
+        "top1": "Valeriy",
+        "confidence": 0.6110014915466309
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 21.55,
+      "end_seconds": 24.55,
+      "truth": null,
+      "scope": "no_attributable_dialogue",
+      "rms": 0.00990620069205761,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=21.55",
+      "cnn": {
+        "top1": "Beidou",
+        "accepted_label": null,
+        "confidence": 0.31628912687301636
+      },
+      "campp": {
+        "top1": "Linnea",
+        "accepted_label": null,
+        "confidence": 0.23184365034103394,
+        "top3": [
+          [
+            "Linnea",
+            0.23184365034103394
+          ],
+          [
+            "Xiangling",
+            0.11827826499938965
+          ],
+          [
+            "Vodyanitsa",
+            0.11627541482448578
+          ]
+        ],
+        "winner_feature_logit": 32.19807815551758,
+        "winner_bias": -20.947078704833984,
+        "top1_without_bias": "Linnea"
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": null,
+        "top1": "Beidou",
+        "confidence": 0.27632635831832886
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 103,
+      "end_seconds": 106,
+      "truth": null,
+      "scope": "no_attributable_dialogue",
+      "rms": 0.01400076411664486,
+      "source": "https://www.bilibili.com/video/BV1G44y1t7EY/?p=48&t=103",
+      "cnn": {
+        "top1": "Baizhu",
+        "accepted_label": "Baizhu",
+        "confidence": 0.7186156511306763
+      },
+      "campp": {
+        "top1": "Nilou",
+        "accepted_label": null,
+        "confidence": 0.2644951343536377,
+        "top3": [
+          [
+            "Nilou",
+            0.2644951343536377
+          ],
+          [
+            "Sayu",
+            0.24987506866455078
+          ],
+          [
+            "Nicole",
+            0.09036576002836227
+          ]
+        ],
+        "winner_feature_logit": 25.66781234741211,
+        "winner_bias": -20.885271072387695,
+        "top1_without_bias": "Sayu"
+      },
+      "cnn_last": {
+        "epoch": 40,
+        "accepted_label": "Baizhu",
+        "top1": "Baizhu",
+        "confidence": 0.7059392929077148
+      }
+    }
+  ],
+  "cnn_last_checkpoint_ablation": {
+    "changed_published_labels": 4,
+    "correct": 17,
+    "wrong": 13,
+    "rejected": 13,
+    "changes": [
+      {
+        "page": 2,
+        "start_seconds": 930.9,
+        "truth": "Lisa",
+        "best": {
+          "top1": "Jean",
+          "accepted_label": null,
+          "confidence": 0.4239617586135864
+        },
+        "last": {
+          "epoch": 40,
+          "accepted_label": "Jean",
+          "top1": "Jean",
+          "confidence": 0.5064358115196228
+        }
+      },
+      {
+        "page": 4,
+        "start_seconds": 2076.35,
+        "truth": "Barbara",
+        "best": {
+          "top1": "Barbara",
+          "accepted_label": null,
+          "confidence": 0.49617719650268555
+        },
+        "last": {
+          "epoch": 40,
+          "accepted_label": "Barbara",
+          "top1": "Barbara",
+          "confidence": 0.5161796808242798
+        }
+      },
+      {
+        "page": 48,
+        "start_seconds": 17.9,
+        "truth": "Paimon",
+        "best": {
+          "top1": "Yaoyao",
+          "accepted_label": null,
+          "confidence": 0.48767513036727905
+        },
+        "last": {
+          "epoch": 40,
+          "accepted_label": "Yaoyao",
+          "top1": "Yaoyao",
+          "confidence": 0.5837127566337585
+        }
+      },
+      {
+        "page": 48,
+        "start_seconds": 34.6,
+        "truth": "Kachina",
+        "best": {
+          "top1": "Klee",
+          "accepted_label": null,
+          "confidence": 0.4510630965232849
+        },
+        "last": {
+          "epoch": 40,
+          "accepted_label": "Noelle",
+          "top1": "Noelle",
+          "confidence": 0.5096410512924194
+        }
+      }
+    ]
+  },
+  "active_overlay_probe": [
+    {
+      "page": 2,
+      "start_seconds": 1414.85,
+      "expected": "Paimon",
+      "observed": {
+        "state": "unknown",
+        "speaker_en": null,
+        "speaker_name": null,
+        "confidence": 0.45562899112701416,
+        "model_run": "campp-741bd878-09213a8b"
+      }
+    },
+    {
+      "page": 4,
+      "start_seconds": 2076.35,
+      "expected": "Barbara",
+      "observed": {
+        "state": "detected",
+        "speaker_en": "Barbara",
+        "speaker_name": "芭芭拉",
+        "confidence": 0.9092251062393188,
+        "model_run": "campp-741bd878-09213a8b"
+      }
+    },
+    {
+      "page": 48,
+      "start_seconds": 45.3,
+      "expected": "Kinich",
+      "observed": {
+        "state": "detected",
+        "speaker_en": "Kinich",
+        "speaker_name": "基尼奇",
+        "confidence": 0.967376708984375,
+        "model_run": "campp-741bd878-09213a8b"
+      }
+    }
+  ]
+}

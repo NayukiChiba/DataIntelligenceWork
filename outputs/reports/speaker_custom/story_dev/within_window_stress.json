@@ -1,0 +1,23 @@
+{
+  "samples": 384,
+  "seed": 2089,
+  "test_split_used": false,
+  "target_to_noise_db": 5,
+  "correct": {
+    "campp": {
+      "clean": 343,
+      "short_background": 212,
+      "speech_overlap": 71
+    },
+    "clean_priority": {
+      "clean": 349,
+      "short_background": 283,
+      "speech_overlap": 76
+    },
+    "contrastive": {
+      "clean": 350,
+      "short_background": 284,
+      "speech_overlap": 78
+    }
+  }
+}

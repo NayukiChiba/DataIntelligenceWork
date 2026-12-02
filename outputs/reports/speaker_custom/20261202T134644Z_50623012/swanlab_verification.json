@@ -1,0 +1,19 @@
+{
+  "run_id": "20261202T134644Z_50623012",
+  "verified_point_counts": {
+    "train/loss": 70,
+    "train/accuracy": 70,
+    "train/macro_f1": 70,
+    "train/coverage": 70,
+    "validation_clean/loss": 70,
+    "validation_clean/accuracy": 70,
+    "validation_clean/macro_f1": 70,
+    "validation_clean/coverage": 70,
+    "validation_mixed/loss": 70,
+    "validation_mixed/accuracy": 70,
+    "validation_mixed/macro_f1": 70,
+    "validation_mixed/coverage": 70,
+    "learning_rate": 70,
+    "epoch_seconds": 70
+  }
+}

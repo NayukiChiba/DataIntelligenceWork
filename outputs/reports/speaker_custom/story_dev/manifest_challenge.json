@@ -1,0 +1,934 @@
+{
+  "bvid": "BV1G44y1t7EY",
+  "split": "development",
+  "window_seconds": 3,
+  "windows": [
+    {
+      "page": 3,
+      "start_seconds": 1.6,
+      "label": "Paimon"
+    },
+    {
+      "page": 3,
+      "start_seconds": 4.8,
+      "label": "Paimon"
+    },
+    {
+      "page": 3,
+      "start_seconds": 10.8,
+      "label": null
+    },
+    {
+      "page": 3,
+      "start_seconds": 16.1,
+      "label": null
+    },
+    {
+      "page": 3,
+      "start_seconds": 20.7,
+      "label": null
+    },
+    {
+      "page": 3,
+      "start_seconds": 31.4,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 36.1,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 52.3,
+      "label": null
+    },
+    {
+      "page": 3,
+      "start_seconds": 56.6,
+      "label": null
+    },
+    {
+      "page": 3,
+      "start_seconds": 66.1,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 71.6,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 77,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 84,
+      "label": "Paimon"
+    },
+    {
+      "page": 3,
+      "start_seconds": 90.2,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 98,
+      "label": "Paimon"
+    },
+    {
+      "page": 3,
+      "start_seconds": 107,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 113.8,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 121.3,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 138.8,
+      "label": "Jean"
+    },
+    {
+      "page": 6,
+      "start_seconds": 3.9,
+      "label": null
+    },
+    {
+      "page": 6,
+      "start_seconds": 12.5,
+      "label": null
+    },
+    {
+      "page": 6,
+      "start_seconds": 18.35,
+      "label": null
+    },
+    {
+      "page": 6,
+      "start_seconds": 21.45,
+      "label": null
+    },
+    {
+      "page": 6,
+      "start_seconds": 27.8,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 33.8,
+      "label": null
+    },
+    {
+      "page": 6,
+      "start_seconds": 36.85,
+      "label": null
+    },
+    {
+      "page": 6,
+      "start_seconds": 46.95,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 50.6,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 53.8,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 57.4,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 60.6,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 63.65,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 67.5,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 86.65,
+      "label": "Tartaglia"
+    },
+    {
+      "page": 6,
+      "start_seconds": 90.5,
+      "label": "Tartaglia"
+    },
+    {
+      "page": 6,
+      "start_seconds": 98.8,
+      "label": "Tartaglia"
+    },
+    {
+      "page": 6,
+      "start_seconds": 102,
+      "label": "Tartaglia"
+    },
+    {
+      "page": 14,
+      "start_seconds": 12.2,
+      "label": "Paimon"
+    },
+    {
+      "page": 14,
+      "start_seconds": 19.4,
+      "label": "Paimon"
+    },
+    {
+      "page": 14,
+      "start_seconds": 26.6,
+      "label": "Paimon"
+    },
+    {
+      "page": 14,
+      "start_seconds": 30.5,
+      "label": null
+    },
+    {
+      "page": 14,
+      "start_seconds": 33.2,
+      "label": null
+    },
+    {
+      "page": 14,
+      "start_seconds": 36.75,
+      "label": "Paimon"
+    },
+    {
+      "page": 14,
+      "start_seconds": 41.6,
+      "label": null
+    },
+    {
+      "page": 14,
+      "start_seconds": 46.7,
+      "label": null
+    },
+    {
+      "page": 14,
+      "start_seconds": 50.8,
+      "label": null
+    },
+    {
+      "page": 14,
+      "start_seconds": 53.15,
+      "label": null
+    },
+    {
+      "page": 14,
+      "start_seconds": 60.6,
+      "label": "Paimon"
+    },
+    {
+      "page": 14,
+      "start_seconds": 73.75,
+      "label": "Paimon"
+    },
+    {
+      "page": 14,
+      "start_seconds": 84.45,
+      "label": "Thoma"
+    },
+    {
+      "page": 14,
+      "start_seconds": 87.6,
+      "label": "Paimon"
+    },
+    {
+      "page": 14,
+      "start_seconds": 94.3,
+      "label": "Thoma"
+    },
+    {
+      "page": 14,
+      "start_seconds": 101.9,
+      "label": "Thoma"
+    },
+    {
+      "page": 14,
+      "start_seconds": 105,
+      "label": "Thoma"
+    },
+    {
+      "page": 14,
+      "start_seconds": 108.25,
+      "label": "Thoma"
+    },
+    {
+      "page": 14,
+      "start_seconds": 111.9,
+      "label": "Thoma"
+    },
+    {
+      "page": 14,
+      "start_seconds": 114.55,
+      "label": "Thoma"
+    },
+    {
+      "page": 33,
+      "start_seconds": 4.3,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 10.2,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 16.9,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 23.1,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 31.8,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 37.5,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 48.9,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 57,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 68.2,
+      "label": "Dehya"
+    },
+    {
+      "page": 33,
+      "start_seconds": 78.1,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 84.7,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 91.3,
+      "label": "Dehya"
+    },
+    {
+      "page": 33,
+      "start_seconds": 96,
+      "label": "Dehya"
+    },
+    {
+      "page": 33,
+      "start_seconds": 100.7,
+      "label": "Dehya"
+    },
+    {
+      "page": 33,
+      "start_seconds": 116.7,
+      "label": "Dehya"
+    },
+    {
+      "page": 33,
+      "start_seconds": 124,
+      "label": "Dehya"
+    },
+    {
+      "page": 33,
+      "start_seconds": 130,
+      "label": "Dehya"
+    },
+    {
+      "page": 33,
+      "start_seconds": 136.5,
+      "label": "Paimon"
+    },
+    {
+      "page": 38,
+      "start_seconds": 3.5,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 8.9,
+      "label": "Paimon"
+    },
+    {
+      "page": 38,
+      "start_seconds": 12.45,
+      "label": "Paimon"
+    },
+    {
+      "page": 38,
+      "start_seconds": 17.8,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 21.25,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 26.3,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 33.95,
+      "label": "Paimon"
+    },
+    {
+      "page": 38,
+      "start_seconds": 37.55,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 43.2,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 46.15,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 51.4,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 54.45,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 56.9,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 60.35,
+      "label": "Paimon"
+    },
+    {
+      "page": 38,
+      "start_seconds": 64.85,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 73.9,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 76.9,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 80.12,
+      "label": "Paimon"
+    },
+    {
+      "page": 38,
+      "start_seconds": 85.5,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 88.45,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 92.6,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 95.1,
+      "label": null
+    },
+    {
+      "page": 38,
+      "start_seconds": 99.23,
+      "label": "Paimon"
+    },
+    {
+      "page": 38,
+      "start_seconds": 104.7,
+      "label": "Paimon"
+    },
+    {
+      "page": 38,
+      "start_seconds": 108.05,
+      "label": "Paimon"
+    },
+    {
+      "page": 38,
+      "start_seconds": 116.5,
+      "label": null
+    },
+    {
+      "page": 39,
+      "start_seconds": 5.15,
+      "label": "Paimon"
+    },
+    {
+      "page": 39,
+      "start_seconds": 9.95,
+      "label": "Paimon"
+    },
+    {
+      "page": 39,
+      "start_seconds": 15.65,
+      "label": "Paimon"
+    },
+    {
+      "page": 39,
+      "start_seconds": 19,
+      "label": "Paimon"
+    },
+    {
+      "page": 39,
+      "start_seconds": 24.35,
+      "label": "Paimon"
+    },
+    {
+      "page": 39,
+      "start_seconds": 27.35,
+      "label": "Paimon"
+    },
+    {
+      "page": 39,
+      "start_seconds": 32.2,
+      "label": "Paimon"
+    },
+    {
+      "page": 39,
+      "start_seconds": 36.04,
+      "label": "Charlotte"
+    },
+    {
+      "page": 39,
+      "start_seconds": 38.55,
+      "label": "Charlotte"
+    },
+    {
+      "page": 39,
+      "start_seconds": 41.45,
+      "label": "Paimon"
+    },
+    {
+      "page": 39,
+      "start_seconds": 44.8,
+      "label": "Paimon"
+    },
+    {
+      "page": 39,
+      "start_seconds": 50.22,
+      "label": "Charlotte"
+    },
+    {
+      "page": 39,
+      "start_seconds": 53.8,
+      "label": "Charlotte"
+    },
+    {
+      "page": 39,
+      "start_seconds": 57.53,
+      "label": "Charlotte"
+    },
+    {
+      "page": 39,
+      "start_seconds": 61.55,
+      "label": "Paimon"
+    },
+    {
+      "page": 39,
+      "start_seconds": 68.25,
+      "label": "Charlotte"
+    },
+    {
+      "page": 39,
+      "start_seconds": 70.8,
+      "label": "Charlotte"
+    },
+    {
+      "page": 39,
+      "start_seconds": 76.08,
+      "label": "Navia"
+    },
+    {
+      "page": 39,
+      "start_seconds": 79.9,
+      "label": "Navia"
+    },
+    {
+      "page": 39,
+      "start_seconds": 84,
+      "label": "Clorinde"
+    },
+    {
+      "page": 39,
+      "start_seconds": 86,
+      "label": "Clorinde"
+    },
+    {
+      "page": 39,
+      "start_seconds": 90.04,
+      "label": "Furina"
+    },
+    {
+      "page": 39,
+      "start_seconds": 92.85,
+      "label": "Furina"
+    },
+    {
+      "page": 39,
+      "start_seconds": 97.2,
+      "label": "Furina"
+    },
+    {
+      "page": 39,
+      "start_seconds": 101.4,
+      "label": "Paimon"
+    },
+    {
+      "page": 39,
+      "start_seconds": 105.63,
+      "label": "Navia"
+    },
+    {
+      "page": 39,
+      "start_seconds": 114.45,
+      "label": "Furina"
+    },
+    {
+      "page": 43,
+      "start_seconds": 2.25,
+      "label": null
+    },
+    {
+      "page": 43,
+      "start_seconds": 9.4,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 13.3,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 25.5,
+      "label": null
+    },
+    {
+      "page": 43,
+      "start_seconds": 29.75,
+      "label": null
+    },
+    {
+      "page": 43,
+      "start_seconds": 32.95,
+      "label": null
+    },
+    {
+      "page": 43,
+      "start_seconds": 36.25,
+      "label": null
+    },
+    {
+      "page": 43,
+      "start_seconds": 41.2,
+      "label": null
+    },
+    {
+      "page": 43,
+      "start_seconds": 52.3,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 54.9,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 59.9,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 63,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 66.25,
+      "label": null
+    },
+    {
+      "page": 43,
+      "start_seconds": 70.3,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 74.1,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 80,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 84.25,
+      "label": "Paimon"
+    },
+    {
+      "page": 43,
+      "start_seconds": 87.25,
+      "label": "Paimon"
+    },
+    {
+      "page": 43,
+      "start_seconds": 89.5,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 92.6,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 97.4,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 100.65,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 107.3,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 109.55,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 112.85,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 116.6,
+      "label": "Iansan"
+    },
+    {
+      "page": 49,
+      "start_seconds": 2.15,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 5.15,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 8.2,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 12.65,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 15.08,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 19.8,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 22.85,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 25.45,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 28.62,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 31.7,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 34.45,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 37,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 40.7,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 44.2,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 48.25,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 61.3,
+      "label": "Paimon"
+    },
+    {
+      "page": 49,
+      "start_seconds": 65.92,
+      "label": "Paimon"
+    },
+    {
+      "page": 49,
+      "start_seconds": 68.9,
+      "label": "Paimon"
+    },
+    {
+      "page": 49,
+      "start_seconds": 74.35,
+      "label": "Paimon"
+    },
+    {
+      "page": 49,
+      "start_seconds": 77.12,
+      "label": "Paimon"
+    },
+    {
+      "page": 49,
+      "start_seconds": 80.2,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 86.45,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 91.25,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 96.6,
+      "label": null
+    },
+    {
+      "page": 49,
+      "start_seconds": 103.35,
+      "label": "Paimon"
+    },
+    {
+      "page": 49,
+      "start_seconds": 106.25,
+      "label": "Paimon"
+    },
+    {
+      "page": 49,
+      "start_seconds": 109,
+      "label": "Paimon"
+    },
+    {
+      "page": 49,
+      "start_seconds": 113.7,
+      "label": "Paimon"
+    },
+    {
+      "page": 49,
+      "start_seconds": 116.3,
+      "label": "Paimon"
+    }
+  ],
+  "source": "manually checked subtitle speaker names and ASR speech bounds",
+  "page_decode_seconds": {
+    "3": 145,
+    "6": 120,
+    "14": 120,
+    "33": 145,
+    "43": 120,
+    "38": 120,
+    "39": 120,
+    "49": 120
+  },
+  "is_challenge": true
+}

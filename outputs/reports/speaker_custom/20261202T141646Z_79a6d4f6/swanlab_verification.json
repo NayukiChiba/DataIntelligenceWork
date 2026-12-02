@@ -1,0 +1,22 @@
+{
+  "run_id": "20261202T141646Z_79a6d4f6",
+  "verified_point_counts": {
+    "reference_weight": 5,
+    "validation_clean/accuracy": 5,
+    "validation_mixed/accuracy": 5,
+    "story/correct": 1,
+    "story/wrong": 1,
+    "story/rejected": 1,
+    "campp_story/correct": 1,
+    "campp_story/wrong": 1,
+    "campp_story/rejected": 1,
+    "test_clean/loss": 1,
+    "test_clean/accuracy": 1,
+    "test_clean/macro_f1": 1,
+    "test_clean/coverage": 1,
+    "test_mixed/loss": 1,
+    "test_mixed/accuracy": 1,
+    "test_mixed/macro_f1": 1,
+    "test_mixed/coverage": 1
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "manifest_sha256": "741bd87802695a1e055580dfde777fbd4216b7a9d5dc446a6f4b1da7d077c184",
+  "encoder_sha256": "e6af4d4c444f3dab01d991bb9b7d5af98eb979e329f6c8880a19d5553561ed25",
+  "validation": {
+    "cosine": {
+      "clean": {
+        "accuracy": 0.8888311688311689,
+        "macro_f1": 0.8815265535787712,
+        "focus": {
+          "Clorinde": {
+            "expected": 12,
+            "correct": 12,
+            "guesses": {
+              "Clorinde": 12
+            },
+            "false_positives": 0
+          },
+          "Razor": {
+            "expected": 11,
+            "correct": 10,
+            "guesses": {
+              "Razor": 10,
+              "Raiden Shogun": 1
+            },
+            "false_positives": 3
+          }
+        }
+      },
+      "noisy": {
+        "accuracy": 0.8322077922077922,
+        "macro_f1": 0.8234337341131486,
+        "focus": {
+          "Clorinde": {
+            "expected": 12,
+            "correct": 12,
+            "guesses": {
+              "Clorinde": 12
+            },
+            "false_positives": 0
+          },
+          "Razor": {
+            "expected": 11,
+            "correct": 11,
+            "guesses": {
+              "Razor": 11
+            },
+            "false_positives": 1
+          }
+        }
+      }
+    },
+    "lda_0.1": {
+      "clean": {
+        "accuracy": 0.932987012987013,
+        "macro_f1": 0.9230210800164577,
+        "focus": {
+          "Clorinde": {
+            "expected": 12,
+            "correct": 12,
+            "guesses": {
+              "Clorinde": 12
+            },
+            "false_positives": 0
+          },
+          "Razor": {
+            "expected": 11,
+            "correct": 10,
+            "guesses": {
+              "Razor": 10,
+              "Jean": 1
+            },
+            "false_positives": 1
+          }
+        }
+      },
+      "noisy": {
+        "accuracy": 0.8254545454545454,
+        "macro_f1": 0.8298924107936387,
+        "focus": {
+          "Clorinde": {
+            "expected": 12,
+            "correct": 12,
+            "guesses": {
+              "Clorinde": 12
+            },
+            "false_positives": 0
+          },
+          "Razor": {
+            "expected": 11,
+            "correct": 10,
+            "guesses": {
+              "Razor": 10,
+              "Xingqiu": 1
+            },
+            "false_positives": 0
+          }
+        }
+      }
+    },
+    "lda_0.5": {
+      "clean": {
+        "accuracy": 0.9314285714285714,
+        "macro_f1": 0.9210829299052469,
+        "focus": {
+          "Clorinde": {
+            "expected": 12,
+            "correct": 12,
+            "guesses": {
+              "Clorinde": 12
+            },
+            "false_positives": 0
+          },
+          "Razor": {
+            "expected": 11,
+            "correct": 11,
+            "guesses": {
+              "Razor": 11
+            },
+            "false_positives": 2
+          }
+        }
+      },
+      "noisy": {
+        "accuracy": 0.8467532467532467,
+        "macro_f1": 0.8480534892402988,
+        "focus": {
+          "Clorinde": {
+            "expected": 12,
+            "correct": 12,
+            "guesses": {
+              "Clorinde": 12
+            },
+            "false_positives": 0
+          },
+          "Razor": {
+            "expected": 11,
+            "correct": 10,
+            "guesses": {
+              "Razor": 10,
+              "Xingqiu": 1
+            },
+            "false_positives": 0
+          }
+        }
+      }
+    },
+    "lda_1.0": {
+      "clean": {
+        "accuracy": 0.9293506493506494,
+        "macro_f1": 0.9197016452360216,
+        "focus": {
+          "Clorinde": {
+            "expected": 12,
+            "correct": 12,
+            "guesses": {
+              "Clorinde": 12
+            },
+            "false_positives": 0
+          },
+          "Razor": {
+            "expected": 11,
+            "correct": 11,
+            "guesses": {
+              "Razor": 11
+            },
+            "false_positives": 3
+          }
+        }
+      },
+      "noisy": {
+        "accuracy": 0.8483116883116883,
+        "macro_f1": 0.8486412488273806,
+        "focus": {
+          "Clorinde": {
+            "expected": 12,
+            "correct": 12,
+            "guesses": {
+              "Clorinde": 12
+            },
+            "false_positives": 0
+          },
+          "Razor": {
+            "expected": 11,
+            "correct": 10,
+            "guesses": {
+              "Razor": 10,
+              "Xingqiu": 1
+            },
+            "false_positives": 1
+          }
+        }
+      }
+    },
+    "lda_2.0": {
+      "clean": {
+        "accuracy": 0.9215584415584416,
+        "macro_f1": 0.9118626913799596,
+        "focus": {
+          "Clorinde": {
+            "expected": 12,
+            "correct": 12,
+            "guesses": {
+              "Clorinde": 12
+            },
+            "false_positives": 0
+          },
+          "Razor": {
+            "expected": 11,
+            "correct": 11,
+            "guesses": {
+              "Razor": 11
+            },
+            "false_positives": 4
+          }
+        }
+      },
+      "noisy": {
+        "accuracy": 0.8498701298701299,
+        "macro_f1": 0.8505525025718913,
+        "focus": {
+          "Clorinde": {
+            "expected": 12,
+            "correct": 12,
+            "guesses": {
+              "Clorinde": 12
+            },
+            "false_positives": 0
+          },
+          "Razor": {
+            "expected": 11,
+            "correct": 11,
+            "guesses": {
+              "Razor": 11
+            },
+            "false_positives": 1
+          }
+        }
+      }
+    },
+    "lda_5.0": {
+      "clean": {
+        "accuracy": 0.9106493506493506,
+        "macro_f1": 0.9006025489781511,
+        "focus": {
+          "Clorinde": {
+            "expected": 12,
+            "correct": 12,
+            "guesses": {
+              "Clorinde": 12
+            },
+            "false_positives": 0
+          },
+          "Razor": {
+            "expected": 11,
+            "correct": 11,
+            "guesses": {
+              "Razor": 11
+            },
+            "false_positives": 4
+          }
+        }
+      },
+      "noisy": {
+        "accuracy": 0.8384415584415584,
+        "macro_f1": 0.8387639378084997,
+        "focus": {
+          "Clorinde": {
+            "expected": 12,
+            "correct": 12,
+            "guesses": {
+              "Clorinde": 12
+            },
+            "false_positives": 0
+          },
+          "Razor": {
+            "expected": 11,
+            "correct": 11,
+            "guesses": {
+              "Razor": 11
+            },
+            "false_positives": 2
+          }
+        }
+      }
+    }
+  },
+  "selected": "lda_0.5",
+  "test": {
+    "clean": {
+      "accuracy": 0.91995841995842,
+      "macro_f1": 0.9094921020002077,
+      "focus": {
+        "Clorinde": {
+          "expected": 6,
+          "correct": 6,
+          "guesses": {
+            "Clorinde": 6
+          },
+          "false_positives": 0
+        },
+        "Razor": {
+          "expected": 6,
+          "correct": 5,
+          "guesses": {
+            "Yun Jin": 1,
+            "Razor": 5
+          },
+          "false_positives": 0
+        }
+      }
+    },
+    "noisy": {
+      "accuracy": 0.8461538461538461,
+      "macro_f1": 0.8408168734314427,
+      "focus": {
+        "Clorinde": {
+          "expected": 6,
+          "correct": 5,
+          "guesses": {
+            "Clorinde": 5,
+            "Xingqiu": 1
+          },
+          "false_positives": 0
+        },
+        "Razor": {
+          "expected": 6,
+          "correct": 5,
+          "guesses": {
+            "Citlali": 1,
+            "Razor": 5
+          },
+          "false_positives": 0
+        }
+      }
+    }
+  },
+  "seconds": 247.06199999999808
+}

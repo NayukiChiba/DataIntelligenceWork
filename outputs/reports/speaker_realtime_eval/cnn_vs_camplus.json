@@ -1,0 +1,150 @@
+{
+  "run_id": "campp-741bd878-09213a8b",
+  "threshold": 0.5,
+  "calibration": {
+    "accepted": 3328,
+    "accepted_correct": 3204,
+    "coverage": 0.8644155844155844,
+    "accepted_accuracy": 0.9627403846153846
+  },
+  "comparison": {
+    "clean": {
+      "cnn": {
+        "overall_accuracy": 0.817047817047817,
+        "coverage": 0.764033264033264,
+        "accepted_accuracy": 0.9251700680272109,
+        "focus": {
+          "Clorinde": {
+            "count": 6,
+            "top1_correct": 6,
+            "accepted": 5,
+            "accepted_correct": 5,
+            "accepted_guesses": [
+              "Clorinde",
+              "Clorinde",
+              "Clorinde",
+              "Clorinde",
+              "Clorinde"
+            ]
+          },
+          "Razor": {
+            "count": 6,
+            "top1_correct": 3,
+            "accepted": 5,
+            "accepted_correct": 3,
+            "accepted_guesses": [
+              "Freminet",
+              "Razor",
+              "Freminet",
+              "Razor",
+              "Razor"
+            ]
+          }
+        }
+      },
+      "campp": {
+        "overall_accuracy": 0.91995841995842,
+        "coverage": 0.9054054054054054,
+        "accepted_accuracy": 0.9781859931113662,
+        "focus": {
+          "Clorinde": {
+            "count": 6,
+            "top1_correct": 6,
+            "accepted": 6,
+            "accepted_correct": 6,
+            "accepted_guesses": [
+              "Clorinde",
+              "Clorinde",
+              "Clorinde",
+              "Clorinde",
+              "Clorinde",
+              "Clorinde"
+            ]
+          },
+          "Razor": {
+            "count": 6,
+            "top1_correct": 5,
+            "accepted": 5,
+            "accepted_correct": 5,
+            "accepted_guesses": [
+              "Razor",
+              "Razor",
+              "Razor",
+              "Razor",
+              "Razor"
+            ]
+          }
+        }
+      }
+    },
+    "noisy": {
+      "cnn": {
+        "overall_accuracy": 0.032224532224532226,
+        "coverage": 0.7650727650727651,
+        "accepted_accuracy": 0.035326086956521736,
+        "focus": {
+          "Clorinde": {
+            "count": 6,
+            "top1_correct": 0,
+            "accepted": 1,
+            "accepted_correct": 0,
+            "accepted_guesses": [
+              "Eula"
+            ]
+          },
+          "Razor": {
+            "count": 6,
+            "top1_correct": 0,
+            "accepted": 5,
+            "accepted_correct": 0,
+            "accepted_guesses": [
+              "Eula",
+              "Eula",
+              "Eula",
+              "Eula",
+              "Eula"
+            ]
+          }
+        }
+      },
+      "campp": {
+        "overall_accuracy": 0.8461538461538461,
+        "coverage": 0.8212058212058212,
+        "accepted_accuracy": 0.9265822784810127,
+        "focus": {
+          "Clorinde": {
+            "count": 6,
+            "top1_correct": 5,
+            "accepted": 4,
+            "accepted_correct": 4,
+            "accepted_guesses": [
+              "Clorinde",
+              "Clorinde",
+              "Clorinde",
+              "Clorinde"
+            ]
+          },
+          "Razor": {
+            "count": 6,
+            "top1_correct": 5,
+            "accepted": 5,
+            "accepted_correct": 5,
+            "accepted_guesses": [
+              "Razor",
+              "Razor",
+              "Razor",
+              "Razor",
+              "Razor"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "weights": "D:\\YeYann\\Code\\NayukiChiba\\DataIntelligenceWork\\outputs\\weights\\speaker_live\\camplus.npz",
+  "conditions": {
+    "duration_max_seconds": 3,
+    "simulated_background_snr_db": 3
+  },
+  "test_samples": 962
+}
