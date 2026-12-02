@@ -7,7 +7,7 @@ from struct import iter_unpack
 from typing import Literal
 
 type LiveState = Literal["silence", "unknown", "detected"]
-type ScorePcm = Callable[[bytes], tuple[str, float, str]]
+type ScorePcm = Callable[[bytes], tuple[str | None, float, str]]
 
 
 @dataclass(frozen=True)
@@ -39,6 +39,6 @@ def recognize_live_pcm(
     if sqrt(mean_square) / 32768 < rms_floor:
         return LivePrediction("silence")
     label, confidence, run = score(pcm)
-    if confidence < threshold:
+    if label is None or confidence < threshold:
         return LivePrediction("unknown", confidence=confidence, model_run=run)
     return LivePrediction("detected", label, confidence, run)

@@ -46,3 +46,16 @@ def test_live_speaker_preserves_confidence_for_uncertain_audio() -> None:
     )
     assert (low.state, low.speaker_en, low.confidence) == ("unknown", None, 0.42)
     assert (high.state, high.speaker_en, high.confidence) == ("detected", "Paimon", 0.8)
+
+
+def test_live_model_rejection_is_preserved_above_legacy_threshold() -> None:
+    """实时模型主动拒识时，API 不用 CNN 阈值把它改为已识别。"""
+    pcm = pack("<h", 5_000) * 16_000
+    result = recognize_live_pcm(
+        pcm, rms_floor=0.008, threshold=0.5, score=lambda _: (None, 0.8, "campp")
+    )
+    assert (result.state, result.speaker_en, result.confidence) == (
+        "unknown",
+        None,
+        0.8,
+    )

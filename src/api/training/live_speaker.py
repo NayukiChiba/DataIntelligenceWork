@@ -18,6 +18,7 @@ from configs import (
 from src.application.training.live_speaker import LiveState, recognize_live_pcm
 
 if TYPE_CHECKING:
+    from src.infrastructure.training.live_embedding import LiveEmbeddingScorer
     from src.infrastructure.training.predictor import PcmSpeakerScorer
 
 PCM_SAMPLE_WIDTH_BYTES = 2
@@ -62,31 +63,71 @@ class LiveModel:
         self._lock = Lock()
         self._checkpoint: Path | None = None
         self._scorer: PcmSpeakerScorer | None = None
+        self._embedding: LiveEmbeddingScorer | None = None
+        self._head_signature: tuple[int, int] | None = None
 
-    def score(self, pcm: bytes) -> tuple[str, float, str]:
-        """串行调用模型，训练发布新权重后在下一请求重新加载。"""
+    def score(self, pcm: bytes) -> tuple[str | None, float, str]:
+        """优先使用已发布的实时分类头，并保留旧 CNN 的调用入口。"""
+        if not self._lock.acquire(blocking=False):
+            raise HTTPException(status_code=409, detail="模型正在处理另一段音频")
+        try:
+            embedding = self._model_for_live_audio()
+            if embedding is not None:
+                label, confidence = embedding.score(pcm)
+                return label, confidence, embedding.run_id
+            return self._score_cnn(pcm)
+        finally:
+            self._lock.release()
+
+    def _model_for_live_audio(self) -> "LiveEmbeddingScorer | None":
+        """发现并加载与当前采样率配套的实时模型。"""
+        from src.infrastructure.training.live_embedding import (
+            EMBEDDING_SAMPLE_RATE_HZ,
+            LIVE_EMBEDDING_HEAD,
+            LiveEmbeddingScorer,
+            SpeakerEmbeddingEncoder,
+        )
+
+        if speaker_training_config.sample_rate_hz != EMBEDDING_SAMPLE_RATE_HZ:
+            return None
+        path = paths.outputs.weights_dir / LIVE_EMBEDDING_HEAD
+        try:
+            stat = path.stat()
+        except FileNotFoundError:
+            self._embedding = None
+            self._head_signature = None
+            return None
+        signature = (stat.st_mtime_ns, stat.st_size)
+        if self._embedding is None or self._head_signature != signature:
+            settings = live_speaker_config
+            encoder = SpeakerEmbeddingEncoder(
+                paths.voice_data.models_dir / settings.embedding_model,
+                settings.embedding_sha256,
+                settings.embedding_threads,
+            )
+            self._embedding = LiveEmbeddingScorer(encoder, path)
+            self._head_signature = signature
+        return self._embedding
+
+    def _score_cnn(self, pcm: bytes) -> tuple[str, float, str]:
+        """在尚未训练实时分类头时使用原有角色 CNN。"""
         from src.infrastructure.training.predictor import (
             PcmSpeakerScorer,
             load_speaker_checkpoint,
         )
         from src.infrastructure.training.speaker_artifacts import latest_checkpoint
 
-        if not self._lock.acquire(blocking=False):
-            raise HTTPException(status_code=409, detail="模型正在处理另一段音频")
-        try:
-            path = latest_checkpoint(paths.outputs)
-            if self._scorer is None or self._checkpoint != path:
-                checkpoint, settings = load_speaker_checkpoint(path)
-                if settings.sample_rate_hz != speaker_training_config.sample_rate_hz:
-                    raise ValueError("当前权重的采样率与实时接口配置不一致")
-                self._scorer = PcmSpeakerScorer(
-                    checkpoint, settings, speaker_training_config.device
-                )
-                self._checkpoint = path
-            label, confidence = self._scorer.score(pcm)
-            return label, confidence, path.parent.name
-        finally:
-            self._lock.release()
+        path = latest_checkpoint(paths.outputs)
+        if self._scorer is None or self._checkpoint != path:
+            checkpoint, settings = load_speaker_checkpoint(path)
+            if settings.sample_rate_hz != speaker_training_config.sample_rate_hz:
+                raise ValueError("当前权重的采样率与实时接口配置不一致")
+            self._scorer = PcmSpeakerScorer(
+                checkpoint, settings, speaker_training_config.device
+            )
+            self._checkpoint = path
+        label, confidence = self._scorer.score(pcm)
+        return label, confidence, path.parent.name
 
 
 def create_live_speaker_router() -> APIRouter:
