@@ -1,0 +1,20 @@
+[package]
+name = "story-speaker-desktop"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "story-speaker-desktop"
+path = "src/desktop.rs"
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "json"] }
+serde = { version = "1", features = ["derive"] }
+tauri = "2"
+
+[target.'cfg(windows)'.dependencies]
+wasapi = "0.27"

@@ -5,5 +5,5 @@ env_file: .env
 # 可选的本地词条导入目录。设为 null 时跳过目录导入。
 saved_wiki_pages_dir: null
 # 前端构建产物由 Web 服务挂载，训练与分析产物放到 outputs_dir。
-frontend_dist_dir: frontend/dist
+frontend_dist_dir: dashboard/dist
 outputs_dir: outputs
