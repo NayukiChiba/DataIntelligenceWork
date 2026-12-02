@@ -177,6 +177,8 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 | `validation_precision` | 0.95 | 选择拒识阈值时，验证集中已接受样本的最低准确率 |
 | `checkpoint_metric` | `balanced_macro_f1` | 使用干净与混音的平均 Macro-F1 选权重。`clean_accuracy` 优先选干净准确率，干净相同时选混音准确率 |
 | `cosine_margin` | 0.12 | 训练时从目标类余弦分数扣除的边距 |
+| `contrastive_weight` | 0.0 | 同角色对比损失与交叉熵联合训练时的权重，`0` 关闭 |
+| `contrastive_temperature` | 0.1 | 对比学习的余弦相似度温度 |
 | `mix_probability` | 0.75 | 训练窗口混入背景声的概率 |
 | `snr_min_db`、`snr_max_db` | 0、22 | 随机背景混音的信噪比范围，单位为 dB |
 | `time_mask_frames` | 15 | 训练频谱的最大时间遮挡帧数 |

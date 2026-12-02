@@ -26,6 +26,8 @@ uv run --locked -m main evaluate-custom-speaker <run_id>
 
 短语音训练实验可以通过 `short_window_probability` 让较长录音随机提供更短的训练窗口。也可以通过 `--initialize-from RUN_ID` 使用已经完成的同源自研权重继续训练。新运行单独保存曲线并记录来源运行、轮次和权重 SHA-256。
 
+`contrastive_weight` 大于 `0` 时，将同角色的两条台词排进同一批，并联合训练分类损失和监督对比损失。两种损失共享同一次时频编码，对比损失单独生成训练曲线。[监督对比学习论文](https://proceedings.neurips.cc/paper/2020/hash/d89a66c7c80a29b1bdbab0f2a1a94af8-Abstract.html)
+
 门槛为干净测试至少 885／962 正确、模拟混音至少 814／962 正确、43 个剧情窗口至少 29 个正确且至多 1 个误判。评估通过时发布该自研权重，日常识别默认使用已经发布的权重。
 
 ## 产物
