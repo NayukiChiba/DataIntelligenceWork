@@ -13,6 +13,8 @@ from torchaudio.transforms import MelSpectrogram
 from configs.configs import SpeakerTrainingConfig
 from src.infrastructure.common.audio_format import decode_dialogue_pcm
 
+PCM_SAMPLE_WIDTH_BYTES = 2
+
 
 class LogMelFrontend(nn.Module):
     """生成 Log-Mel 并标记每个窗口的有效帧。
@@ -45,11 +47,19 @@ class LogMelFrontend(nn.Module):
     def forward(
         self, audio: torch.Tensor, lengths: torch.Tensor
     ) -> tuple[torch.Tensor, torch.Tensor]:
-        """归一化真实帧，填充部分保持为零。"""
+        """计算 Log-Mel 并在有效帧上归一化。
+
+        Args:
+            audio: 批量音频，短片段已补齐到固定窗口长度。
+            lengths: 每段音频在补齐前的有效采样点数。
+        Returns:
+            带单通道维的频谱和每段音频的有效帧数。
+        """
         values = self.transform(audio).clamp_min(1e-6).log()
         frames = ((lengths - self.n_fft) // self.hop_length + 1).clamp(
             min=1, max=values.shape[-1]
         )
+        # 补零产生的时间帧不参与均值和方差统计。
         mask = (
             torch.arange(values.shape[-1], device=values.device)[None] < frames[:, None]
         )[:, None]
@@ -85,6 +95,7 @@ def iter_windows(
 
 def window_offsets(length: int, size: int) -> Iterator[int]:
     """在保留完整尾部的前提下选择最少的窗口。"""
+    # 最后一个窗口贴住录音末尾，长录音的尾部也能获得模型评分。
     last = max(length - size, 0)
     yield from range(0, last, size)
     yield last
@@ -92,8 +103,8 @@ def window_offsets(length: int, size: int) -> Iterator[int]:
 
 def pad_window(pcm: bytes, size: int) -> tuple[torch.Tensor, int]:
     """把小端 16 位 PCM 转成固定长度的浮点张量。"""
-    length = len(pcm) // 2
-    if not length or length > size or len(pcm) != 2 * length:
+    length, remainder = divmod(len(pcm), PCM_SAMPLE_WIDTH_BYTES)
+    if not 0 < length <= size or remainder:
         raise ValueError("PCM 窗口的字节数无效")
     audio = torch.zeros(size, dtype=torch.float32)
     audio[:length] = torch.frombuffer(bytearray(pcm), dtype=torch.int16).float() / 32768
@@ -102,9 +113,11 @@ def pad_window(pcm: bytes, size: int) -> tuple[torch.Tensor, int]:
 
 def validate_wave(audio: wave.Wave_read, path: Path, sample_rate: int) -> int:
     """读取已经标准化的 WAV 头部。"""
-    if audio.getparams()[:3] != (1, 2, sample_rate) or audio.getnframes() <= 0:
+    expected = (1, PCM_SAMPLE_WIDTH_BYTES, sample_rate)
+    frames = audio.getnframes()
+    if audio.getparams()[:3] != expected or frames <= 0:
         raise ValueError(f"正式样本的 WAV 格式无效：{path.name}")
-    return audio.getnframes()
+    return frames
 
 
 def decode_inference_audio(

@@ -43,8 +43,16 @@ class SpeakerCnn(nn.Module):
         )
 
     def forward(self, features: torch.Tensor, frames: torch.Tensor) -> torch.Tensor:
-        """在有效时间帧上计算均值和标准差，再进行角色分类。"""
+        """对有效时序特征做统计池化，输出角色分类分数。
+
+        Args:
+            features: 形状为批量、通道、Mel 频带、时间帧的频谱张量。
+            frames: 每条频谱在卷积前的有效时间帧数。
+        Returns:
+            每条录音对应的角色 logits，保留输入批次顺序。
+        """
         encoded = self.encoder(features).float()
+        # 三层池化都向上取整，掩码需要按同样的规则缩短。
         pooled_frames = ((frames + 7) // 8).clamp(max=encoded.shape[-1])
         mask = (
             torch.arange(encoded.shape[-1], device=encoded.device)[None]

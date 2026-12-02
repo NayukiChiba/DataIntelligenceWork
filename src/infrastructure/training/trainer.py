@@ -81,6 +81,7 @@ def fit_speaker(
         最佳检查点及其固定测试集评估结果。
     """
     dataset_splits, labels = load_examples(dataset.processed_dir, manifest)
+    # 在 CUDA 运算之前设置 cuBLAS 工作区，以支持确定性训练。
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     device = select_device(settings.device)
     if device.type == "cpu":
@@ -105,6 +106,7 @@ def fit_speaker(
         torch.tensor([item.label for item in dataset_splits["train"]]),
         minlength=len(labels),
     )
+    # 按训练频数的平方根倒数加权，并将平均权重缩放到 1。
     class_weights = training_counts.float().rsqrt().to(device)
     class_weights /= class_weights.mean()
     metadata = {
@@ -202,6 +204,7 @@ def fit_speaker(
                     },
                 }
             )
+            # 最佳轮次仅由验证集决定，复制参数以免后续训练覆盖。
             if best is None or validation["macro_f1"] > best["validation_macro_f1"]:
                 best = {
                     **metadata,
@@ -216,6 +219,7 @@ def fit_speaker(
                 stale = 0
             else:
                 stale += 1
+            # last.pt 保存下一轮开始前的调度器和随机状态，用于精确续训。
             scheduler.step()
             save_checkpoint(
                 run.weights / "last.pt",
@@ -287,6 +291,7 @@ def fit_speaker(
                 },
                 len(history) + 1,
             )
+        # 权重和报告都发布成功后，再更新默认推理入口。
         mark_completed(run)
     return SpeakerTrainingResult(
         run.run_id,
