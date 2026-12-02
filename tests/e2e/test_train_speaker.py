@@ -124,7 +124,8 @@ def test_custom_training_and_recording_use_separate_checkpoints(
             ),
             encoding="utf-8",
         )
-        story = {"known": 43, "correct": 28, "wrong": 1}
+        story = {"known": 43, "correct": 28, "wrong": 1, "rejected": 14}
+        cam_story = {"known": 43, "correct": 29, "wrong": 1, "rejected": 13}
         with monkeypatch.context() as evaluation_setup:
             evaluation_setup.setattr(
                 SpeakerModels,
@@ -133,7 +134,11 @@ def test_custom_training_and_recording_use_separate_checkpoints(
             )
             evaluation_setup.setattr(
                 "src.infrastructure.training.custom.story_evaluation.evaluate_story",
-                lambda *_args: (story, [], {"campp": {}, "campp_recorded": {}}),
+                lambda *_args: (
+                    story,
+                    [],
+                    {"campp": cam_story, "campp_recorded": cam_story},
+                ),
             )
             evaluation = custom_api.evaluate_custom_speaker(run_id, lambda _: None)
             assert evaluation["custom_test"]["mixed"]["samples"] == 2
@@ -142,6 +147,8 @@ def test_custom_training_and_recording_use_separate_checkpoints(
                 custom_api.evaluate_custom_speaker(run_id, lambda _: None) == evaluation
             )
         assert [step for _, step, _ in recorded_steps] == [1, 2, 3]
+        assert recorded_steps[-1][2]["story/correct"] == 28
+        assert recorded_steps[-1][2]["campp_story/correct"] == 29
         monkeypatch.setattr(
             custom_api,
             "custom_speaker_training_config",

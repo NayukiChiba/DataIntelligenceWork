@@ -224,29 +224,6 @@ def evaluate_custom_speaker(run_id: str, notify: Callable[[str], None]) -> Field
     ):
         raise ValueError("自研测试清单与基线指纹、样本数或运行标识不一致")
 
-    log_path = directory / "swanlab_steps.json"
-    logged = json.loads(log_path.read_bytes())
-    step = metrics["epochs"] + 1
-    if logged[-1]["step"] < step:
-        scalars = {
-            f"test_{condition}/{key}": score[key]
-            for condition, score in metrics["test"].items()
-            for key in CURVE_METRICS
-        }
-        with track_training(
-            run_id,
-            directory / "swanlab",
-            {
-                "architecture": metrics["architecture"],
-                "manifest_sha256": metrics["manifest_sha256"],
-            },
-            settings=swanlab_config,
-            env_file=paths.env_file,
-            notify=notify,
-        ) as log:
-            if log:
-                log(scalars, step)
-        write_json(log_path, [*logged, {"step": step, "metrics": scalars}])
     scorer = CustomSpeakerScorer(
         weights / run_id / "best.pt", speaker_training_config.device
     )
@@ -276,4 +253,47 @@ def evaluate_custom_speaker(run_id: str, notify: Callable[[str], None]) -> Field
     }
     write_json(directory / "benchmark.json", result)
     publish_if_passed(weights, run_id, checks)
+
+    log_path = directory / "swanlab_steps.json"
+    logged = json.loads(log_path.read_bytes())
+    if "story/correct" not in logged[-1]["metrics"]:
+        scalars = {
+            f"{name}/{key}": scores[key]
+            for name, scores in (
+                ("story", story),
+                ("campp_story", story_baselines["campp"]),
+            )
+            for key in ("correct", "wrong", "rejected")
+        }
+        if logged[-1]["step"] <= metrics["epochs"]:
+            scalars.update(
+                {
+                    f"test_{condition}/{key}": score[key]
+                    for condition, score in metrics["test"].items()
+                    for key in CURVE_METRICS
+                }
+            )
+        step = logged[-1]["step"] + 1
+        metadata = {
+            key: metrics[key]
+            for key in (
+                "architecture",
+                "manifest_sha256",
+                "settings",
+                "augmentation",
+                "initialized_from",
+            )
+            if key in metrics
+        }
+        with track_training(
+            run_id,
+            directory / "swanlab",
+            metadata,
+            settings=swanlab_config,
+            env_file=paths.env_file,
+            notify=notify,
+        ) as log:
+            if log:
+                log(scalars, step)
+        write_json(log_path, [*logged, {"step": step, "metrics": scalars}])
     return result

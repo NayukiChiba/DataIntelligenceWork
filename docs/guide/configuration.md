@@ -212,6 +212,6 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 | `workspace` | `null` | `DATA_INTELLIGENCE_SWANLAB_WORKSPACE`，省略时使用个人工作空间 |
 | `mode` | `auto` | `DATA_INTELLIGENCE_SWANLAB_MODE`，有密钥时在线记录，无密钥时离线记录。也可设为 `online`、`offline` 或 `disabled` |
 
-将 `.env.example` 作为模板，在被 Git 忽略的 `.env` 中填写 `DATA_INTELLIGENCE_SWANLAB_API_KEY`，也可以通过进程环境设置。在线记录使用官方 SwanLab 服务。每轮记录训练和验证的 Loss、Accuracy、Macro-F1、学习率及耗时，评估完成后记录测试指标。
+将 `.env.example` 作为模板，在被 Git 忽略的 `.env` 中填写 `DATA_INTELLIGENCE_SWANLAB_API_KEY`，也可以通过进程环境设置。在线记录使用官方 SwanLab 服务。每轮记录训练和验证的 Loss、Accuracy、Macro-F1、学习率及耗时。固定验收完成后，同一实验追加测试指标，以及自研和 CAM++ 在剧情中的正确、误判和待确认数量。
 
 自研模型的 SwanLab 日志位于 `outputs/reports/speaker_custom/<run_id>/swanlab/`，本地图表由同一运行的 `history.json` 生成。
