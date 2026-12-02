@@ -22,7 +22,7 @@ uv run --locked -m main evaluate-custom-speaker <run_id>
 
 两条路线都从正式样本清单获取训练、验证和测试数据。自研模型使用 16 kHz、最长三秒的音频，训练时随机裁剪，加上可复现的合成背景与时频遮挡。模型只使用随机初始化的参数和角色标签训练。CAM++ 权重见[实时说话人配置](./configuration.md#实时说话人配置)。
 
-`--validation-only` 按干净和混音验证的平均 Macro-F1 选最佳轮次，并在验证集校准置信度。选定运行后执行 `evaluate-custom-speaker`，对照固定的干净、模拟混音及剧情窗口。剧情评估依赖 `outputs/reports/speaker_story_eval/external_story_windows.json` 中的人工标注时间，在线读取 B 站公开音轨。
+`--validation-only` 在验证集选最佳轮次和置信阈值。默认按干净与混音的平均 Macro-F1 排序，也可以用 `checkpoint_metric` 优先比较干净准确率。选定运行后执行 `evaluate-custom-speaker`，对照固定的干净、模拟混音及剧情窗口。剧情评估依赖 `outputs/reports/speaker_story_eval/external_story_windows.json` 中的人工标注时间，在线读取 B 站公开音轨。
 
 短语音训练实验可以通过 `short_window_probability` 让较长录音随机提供更短的训练窗口。也可以通过 `--initialize-from RUN_ID` 使用已经完成的同源自研权重继续训练。新运行单独保存曲线并记录来源运行、轮次和权重 SHA-256。
 

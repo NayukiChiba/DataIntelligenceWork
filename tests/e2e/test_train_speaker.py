@@ -131,6 +131,14 @@ def test_custom_training_and_recording_use_separate_checkpoints(
         assert not evaluation["promoted"]
         assert custom_api.evaluate_custom_speaker(run_id, lambda _: None) == evaluation
         assert [step for _, step, _ in recorded_steps] == [1, 2, 3]
+        monkeypatch.setattr(
+            custom_api,
+            "custom_speaker_training_config",
+            {
+                **custom_api.custom_speaker_training_config,
+                "checkpoint_metric": "clean_accuracy",
+            },
+        )
         continued = custom_api.train_custom_speaker(
             dataset_dir=dataset,
             outputs_dir=outputs,
@@ -138,6 +146,7 @@ def test_custom_training_and_recording_use_separate_checkpoints(
             initialize_from=run_id,
         )
         assert continued["run_id"] != run_id
+        assert continued["augmentation"]["checkpoint_metric"] == "clean_accuracy"
         assert continued["initialized_from"] == {
             "run_id": run_id,
             "epoch": result["best_epoch"],

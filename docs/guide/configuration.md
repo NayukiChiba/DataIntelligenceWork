@@ -170,11 +170,12 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 | --- | ---: | --- |
 | `architecture` | `spectral_residual_cosine_v2` | 时频残差网络与余弦分类头 |
 | `epochs` | 80 | 最大训练轮次 |
-| `patience` | 14 | 干净与混音验证的平均 Macro-F1 连续无提升的早停轮次 |
+| `patience` | 14 | 最佳权重的验证指标连续无提升时的早停轮次 |
 | `learning_rate` | 0.0012 | AdamW 峰值学习率 |
 | `warmup_epochs` | 4 | 线性增加学习率的轮次，之后使用余弦衰减 |
 | `ema_decay` | 0.99 | 验证用参数滑动平均的衰减系数，`0` 关闭 |
 | `validation_precision` | 0.95 | 选择拒识阈值时，验证集中已接受样本的最低准确率 |
+| `checkpoint_metric` | `balanced_macro_f1` | 使用干净与混音的平均 Macro-F1 选权重。`clean_accuracy` 优先选干净准确率，干净相同时选混音准确率 |
 | `cosine_margin` | 0.12 | 训练时从目标类余弦分数扣除的边距 |
 | `mix_probability` | 0.75 | 训练窗口混入背景声的概率 |
 | `snr_min_db`、`snr_max_db` | 0、22 | 随机背景混音的信噪比范围，单位为 dB |

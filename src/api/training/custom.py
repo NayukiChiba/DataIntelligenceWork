@@ -57,6 +57,7 @@ def train_custom_speaker(
             "warmup_epochs",
             "ema_decay",
             "validation_precision",
+            "checkpoint_metric",
             "short_window_probability",
             "short_window_min_ms",
             "short_window_max_ms",
@@ -94,6 +95,8 @@ def train_custom_speaker(
         raise ValueError("训练短窗口的概率或时长配置无效")
     if not 0.5 <= augmentation["validation_precision"] < 1:
         raise ValueError("验证集接受准确率须介于 0.5 和 1 之间")
+    if augmentation["checkpoint_metric"] not in ("balanced_macro_f1", "clean_accuracy"):
+        raise ValueError("最佳权重的验证指标配置无效")
     dataset = VoiceDataPaths((dataset_dir or paths.voice_dataset_dir).resolve())
     outputs = OutputPaths((outputs_dir or paths.outputs_dir).resolve())
     if outputs.root_dir.is_relative_to(dataset.root_dir):

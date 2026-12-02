@@ -378,7 +378,7 @@ def train_custom(
     short_max = augmentation["short_window_max_ms"] * settings.sample_rate_hz // 1000
     bank = make_background_bank(size, settings.sample_rate_hz, settings.seed)
     history = []
-    best_score = -1.0
+    best_score = (-1.0, -1.0)
     best_epoch = 0
     metadata = {
         "architecture": architecture,
@@ -464,10 +464,17 @@ def train_custom(
                 stats[f"validation_{condition}"] = _measure(
                     _evaluate(evaluated, batches, device), val_targets, labels, 0.5
                 )
-            score = (
+            mean_f1 = (
                 stats["validation_clean"]["macro_f1"]
                 + stats["validation_mixed"]["macro_f1"]
             ) / 2
+            clean_accuracy = stats["validation_clean"]["accuracy"]
+            mixed_accuracy = stats["validation_mixed"]["accuracy"]
+            score = (
+                (clean_accuracy, mixed_accuracy)
+                if augmentation["checkpoint_metric"] == "clean_accuracy"
+                else (mean_f1, clean_accuracy)
+            )
             metrics = {
                 f"{split}/{key}": data[key]
                 for split, data in stats.items()
@@ -497,8 +504,8 @@ def train_custom(
                 write_custom_figures(figures_dir, history, best_epoch)
             scheduler.step()
             notify(
-                f"Epoch {epoch:02}/{settings.epochs} | val clean {stats['validation_clean']['accuracy']:.2%} | "
-                f"val mixed {stats['validation_mixed']['accuracy']:.2%} | mean F1 {score:.4f} | {metrics['epoch_seconds']:.1f}s",
+                f"Epoch {epoch:02}/{settings.epochs} | val clean {clean_accuracy:.2%} | "
+                f"val mixed {mixed_accuracy:.2%} | mean F1 {mean_f1:.4f} | {metrics['epoch_seconds']:.1f}s",
             )
             if epoch - best_epoch >= settings.patience:
                 break

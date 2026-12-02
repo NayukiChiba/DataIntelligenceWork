@@ -4,6 +4,7 @@ cosine_margin: 0.12
 warmup_epochs: 4
 ema_decay: 0.99
 validation_precision: 0.95
+checkpoint_metric: balanced_macro_f1
 seed: 42
 batch_size: 32
 epochs: 80
