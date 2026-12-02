@@ -82,6 +82,27 @@ class CustomSpeakerScorer:
             isfinite(self._temperature) and self._temperature > 0
         ):
             raise ValueError("自研模型校准信息无效")
+        self._same_actor_roles: frozenset[str] = frozenset()
+        self._same_actor_threshold = self.threshold
+        group = checkpoint.get("same_actor_acceptance")
+        if group is not None:
+            if not isinstance(group, dict):
+                raise ValueError("同演员角色的阈值信息无效")
+            roles = group.get("roles")
+            threshold = group.get("threshold")
+            if (
+                not isinstance(roles, list)
+                or not roles
+                or any(
+                    not isinstance(role, str) or role not in self.labels
+                    for role in roles
+                )
+                or not isinstance(threshold, (int, float))
+                or not self.threshold <= threshold <= 1
+            ):
+                raise ValueError("同演员角色的列表或阈值无效")
+            self._same_actor_roles = frozenset(roles)
+            self._same_actor_threshold = float(threshold)
         self._device = select_device(requested_device)
         members, weights = [checkpoint], [1.0]
         self._frequency_weight = 0.0
@@ -178,4 +199,18 @@ class CustomSpeakerScorer:
     def predict(self, pcm: bytes) -> tuple[str, str | None, float]:
         """返回最高分角色、通过阈值的角色和校准置信度。"""
         label, score = best_label(self.logits(pcm), self.labels)
-        return label, label if score >= self.threshold else None, score
+        return label, label if score >= self.threshold_for(label) else None, score
+
+    def threshold_for(self, label: str, /) -> float:
+        """返回该角色经过验证校准的接受阈值。
+
+        Args:
+            label: 模型预测的角色标签。
+        Returns:
+            适用的全局或同演员分组阈值。
+        """
+        return (
+            self._same_actor_threshold
+            if label in self._same_actor_roles
+            else self.threshold
+        )

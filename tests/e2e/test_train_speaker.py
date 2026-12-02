@@ -217,6 +217,7 @@ def test_custom_training_and_recording_use_separate_checkpoints(
             {
                 **ensemble_api.custom_ensemble_config,
                 "frequency_consistency_weight": 0.45,
+                "same_actor_precision": 0.995,
             },
         )
         combined = ensemble_api.combine_custom_speakers(
@@ -232,6 +233,8 @@ def test_custom_training_and_recording_use_separate_checkpoints(
         ]
         assert combined["validation"]["mixed"]["samples"] == 2
         assert combined["frequency_consistency_weight"] == 0.45
+        assert combined["same_actor_acceptance"]["roles"] == ["Aether", "Paimon"]
+        assert combined["same_actor_acceptance"]["threshold"] >= combined["threshold"]
         assert (
             outputs
             / "figures"

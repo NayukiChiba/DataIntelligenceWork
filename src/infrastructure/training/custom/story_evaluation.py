@@ -214,7 +214,7 @@ def evaluate_story(
             predictions[key] = {
                 "top1": top,
                 "accepted_label": top
-                if rms >= silence_threshold and confidence >= model.threshold
+                if rms >= silence_threshold and confidence >= model.threshold_for(top)
                 else None,
                 "confidence": confidence,
             }

@@ -23,6 +23,10 @@ class SpeakerScorer(Protocol):
         """返回一段 16 kHz 单声道 PCM 的分类 logits。"""
         ...
 
+    def threshold_for(self, label: str, /) -> float:
+        """返回该角色用于接受预测的置信阈值。"""
+        ...
+
 
 def best_label(logits: NDArray[np.float32], labels: list[str]) -> tuple[str, float]:
     """稳定计算最高分类概率并返回对应角色。"""

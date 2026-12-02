@@ -29,7 +29,7 @@ def score_recording(
         timeout: 解码超时秒数。
         scorer: 已选定的说话人模型。
     Returns:
-        按时间轴顺序排列的片段、角色最高分及其置信度。
+        按时间轴顺序排列的片段、可接受的角色及其置信度。
     """
     pcm = decode_inference_audio(
         audio_path,
@@ -63,5 +63,6 @@ def score_recording(
             for offset in window_offsets(frames, WINDOW_SAMPLES)
         ]
         speaker, confidence = best_label(np.mean(logits, axis=0), scorer.labels)
-        predictions.append((segment, speaker, confidence))
+        accepted = speaker if confidence >= scorer.threshold_for(speaker) else None
+        predictions.append((segment, accepted, confidence))
     return predictions

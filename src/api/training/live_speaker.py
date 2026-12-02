@@ -68,7 +68,7 @@ class LiveModel:
             model = self._models.select()
             label, confidence = best_label(model.logits(pcm), model.labels)
             return (
-                label if confidence >= model.threshold else None,
+                label if confidence >= model.threshold_for(label) else None,
                 confidence,
                 model.run_id,
             )

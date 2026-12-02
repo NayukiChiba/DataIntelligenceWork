@@ -126,4 +126,14 @@ class LiveEmbeddingScorer:
     def score(self, pcm: bytes) -> tuple[str | None, float]:
         """将低于验证阈值的角色预测留待确认。"""
         label, confidence = best_label(self.logits(pcm), self.labels)
-        return label if confidence >= self.threshold else None, confidence
+        return label if confidence >= self.threshold_for(label) else None, confidence
+
+    def threshold_for(self, label: str, /) -> float:
+        """返回 CAM++ 分类头的统一阈值。
+
+        Args:
+            label: 模型预测的角色标签。
+        Returns:
+            所有角色使用的接受阈值。
+        """
+        return self.threshold

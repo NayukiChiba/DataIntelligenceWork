@@ -272,7 +272,10 @@ def _evaluate(
 
 
 def _measure(
-    logits: torch.Tensor, targets: torch.Tensor, labels: list[str], threshold: float
+    logits: torch.Tensor,
+    targets: torch.Tensor,
+    labels: list[str],
+    threshold: float | torch.Tensor,
 ) -> Fields:
     if not torch.isfinite(logits).all():
         raise RuntimeError("分类分数出现非有限值")
@@ -280,7 +283,10 @@ def _measure(
     confusion = confusion_counts(targets, predictions, len(labels)).reshape(
         len(labels), -1
     )
-    accepted = scores >= threshold
+    minimum = (
+        threshold[predictions] if isinstance(threshold, torch.Tensor) else threshold
+    )
+    accepted = scores >= minimum
     correct = predictions == targets
     metrics = speaker_metrics(
         confusion.tolist(), labels, F.cross_entropy(logits, targets).item()
@@ -315,23 +321,51 @@ def calibrate(
         key=lambda candidate: F.cross_entropy(logits / candidate, targets).item(),
     )
     scores, predicted = (logits / temperature).softmax(1).max(1)
+    threshold, eligible = select_acceptance_threshold(
+        scores, predicted == targets, target_precision
+    )
+    return temperature, threshold, eligible
+
+
+def select_acceptance_threshold(
+    scores: torch.Tensor,
+    correct: torch.Tensor,
+    target_precision: float,
+    *,
+    minimum_threshold: float = 0.5,
+) -> tuple[float, bool]:
+    """在指定队列中选择满足验证准确率的最低接受阈值。
+
+    Args:
+        scores: 此队列的已校准最高分类概率。
+        correct: 各样本的最高分角色是否正确。
+        target_precision: 已接受样本的目标准确率。
+        minimum_threshold: 所选阈值应满足的下限。
+    Returns:
+        阈值和是否同时达到精确率及至少三十条接受记录。
+    """
+    if len(scores) < 30:
+        return 1.0, False
     order = scores.argsort(descending=True)
     sorted_scores = scores[order]
-    cumulative = (predicted[order] == targets[order]).cumsum(0)
-    count = torch.arange(1, len(scores) + 1)
+    cumulative = correct[order].cumsum(0)
+    count = torch.arange(1, len(scores) + 1, device=scores.device)
     # 在同分样本的最后一项计算阈值，监控展示口径与运行时的 >= 一致。
     boundaries = torch.cat(
-        (sorted_scores[:-1] != sorted_scores[1:], torch.tensor([True]))
+        (
+            sorted_scores[:-1] != sorted_scores[1:],
+            torch.ones_like(sorted_scores[:1], dtype=torch.bool),
+        )
     )
     valid = (
         boundaries
-        & (sorted_scores >= 0.5)
+        & (sorted_scores >= minimum_threshold)
         & (count >= 30)
         & (cumulative >= target_precision * count)
     )
     if valid.any():
-        return temperature, float(sorted_scores[valid][-1]), True
-    return temperature, 1.0, False
+        return float(sorted_scores[valid][-1]), True
+    return 1.0, False
 
 
 def train_custom(
@@ -761,12 +795,13 @@ def evaluate_checkpoint_test(
     if checkpoint["architecture"] == ENSEMBLE_ARCHITECTURE:
         scorer = CustomSpeakerScorer(checkpoint_path, requested_device)
         [scores], targets = score_evaluation_windows([scorer], examples, settings)
+        thresholds = torch.tensor([scorer.threshold_for(label) for label in labels])
         return {
             name: _measure(
                 logits / checkpoint["temperature"],
                 targets,
                 labels,
-                checkpoint["threshold"],
+                thresholds,
             )
             for name, logits in scores.items()
         }

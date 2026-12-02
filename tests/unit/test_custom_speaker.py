@@ -29,6 +29,7 @@ from src.infrastructure.training.custom.story_evaluation import (
 from src.infrastructure.training.custom.trainer import (
     make_background_bank,
     mix_training_window,
+    select_acceptance_threshold,
 )
 from src.infrastructure.training.shared.dataset import SpeakerExample
 
@@ -142,6 +143,16 @@ def test_frequency_consistency_scales_scores_using_agreement() -> None:
     assert torch.equal(scaled.argmax(1), scores.argmax(1))
 
 
+def test_shared_actor_threshold_respects_precision_and_ties() -> None:
+    scores = torch.tensor([0.995] * 32 + [0.96] * 2 + [0.90] * 35)
+    correct = torch.tensor([True] * 32 + [False] * 2 + [True] * 35)
+    threshold, success = select_acceptance_threshold(
+        scores, correct, 0.995, minimum_threshold=0.76
+    )
+    assert success and threshold == pytest.approx(0.995)
+    assert select_acceptance_threshold(scores[:12], correct[:12], 0.995) == (1.0, False)
+
+
 def test_same_actor_loss_only_compares_roles_in_the_same_group() -> None:
     labels = ["Dori", "Mualani", "Paimon"]
     mask = actor_role_mask(labels, {"演员": {"Dori": [1], "Mualani": [2]}})
@@ -198,7 +209,10 @@ def test_story_replays_identical_pcm_for_baseline_and_candidate(
             return np.array([1.0, 0.0], dtype=np.float32)
 
         return SimpleNamespace(
-            labels=["Paimon", "Lumine"], logits=logits, threshold=threshold
+            labels=["Paimon", "Lumine"],
+            logits=logits,
+            threshold=0.5,
+            threshold_for=lambda label: threshold if label == "Paimon" else 0.5,
         )
 
     metrics, windows, baseline = story_evaluation.evaluate_story(

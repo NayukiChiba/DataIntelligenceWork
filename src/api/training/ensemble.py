@@ -37,6 +37,7 @@ def combine_custom_speakers(
     Raises:
         ValueError: 来源相同、运行标识或融合配置无效。
     """
+    from src.infrastructure.acquisition.voice_cast import read_shared_voice_cast
     from src.infrastructure.processing.analysis_files import read_processed_samples
     from src.infrastructure.training.custom.ensemble import fit_ensemble
     from src.infrastructure.training.custom.results import write_ensemble_figure
@@ -53,6 +54,7 @@ def combine_custom_speakers(
     precision = custom_ensemble_config["validation_precision"]
     consistency = custom_ensemble_config["frequency_consistency_weight"]
     strength = custom_ensemble_config["frequency_probe_strength"]
+    same_actor_precision = custom_ensemble_config["same_actor_precision"]
     if (
         not isinstance(ratios, tuple)
         or not ratios
@@ -66,6 +68,8 @@ def combine_custom_speakers(
         or not 0 <= consistency < 1
         or type(strength) not in (int, float)
         or not 0 < strength < 1
+        or type(same_actor_precision) not in (int, float)
+        or not (same_actor_precision == 0 or 0.5 <= same_actor_precision <= 1)
     ):
         raise ValueError("融合比例或验证目标准确率配置无效")
 
@@ -75,6 +79,11 @@ def combine_custom_speakers(
         raise ValueError("训练产物目录必须位于数据集之外")
     rows, fingerprint, _ = read_processed_samples(dataset.processed_dir)
     splits, labels = load_examples(dataset.processed_dir, rows)
+    cast = (
+        read_shared_voice_cast(dataset.raw_dir / "sources", labels)
+        if same_actor_precision
+        else None
+    )
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid4().hex[:8]
     weights = outputs.weights_dir / "speaker_custom"
     reports = outputs.reports_dir / "speaker_custom" / run_id
@@ -92,6 +101,8 @@ def combine_custom_speakers(
         speaker_training_config.device,
         frequency_consistency_weight=consistency,
         frequency_probe_strength=strength,
+        voice_cast=cast,
+        same_actor_precision=same_actor_precision,
     )
     save_checkpoint(weights / run_id / "best.pt", checkpoint)
     write_json(reports / "validation_metrics.json", result)
@@ -128,7 +139,9 @@ def combine_custom_speakers(
                 "threshold",
                 "frequency_consistency_weight",
                 "frequency_probe_strength",
+                "same_actor_acceptance",
             )
+            if key in result
         },
         settings=swanlab_config,
         env_file=paths.env_file,

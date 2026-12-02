@@ -303,6 +303,7 @@ def evaluate_custom_speaker(run_id: str, notify: Callable[[str], None]) -> Field
                 "threshold",
                 "frequency_consistency_weight",
                 "frequency_probe_strength",
+                "same_actor_acceptance",
             )
             if key in metrics
         }
