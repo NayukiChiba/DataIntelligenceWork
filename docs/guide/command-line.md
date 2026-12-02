@@ -87,6 +87,7 @@ PyTorch、TorchAudio 及绘图和解码库是项目运行依赖，均随 `uv.loc
 | 命令 | 参数 | 默认值及用途 |
 | --- | --- | --- |
 | `train-custom-speaker` | `--validation-only` | 仅在训练集和验证集上做选型，生成可校准的最佳权重 |
+| `train-custom-speaker` | `--initialize-from RUN_ID` | 省略时随机初始化。指定同一清单和架构的已完成自研运行时，沿用该权重并重新初始化优化器 |
 | `predict-speaker` | `AUDIO` | 必填。待识别的 WAV 或 MP3 文件 |
 | `predict-speaker` | `--segments PATH` | 省略时识别整条单段录音。提供 JSONL 时按已有时间轴识别每句 |
 | `predict-speaker` | `--checkpoint PATH` | 省略时使用当前实时模型。也可直接指定自研运行的 `best.pt` |

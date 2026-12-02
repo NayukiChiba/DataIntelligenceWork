@@ -24,6 +24,8 @@ uv run --locked -m main evaluate-custom-speaker <run_id>
 
 `--validation-only` 按干净和混音验证的平均 Macro-F1 选最佳轮次，并在验证集校准置信度。选定运行后执行 `evaluate-custom-speaker`，对照固定的干净、模拟混音及剧情窗口。剧情评估依赖 `outputs/reports/speaker_story_eval/external_story_windows.json` 中的人工标注时间，在线读取 B 站公开音轨。
 
+短语音训练实验可以通过 `short_window_probability` 让较长录音随机提供更短的训练窗口。也可以通过 `--initialize-from RUN_ID` 使用已经完成的同源自研权重继续训练。新运行单独保存曲线并记录来源运行、轮次和权重 SHA-256。
+
 门槛为干净测试至少 885／962 正确、模拟混音至少 814／962 正确、43 个剧情窗口至少 29 个正确且至多 1 个误判。评估通过时发布该自研权重，日常识别默认使用已经发布的权重。
 
 ## 产物

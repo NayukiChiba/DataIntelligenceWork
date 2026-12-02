@@ -174,11 +174,14 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 | `learning_rate` | 0.0012 | AdamW 峰值学习率 |
 | `warmup_epochs` | 4 | 线性增加学习率的轮次，之后使用余弦衰减 |
 | `ema_decay` | 0.99 | 验证用参数滑动平均的衰减系数，`0` 关闭 |
+| `validation_precision` | 0.95 | 选择拒识阈值时，验证集中已接受样本的最低准确率 |
 | `cosine_margin` | 0.12 | 训练时从目标类余弦分数扣除的边距 |
 | `mix_probability` | 0.75 | 训练窗口混入背景声的概率 |
 | `snr_min_db`、`snr_max_db` | 0、22 | 随机背景混音的信噪比范围，单位为 dB |
 | `time_mask_frames` | 15 | 训练频谱的最大时间遮挡帧数 |
 | `frequency_mask_bands` | 6 | 训练频谱的最大频率遮挡带数 |
+| `short_window_probability` | 0.0 | 将长语音随机截短的概率，`0` 关闭 |
+| `short_window_min_ms`、`short_window_max_ms` | 1050、2200 | 短语音增强的时长范围，单位为毫秒 |
 
 ## 实时说话人配置
 
