@@ -45,6 +45,8 @@ uv run --locked -m main evaluate-custom-speaker <ensemble_run>
 
 两份权重各用原有的 Log-Mel 特征参数处理同一个三秒窗口。融合比例按干净验证正确数选择，分数相同时比较混音验证。选中后单独校准阈值，并记录来源标识、权重指纹及各比例的验证分数。固定测试和真实剧情沿用相同门槛。各比例的对照图在融合运行的 `validation_options.png` 中，SwanLab 也保存对应验证点。
 
+启用 `frequency_consistency_weight` 时，在同一窗口构造两种轻微频响变化。变化后的角色预测越不稳定，融合分数的整体缩放越大。拒识阈值用缩放后的验证得分重新校准，角色排名来自原窗口。
+
 ## 产物
 
 | 位置 | 内容 |

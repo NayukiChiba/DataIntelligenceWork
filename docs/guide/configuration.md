@@ -197,6 +197,8 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 | --- | --- | --- |
 | `reference_weights` | `[0.35, 0.5, 0.65]` | 参考模型在融合中的候选占比，另一模型使用剩余占比 |
 | `validation_precision` | 0.98 | 选择融合拒识阈值时的验证接受准确率目标 |
+| `frequency_consistency_weight` | 0.0 | 两种频响扰动均不支持原预测时的最大分数缩放幅度，`0` 关闭，范围为 `[0, 1)` |
+| `frequency_probe_strength` | 0.38 | 两种频响扰动的有符号系数的绝对值，范围为 `(0, 1)` |
 
 ## 实时说话人配置
 
