@@ -23,3 +23,6 @@ frequency_mask_bands: 6
 short_window_probability: 0.0
 short_window_min_ms: 1050
 short_window_max_ms: 2200
+# 重复训练集内自带的短台词，每次仍会独立执行随机增强。
+short_sample_repeats: 1
+short_sample_max_ms: 2000

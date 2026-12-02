@@ -186,6 +186,8 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 | `frequency_mask_bands` | 6 | 训练频谱的最大频率遮挡带数 |
 | `short_window_probability` | 0.0 | 将长语音随机截短的概率，`0` 关闭 |
 | `short_window_min_ms`、`short_window_max_ms` | 1050、2200 | 短语音增强的时长范围，单位为毫秒 |
+| `short_sample_repeats` | 1 | 每轮使用原始短台词的次数，每次独立增强 |
+| `short_sample_max_ms` | 2000 | 上述重复采样使用的原始短台词时长上限，单位为毫秒 |
 
 ## 实时说话人配置
 

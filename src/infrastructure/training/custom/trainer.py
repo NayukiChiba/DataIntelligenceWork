@@ -394,8 +394,16 @@ def train_custom(
         if augmentation["ema_decay"]
         else None
     )
+    original_training = splits["train"]
+    short_repeats = augmentation["short_sample_repeats"] - 1
+    short_samples = [
+        example
+        for example in original_training
+        if example.duration_ms <= augmentation["short_sample_max_ms"]
+    ]
+    training = original_training + short_samples * short_repeats
     counts = torch.bincount(
-        torch.tensor([example.label for example in splits["train"]]),
+        torch.tensor([example.label for example in training]),
         minlength=len(labels),
     )
     weights = counts.float().rsqrt().to(device)
@@ -415,6 +423,8 @@ def train_custom(
         "manifest_sha256": fingerprint,
         "run_id": run_id,
         "device": str(device),
+        "train_samples": len(original_training),
+        "train_windows_per_epoch": len(training),
     }
     if initialization is not None:
         metadata["initialized_from"] = initialization
@@ -435,7 +445,6 @@ def train_custom(
             train_logits = []
             train_targets = []
             contrastive_losses = []
-            training = splits["train"]
             batches = (
                 paired_batches(training, settings.batch_size, random)
                 if contrastive_model is not None

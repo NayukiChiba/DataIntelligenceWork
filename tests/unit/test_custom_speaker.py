@@ -82,7 +82,8 @@ def test_shorten_training_window_keeps_padding_and_seed() -> None:
 
 def test_contrastive_pairs_keep_all_samples_and_prefer_matching_roles() -> None:
     examples = [
-        SpeakerExample(str(index), Path(str(index)), index // 2) for index in range(6)
+        SpeakerExample(str(index), Path(str(index)), index // 2, 2200)
+        for index in range(6)
     ]
     batches = list(paired_batches(examples, 4, Random(12)))
     assert {example for batch in batches for example in batch} == set(examples)

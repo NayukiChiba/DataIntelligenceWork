@@ -64,6 +64,8 @@ def train_custom_speaker(
             "short_window_probability",
             "short_window_min_ms",
             "short_window_max_ms",
+            "short_sample_repeats",
+            "short_sample_max_ms",
         )
     }
     settings = replace(speaker_training_config, **config)
@@ -99,6 +101,15 @@ def train_custom_speaker(
         raise ValueError("训练短窗口的概率或时长配置无效")
     if not 0.5 <= augmentation["validation_precision"] < 1:
         raise ValueError("验证集接受准确率须介于 0.5 和 1 之间")
+    short_repeats = augmentation["short_sample_repeats"]
+    short_sample_maximum = augmentation["short_sample_max_ms"]
+    if not (
+        type(short_repeats) is int
+        and short_repeats >= 1
+        and type(short_sample_maximum) is int
+        and short_sample_maximum > 0
+    ):
+        raise ValueError("原始短台词的重复次数或时长配置无效")
     if augmentation["checkpoint_metric"] not in ("balanced_macro_f1", "clean_accuracy"):
         raise ValueError("最佳权重的验证指标配置无效")
     if not (

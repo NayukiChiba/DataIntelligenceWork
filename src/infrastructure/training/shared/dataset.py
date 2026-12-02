@@ -15,11 +15,13 @@ class SpeakerExample:
         sample_id: 可回查清单的唯一标识。
         audio_path: 解析后的标准化 WAV 路径。
         label: 按英文角色名排序的分类索引。
+        duration_ms: 正式清单记录的录音长度，单位为毫秒。
     """
 
     sample_id: str
     audio_path: Path
     label: int
+    duration_ms: int
 
 
 def load_examples(
@@ -37,7 +39,9 @@ def load_examples(
         if not path.is_relative_to(audio_root) or not path.is_file():
             raise ValueError(f"样本音频无法访问：{row['sample_id']}")
         splits[row["split"]].append(
-            SpeakerExample(row["sample_id"], path, indices[row["speaker"]])
+            SpeakerExample(
+                row["sample_id"], path, indices[row["speaker"]], row["duration_ms"]
+            )
         )
     if any(not examples for examples in splits.values()):
         raise ValueError("完整训练需要非空的训练、验证和测试集合")

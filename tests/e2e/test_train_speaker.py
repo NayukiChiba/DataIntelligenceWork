@@ -138,6 +138,7 @@ def test_custom_training_and_recording_use_separate_checkpoints(
                 **custom_api.custom_speaker_training_config,
                 "checkpoint_metric": "clean_accuracy",
                 "contrastive_weight": 0.1,
+                "short_sample_repeats": 2,
             },
         )
         continued = custom_api.train_custom_speaker(
@@ -148,6 +149,8 @@ def test_custom_training_and_recording_use_separate_checkpoints(
         )
         assert continued["run_id"] != run_id
         assert continued["augmentation"]["checkpoint_metric"] == "clean_accuracy"
+        assert continued["train_samples"] == 2
+        assert continued["train_windows_per_epoch"] == 4
         continued_report = outputs / "reports" / "speaker_custom" / continued["run_id"]
         first_epoch = json.loads((continued_report / "history.json").read_bytes())[0]
         assert "train/contrastive_loss" in first_epoch["metrics"]

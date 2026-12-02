@@ -26,6 +26,8 @@ uv run --locked -m main evaluate-custom-speaker <run_id>
 
 短语音训练实验可以通过 `short_window_probability` 让较长录音随机提供更短的训练窗口。也可以通过 `--initialize-from RUN_ID` 使用已经完成的同源自研权重继续训练。新运行单独保存曲线并记录来源运行、轮次和权重 SHA-256。
 
+`short_sample_repeats` 增加训练集中原始短台词的采样次数。每次采样单独执行随机增强，记录的 `train_samples` 和 `train_windows_per_epoch` 分别表示正式训练样本数和每轮训练窗口数。
+
 `background_context_probability` 将短台词放入随机位置的完整三秒背景窗口。台词之外的区间保留背景，信噪比按台词区间计算，模拟悬浮窗遇到的语音间隔。
 
 `contrastive_weight` 大于 `0` 时，将同角色的两条台词排进同一批，并联合训练分类损失和监督对比损失。两种损失共享同一次时频编码，对比损失单独生成训练曲线。[监督对比学习论文](https://proceedings.neurips.cc/paper/2020/hash/d89a66c7c80a29b1bdbab0f2a1a94af8-Abstract.html)
