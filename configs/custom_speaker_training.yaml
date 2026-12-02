@@ -14,6 +14,7 @@ patience: 14
 learning_rate: 0.0012
 weight_decay: 0.0001
 mix_probability: 0.75
+background_context_probability: 0.0
 snr_min_db: 0
 snr_max_db: 22
 time_mask_frames: 15

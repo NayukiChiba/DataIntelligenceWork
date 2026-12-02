@@ -49,6 +49,21 @@ def test_background_uses_seed_and_leaves_padding() -> None:
     assert torch.equal(first[96:], original[96:])
 
 
+def test_background_can_extend_beyond_the_short_speech() -> None:
+    background = make_background_bank(128, 16_000, 42)
+    speech = torch.cat((torch.ones(48) * 0.2, torch.zeros(80)))
+    rules = {
+        "mix_probability": 1.0,
+        "background_context_probability": 1.0,
+        "snr_min_db": 12,
+        "snr_max_db": 12,
+    }
+    mixed, length = mix_training_window((speech, 48), background, Random(8), rules)
+    assert length == len(mixed) == 128
+    assert torch.count_nonzero(mixed) == length
+    assert torch.isfinite(mixed).all()
+
+
 def test_shorten_training_window_keeps_padding_and_seed() -> None:
     original = torch.cat((torch.linspace(0.5, 1, 96), torch.zeros(32)))
     first, length = shorten_training_window(

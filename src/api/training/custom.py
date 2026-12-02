@@ -48,6 +48,7 @@ def train_custom_speaker(
         name: config.pop(name)
         for name in (
             "mix_probability",
+            "background_context_probability",
             "snr_min_db",
             "snr_max_db",
             "time_mask_frames",
@@ -70,6 +71,7 @@ def train_custom_speaker(
         raise ValueError("固定对照协议需要 16 kHz、三秒窗口")
     if (
         not 0 <= augmentation["mix_probability"] <= 1
+        or not 0 <= augmentation["background_context_probability"] <= 1
         or augmentation["snr_min_db"] > augmentation["snr_max_db"]
     ):
         raise ValueError("背景声混入概率或信噪比配置无效")

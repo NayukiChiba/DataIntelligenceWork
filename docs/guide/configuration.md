@@ -180,6 +180,7 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 | `contrastive_weight` | 0.0 | 同角色对比损失与交叉熵联合训练时的权重，`0` 关闭 |
 | `contrastive_temperature` | 0.1 | 对比学习的余弦相似度温度 |
 | `mix_probability` | 0.75 | 训练窗口混入背景声的概率 |
+| `background_context_probability` | 0.0 | 短台词命中混音时，将它放入完整背景窗口的概率，`0` 关闭 |
 | `snr_min_db`、`snr_max_db` | 0、22 | 随机背景混音的信噪比范围，单位为 dB |
 | `time_mask_frames` | 15 | 训练频谱的最大时间遮挡帧数 |
 | `frequency_mask_bands` | 6 | 训练频谱的最大频率遮挡带数 |

@@ -88,23 +88,41 @@ def make_background_bank(size: int, rate: int, seed: int) -> np.ndarray:
 def mix_training_window(
     window: AudioWindow, bank: np.ndarray, random: Random, augmentation: Fields
 ) -> AudioWindow:
-    """按固定随机源混入指定信噪比的背景，只处理有效采样点。"""
+    """为训练窗口加入背景声，模拟短台词在播放窗口中的位置。
+
+    Args:
+        window: 原始波形和有效采样点数。命中增强时原地替换波形。
+        bank: 已归一化且与固定输入长度一致的背景音色。
+        random: 当前轮次的可复现随机源。
+        augmentation: 混音概率、信噪比范围和完整背景窗口概率。
+    Returns:
+        混合后的波形和有效采样点数。
+    """
     if random.random() >= augmentation["mix_probability"]:
         return window
     audio, length = window
     signal = audio[:length].numpy()
     background = bank[random.randrange(len(bank))]
     offset = random.randrange(len(background) - length + 1)
-    noise = background[offset : offset + length]
+    context_probability = augmentation.get("background_context_probability", 0.0)
+    with_context = (
+        length < len(audio)
+        and context_probability
+        and random.random() < context_probability
+    )
+    noise = background if with_context else background[offset : offset + length]
+    start = offset if with_context else 0
+    overlap = noise[start : start + length]
     snr = random.uniform(augmentation["snr_min_db"], augmentation["snr_max_db"])
-    level = np.sqrt(np.mean(signal * signal) / np.mean(noise * noise)) * 10 ** (
+    level = np.sqrt(np.mean(signal * signal) / np.mean(overlap * overlap)) * 10 ** (
         -snr / 20
     )
-    mixed = signal + noise * level
-    audio[:length] = torch.from_numpy(
+    mixed = noise * level
+    mixed[start : start + length] += signal
+    audio[: len(mixed)] = torch.from_numpy(
         mixed * min(1.0, 0.98 / max(float(np.abs(mixed).max()), 1e-9))
     )
-    return audio, length
+    return audio, len(mixed)
 
 
 def mask_training_features(
