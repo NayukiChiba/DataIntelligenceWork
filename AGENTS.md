@@ -27,10 +27,15 @@ src/
 └── infrastructure/      # 文件、数据库、外部服务等接口实现
 configs/
 ├── paths.yaml           # 数据、模型、输出等路径
-├── app.yaml             # 已有应用、API 与模型参数
+├── web.yaml             # HTTP 监听参数
+├── acquisition.yaml     # 采集来源和并发参数
+├── alignment.yaml       # 对话切分模型和阈值
+├── quality.yaml         # 质检与解码参数
+├── sample_preparation.yaml  # 样本构造和划分参数
+├── speaker_training.yaml   # 模型训练和调用参数
 ├── swanlab.yaml         # 训练实验记录配置
-├── configs.py           # 已有类型化配置接口
-└── __init__.py          # 导出新的模块配置
+├── configs.py           # 配置类型与已有聚合入口
+└── __init__.py          # 导出各模块的运行配置
 ```
 
 - `domain` 保持独立。`application` 依赖 `domain`，并声明用例需要的存储或外部服务接口。`infrastructure` 实现这些接口，由服务入口组装后注入用例。
@@ -44,7 +49,7 @@ configs/
 ## 配置管理
 
 - 运行时配置统一放在仓库根目录的 `configs/`，使用 YAML 管理。公共路径集中到 `paths.yaml`，新增配置按模块职责拆分，由 `configs/__init__.py` 显式导出。
-- 已有调用可继续从 `configs.configs` 使用 `PATHS` 和 `APP_CONFIG`。新增模块配置从 `configs` 导入，按 YAML、`.env`、进程环境变量的顺序读取。密钥从 Git 忽略的 `.env` 或进程环境读取。
+- 运行时通过 `from configs import paths` 和各模块的 `*_config` 直接获取配置。已有调用仍可从 `configs.configs` 导入 `PATHS` 和 `APP_CONFIG`。模块参数按 YAML、`.env`、进程环境变量的顺序覆盖。密钥从 Git 忽略的 `.env` 或进程环境读取。
 - 相对路径由 `pathlib` 基于项目根目录解析，保证从不同工作目录启动时指向同一位置。
 - 语音数据集根目录由 `voice_dataset_dir` 配置。各阶段路径从 `PATHS.voice_data` 获取。采集快照和音频归入 `raw/`，切片、质检报告和校验过的模型归入 `interim/`，正式样本及训练、验证、测试清单归入 `processed/`。
 - 数据命令从配置、原始快照、声明的模型和前一阶段的输出重放。随项目保留 `uv.lock`。识别和转码使用当次计算，临时文件随运行结束清理。

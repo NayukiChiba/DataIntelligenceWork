@@ -6,7 +6,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from configs.configs import APP_CONFIG
+from configs import acquisition_config
 from src.infrastructure.acquisition.character_names import GenshinCharacterNames
 
 
@@ -17,7 +17,7 @@ def test_fallback_fills_missing_name_without_overwriting_catalog(
     snapshot = tmp_path / "character_names.json"
     snapshot.write_text('{"示例":"Published"}', encoding="utf-8")
     settings = replace(
-        APP_CONFIG.voices,
+        acquisition_config,
         character_names_fallbacks={"示例": "Fallback", "咔库库": "Cacucu"},
     )
     source = GenshinCharacterNames(snapshot, settings)
@@ -37,7 +37,7 @@ def test_online_names_are_rebuilt_from_current_sources(
     """在线采集即使已有快照，也按本次远程输入生成新映射。"""
     snapshot = tmp_path / "character_names.json"
     snapshot.write_text('{"旧角色":"Old"}', encoding="utf-8")
-    source = GenshinCharacterNames(snapshot, APP_CONFIG.voices)
+    source = GenshinCharacterNames(snapshot, acquisition_config)
     fetch = Mock(
         side_effect=[
             ({"new": {"id": 1, "name": "New"}}, {"new": {"id": 1, "name": "新角色"}}),

@@ -6,13 +6,13 @@ from fastapi import FastAPI
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from configs.configs import PATHS
+from configs import paths
 from src.api import VoiceService, create_voice_service
 from src.api.voice_routes import create_voice_router
 
 
 def create_app(
-    service: VoiceService | None = None, *, frontend_dir: Path = PATHS.frontend_dist_dir
+    service: VoiceService | None = None, *, frontend_dir: Path = paths.frontend_dist_dir
 ) -> FastAPI:
     """创建应用并注册所有对外接口。"""
     app = FastAPI(title="从数据到智能", description="原神中文角色语音采集与查询")

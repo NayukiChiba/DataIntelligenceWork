@@ -47,10 +47,10 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 def run_collection(args: argparse.Namespace) -> int:
     """执行采集并输出进度，有缺项时返回非零状态。"""
-    from configs.configs import PATHS
+    from configs import paths
     from src.api import CollectionBusy, VoiceSourceError, create_voice_service
 
-    layout = PATHS.voice_data
+    layout = paths.voice_data
     output_dir = (args.output_dir or layout.raw_dir).resolve()
     if output_dir.is_relative_to(layout.root_dir) and not output_dir.is_relative_to(
         layout.raw_dir
@@ -102,7 +102,7 @@ def run_dialogue_split(output_dir: Path | None, limit: int | None) -> int:
 
 def run_quality() -> int:
     """输出质量检查进度，并返回对应的命令退出码。"""
-    from configs.configs import PATHS
+    from configs import paths
     from src.api import run_voice_quality
 
     try:
@@ -127,13 +127,13 @@ def run_quality() -> int:
         f"已分析 {summary['voices']['rows']} 条原始语音和 {summary['segments']['rows']} 轮对话，"
         f"生成 {len(result.issues)} 条检查发现和 {len(result.review_queue)} 条试听任务。"
     )
-    print(f"质量报告：{PATHS.voice_data.quality_dir / 'summary.json'}")
+    print(f"质量报告：{paths.voice_data.quality_dir / 'summary.json'}")
     return 0
 
 
 def run_sample_preparation() -> int:
     """执行样本构造并输出各集合的实际数量。"""
-    from configs.configs import PATHS
+    from configs import paths
     from src.api import prepare_voice_samples
 
     try:
@@ -161,7 +161,7 @@ def run_sample_preparation() -> int:
         f"训练 {splits['train']['samples']}、验证 {splits['validation']['samples']}、"
         f"测试 {splits['test']['samples']}。"
     )
-    print(f"样本清单：{PATHS.voice_data.processed_dir / 'samples.jsonl'}")
+    print(f"样本清单：{paths.voice_data.processed_dir / 'samples.jsonl'}")
     return 0
 
 

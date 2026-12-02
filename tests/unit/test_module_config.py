@@ -7,6 +7,7 @@ import pytest
 
 from configs import paths
 from configs._loader import load_config
+from configs.configs import VoiceConfig
 
 
 def test_swanlab_config_prefers_process_environment_and_excludes_credentials(
@@ -38,3 +39,25 @@ def test_swanlab_config_prefers_process_environment_and_excludes_credentials(
     }
     with pytest.raises(TypeError):
         config["mode"] = "online"
+
+
+def test_acquisition_config_preserves_types_and_freezes_nested_settings(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """模块读取结构化的环境变量，并返回可供采集器直接使用的配置。"""
+    prefix = "DATA_INTELLIGENCE_ACQUISITION_"
+    monkeypatch.setenv(f"{prefix}DOWNLOAD_WORKERS", "2")
+    monkeypatch.setenv(f"{prefix}BLOCKED_STATUSES", "[403, 429]")
+    monkeypatch.setenv(f"{prefix}CHARACTER_NAMES_FALLBACKS", "{宠物: Pet}")
+    settings = VoiceConfig(
+        **load_config(
+            "acquisition.yaml",
+            paths=replace(paths, env_file=tmp_path / ".env"),
+            env_prefix=prefix,
+        )
+    )
+    assert settings.download_workers == 2
+    assert settings.blocked_statuses == (403, 429)
+    assert settings.character_names_fallbacks == {"宠物": "Pet"}
+    with pytest.raises(TypeError):
+        settings.character_names_fallbacks["宠物"] = "Other"

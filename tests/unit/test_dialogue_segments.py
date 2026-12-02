@@ -5,7 +5,7 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import Mock
 
-from configs.configs import APP_CONFIG
+from configs import alignment_config
 from src.application.dialogue_segments import (
     DialogueRecognizer,
     split_traveler_dialogues,
@@ -52,7 +52,7 @@ def test_split_traveler_dialogues_exports_each_speaker_separately(
     ]
     writer = Mock(side_effect=["audio/Paimon/one.wav", "audio/Aether/two.wav"])
     settings = replace(
-        APP_CONFIG.alignment,
+        alignment_config,
         batch_size=2,
         clip_match_threshold=0.7,
         turn_match_threshold=0.8,

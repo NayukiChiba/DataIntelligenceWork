@@ -25,8 +25,8 @@
 
 | 参数 | 默认值 | 取值和作用 |
 | --- | --- | --- |
-| `--host HOST` | `app.yaml` 的 `api.host`，初始为 `127.0.0.1` | 监听的主机名或 IP 地址 |
-| `--port PORT` | `app.yaml` 的 `api.port`，初始为 `8000` | 监听端口，取 1 到 65535 的整数 |
+| `--host HOST` | `web.yaml` 中的 `host`，初始为 `127.0.0.1` | 监听的主机名或 IP 地址 |
+| `--port PORT` | `web.yaml` 中的 `port`，初始为 `8000` | 监听端口，取 1 到 65535 的整数 |
 
 ```bash
 uv run -m main serve --host 127.0.0.1 --port 9000

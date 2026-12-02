@@ -7,7 +7,7 @@ from textual.containers import Horizontal, VerticalScroll
 from textual.message import Message
 from textual.widgets import Button, DataTable, Footer, Header, Input, Static
 
-from configs.configs import PATHS
+from configs import paths
 from src.api import (
     CollectionBusy,
     VoiceRecord,
@@ -221,7 +221,7 @@ class VoiceTui(App[None]):
             result = self.service.collect(
                 offline_pages=True,
                 metadata_only=True,
-                saved_dir=PATHS.saved_wiki_pages_dir,
+                saved_dir=paths.saved_wiki_pages_dir,
                 notify=lambda _: None,
             )
             missing = result.coverage["pagesByStatus"].get("unavailable", 0)

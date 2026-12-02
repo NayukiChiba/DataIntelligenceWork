@@ -9,7 +9,8 @@ from tempfile import TemporaryDirectory
 
 from filelock import FileLock
 
-from configs.configs import APP_CONFIG, PATHS, VoiceDataPaths
+from configs import paths, quality_config, sample_preparation_config
+from configs.configs import VoiceDataPaths
 from src.application.sample_preparation import SampleBuild, build_samples
 from src.infrastructure.quality_files import read_voice_manifest
 from src.infrastructure.raw_voices import RAW_VOICES_LOCK_NAME
@@ -34,10 +35,10 @@ def prepare_voice_samples(
     """
     from imageio_ffmpeg import get_ffmpeg_exe
 
-    layout = VoiceDataPaths((dataset_dir or PATHS.voice_dataset_dir).resolve())
+    layout = VoiceDataPaths((dataset_dir or paths.voice_dataset_dir).resolve())
     notify = notify or (lambda _message: None)
-    settings = APP_CONFIG.sample_preparation
-    quality = APP_CONFIG.quality
+    settings = sample_preparation_config
+    quality = quality_config
     executable = get_ffmpeg_exe()
     version = subprocess.run(
         [executable, "-version"],

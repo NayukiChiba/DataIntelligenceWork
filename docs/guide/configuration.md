@@ -1,15 +1,28 @@
 # 运行配置
 
-运行时配置保存在根目录的 `configs/`。`configs/configs.py` 导出已有的 `PATHS` 和 `APP_CONFIG`。SwanLab 独立使用 `swanlab.yaml`，从 `configs.swanlab_config` 读取模块配置。
+运行时配置保存在根目录的 `configs/`。Python 调用方直接导入各模块的只读配置。
 
 ```python
-from configs.configs import APP_CONFIG, PATHS
+from configs import paths, web_config
 
-raw_dir = PATHS.voice_data.raw_dir
-segments_dir = PATHS.voice_data.segments_dir
-processed_dir = PATHS.voice_data.processed_dir
-port = APP_CONFIG.api.port
+raw_dir = paths.voice_data.raw_dir
+segments_dir = paths.voice_data.segments_dir
+processed_dir = paths.voice_data.processed_dir
+port = web_config.port
 ```
+
+| YAML 文件 | Python 导出 | 环境变量前缀 |
+| --- | --- | --- |
+| `paths.yaml` | `paths` | 直接在 YAML 中配置路径 |
+| `web.yaml` | `web_config` | `DATA_INTELLIGENCE_WEB_` |
+| `acquisition.yaml` | `acquisition_config` | `DATA_INTELLIGENCE_ACQUISITION_` |
+| `alignment.yaml` | `alignment_config` | `DATA_INTELLIGENCE_ALIGNMENT_` |
+| `quality.yaml` | `quality_config` | `DATA_INTELLIGENCE_QUALITY_` |
+| `sample_preparation.yaml` | `sample_preparation_config` | `DATA_INTELLIGENCE_SAMPLE_PREPARATION_` |
+| `speaker_training.yaml` | `speaker_training_config` | `DATA_INTELLIGENCE_SPEAKER_TRAINING_` |
+| `swanlab.yaml` | `swanlab_config` | `DATA_INTELLIGENCE_SWANLAB_` |
+
+模块参数的优先级由低到高为 YAML、`.env`、进程环境变量和已提供的命令行参数。环境变量名为表中的前缀加大写字段名，例如 `DATA_INTELLIGENCE_WEB_PORT`。列表和映射使用 YAML 写法。配置在新进程启动时载入，编辑后需重启。已有 Python 调用仍可从 `configs.configs` 导入 `PATHS` 和 `APP_CONFIG`。
 
 ## 路径配置
 
@@ -26,7 +39,7 @@ port = APP_CONFIG.api.port
 
 ### 本地产物
 
-`PATHS.outputs` 提供 `figures_dir`、`weights_dir`、`reports_dir` 和 `videos_dir`。默认的 `outputs/` 由 Git 忽略。
+`paths.outputs` 提供 `figures_dir`、`weights_dir`、`reports_dir` 和 `videos_dir`。默认的 `outputs/` 由 Git 忽略。
 
 | 目录 | 用途 |
 | --- | --- |
@@ -59,15 +72,17 @@ datasets/genshin_observatory_voices/
 | `interim/` | 逐轮切片、切分清单、质量报告、复核记录和经指纹校验的模型。样本构造与 `raw/` 一起读取 |
 | `processed/` | 预留给筛选、去重和分组后的正式训练、验证和测试样本。开始训练或评估时以这里的样本清单为入口 |
 
-`PATHS.voice_data` 提供 `root_dir`、`raw_dir`、`interim_dir`、`processed_dir`、`segments_dir`、`quality_dir` 和 `models_dir`。原始 `voices.jsonl` 的 `audioPath` 相对于 `raw/`，切片清单的 `audioPath` 相对于 `interim/segments/`，切片的 `sourceAudioPath` 相对于 `raw/`。质量报告中的路径以数据集根目录为基准。
+`paths.voice_data` 提供 `root_dir`、`raw_dir`、`interim_dir`、`processed_dir`、`segments_dir`、`quality_dir` 和 `models_dir`。原始 `voices.jsonl` 的 `audioPath` 相对于 `raw/`，切片清单的 `audioPath` 相对于 `interim/segments/`，切片的 `sourceAudioPath` 相对于 `raw/`。质量报告中的路径以数据集根目录为基准。
 
 复现原始标注时使用 `raw/sources/` 和 `raw/audio/`。中间切片由固定版本的模型重新计算。复现样本划分时还需使用报告中记录的同版本复核文件。依赖解析由仓库根目录的 `uv.lock` 固定。
 
-## 应用配置
+## Web 配置
 
-`configs/app.yaml` 的 `api` 配置节管理 Web 服务监听地址和端口。默认 `host` 为 `127.0.0.1`，`port` 为 `8000`。`serve` 命令的 `--host` 和 `--port` 可覆盖本次启动的默认值。
+`configs/web.yaml` 管理 Web 服务监听地址和端口。默认 `host` 为 `127.0.0.1`，`port` 为 `8000`。`serve` 命令的 `--host` 和 `--port` 可覆盖本次启动的默认值。
 
-`voices` 配置节管理采集行为。
+## 语音采集配置
+
+`configs/acquisition.yaml` 管理采集行为。
 
 | 配置项 | 用途 |
 | --- | --- |
@@ -82,7 +97,7 @@ datasets/genshin_observatory_voices/
 
 ## 对话切分配置
 
-`configs/app.yaml` 的 `alignment` 配置节用于旅行者和派蒙的逐轮切分。
+`configs/alignment.yaml` 用于旅行者和派蒙的逐轮切分。
 
 | 配置项 | 用途 |
 | --- | --- |
@@ -97,7 +112,7 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 
 ## 质量分析配置
 
-`configs/app.yaml` 的 `quality` 配置节控制全量解码和分层抽样。
+`configs/quality.yaml` 控制全量解码和分层抽样。
 
 | 配置项 | 默认值 | 取值和用途 |
 | --- | --- | --- |
@@ -113,7 +128,7 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 
 ## 样本构造配置
 
-`configs/app.yaml` 的 `sample_preparation` 配置节控制正式样本的筛选、音频格式和划分目标。
+`configs/sample_preparation.yaml` 控制正式样本的筛选、音频格式和划分目标。
 
 | 配置项 | 默认值 | 取值和用途 |
 | --- | --- | --- |
@@ -129,7 +144,7 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 
 ## 说话人训练配置
 
-`configs/app.yaml` 的 `speaker_training` 配置节定义 Log-Mel、训练轮次和预测置信度。
+`configs/speaker_training.yaml` 定义 Log-Mel、训练轮次和预测置信度。
 
 | 配置项 | 默认值 | 用途 |
 | --- | ---: | --- |

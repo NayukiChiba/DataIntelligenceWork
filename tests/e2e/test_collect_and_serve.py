@@ -17,7 +17,8 @@ from typing import Any
 
 import pytest
 
-from configs.configs import APP_CONFIG, PROJECT_ROOT
+from configs import acquisition_config
+from configs.configs import PROJECT_ROOT
 
 ROLE_ID = 101
 SOLO_URL = "https://example.invalid/solo.wav"
@@ -82,7 +83,7 @@ def prepare_source(project: Path) -> tuple[Path, Path, bytes]:
     index_entry = f'<span data-entry-id="{ROLE_ID}" data-entry-name="伊法" data-entry-status="Online"></span>'
     write_entry(
         saved_dir,
-        APP_CONFIG.voices.observatory_index_id,
+        acquisition_config.observatory_index_id,
         "filter_table",
         {"table": {"row": [[index_entry]]}},
     )

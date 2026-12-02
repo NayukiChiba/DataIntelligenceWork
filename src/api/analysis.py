@@ -3,7 +3,8 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from configs.configs import PATHS, OutputPaths, VoiceDataPaths
+from configs import paths
+from configs.configs import OutputPaths, VoiceDataPaths
 from src.application.data_analysis import analyze_samples
 from src.domain.voice_quality import Fields
 from src.infrastructure.analysis_files import publish_analysis, read_processed_samples
@@ -42,8 +43,8 @@ def analyze_prepared_samples(
     """
     from src.infrastructure.analysis_figures import render_analysis_figures
 
-    dataset = VoiceDataPaths((dataset_dir or PATHS.voice_dataset_dir).resolve())
-    outputs = OutputPaths((outputs_dir or PATHS.outputs_dir).resolve())
+    dataset = VoiceDataPaths((dataset_dir or paths.voice_dataset_dir).resolve())
+    outputs = OutputPaths((outputs_dir or paths.outputs_dir).resolve())
     if outputs.root_dir.is_relative_to(dataset.root_dir):
         raise ValueError("分析产物目录必须位于数据集目录之外")
     rows, fingerprint, excluded = read_processed_samples(dataset.processed_dir)

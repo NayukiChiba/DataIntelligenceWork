@@ -1,6 +1,6 @@
 # 数据处理与样本构造
 
-在仓库根目录运行以下命令。处理参数集中在 [`app.yaml`](./configuration.md#样本构造配置)。
+在仓库根目录运行以下命令。处理参数见 [`sample_preparation.yaml`](./configuration.md#样本构造配置)。
 
 ```bash
 uv run -m main prepare-samples

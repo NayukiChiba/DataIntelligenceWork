@@ -8,7 +8,8 @@ from pathlib import Path
 
 from filelock import FileLock
 
-from configs.configs import APP_CONFIG, PATHS, VoiceDataPaths
+from configs import alignment_config, paths, quality_config
+from configs.configs import VoiceDataPaths
 from src.application.voice_quality import analyze_voice_quality
 from src.domain.voice_quality import QualityReport
 from src.infrastructure.quality_audio import inspect_audio
@@ -31,12 +32,12 @@ def run_voice_quality(
     """
     from imageio_ffmpeg import get_ffmpeg_exe
 
-    layout = VoiceDataPaths(Path(dataset_dir or PATHS.voice_dataset_dir).resolve())
+    layout = VoiceDataPaths(Path(dataset_dir or paths.voice_dataset_dir).resolve())
     output_dir = layout.quality_dir
     if output_dir.resolve() != output_dir:
         raise ValueError("质量报告目录必须直接位于数据集的 interim/quality/ 内")
-    settings = APP_CONFIG.quality
-    alignment = APP_CONFIG.alignment
+    settings = quality_config
+    alignment = alignment_config
     notify = notify or (lambda _message: None)
     voices = read_voice_manifest(
         layout.raw_dir / "voices.jsonl", layout.root_dir, "voices"

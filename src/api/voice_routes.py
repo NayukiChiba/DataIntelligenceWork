@@ -7,7 +7,7 @@ from fastapi import APIRouter, HTTPException, Path, Query
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from configs.configs import PATHS
+from configs import paths
 from src.api import (
     CollectionBusy,
     CollectionResult,
@@ -80,7 +80,7 @@ def create_voice_router(service: VoiceService) -> APIRouter:
             return service.collect(
                 offline_pages=request.offline_pages,
                 metadata_only=request.metadata_only,
-                saved_dir=PATHS.saved_wiki_pages_dir
+                saved_dir=paths.saved_wiki_pages_dir
                 if request.include_saved_pages
                 else None,
                 notify=logger.info,

@@ -8,8 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from configs import configs as runtime_configs
-from configs.configs import PATHS, VoiceDataPaths
+import configs as runtime_configs
+from configs import paths
+from configs.configs import VoiceDataPaths
 from src.api import samples as samples_api
 from src.launchers.cli import main
 
@@ -30,9 +31,9 @@ def test_prepare_samples_publishes_normalized_deduplicated_audio(
     """命令输出可读 WAV，排除重复和短样本，重复运行保持清单稳定。"""
     pytest.importorskip("imageio_ffmpeg")
     layout = VoiceDataPaths(tmp_path)
-    path_values = replace(PATHS, voice_dataset_dir=tmp_path)
-    monkeypatch.setattr(samples_api, "PATHS", path_values)
-    monkeypatch.setattr(runtime_configs, "PATHS", path_values)
+    path_values = replace(paths, voice_dataset_dir=tmp_path)
+    monkeypatch.setattr(samples_api, "paths", path_values)
+    monkeypatch.setattr(runtime_configs, "paths", path_values)
     raw_rows = []
     for name, value, frames in (
         ("a", 300, 10000),

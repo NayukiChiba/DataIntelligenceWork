@@ -1,0 +1,7 @@
+seed: 42
+raw_samples: 20
+aligned_samples_per_bucket: 3
+review_samples_per_reason: 4
+short_duration_thresholds_ms: [500, 1000, 2000]
+decode_workers: 6
+decode_timeout_seconds: 60

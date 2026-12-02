@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from configs.configs import APP_CONFIG
+from configs import speaker_training_config
 from src.api import speaker as speaker_api
 
 
@@ -83,7 +83,7 @@ def test_training_resumes_and_calls_best_weights(
     dataset, outputs = tmp_path / "dataset", tmp_path / "outputs"
     audio = make_dataset(dataset)
     settings = replace(
-        APP_CONFIG.speaker_training,
+        speaker_training_config,
         device="cpu",
         window_seconds=1,
         n_mels=16,
@@ -91,9 +91,7 @@ def test_training_resumes_and_calls_best_weights(
         epochs=2,
         confidence_threshold=0,
     )
-    monkeypatch.setattr(
-        speaker_api, "APP_CONFIG", replace(APP_CONFIG, speaker_training=settings)
-    )
+    monkeypatch.setattr(speaker_api, "speaker_training_config", settings)
 
     def interrupt(message: str) -> None:
         if message.startswith("Epoch 01/"):

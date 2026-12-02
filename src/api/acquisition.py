@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from configs.configs import APP_CONFIG, PATHS
+from configs import acquisition_config, paths
 from src.application.acquisition.service import VoiceService
 
 
@@ -19,13 +19,13 @@ def create_voice_service(output_dir: Path | None = None) -> VoiceService:
     from src.infrastructure.acquisition.observatory import ObservatoryVoiceSource
 
     dataset = FileVoiceDataset(
-        output_dir if output_dir is not None else PATHS.voice_data.raw_dir,
-        APP_CONFIG.voices,
+        output_dir if output_dir is not None else paths.voice_data.raw_dir,
+        acquisition_config,
     )
     source = ObservatoryVoiceSource(
-        dataset.sources_dir / "observatory", APP_CONFIG.voices
+        dataset.sources_dir / "observatory", acquisition_config
     )
     names = GenshinCharacterNames(
-        dataset.sources_dir / "character_names.json", APP_CONFIG.voices
+        dataset.sources_dir / "character_names.json", acquisition_config
     )
     return VoiceService(source, dataset, names)

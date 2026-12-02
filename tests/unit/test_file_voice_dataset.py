@@ -4,15 +4,15 @@ from pathlib import Path
 
 import pytest
 
-from configs.configs import APP_CONFIG
+from configs import acquisition_config
 from src.application.acquisition.contracts import CollectionBusy
 from src.infrastructure.acquisition.dataset import FileVoiceDataset
 
 
 def test_collection_lock_blocks_second_writer_and_releases(tmp_path: Path) -> None:
     """同一数据集只能由一个采集任务写入，释放后可重新采集。"""
-    first = FileVoiceDataset(tmp_path, APP_CONFIG.voices)
-    second = FileVoiceDataset(tmp_path, APP_CONFIG.voices)
+    first = FileVoiceDataset(tmp_path, acquisition_config)
+    second = FileVoiceDataset(tmp_path, acquisition_config)
 
     with first.collection_lock():
         with pytest.raises(CollectionBusy):
@@ -25,7 +25,7 @@ def test_collection_lock_blocks_second_writer_and_releases(tmp_path: Path) -> No
 
 def test_resolve_audio_rejects_path_outside_audio_directory(tmp_path: Path) -> None:
     """即使文件存在，标注也只能引用数据集音频目录内的文件。"""
-    dataset = FileVoiceDataset(tmp_path, APP_CONFIG.voices)
+    dataset = FileVoiceDataset(tmp_path, acquisition_config)
     outside = tmp_path / "outside.wav"
     outside.write_bytes(b"outside")
     inside = tmp_path / "audio" / "clip.wav"

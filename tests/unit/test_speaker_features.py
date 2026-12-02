@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from configs.configs import APP_CONFIG
+from configs import speaker_training_config
 
 
 def test_log_mel_masks_padding_and_matches_classifier_shape() -> None:
@@ -20,7 +20,7 @@ def test_log_mel_masks_padding_and_matches_classifier_shape() -> None:
         window_offsets,
     )
 
-    settings = replace(APP_CONFIG.speaker_training, n_mels=16, window_seconds=1)
+    settings = replace(speaker_training_config, n_mels=16, window_seconds=1)
     padded, length = pad_window(b"\x01\x00" * 8000, 16000)
     assert length == 8000 and not padded[8000:].any()
     frontend = LogMelFrontend(settings)

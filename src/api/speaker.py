@@ -4,8 +4,8 @@ from collections.abc import Callable
 from functools import partial
 from pathlib import Path
 
-from configs import paths, swanlab_config
-from configs.configs import APP_CONFIG, PATHS, OutputPaths, VoiceDataPaths
+from configs import paths, quality_config, speaker_training_config, swanlab_config
+from configs.configs import OutputPaths, VoiceDataPaths
 from src.domain.speaker_evaluation import SpeakerTrainingResult
 from src.domain.voice_quality import Fields
 
@@ -30,15 +30,15 @@ def train_speaker_model(
     from src.application.speaker_training import train_from_manifest
     from src.infrastructure.swanlab_tracking import track_training
 
-    dataset = VoiceDataPaths((dataset_dir or PATHS.voice_dataset_dir).resolve())
-    outputs = OutputPaths((outputs_dir or PATHS.outputs_dir).resolve())
+    dataset = VoiceDataPaths((dataset_dir or paths.voice_dataset_dir).resolve())
+    outputs = OutputPaths((outputs_dir or paths.outputs_dir).resolve())
     if outputs.root_dir.is_relative_to(dataset.root_dir):
         raise ValueError("训练产物目录必须位于数据集之外")
     progress = notify or (lambda _message: None)
     return train_from_manifest(
         dataset,
         outputs,
-        APP_CONFIG.speaker_training,
+        speaker_training_config,
         resume,
         progress,
         tracker=partial(
@@ -70,14 +70,14 @@ def predict_speakers(
     from src.application.speaker_prediction import predict_recording
     from src.infrastructure.speaker_artifacts import latest_checkpoint
 
-    outputs = OutputPaths((outputs_dir or PATHS.outputs_dir).resolve())
+    outputs = OutputPaths((outputs_dir or paths.outputs_dir).resolve())
     weights = checkpoint or latest_checkpoint(outputs)
-    settings = APP_CONFIG.speaker_training
+    settings = speaker_training_config
     return predict_recording(
         audio_path,
         weights,
         segments,
         settings.confidence_threshold,
         settings.device,
-        APP_CONFIG.quality.decode_timeout_seconds,
+        quality_config.decode_timeout_seconds,
     )

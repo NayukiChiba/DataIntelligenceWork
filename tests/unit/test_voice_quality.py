@@ -4,7 +4,8 @@ from pathlib import Path, PurePosixPath
 
 import pytest
 
-from configs.configs import APP_CONFIG, VoiceDataPaths
+from configs import alignment_config, quality_config
+from configs.configs import VoiceDataPaths
 from src.application.quality_review import select_review_queue
 from src.application.voice_quality import analyze_voice_quality, check_dialogue_groups
 from src.domain.voice_models import AudioAsset
@@ -65,7 +66,7 @@ def test_audit_reports_duplicate_ids_conflicting_labels_and_bounds() -> None:
     }
 
     result = analyze_voice_quality(
-        raw, turns, lambda _: audio, APP_CONFIG.quality, APP_CONFIG.alignment
+        raw, turns, lambda _: audio, quality_config, alignment_config
     )
     issues = {(row.rule, row.source_voice_id, row.turn_index) for row in result.issues}
     assert ("duplicate_voice_id", "source", None) in issues
@@ -114,7 +115,7 @@ def test_review_sampling_stable_and_tracks_shortfall() -> None:
         }
         for index in range(1, 13)
     ]
-    settings, alignment = APP_CONFIG.quality, APP_CONFIG.alignment
+    settings, alignment = quality_config, alignment_config
     queue, buckets = select_review_queue([], rows, [], settings, alignment)
     assert select_review_queue([], list(reversed(rows)), [], settings, alignment) == (
         queue,
@@ -139,9 +140,7 @@ def test_review_sampling_covers_different_speakers_for_each_reason() -> None:
         for speaker, count in (("Aether", 1), ("Lumine", 1), ("Paimon", 30))
         for index in range(1, count + 1)
     ]
-    queue, _ = select_review_queue(
-        [], [], rows, APP_CONFIG.quality, APP_CONFIG.alignment
-    )
+    queue, _ = select_review_queue([], [], rows, quality_config, alignment_config)
     assert len(queue) == 4
     assert {row["speaker"] for row in queue} == {"Aether", "Lumine", "Paimon"}
 

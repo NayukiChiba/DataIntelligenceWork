@@ -64,7 +64,8 @@ class GenshinCharacterNames:
         else:
             catalog = self._fetch_catalog()
         return CharacterNames(
-            self.settings.character_names_fallbacks | catalog.names, catalog.warning
+            {**self.settings.character_names_fallbacks, **catalog.names},
+            catalog.warning,
         )
 
     def _read_snapshot(self, path: Path) -> CharacterNames:

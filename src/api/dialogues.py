@@ -9,7 +9,7 @@ from typing import Any
 
 from filelock import FileLock
 
-from configs.configs import APP_CONFIG, PATHS
+from configs import alignment_config, paths
 from src.infrastructure.atomic_file import write_file
 from src.infrastructure.raw_voices import FileRawVoiceReader
 
@@ -45,7 +45,7 @@ def export_dialogue_segments(
         ValueError: 输出目录与数据布局冲突，或试切数量无效。
         OSError: 读取输入、准备模型或写出文件失败。
     """
-    layout = PATHS.voice_data
+    layout = paths.voice_data
     destination = (output_dir or layout.segments_dir).resolve()
     if limit is not None and (type(limit) is not int or limit <= 0):
         raise ValueError("录音数量必须大于零")
@@ -62,7 +62,7 @@ def export_dialogue_segments(
 
     destination.mkdir(parents=True, exist_ok=True)
     with FileLock(destination / "split.lock", timeout=0):
-        settings = APP_CONFIG.alignment
+        settings = alignment_config
         model = ParaformerRecognizer(
             layout.models_dir / "paraformer_zh_2023_09_14", settings
         )

@@ -8,8 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from configs import configs as runtime_configs
-from configs.configs import PATHS, VoiceDataPaths
+import configs as runtime_configs
+from configs import paths
+from configs.configs import VoiceDataPaths
 from src.api import quality as quality_api
 from src.infrastructure.audio_format import read_audio_asset
 from src.launchers.cli import main
@@ -75,9 +76,9 @@ def test_analyze_quality_writes_reports_and_preserves_reviews(
     segments = layout.segments_dir / "turns.jsonl"
     segments.parent.mkdir(parents=True)
     segments.touch()
-    path_values = replace(PATHS, voice_dataset_dir=tmp_path)
-    monkeypatch.setattr(quality_api, "PATHS", path_values)
-    monkeypatch.setattr(runtime_configs, "PATHS", path_values)
+    path_values = replace(paths, voice_dataset_dir=tmp_path)
+    monkeypatch.setattr(quality_api, "paths", path_values)
+    monkeypatch.setattr(runtime_configs, "paths", path_values)
     previous_input = source.read_bytes()
 
     assert main(["analyze-quality"]) == 0
@@ -124,6 +125,6 @@ def test_analyze_quality_reports_unavailable_manifests(
     """清单不可用时通过命令退出码报告执行失败。"""
     pytest.importorskip("imageio_ffmpeg")
     monkeypatch.setattr(
-        quality_api, "PATHS", replace(PATHS, voice_dataset_dir=tmp_path)
+        quality_api, "paths", replace(paths, voice_dataset_dir=tmp_path)
     )
     assert main(["analyze-quality"]) == 1

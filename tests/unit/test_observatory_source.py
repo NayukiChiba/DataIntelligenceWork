@@ -8,7 +8,7 @@ from urllib.error import HTTPError
 
 import pytest
 
-from configs.configs import APP_CONFIG
+from configs import acquisition_config
 from src.application.acquisition.contracts import VoiceSourceError
 from src.infrastructure.acquisition.observatory import ObservatoryVoiceSource
 
@@ -64,7 +64,7 @@ def test_reads_exported_json_and_keeps_chinese_voice_only(tmp_path: Path) -> Non
     exported.write_text(
         json.dumps({"retcode": 0, "data": {"page": page}}), encoding="utf-8"
     )
-    source = ObservatoryVoiceSource(snapshots_dir, APP_CONFIG.voices)
+    source = ObservatoryVoiceSource(snapshots_dir, acquisition_config)
 
     (line,) = source.read_lines(SOURCE_URL, offline=True, saved_dir=saved_dir)
 
@@ -83,7 +83,7 @@ def test_offline_source_does_not_fetch_missing_entry(
     """本地缺少词条时，离线模式直接报错。"""
     fetch = Mock()
     monkeypatch.setattr("src.infrastructure.acquisition.observatory.urlopen", fetch)
-    source = ObservatoryVoiceSource(tmp_path, APP_CONFIG.voices)
+    source = ObservatoryVoiceSource(tmp_path, acquisition_config)
 
     with pytest.raises(VoiceSourceError, match="缺少词条快照"):
         source.read_lines(SOURCE_URL, offline=True, saved_dir=None)
@@ -100,7 +100,7 @@ def test_rate_limit_status_is_preserved(
     )
     monkeypatch.setattr("src.infrastructure.acquisition.observatory.urlopen", fetch)
     source = ObservatoryVoiceSource(
-        tmp_path, replace(APP_CONFIG.voices, page_delay_seconds=0)
+        tmp_path, replace(acquisition_config, page_delay_seconds=0)
     )
 
     with pytest.raises(VoiceSourceError) as error:
@@ -122,7 +122,7 @@ def test_online_page_uses_fresh_input_even_if_snapshot_exists(
     fetch.return_value.__enter__.return_value.read.return_value = json.dumps(current)
     monkeypatch.setattr("src.infrastructure.acquisition.observatory.urlopen", fetch)
     source = ObservatoryVoiceSource(
-        tmp_path, replace(APP_CONFIG.voices, page_delay_seconds=0)
+        tmp_path, replace(acquisition_config, page_delay_seconds=0)
     )
 
     assert source.load_page(ENTRY_ID, offline=False) == current

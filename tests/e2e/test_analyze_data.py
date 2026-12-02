@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from configs.configs import PATHS
+from configs import paths
 from src.api import analysis as analysis_api
 from src.launchers.cli import main
 
@@ -51,8 +51,8 @@ def test_analyze_data_writes_figures_and_reproducible_statistics(
     presentation.write_text("course notes", encoding="utf-8")
     monkeypatch.setattr(
         analysis_api,
-        "PATHS",
-        replace(PATHS, voice_dataset_dir=dataset, outputs_dir=outputs),
+        "paths",
+        replace(paths, voice_dataset_dir=dataset, outputs_dir=outputs),
     )
 
     assert main(["analyze-data"]) == 0
