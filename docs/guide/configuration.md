@@ -189,6 +189,15 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 | `short_sample_repeats` | 1 | 每轮使用原始短台词的次数，每次独立增强 |
 | `short_sample_max_ms` | 2000 | 上述重复采样使用的原始短台词时长上限，单位为毫秒 |
 
+## 自研权重融合配置
+
+`configs/custom_ensemble.yaml` 由 `combine-custom-speaker` 使用。环境变量前缀为 `DATA_INTELLIGENCE_CUSTOM_ENSEMBLE_`，后接大写字段名。
+
+| 配置项 | 默认值 | 用途 |
+| --- | --- | --- |
+| `reference_weights` | `[0.35, 0.5, 0.65]` | 参考模型在融合中的候选占比，另一模型使用剩余占比 |
+| `validation_precision` | 0.98 | 选择融合拒识阈值时的验证接受准确率目标 |
+
 ## 实时说话人配置
 
 `configs/live_speaker.yaml` 设置悬浮窗的采集节奏和 CAM++ 模型来源。CAM++ 分类头的拒识阈值由验证集选定，实时接口同时应用说话人训练配置的最低分数。

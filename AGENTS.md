@@ -43,6 +43,7 @@ configs/
 ├── quality.yaml         # 质检与解码参数
 ├── sample_preparation.yaml  # 样本构造和划分参数
 ├── speaker_training.yaml   # 模型训练和调用参数
+├── custom_ensemble.yaml    # 自研权重融合配置
 ├── live_speaker.yaml    # 系统音频采样窗口和无声阈值
 ├── swanlab.yaml         # 训练实验记录配置
 ├── configs.py           # 配置类型与已有聚合入口

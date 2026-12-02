@@ -14,6 +14,7 @@
 | `uv run --locked -m main analyze-data` | 分析正式样本并导出图表 |
 | `uv run --locked -m main train-custom-speaker` | 从随机初始化训练自研模型 |
 | `uv run --locked -m main train-cam-speaker` | 拟合 CAM++ 基线分类头 |
+| `uv run --locked -m main combine-custom-speaker REFERENCE_RUN INDEPENDENT_RUN` | 使用验证集融合两份自研时频权重 |
 | `uv run --locked -m main evaluate-custom-speaker RUN_ID` | 评估自研模型并在达标后切换实时识别 |
 | `uv run --locked -m main predict-speaker AUDIO` | 调用最佳模型识别说话人 |
 
@@ -88,6 +89,7 @@ PyTorch、TorchAudio 及绘图和解码库是项目运行依赖，均随 `uv.loc
 | --- | --- | --- |
 | `train-custom-speaker` | `--validation-only` | 仅在训练集和验证集上做选型，生成可校准的最佳权重 |
 | `train-custom-speaker` | `--initialize-from RUN_ID` | 省略时随机初始化。指定同一清单和架构的已完成自研运行时，沿用该权重并重新初始化优化器 |
+| `combine-custom-speaker` | `REFERENCE_RUN`、`INDEPENDENT_RUN` | 必填。两份已完成的自研时频权重运行标识，须使用同一正式清单 |
 | `predict-speaker` | `AUDIO` | 必填。待识别的 WAV 或 MP3 文件 |
 | `predict-speaker` | `--segments PATH` | 省略时识别整条单段录音。提供 JSONL 时按已有时间轴识别每句 |
 | `predict-speaker` | `--checkpoint PATH` | 省略时使用当前实时模型。也可直接指定自研运行的 `best.pt` |

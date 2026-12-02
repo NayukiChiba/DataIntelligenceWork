@@ -34,6 +34,17 @@ uv run --locked -m main evaluate-custom-speaker <run_id>
 
 剧情验收将同一份内存音轨交给自研模型和 CAM++，同时保存本次重放和历史基线指标。门槛为干净测试至少 885／962 正确、模拟混音至少 814／962 正确、43 个剧情窗口至少 29 个正确且至多 1 个误判。评估通过时发布该自研权重，日常识别默认使用已经发布的权重。
 
+## 自研权重融合
+
+融合两份经过训练和校准的自研时频权重时，运行以下命令。
+
+```powershell
+uv run --locked -m main combine-custom-speaker <reference_run> <independent_run>
+uv run --locked -m main evaluate-custom-speaker <ensemble_run>
+```
+
+两份权重各用原有的 Log-Mel 特征参数处理同一个三秒窗口。融合比例按干净验证正确数选择，分数相同时比较混音验证。选中后单独校准阈值，并记录来源标识、权重指纹及各比例的验证分数。固定测试和真实剧情沿用相同门槛。各比例的对照图在融合运行的 `validation_options.png` 中，SwanLab 也保存对应验证点。
+
 ## 产物
 
 | 位置 | 内容 |
