@@ -27,6 +27,8 @@
 
 ```text
 main.py                  # uv 统一启动入口
+dashboard/               # Vue 3 实时识别界面
+desktop/                 # Rust + Tauri 悬浮窗与 Windows 音频回环
 src/
 ├── api/                 # Python 接口导出与 FastAPI 路由
 ├── launchers/           # CLI、TUI 和 Web 入口及 arguments/ 参数包
@@ -41,6 +43,7 @@ configs/
 ├── quality.yaml         # 质检与解码参数
 ├── sample_preparation.yaml  # 样本构造和划分参数
 ├── speaker_training.yaml   # 模型训练和调用参数
+├── live_speaker.yaml    # 系统音频采样窗口和无声阈值
 ├── swanlab.yaml         # 训练实验记录配置
 ├── configs.py           # 配置类型与已有聚合入口
 └── __init__.py          # 导出各模块的运行配置

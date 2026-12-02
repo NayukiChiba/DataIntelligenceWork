@@ -18,8 +18,11 @@ PyTorch 与 TorchAudio 使用官方 cu128 索引。训练默认优先选用可�
 | `uv run -m main` | 按默认配置启动 HTTP 服务 |
 | `uv run -m main -h` | 查看全部命令，添加子命令名可查看该命令的参数 |
 | `uv run -m main tui` | 在终端浏览语音标注和整理本地数据 |
+| `cargo run --locked --manifest-path desktop/Cargo.toml` | 在 Windows 启动系统音频识别悬浮窗 |
 
 需要严格使用锁定的依赖时，把 `--locked` 放在 `uv run` 后面。命令参数的默认值和退出状态见[命令行参数](./command-line.md)。
+
+桌面端需要先构建 Vue 前端并准备模型权重，见[实时说话人悬浮窗](./speaker-overlay.md)。
 
 ## Web 服务
 

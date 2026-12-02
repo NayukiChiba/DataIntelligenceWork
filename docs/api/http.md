@@ -2,6 +2,17 @@
 
 运行 `uv run -m main` 后，FastAPI 默认监听 `127.0.0.1:8000`，ASGI 应用为 `src.api.asgi:app`。服务的 `/docs` 提供自动生成的 Swagger 调试界面，`/openapi.json` 提供接口定义。
 
+## 实时说话人识别
+
+| 方法与路径 | 用途 |
+| --- | --- |
+| `GET /api/speaker/live/settings` | 返回 `sample_rate_hz`、`window_ms` 和 `hop_ms`，默认是 16000、3000 和 1000 |
+| `POST /api/speaker/live` | 接收 1 至 4 秒的单声道、16 位小端 PCM，采样率取上一接口，内容类型为 `application/octet-stream` |
+
+请求体直接传 PCM 字节，省略 WAV 文件头。响应字段包括 `state`、`speaker_en`、`speaker_name`、`confidence` 和 `model_run`。状态为 `silence` 时跳过模型，为 `unknown` 时返回分数并将角色留空，为 `detected` 时返回已通过置信度阈值的角色。缺少中文映射时仍返回英文角色标签。
+
+内容类型有误返回 415，音频超长返回 413，采样字节不完整或长度不足返回 422，新请求与模型推理冲突时返回 409，模型或运行设备不可用时返回 503。接口使用最近一次完成训练的最佳权重。
+
 将前端构建产物放到 `configs/paths.yaml` 的 `frontend_dist_dir`。该目录包含 `index.html` 时，Web 服务在同一地址提供页面和 API，前端可使用以下相对路径发出请求。
 
 ## `GET /health`

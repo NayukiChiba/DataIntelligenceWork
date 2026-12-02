@@ -27,6 +27,8 @@ uv run ruff format --check .
 | 位置 | 职责 |
 | --- | --- |
 | `main.py` | uv 统一启动入口 |
+| `dashboard/` | Vue 3 悬浮窗界面和浏览器 API 状态页 |
+| `desktop/` | Tauri 原生窗口、Windows 音频回环和本地模型服务生命周期 |
 | `src/launchers/` | `cli.py`、`tui.py` 和 `web.py` 三个启动入口 |
 | `src/launchers/arguments/` | 命令注册、Web 监听参数、数据命令参数及校验 |
 | `src/api/` | Python 接口导出、FastAPI 应用和 HTTP 路由 |

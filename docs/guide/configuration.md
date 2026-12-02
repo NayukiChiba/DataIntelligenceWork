@@ -20,6 +20,7 @@ port = web_config.port
 | `quality.yaml` | `quality_config` | `DATA_INTELLIGENCE_QUALITY_` |
 | `sample_preparation.yaml` | `sample_preparation_config` | `DATA_INTELLIGENCE_SAMPLE_PREPARATION_` |
 | `speaker_training.yaml` | `speaker_training_config` | `DATA_INTELLIGENCE_SPEAKER_TRAINING_` |
+| `live_speaker.yaml` | `live_speaker_config` | `DATA_INTELLIGENCE_LIVE_SPEAKER_` |
 | `swanlab.yaml` | `swanlab_config` | `DATA_INTELLIGENCE_SWANLAB_` |
 
 模块参数的优先级由低到高为 YAML、`.env`、进程环境变量和已提供的命令行参数。环境变量名为表中的前缀加大写字段名，例如 `DATA_INTELLIGENCE_WEB_PORT`。列表和映射使用 YAML 写法。配置在新进程启动时载入，编辑后需重启。已有 Python 调用仍可从 `configs.configs` 导入 `PATHS` 和 `APP_CONFIG`。
@@ -34,7 +35,7 @@ port = web_config.port
 | `env_file` | `.env` | 项目本地环境变量和密钥文件 |
 | `voice_dataset_dir` | `datasets/genshin_observatory_voices` | 包含 `raw/`、`interim/`、`processed/` 的语音数据集根目录 |
 | `saved_wiki_pages_dir` | `null` | 可选的本地词条 JSON 导入目录，供 HTTP 采集和 TUI 使用 |
-| `frontend_dist_dir` | `frontend/dist` | Web 服务挂载的前端构建产物目录 |
+| `frontend_dist_dir` | `dashboard/dist` | Web 服务挂载的前端构建产物目录 |
 | `outputs_dir` | `outputs` | 数据分析、训练和课程材料的本地产物根目录 |
 
 ### 本地产物
@@ -162,6 +163,16 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 | `weight_decay` | 0.0001 | AdamW 权重衰减 |
 | `confidence_threshold` | 0.50 | 接受角色预测的最低置信度 |
 | `device` | `auto` | 优先使用 CUDA，亦可明确指定 `cuda` 或 `cpu` |
+
+## 实时说话人配置
+
+`configs/live_speaker.yaml` 设置悬浮窗的采集节奏。角色置信度阈值和模型设备沿用说话人训练配置。
+
+| 配置项 | 默认值 | 用途 |
+| --- | ---: | --- |
+| `window_ms` | 3000 | 单次识别的音频窗口，范围为 1000 至 4000 毫秒 |
+| `hop_ms` | 1000 | 相邻窗口的播放音频增量，至少 100 毫秒且不超过窗口长度 |
+| `rms_floor` | 0.008 | 归一化 PCM 的最低有效值，低于此值时跳过模型 |
 
 ## SwanLab 实验记录
 
