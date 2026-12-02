@@ -22,6 +22,7 @@ export default defineConfig({
           { text: '语音采集与标注', link: '/guide/voice-collection' },
           { text: '逐句说话人识别', link: '/guide/speaker-recognition' },
           { text: '说话人模型设计与训练', link: '/guide/speaker-model' },
+          { text: '实验结果与错误分析', link: '/guide/experiment-results' },
           { text: '说话人模型调用', link: '/guide/speaker-inference' },
           { text: '实时说话人悬浮窗', link: '/guide/speaker-overlay' },
           { text: '语音数据质量分析', link: '/guide/data-quality' },
