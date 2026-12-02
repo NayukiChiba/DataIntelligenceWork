@@ -1,5 +1,7 @@
 # 数据集根目录，其下按 raw、interim 和 processed 划分。
 voice_dataset_dir: datasets/genshin_observatory_voices
+config_dir: configs
+env_file: .env
 saved_wiki_pages_dir: null
 frontend_dist_dir: frontend/dist
 outputs_dir: outputs

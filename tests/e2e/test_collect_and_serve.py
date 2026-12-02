@@ -38,6 +38,7 @@ def runtime_repo(tmp_path: Path) -> Path:
             ignore=shutil.ignore_patterns("__pycache__"),
         )
     (project / "configs" / "paths.yaml").write_text(
+        "config_dir: configs\nenv_file: .env\n"
         "voice_dataset_dir: datasets/voice_samples\nsaved_wiki_pages_dir: null\n"
         "frontend_dist_dir: frontend/dist\noutputs_dir: outputs\n",
         encoding="utf-8",

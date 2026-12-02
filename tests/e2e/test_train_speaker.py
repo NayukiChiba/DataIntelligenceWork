@@ -4,6 +4,7 @@ import json
 import math
 import struct
 import wave
+from contextlib import contextmanager
 from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
@@ -65,6 +66,20 @@ def test_training_resumes_and_calls_best_weights(
     pytest.importorskip("torchaudio")
     pytest.importorskip("matplotlib")
     pytest.importorskip("imageio_ffmpeg")
+    recorded_steps = []
+
+    @contextmanager
+    def record_metrics(run_id, log_dir, metadata, **settings):
+        """捕获由训练用例传出的指标，隔离本机在线凭据。"""
+
+        def log(metrics, step):
+            recorded_steps.append((run_id, step, metrics))
+
+        yield log
+
+    monkeypatch.setattr(
+        "src.infrastructure.swanlab_tracking.track_training", record_metrics
+    )
     dataset, outputs = tmp_path / "dataset", tmp_path / "outputs"
     audio = make_dataset(dataset)
     settings = replace(
@@ -99,6 +114,10 @@ def test_training_resumes_and_calls_best_weights(
         .splitlines()
     ]
     assert epochs == [1, 2]
+    assert [step for _, step, _ in recorded_steps] == [1, 2, 3]
+    assert {run_id for run_id, _, _ in recorded_steps} == {result.run_id}
+    assert recorded_steps[0][2]["validation/macro_f1"] >= 0
+    assert recorded_steps[-1][2]["test/accuracy"] == result.test_metrics["accuracy"]
     assert result.test_metrics["samples"] == 2
     assert result.checkpoint_path.is_file() and result.report_path.is_file()
     assert len(list(result.figures_dir.glob("*.png"))) == 5

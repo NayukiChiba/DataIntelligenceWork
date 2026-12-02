@@ -87,12 +87,16 @@ class PathsConfig:
     """以仓库根目录解析的运行时路径。
 
     Attributes:
+        config_dir: 各模块 YAML 所在的目录。
+        env_file: 项目本地环境变量文件。
         voice_dataset_dir: 语音数据集根目录。
         saved_wiki_pages_dir: 本地词条 JSON 导入目录，未配置时为 None。
         frontend_dist_dir: 向 Web 服务提供静态页面的前端构建目录。
         outputs_dir: 图表、课程材料、模型权重和演示视频的输出根目录。
     """
 
+    config_dir: Path
+    env_file: Path
     voice_dataset_dir: Path
     saved_wiki_pages_dir: Path | None
     frontend_dist_dir: Path
@@ -408,9 +412,9 @@ class AppConfig:
     speaker_training: SpeakerTrainingConfig
 
 
-def load_yaml(filename: str) -> dict[str, Any]:
+def load_yaml(filename: str, config_dir: Path = CONFIG_DIR) -> dict[str, Any]:
     """读取一个 YAML 配置文件，检查根节点格式。"""
-    with (CONFIG_DIR / filename).open(encoding="utf-8") as file:
+    with (config_dir / filename).open(encoding="utf-8") as file:
         content = safe_load(file)
     if not isinstance(content, dict):
         raise ValueError(f"{filename} 的根节点必须是配置映射")
@@ -429,9 +433,9 @@ def load_paths() -> PathsConfig:
     )
 
 
-def load_app_config() -> AppConfig:
+def load_app_config(config_dir: Path = CONFIG_DIR) -> AppConfig:
     """把应用 YAML 装载为各模块可直接使用的配置对象。"""
-    config = load_yaml("app.yaml")
+    config = load_yaml("app.yaml", config_dir)
     voices = config["voices"]
     voices["blocked_statuses"] = tuple(voices["blocked_statuses"])
     quality = config["quality"]
@@ -449,4 +453,4 @@ def load_app_config() -> AppConfig:
 
 
 PATHS = load_paths()
-APP_CONFIG = load_app_config()
+APP_CONFIG = load_app_config(PATHS.config_dir)

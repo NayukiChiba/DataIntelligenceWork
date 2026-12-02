@@ -1,8 +1,10 @@
 """组装说话人模型的训练与调用入口。"""
 
 from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 
+from configs import paths, swanlab_config
 from configs.configs import APP_CONFIG, PATHS, OutputPaths, VoiceDataPaths
 from src.domain.speaker_evaluation import SpeakerTrainingResult
 from src.domain.voice_quality import Fields
@@ -26,17 +28,25 @@ def train_speaker_model(
         最佳轮次、测试指标、权重和报告。
     """
     from src.application.speaker_training import train_from_manifest
+    from src.infrastructure.swanlab_tracking import track_training
 
     dataset = VoiceDataPaths((dataset_dir or PATHS.voice_dataset_dir).resolve())
     outputs = OutputPaths((outputs_dir or PATHS.outputs_dir).resolve())
     if outputs.root_dir.is_relative_to(dataset.root_dir):
         raise ValueError("训练产物目录必须位于数据集之外")
+    progress = notify or (lambda _message: None)
     return train_from_manifest(
         dataset,
         outputs,
         APP_CONFIG.speaker_training,
         resume,
-        notify or (lambda _message: None),
+        progress,
+        tracker=partial(
+            track_training,
+            settings=swanlab_config,
+            env_file=paths.env_file,
+            notify=progress,
+        ),
     )
 
 

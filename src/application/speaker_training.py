@@ -2,6 +2,7 @@
 
 import os
 from collections.abc import Callable, Iterator
+from contextlib import nullcontext
 from dataclasses import asdict, dataclass
 from itertools import batched
 from math import isfinite
@@ -15,6 +16,7 @@ from torch.nn import functional as nnf
 
 from configs.configs import OutputPaths, SpeakerTrainingConfig, VoiceDataPaths
 from src.application.data_analysis import analyze_samples
+from src.application.training_tracking import TrainingTracker
 from src.domain.speaker_evaluation import SpeakerTrainingResult, speaker_metrics
 from src.domain.speaker_samples import SPLITS
 from src.domain.voice_quality import Fields
@@ -69,6 +71,7 @@ def train_from_manifest(
     settings: SpeakerTrainingConfig,
     resume: Path | None,
     notify: Callable[[str], None],
+    tracker: TrainingTracker | None = None,
 ) -> SpeakerTrainingResult:
     """训练并评估固定划分，在完成验收后发布默认权重。"""
     manifest, fingerprint, excluded = read_processed_samples(dataset.processed_dir)
@@ -121,7 +124,26 @@ def train_from_manifest(
     metadata["run_id"] = run.run_id
 
     run.weights.mkdir(parents=True, exist_ok=True)
-    with FileLock(run.weights / ".training.lock", timeout=0):
+    split_sizes = {split: len(examples) for split, examples in dataset_splits.items()}
+    tracking_context = (
+        tracker(
+            run.run_id,
+            run.reports / "swanlab",
+            {
+                "training": metadata["settings"],
+                "manifest_sha256": fingerprint,
+                "speakers": len(labels),
+                "split_samples": split_sizes,
+                "device": device.type,
+            },
+        )
+        if tracker
+        else nullcontext()
+    )
+    with (
+        FileLock(run.weights / ".training.lock", timeout=0),
+        tracking_context as log_metrics,
+    ):
         if state is not None:
             # 持锁后重新读取，避免等待期间使用过期的训练状态。
             state = load_checkpoint(resume)
@@ -213,6 +235,19 @@ def train_from_manifest(
             if best["epoch"] == epoch:
                 save_checkpoint(run.weights / "best.pt", best)
             save_history(run, history)
+            if log_metrics is not None:
+                log_metrics(
+                    {
+                        **{
+                            f"{split}/{metric}": history[-1][split][metric]
+                            for split in ("train", "validation")
+                            for metric in ("loss", "accuracy", "macro_f1")
+                        },
+                        "learning_rate": learning_rate,
+                        "epoch_seconds": history[-1]["seconds"],
+                    },
+                    epoch,
+                )
             notify(
                 f"Epoch {epoch:02}/{settings.epochs} | "
                 f"train loss {training['loss']:.4f}, acc {training['accuracy']:.2%}, F1 {training['macro_f1']:.4f} | "
@@ -238,8 +273,16 @@ def train_from_manifest(
             confusion,
             predictions,
             device_name,
-            {split: len(examples) for split, examples in dataset_splits.items()},
+            split_sizes,
         )
+        if log_metrics is not None:
+            log_metrics(
+                {
+                    f"test/{metric}": test[metric]
+                    for metric in ("loss", "accuracy", "macro_f1", "accepted_fraction")
+                },
+                len(history) + 1,
+            )
         mark_completed(run)
     return SpeakerTrainingResult(
         run.run_id,
