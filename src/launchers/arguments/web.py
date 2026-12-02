@@ -1,4 +1,4 @@
-"""定义默认 Web 启动和 serve 子命令共用的参数。"""
+"""定义 Web 模式和 serve 子命令共用的参数。"""
 
 import argparse
 

@@ -39,9 +39,20 @@ def main(argv: Sequence[str] | None = None) -> int:
         run_tui()
         return 0
 
+    host, port = getattr(args, "host", None), getattr(args, "port", None)
+    if (
+        args.command is None
+        and host is None
+        and port is None
+        and sys.platform == "win32"
+    ):
+        from src.launchers.desktop import run_desktop
+
+        return run_desktop()
+
     from src.launchers.web import run_web
 
-    run_web(host=getattr(args, "host", None), port=getattr(args, "port", None))
+    run_web(host=host, port=port)
     return 0
 
 

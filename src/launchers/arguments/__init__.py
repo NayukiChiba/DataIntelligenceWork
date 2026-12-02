@@ -17,7 +17,7 @@ def build_parser() -> argparse.ArgumentParser:
     server_options = build_web_options()
     parser = argparse.ArgumentParser(
         prog="uv run -m main",
-        description="启动数据智能项目。省略子命令时启动 HTTP 服务。",
+        description="启动数据智能项目。Windows 上直接运行会打开悬浮窗和本地 API。",
         parents=[server_options],
     )
     commands = parser.add_subparsers(dest="command", title="子命令")
