@@ -13,6 +13,14 @@
 | [文档与代码注释](.agent/documentation.md) | 公开成员说明、文档字符串和注释 |
 | [Git 提交规范](.agent/git-commits.md) | 提交主题、正文和页脚 |
 
+## 项目技能
+
+项目技能随仓库保存在 `.agent/skills/`。处理匹配的任务前，先阅读相应的 `SKILL.md`，再按需读取该技能目录中的参考文档。
+
+| 技能 | 适用事项 |
+| --- | --- |
+| [SwanLab Skill](.agent/skills/swanlab-skill/SKILL.md) | 记录训练实验和查询 SwanLab 指标、日志与媒体 |
+
 ## 项目架构
 
 项目采用洋葱架构。新增功能按职责放入对应层，依赖从外层指向内层，便于独立扩展业务、存储和对外接口。
