@@ -4,18 +4,15 @@
 
 ## 启动
 
-需要 Windows 10 或 11、WebView2、Rust MSVC 工具链、Visual Studio C++ 构建工具、Node.js、uv 和项目权重。先在根目录运行。
+需要 Windows 10 或 11、WebView2、Rust MSVC 工具链、Visual Studio C++ 构建工具、Node.js 和 uv。在仓库根目录运行。
 
 ```powershell
-uv sync --locked
-npm --prefix dashboard ci
-npm --prefix dashboard run build
-cargo run --locked --manifest-path desktop/Cargo.toml
+uv run -m main
 ```
 
-桌面端会启动自己的本地 Python 服务，监听临时环回端口。在窗口顶部可暂停、继续或关闭，拖动标题栏空白处或底部手柄可移动位置。关闭窗口会结束采集和该窗口启动的服务。
+首次启动会按锁文件安装前端依赖并构建悬浮窗，可能需要下载依赖。后续启动复用可用的构建产物。启动器会在终端显示本地 API 的临时环回地址，并在关闭窗口后停止服务。在窗口顶部可暂停、继续或关闭，拖动标题栏空白处或底部手柄可移动位置。
 
-模型读取 `outputs/weights/speaker_cnn/latest.json` 指向的最佳权重。缺少权重时，参照[说话人模型设计与训练](./speaker-model.md)完成一次训练。浏览器可以通过 `uv run -m main` 查看 API 状态，系统音频采集由桌面端提供。[HTTP API](../api/http.md#实时说话人识别)
+模型读取 `outputs/weights/speaker_cnn/latest.json` 指向的最佳权重。缺少权重时，参照[说话人模型设计与训练](./speaker-model.md)完成一次训练。可用 `uv run -m main serve` 启动独立的浏览器 API 服务。[HTTP API](../api/http.md#实时说话人识别)
 
 ## 如何解读结果
 

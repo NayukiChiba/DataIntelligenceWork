@@ -4,14 +4,13 @@
 
 ## 一般启动方式
 
-在仓库根目录使用 Python 3.12 和 uv。
+在仓库根目录运行。
 
 ```bash
-uv sync --locked
 uv run -m main
 ```
 
-`uv run -m main -h` 查看命令行入口和参数，`uv run -m main tui` 启动终端界面。安装要求、服务地址和各阶段命令见[详细启动指南](docs/guide/getting-started.md)。
+Windows 上默认启动悬浮窗和本地 API。只启动 Web 服务用 `uv run -m main serve`，打开终端界面用 `uv run -m main tui`。[详细启动指南](docs/guide/getting-started.md)
 
 ## 结课要求
 

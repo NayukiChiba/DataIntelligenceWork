@@ -52,8 +52,8 @@ configs/
 - `domain` 保持独立。`application` 依赖 `domain`，并声明用例需要的存储或外部服务接口。`infrastructure` 实现这些接口，由服务入口组装后注入用例。
 - 领域、应用、基础设施和接口层按同一阶段拆包。`acquisition/` 负责采集，`preprocessing/` 负责切分和质检，`processing/` 负责样本构造和分析，`training/` 负责训练、评估和调用。训练用例从 `processed/samples.jsonl` 和对应音频读取训练、验证及测试输入。
 - 接口层统一放在 `src/api/`。`src/api/__init__.py` 集中导出供 Python 调用的服务工厂、结果类型和异常。FastAPI 路由、请求和响应模型、输入校验及响应转换也放在这一层，业务处理通过 `src/application/` 的用例执行。
-- 仓库只在根目录保留一个 `main.py`，作为统一启动入口。`uv run -m main` 启动服务，`uv run -m main -h` 查看命令和参数，`uv run -m main tui` 打开终端界面。
-- `src/launchers/` 的启动入口是 `cli.py`、`tui.py` 和 `web.py`。命令注册、参数定义和参数校验统一在 `src/launchers/arguments/` 中维护，应用用例由 `src/api/` 组装。
+- 仓库只在根目录保留一个 `main.py`。`uv run -m main` 在 Windows 上启动悬浮窗及本地 API，其他平台默认启动 Web 服务。`uv run -m main serve` 启动独立 Web 服务，`uv run -m main tui` 打开终端界面。
+- `src/launchers/` 下的 `cli.py` 分发命令，`desktop.py`、`tui.py` 和 `web.py` 分别管理桌面、终端和 Web 启动。命令注册、参数定义和参数校验统一在 `src/launchers/arguments/` 中维护，应用用例由 `src/api/` 组装。
 - `src/api/asgi.py` 注册 FastAPI 路由并暴露 ASGI 应用 `src.api.asgi:app`。服务启动后须提供已注册的 HTTP 接口。
 - `README.md` 保留课程原始结课要求，并提供简要启动命令。完整启动方式、配置和 API 在 `docs/` 中维护。
 

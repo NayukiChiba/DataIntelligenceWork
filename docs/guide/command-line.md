@@ -4,8 +4,8 @@
 
 | 命令 | 用途 |
 | --- | --- |
-| `uv run -m main` | 启动 HTTP 服务 |
-| `uv run -m main serve` | 显式启动 HTTP 服务 |
+| `uv run -m main` | Windows 启动桌面悬浮窗和本地 API，其他平台启动 Web 服务 |
+| `uv run -m main serve` | 启动独立 Web 服务 |
 | `uv run -m main tui` | 启动终端界面 |
 | `uv run -m main collect` | 采集和整理中文角色语音 |
 | `uv run -m main split-dialogues` | 本地切分旅行者和派蒙的对话 |
@@ -21,7 +21,7 @@
 
 ## 启动 HTTP 服务
 
-`uv run -m main` 和 `uv run -m main serve` 都接受以下参数。参数只覆盖本次启动。
+`uv run -m main serve` 接受以下参数。直接给主命令传入 `--host` 或 `--port` 也会选择独立 Web 服务。参数只覆盖本次启动。
 
 | 参数 | 默认值 | 取值和作用 |
 | --- | --- | --- |

@@ -2,12 +2,7 @@
 
 ## 准备环境
 
-先安装 uv，再从仓库根目录运行以下命令。uv 会根据 `.python-version` 选择 Python 3.12，并根据 `uv.lock` 安装依赖。
-
-```bash
-uv python install 3.12
-uv sync --locked
-```
+先安装 uv，再从仓库根目录运行对应的启动命令。uv 会根据 `.python-version` 选择 Python 3.12，并根据 `uv.lock` 准备 Python 依赖。
 
 PyTorch 与 TorchAudio 使用官方 cu128 索引。训练默认优先选用可用的 CUDA，可以在 `configs/speaker_training.yaml` 中明确指定设备。Web、终端界面和帮助命令可在无 CUDA 设备的环境中运行。
 
@@ -15,18 +10,16 @@ PyTorch 与 TorchAudio 使用官方 cu128 索引。训练默认优先选用可�
 
 | 命令 | 用途 |
 | --- | --- |
-| `uv run -m main` | 按默认配置启动 HTTP 服务 |
+| `uv run -m main` | Windows 上启动悬浮窗和本地 API，其他平台启动 Web 服务 |
+| `uv run -m main serve` | 单独启动 Web 服务 |
 | `uv run -m main -h` | 查看全部命令，添加子命令名可查看该命令的参数 |
 | `uv run -m main tui` | 在终端浏览语音标注和整理本地数据 |
-| `cargo run --locked --manifest-path desktop/Cargo.toml` | 在 Windows 启动系统音频识别悬浮窗 |
 
-需要严格使用锁定的依赖时，把 `--locked` 放在 `uv run` 后面。命令参数的默认值和退出状态见[命令行参数](./command-line.md)。
-
-桌面端需要先构建 Vue 前端并准备模型权重，见[实时说话人悬浮窗](./speaker-overlay.md)。
+Windows 桌面入口会自动准备前端和原生窗口。工具链和权重要求见[实时说话人悬浮窗](./speaker-overlay.md)。命令参数和默认值见[命令行参数](./command-line.md)。
 
 ## Web 服务
 
-FastAPI 服务默认监听 `127.0.0.1:8000`。启动后访问 `/health` 检查进程，访问 `/docs` 使用 FastAPI 自带的 Swagger 调试接口。根路由会加载配置的前端构建产物，产物缺失时跳转到 Swagger。语音查询和播放需要先准备本地数据。
+`uv run -m main serve` 默认监听 `127.0.0.1:8000`。启动后访问 `/health` 检查进程，访问 `/docs` 使用 FastAPI 自带的 Swagger 调试接口。根路由会加载配置的前端构建产物，产物缺失时跳转到 Swagger。语音查询和播放需要先准备本地数据。
 
 默认端口由 `configs/web.yaml` 管理。可以为单次启动覆盖监听地址和端口，到终端按 `Ctrl+C` 停止服务。
 
