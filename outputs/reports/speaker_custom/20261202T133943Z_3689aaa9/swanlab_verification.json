@@ -1,0 +1,33 @@
+{
+  "run_id": "20261202T133943Z_3689aaa9",
+  "verified_point_counts": {
+    "train/loss": 15,
+    "train/accuracy": 15,
+    "train/macro_f1": 15,
+    "train/coverage": 15,
+    "validation_clean/loss": 15,
+    "validation_clean/accuracy": 15,
+    "validation_clean/macro_f1": 15,
+    "validation_clean/coverage": 15,
+    "validation_mixed/loss": 15,
+    "validation_mixed/accuracy": 15,
+    "validation_mixed/macro_f1": 15,
+    "validation_mixed/coverage": 15,
+    "learning_rate": 15,
+    "epoch_seconds": 15,
+    "test_clean/loss": 1,
+    "test_clean/accuracy": 1,
+    "test_clean/macro_f1": 1,
+    "test_clean/coverage": 1,
+    "test_mixed/loss": 1,
+    "test_mixed/accuracy": 1,
+    "test_mixed/macro_f1": 1,
+    "test_mixed/coverage": 1,
+    "story/correct": 1,
+    "story/wrong": 1,
+    "story/rejected": 1,
+    "campp_story/correct": 1,
+    "campp_story/wrong": 1,
+    "campp_story/rejected": 1
+  }
+}

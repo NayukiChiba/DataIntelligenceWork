@@ -1,0 +1,34 @@
+{
+  "run_id": "campp-741bd878-09213a8b",
+  "manifest_sha256": "741bd87802695a1e055580dfde777fbd4216b7a9d5dc446a6f4b1da7d077c184",
+  "conditions": {
+    "clean": {
+      "2-3s": {
+        "samples": 235,
+        "correct": 209
+      },
+      ">=3s": {
+        "samples": 1389,
+        "correct": 1355
+      },
+      "1-2s": {
+        "samples": 301,
+        "correct": 229
+      }
+    },
+    "mixed": {
+      "2-3s": {
+        "samples": 235,
+        "correct": 172
+      },
+      ">=3s": {
+        "samples": 1389,
+        "correct": 1277
+      },
+      "1-2s": {
+        "samples": 301,
+        "correct": 181
+      }
+    }
+  }
+}

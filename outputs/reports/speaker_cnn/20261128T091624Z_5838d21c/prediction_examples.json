@@ -1,0 +1,163 @@
+{
+  "single": {
+    "sample_id": "3211d1c76aa03183e783952e",
+    "audio_path": "processed/audio/Aether/cb1991e9ffb31b6bd7c9a3acc2c27a69417a33dd6c6af28a355b78516624d5df.wav",
+    "expected": "Aether",
+    "predictions": [
+      {
+        "startMs": 0,
+        "endMs": 2569,
+        "text": null,
+        "speakerEn": null,
+        "confidence": 0.4757649600505829
+      }
+    ]
+  },
+  "dialogue": {
+    "source_voice_id": "08ac255f6dead4d39ca4e152",
+    "audio_path": "raw/audio/_dialogues/Aether__Paimon/4854e6cd5450b5f8c202f8a11eed779ebf8c86d31b6ab46403ee1befe8a170eb.mp3",
+    "timeline": "demo_timeline.jsonl",
+    "expected": [
+      "Paimon",
+      "Paimon",
+      "Aether",
+      "Paimon"
+    ],
+    "predictions": [
+      {
+        "startMs": 12670,
+        "endMs": 18570,
+        "text": "千百年来，有许多侠客与剑士，都会选在这个风雅的地方对决。",
+        "speakerEn": null,
+        "confidence": 0.2635743319988251
+      },
+      {
+        "startMs": 26770,
+        "endMs": 34250,
+        "text": "所以，决斗声势浩大、最终却双双失足溺死的倒霉侠客…其实还挺多的。",
+        "speakerEn": null,
+        "confidence": 0.4313655495643616
+      },
+      {
+        "startMs": 34750,
+        "endMs": 37610,
+        "text": "从这个故事里我们能学到什么呢？",
+        "speakerEn": null,
+        "confidence": 0.4297029972076416
+      },
+      {
+        "startMs": 37930,
+        "endMs": 39270,
+        "text": "不要打架！",
+        "speakerEn": null,
+        "confidence": 0.24369622766971588
+      }
+    ]
+  },
+  "high_confidence_examples": {
+    "selection": "从固定测试集离线评估中挑选角色正确且置信度至少为 0.70 的功能示例，保留按 ID 选取的原始实测结果。",
+    "single": {
+      "sample_id": "ff6ec36859a8c1174e61a496",
+      "expected": "Klee",
+      "audio_path": "processed/audio/Klee/329fd3dba0e7b8bbe84174626a4e0a4d44b9524e3bdd6cd6b33ba98361aaa52b.wav",
+      "predictions": [
+        {
+          "startMs": 0,
+          "endMs": 8557,
+          "text": null,
+          "speakerEn": "Klee",
+          "confidence": 0.9975301623344421
+        }
+      ]
+    },
+    "dialogue": {
+      "source_voice_id": "21e659c2f2dc315f84f80814",
+      "audio_path": "raw/audio/_dialogues/Lumine__Paimon/5b90202716f7754d5513e7611ce541bea062688c2ff588a5c59bfba80255a343.mp3",
+      "expected": [
+        "Paimon",
+        "Lumine",
+        "Paimon",
+        "Lumine",
+        "Paimon",
+        "Paimon",
+        "Paimon",
+        "Paimon",
+        "Lumine",
+        "Lumine"
+      ],
+      "predictions": [
+        {
+          "startMs": 50,
+          "endMs": 5210,
+          "text": "最近看见了好多小小的神龛，感觉不像是用来供奉雷神的呢。",
+          "speakerEn": "Paimon",
+          "confidence": 0.7461043000221252
+        },
+        {
+          "startMs": 5690,
+          "endMs": 13350,
+          "text": "大概是民间的一些神灵吧？稻妻的人们相信万物有灵，会在各种意外的时刻帮助人们。",
+          "speakerEn": null,
+          "confidence": 0.200870543718338
+        },
+        {
+          "startMs": 13870,
+          "endMs": 18570,
+          "text": "哦——所以就会为它们修建神龛，奉上贡品。",
+          "speakerEn": "Paimon",
+          "confidence": 0.918475329875946
+        },
+        {
+          "startMs": 19270,
+          "endMs": 22170,
+          "text": "嗯，也算是一种祈祷和感谢。",
+          "speakerEn": null,
+          "confidence": 0.28552359342575073
+        },
+        {
+          "startMs": 22790,
+          "endMs": 27910,
+          "text": "我明白了！那我去找绫华小姐，请她为我们修建一座神龛吧！",
+          "speakerEn": "Paimon",
+          "confidence": 0.6648759245872498
+        },
+        {
+          "startMs": 28450,
+          "endMs": 32910,
+          "text": "然后就可以收获许多免费的贡品了！",
+          "speakerEn": null,
+          "confidence": 0.47079285979270935
+        },
+        {
+          "startMs": 33230,
+          "endMs": 34330,
+          "text": "真高兴！",
+          "speakerEn": "Paimon",
+          "confidence": 0.7576684355735779
+        },
+        {
+          "startMs": 38530,
+          "endMs": 44390,
+          "text": "怎么了？我们不是也在一直帮助大家吗？做的说不定比神灵还要好呢！",
+          "speakerEn": null,
+          "confidence": 0.2748509347438812
+        },
+        {
+          "startMs": 45130,
+          "endMs": 46430,
+          "text": "说的也是…",
+          "speakerEn": null,
+          "confidence": 0.3442980945110321
+        },
+        {
+          "startMs": 47490,
+          "endMs": 54510,
+          "text": "但一想到人们带着花和果子放在我的神龛前面，就觉得有什么地方不太对劲…",
+          "speakerEn": "Lumine",
+          "confidence": 0.506710946559906
+        }
+      ],
+      "timeline": "high_confidence_timeline.jsonl"
+    }
+  }
+}

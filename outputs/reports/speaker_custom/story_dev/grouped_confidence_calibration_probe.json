@@ -1,0 +1,102 @@
+{
+  "known": 122,
+  "unknown": 61,
+  "grouping": "leave-one-episode-out",
+  "base": {
+    "accepted_correct": 98,
+    "known_wrong": 1,
+    "unknown_accepted": 13,
+    "new_known_correct": 34,
+    "new_known_wrong": 1,
+    "new_unknown_accepted": 2
+  },
+  "strategies": {
+    "heads": [
+      {
+        "threshold": 0.36565670371055603,
+        "accepted_correct": 98,
+        "known_wrong": 4,
+        "unknown_accepted": 23,
+        "new_known_correct": 34,
+        "new_known_wrong": 1,
+        "new_unknown_accepted": 9
+      },
+      {
+        "threshold": 0.4094114899635315,
+        "accepted_correct": 96,
+        "known_wrong": 2,
+        "unknown_accepted": 20,
+        "new_known_correct": 33,
+        "new_known_wrong": 1,
+        "new_unknown_accepted": 8
+      },
+      {
+        "threshold": 0.5127469897270203,
+        "accepted_correct": 93,
+        "known_wrong": 1,
+        "unknown_accepted": 15,
+        "new_known_correct": 32,
+        "new_known_wrong": 1,
+        "new_unknown_accepted": 4
+      }
+    ],
+    "heads_and_crops": [
+      {
+        "threshold": 0.374527245759964,
+        "accepted_correct": 98,
+        "known_wrong": 3,
+        "unknown_accepted": 20,
+        "new_known_correct": 33,
+        "new_known_wrong": 1,
+        "new_unknown_accepted": 8
+      },
+      {
+        "threshold": 0.4338732063770294,
+        "accepted_correct": 96,
+        "known_wrong": 2,
+        "unknown_accepted": 18,
+        "new_known_correct": 32,
+        "new_known_wrong": 1,
+        "new_unknown_accepted": 6
+      },
+      {
+        "threshold": 0.5299707651138306,
+        "accepted_correct": 93,
+        "known_wrong": 1,
+        "unknown_accepted": 11,
+        "new_known_correct": 31,
+        "new_known_wrong": 1,
+        "new_unknown_accepted": 2
+      }
+    ],
+    "heads_crops_level": [
+      {
+        "threshold": 0.37437704205513,
+        "accepted_correct": 98,
+        "known_wrong": 3,
+        "unknown_accepted": 22,
+        "new_known_correct": 34,
+        "new_known_wrong": 1,
+        "new_unknown_accepted": 10
+      },
+      {
+        "threshold": 0.4224208891391754,
+        "accepted_correct": 96,
+        "known_wrong": 2,
+        "unknown_accepted": 18,
+        "new_known_correct": 32,
+        "new_known_wrong": 1,
+        "new_unknown_accepted": 6
+      },
+      {
+        "threshold": 0.5148771405220032,
+        "accepted_correct": 93,
+        "known_wrong": 1,
+        "unknown_accepted": 13,
+        "new_known_correct": 31,
+        "new_known_wrong": 1,
+        "new_unknown_accepted": 3
+      }
+    ]
+  }
+}

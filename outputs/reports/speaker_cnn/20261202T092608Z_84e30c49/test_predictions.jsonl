@@ -1,0 +1,962 @@
+{"sample_id": "08ac255f6dead4d39ca4e152:6", "expected": "Aether", "predicted": "Aether", "confidence": 0.9962108135223389}
+{"sample_id": "1996abcf48f96266ce8a91ea:1", "expected": "Aether", "predicted": "Aether", "confidence": 0.9996034502983093}
+{"sample_id": "1996abcf48f96266ce8a91ea:5", "expected": "Aether", "predicted": "Aether", "confidence": 0.9746503829956055}
+{"sample_id": "1996abcf48f96266ce8a91ea:7", "expected": "Aether", "predicted": "Aether", "confidence": 0.9983105659484863}
+{"sample_id": "3211d1c76aa03183e783952e", "expected": "Aether", "predicted": "Kujou Sara", "confidence": 0.4755515158176422}
+{"sample_id": "350f3cd2f800051d45a9f2fc:2", "expected": "Aether", "predicted": "Aether", "confidence": 0.997697651386261}
+{"sample_id": "350f3cd2f800051d45a9f2fc:3", "expected": "Aether", "predicted": "Aether", "confidence": 0.9979681372642517}
+{"sample_id": "47bfb7d43f345bfe37aaf676:4", "expected": "Aether", "predicted": "Aether", "confidence": 0.9922992587089539}
+{"sample_id": "47bfb7d43f345bfe37aaf676:6", "expected": "Aether", "predicted": "Aether", "confidence": 0.9269856214523315}
+{"sample_id": "47bfb7d43f345bfe37aaf676:9", "expected": "Aether", "predicted": "Aether", "confidence": 0.9912270903587341}
+{"sample_id": "6f25e6b9fe17f67f3b998cad:2", "expected": "Aether", "predicted": "Aether", "confidence": 0.9975014328956604}
+{"sample_id": "6f25e6b9fe17f67f3b998cad:5", "expected": "Aether", "predicted": "Aether", "confidence": 0.9996576309204102}
+{"sample_id": "6f25e6b9fe17f67f3b998cad:6", "expected": "Aether", "predicted": "Aether", "confidence": 0.9995015859603882}
+{"sample_id": "79f80872692aaf3d5fcc435a:2", "expected": "Aether", "predicted": "Aether", "confidence": 0.9994516968727112}
+{"sample_id": "79f80872692aaf3d5fcc435a:4", "expected": "Aether", "predicted": "Aether", "confidence": 0.9961506128311157}
+{"sample_id": "79f80872692aaf3d5fcc435a:8", "expected": "Aether", "predicted": "Aether", "confidence": 0.9581860899925232}
+{"sample_id": "79f80872692aaf3d5fcc435a:9", "expected": "Aether", "predicted": "Aether", "confidence": 0.9995216131210327}
+{"sample_id": "81f58ae226516fa7ae369bee:2", "expected": "Aether", "predicted": "Aether", "confidence": 0.9962344765663147}
+{"sample_id": "81f58ae226516fa7ae369bee:4", "expected": "Aether", "predicted": "Aether", "confidence": 0.9322380423545837}
+{"sample_id": "81f58ae226516fa7ae369bee:6", "expected": "Aether", "predicted": "Aether", "confidence": 0.993514895439148}
+{"sample_id": "81f58ae226516fa7ae369bee:8", "expected": "Aether", "predicted": "Aether", "confidence": 0.9725243449211121}
+{"sample_id": "874680e28fad027846516710:3", "expected": "Aether", "predicted": "Aether", "confidence": 0.9998557567596436}
+{"sample_id": "874680e28fad027846516710:4", "expected": "Aether", "predicted": "Aether", "confidence": 0.9999059438705444}
+{"sample_id": "883866af7efff26302178968:2", "expected": "Aether", "predicted": "Aether", "confidence": 0.9993457198143005}
+{"sample_id": "883866af7efff26302178968:6", "expected": "Aether", "predicted": "Aether", "confidence": 0.9517601132392883}
+{"sample_id": "883866af7efff26302178968:7", "expected": "Aether", "predicted": "Aether", "confidence": 0.9914412498474121}
+{"sample_id": "883866af7efff26302178968:8", "expected": "Aether", "predicted": "Aether", "confidence": 0.910679817199707}
+{"sample_id": "97bd3421aafa5078ae37b9b9:10", "expected": "Aether", "predicted": "Aether", "confidence": 0.9996753931045532}
+{"sample_id": "97bd3421aafa5078ae37b9b9:11", "expected": "Aether", "predicted": "Aether", "confidence": 0.9997958540916443}
+{"sample_id": "97bd3421aafa5078ae37b9b9:2", "expected": "Aether", "predicted": "Aether", "confidence": 0.9998893737792969}
+{"sample_id": "97bd3421aafa5078ae37b9b9:4", "expected": "Aether", "predicted": "Aether", "confidence": 0.9986666440963745}
+{"sample_id": "aaf7895023c4e484dc2731c3:1", "expected": "Aether", "predicted": "Aether", "confidence": 0.9992579817771912}
+{"sample_id": "aaf7895023c4e484dc2731c3:2", "expected": "Aether", "predicted": "Aether", "confidence": 0.9990906715393066}
+{"sample_id": "aaf7895023c4e484dc2731c3:5", "expected": "Aether", "predicted": "Aether", "confidence": 0.8381402492523193}
+{"sample_id": "e3b778f5d08d20866cc4120a:3", "expected": "Aether", "predicted": "Aether", "confidence": 0.9904120564460754}
+{"sample_id": "e3b778f5d08d20866cc4120a:5", "expected": "Aether", "predicted": "Aether", "confidence": 0.9959368705749512}
+{"sample_id": "f6eae8e3600c019e9019dc85:2", "expected": "Aether", "predicted": "Aether", "confidence": 0.9994150400161743}
+{"sample_id": "f6eae8e3600c019e9019dc85:5", "expected": "Aether", "predicted": "Aether", "confidence": 0.999383807182312}
+{"sample_id": "f6eae8e3600c019e9019dc85:7", "expected": "Aether", "predicted": "Aether", "confidence": 0.9988051652908325}
+{"sample_id": "f6eae8e3600c019e9019dc85:9", "expected": "Aether", "predicted": "Aether", "confidence": 0.9993144273757935}
+{"sample_id": "fc3da1c3901f1782c0a95db7:10", "expected": "Aether", "predicted": "Aether", "confidence": 0.9998276233673096}
+{"sample_id": "fc3da1c3901f1782c0a95db7:12", "expected": "Aether", "predicted": "Aether", "confidence": 0.9982189536094666}
+{"sample_id": "fc3da1c3901f1782c0a95db7:14", "expected": "Aether", "predicted": "Aether", "confidence": 0.9978406429290771}
+{"sample_id": "fc3da1c3901f1782c0a95db7:2", "expected": "Aether", "predicted": "Aether", "confidence": 0.9988635778427124}
+{"sample_id": "fc3da1c3901f1782c0a95db7:4", "expected": "Aether", "predicted": "Aether", "confidence": 0.9741572141647339}
+{"sample_id": "fc3da1c3901f1782c0a95db7:7", "expected": "Aether", "predicted": "Aether", "confidence": 0.9980555772781372}
+{"sample_id": "05d0678927a6d94a5ef4bcd3", "expected": "Aino", "predicted": "Aino", "confidence": 0.8249979615211487}
+{"sample_id": "096c07d21c944cc626559674", "expected": "Aino", "predicted": "Aino", "confidence": 0.5731263160705566}
+{"sample_id": "16328d0f3829bcba72f22838", "expected": "Aino", "predicted": "Aino", "confidence": 0.7657995223999023}
+{"sample_id": "1bad6730b6b88d1cd3d4222a", "expected": "Aino", "predicted": "Aino", "confidence": 0.8484283685684204}
+{"sample_id": "77c3679488e580b946280cd5", "expected": "Aino", "predicted": "Aino", "confidence": 0.8356073498725891}
+{"sample_id": "976d58074f9a2834e1e81205", "expected": "Aino", "predicted": "Aino", "confidence": 0.8425479531288147}
+{"sample_id": "f36933ac29062a439722b58c", "expected": "Aino", "predicted": "Aino", "confidence": 0.6316891312599182}
+{"sample_id": "31c91496e3cc44221660f7de", "expected": "Ajaw", "predicted": "Ajaw", "confidence": 0.6222718358039856}
+{"sample_id": "20ecf237a9c656b6d396452a", "expected": "Albedo", "predicted": "Albedo", "confidence": 0.9804604649543762}
+{"sample_id": "57d3cb36875171c7d78fb113", "expected": "Albedo", "predicted": "Albedo", "confidence": 0.9835468530654907}
+{"sample_id": "81ff2139ec6b1d6b88e5e20d", "expected": "Albedo", "predicted": "Candace", "confidence": 0.3082985281944275}
+{"sample_id": "b1a9950c98383c2d60bc94ff", "expected": "Albedo", "predicted": "Zibai", "confidence": 0.45335936546325684}
+{"sample_id": "dc5bb69d044df7cc20e28353", "expected": "Albedo", "predicted": "Albedo", "confidence": 0.993992269039154}
+{"sample_id": "f61d577183db037ea214460d", "expected": "Albedo", "predicted": "Razor", "confidence": 0.30834323167800903}
+{"sample_id": "1d0af2c7385b9823df7335f9", "expected": "Alhaitham", "predicted": "Alhaitham", "confidence": 0.9550072550773621}
+{"sample_id": "1e7e90b69775f2e62d347305", "expected": "Alhaitham", "predicted": "Alhaitham", "confidence": 0.9178333878517151}
+{"sample_id": "265f1ffb39a10500891b0cf0", "expected": "Alhaitham", "predicted": "Alhaitham", "confidence": 0.6430588364601135}
+{"sample_id": "307f4b8f772b526837b610cc", "expected": "Alhaitham", "predicted": "Alhaitham", "confidence": 0.9136497974395752}
+{"sample_id": "834e5e0eb9faf9169eaba9d1", "expected": "Alhaitham", "predicted": "Alhaitham", "confidence": 0.9719902276992798}
+{"sample_id": "1188f85d4a9225cb61d0ae0d", "expected": "Aloy", "predicted": "Xinyan", "confidence": 0.22969909012317657}
+{"sample_id": "b4f7f0eaa7e3be0c3ebb0fd6", "expected": "Aloy", "predicted": "Aloy", "confidence": 0.5675857663154602}
+{"sample_id": "ca16849ae8575ebc1c706d1b", "expected": "Aloy", "predicted": "Fischl", "confidence": 0.4307814836502075}
+{"sample_id": "dff8c51f05ec50eadee9b52d", "expected": "Aloy", "predicted": "Keqing", "confidence": 0.3443705439567566}
+{"sample_id": "fc65442a76a0a9862320f67a", "expected": "Aloy", "predicted": "Aloy", "confidence": 0.7035832405090332}
+{"sample_id": "26ebcbbf84910dc26168dc88", "expected": "Alyosha", "predicted": "Alyosha", "confidence": 0.9699541926383972}
+{"sample_id": "2ae6c9f86f3016d668aad30d", "expected": "Alyosha", "predicted": "Alyosha", "confidence": 0.9737393856048584}
+{"sample_id": "3f701049eac81fba4b54a53c", "expected": "Alyosha", "predicted": "Alyosha", "confidence": 0.889830470085144}
+{"sample_id": "4b6c954f080ea79e52a284d8", "expected": "Alyosha", "predicted": "Alyosha", "confidence": 0.9166121482849121}
+{"sample_id": "607f29e792a18e13a8bf411c", "expected": "Alyosha", "predicted": "Alyosha", "confidence": 0.9635615944862366}
+{"sample_id": "c4f2025fa07c0f1e4ba98e88", "expected": "Alyosha", "predicted": "Alyosha", "confidence": 0.918729841709137}
+{"sample_id": "209c80acf614f281cb588d5b", "expected": "Amber", "predicted": "Amber", "confidence": 0.29836228489875793}
+{"sample_id": "20a2d2f6fc5e55482d66d6a7", "expected": "Amber", "predicted": "Amber", "confidence": 0.35947948694229126}
+{"sample_id": "22c2f5813005f3a2b75cbaa0", "expected": "Amber", "predicted": "Amber", "confidence": 0.6309758424758911}
+{"sample_id": "74bcb8ed2330e74beb527338", "expected": "Amber", "predicted": "Yoimiya", "confidence": 0.42327219247817993}
+{"sample_id": "8e1a6c58e69f5761c1fe25e8", "expected": "Amber", "predicted": "Amber", "confidence": 0.4484699070453644}
+{"sample_id": "df92dcedb3f90f617f0f366f", "expected": "Amber", "predicted": "Amber", "confidence": 0.7400645613670349}
+{"sample_id": "f787ab62f2534226ca343c0a", "expected": "Amber", "predicted": "Diona", "confidence": 0.46160849928855896}
+{"sample_id": "02459354415e1fd0226510eb", "expected": "Arataki Itto", "predicted": "Arataki Itto", "confidence": 0.923354983329773}
+{"sample_id": "168c4efe992c4de444d97392", "expected": "Arataki Itto", "predicted": "Arataki Itto", "confidence": 0.9521951675415039}
+{"sample_id": "5a7d085228fe03859fd3fb4b", "expected": "Arataki Itto", "predicted": "Arataki Itto", "confidence": 0.9648371934890747}
+{"sample_id": "66a515f346dd8da954ea3a5f", "expected": "Arataki Itto", "predicted": "Arataki Itto", "confidence": 0.8605499267578125}
+{"sample_id": "7a24fbd1d0b7ff8c3d4c7eef", "expected": "Arataki Itto", "predicted": "Arataki Itto", "confidence": 0.44226959347724915}
+{"sample_id": "a990e76c54309b8a351a5f56", "expected": "Arataki Itto", "predicted": "Arataki Itto", "confidence": 0.8820158243179321}
+{"sample_id": "05059f7826db85eb2e3b7613", "expected": "Arlecchino", "predicted": "Arlecchino", "confidence": 0.9363464713096619}
+{"sample_id": "284d64776cb4afcc803e392a", "expected": "Arlecchino", "predicted": "Arlecchino", "confidence": 0.8709036707878113}
+{"sample_id": "610ad580f1c1580b064305a8", "expected": "Arlecchino", "predicted": "Arlecchino", "confidence": 0.9541894793510437}
+{"sample_id": "7a92f965b688e63497755ee0", "expected": "Arlecchino", "predicted": "Arlecchino", "confidence": 0.7785388827323914}
+{"sample_id": "80d0f0b3d90391f2b274e119", "expected": "Arlecchino", "predicted": "Arlecchino", "confidence": 0.9418085813522339}
+{"sample_id": "9f91faac66c131a29e9e7538", "expected": "Arlecchino", "predicted": "Arlecchino", "confidence": 0.9654392600059509}
+{"sample_id": "cd63ee77c8f4eb28d53b44d2", "expected": "Arlecchino", "predicted": "Razor", "confidence": 0.44242238998413086}
+{"sample_id": "226266008dc4ea3f9edcfdf1", "expected": "Baizhu", "predicted": "Baizhu", "confidence": 0.9442225098609924}
+{"sample_id": "340cc7b290f70dc4785aee21", "expected": "Baizhu", "predicted": "Baizhu", "confidence": 0.9709478616714478}
+{"sample_id": "5942111fb602dfbd4691fadc", "expected": "Baizhu", "predicted": "Baizhu", "confidence": 0.9452927112579346}
+{"sample_id": "8977f011e8f0ddc97ac5070a", "expected": "Baizhu", "predicted": "Baizhu", "confidence": 0.9518855214118958}
+{"sample_id": "d56bf48e05220fb5af792b8d", "expected": "Baizhu", "predicted": "Baizhu", "confidence": 0.959747850894928}
+{"sample_id": "dd808f2d27117ab77a0405cb", "expected": "Baizhu", "predicted": "Baizhu", "confidence": 0.9761274456977844}
+{"sample_id": "0c459a41336ec9963bf9ca0d", "expected": "Barbara", "predicted": "Barbara", "confidence": 0.8930779695510864}
+{"sample_id": "25bef737dca555db1fbe7823", "expected": "Barbara", "predicted": "Barbara", "confidence": 0.993742048740387}
+{"sample_id": "32d743f9f50a1ac7f8f92b24", "expected": "Barbara", "predicted": "Barbara", "confidence": 0.8916692733764648}
+{"sample_id": "a8dad37b116e66e30b9d8247", "expected": "Barbara", "predicted": "Barbara", "confidence": 0.9624666571617126}
+{"sample_id": "c1d389937e36c7735226f5f9", "expected": "Barbara", "predicted": "Barbara", "confidence": 0.5663077235221863}
+{"sample_id": "cec749e3b782f8c5211d7dbe", "expected": "Barbara", "predicted": "Barbara", "confidence": 0.9851203560829163}
+{"sample_id": "2b6cda5993a48ac8c31e1bbf", "expected": "Beidou", "predicted": "Xinyan", "confidence": 0.33140993118286133}
+{"sample_id": "36d10c7a8e5fcd1b9add4306", "expected": "Beidou", "predicted": "Beidou", "confidence": 0.8248534798622131}
+{"sample_id": "3bddda7e3a97f97b32fa0b83", "expected": "Beidou", "predicted": "Lisa", "confidence": 0.16123351454734802}
+{"sample_id": "5eeec9115665c104ff2d8a44", "expected": "Beidou", "predicted": "Beidou", "confidence": 0.662062406539917}
+{"sample_id": "9c59245bb107f7db695eca9a", "expected": "Beidou", "predicted": "Beidou", "confidence": 0.7460894584655762}
+{"sample_id": "b6d086f22a7e3b4fd02d3115", "expected": "Beidou", "predicted": "Thoma", "confidence": 0.20453260838985443}
+{"sample_id": "2b8703c0eaa1e38ec33bc44f", "expected": "Bennett", "predicted": "Sayu", "confidence": 0.1897796094417572}
+{"sample_id": "3d2458b877f2956b22102841", "expected": "Bennett", "predicted": "Bennett", "confidence": 0.8714221715927124}
+{"sample_id": "ac2b1fc702cb0d336aaf00e5", "expected": "Bennett", "predicted": "Beidou", "confidence": 0.445441335439682}
+{"sample_id": "ae8b9d068f2c403ac3d7aa19", "expected": "Bennett", "predicted": "Beidou", "confidence": 0.582452118396759}
+{"sample_id": "d16fe2486dca62e57677eabc", "expected": "Bennett", "predicted": "Bennett", "confidence": 0.8466714024543762}
+{"sample_id": "d82c1f35b553fdf214de83cc", "expected": "Bennett", "predicted": "Bennett", "confidence": 0.8701432943344116}
+{"sample_id": "15e6ca3a6535909ed35184b4", "expected": "Candace", "predicted": "Candace", "confidence": 0.3447447717189789}
+{"sample_id": "a7c8ba527c6bf9b6f509e8ac", "expected": "Candace", "predicted": "Candace", "confidence": 0.8900464177131653}
+{"sample_id": "b401b50ff669857cce592a33", "expected": "Candace", "predicted": "Candace", "confidence": 0.8185169100761414}
+{"sample_id": "c8121942d1359d9635a39c5e", "expected": "Candace", "predicted": "Candace", "confidence": 0.5172840356826782}
+{"sample_id": "de0847bcad444aa318b7b8fd", "expected": "Candace", "predicted": "Candace", "confidence": 0.8010032773017883}
+{"sample_id": "eb9673bf792a4c1033a5dd71", "expected": "Candace", "predicted": "Candace", "confidence": 0.939216136932373}
+{"sample_id": "433eec68badece1e6590abcb", "expected": "Charlotte", "predicted": "Charlotte", "confidence": 0.5022808909416199}
+{"sample_id": "8d8bf930b264131c9689e607", "expected": "Charlotte", "predicted": "Charlotte", "confidence": 0.6217249631881714}
+{"sample_id": "9f6f77baa2133a2bc260c980", "expected": "Charlotte", "predicted": "Charlotte", "confidence": 0.8067139983177185}
+{"sample_id": "ac9a05643deead7fd817f440", "expected": "Charlotte", "predicted": "Charlotte", "confidence": 0.5146030783653259}
+{"sample_id": "baa74cc689394e98c3f8a6ab", "expected": "Charlotte", "predicted": "Charlotte", "confidence": 0.7817933559417725}
+{"sample_id": "fd6f969cd87126c13dcdf9ea", "expected": "Charlotte", "predicted": "Sandrone", "confidence": 0.3100971579551697}
+{"sample_id": "0fd18c51c8a4f1e3492afe77", "expected": "Chasca", "predicted": "Chasca", "confidence": 0.8268466591835022}
+{"sample_id": "2273d0dc0fbbb2f04dbd62e7", "expected": "Chasca", "predicted": "Chasca", "confidence": 0.8452612161636353}
+{"sample_id": "28da204caf754c43614c4c0a", "expected": "Chasca", "predicted": "Chasca", "confidence": 0.8033205270767212}
+{"sample_id": "4cb1b24a36da04a87c87592c", "expected": "Chasca", "predicted": "Chasca", "confidence": 0.70524662733078}
+{"sample_id": "b45fad4e3d4446c421be018f", "expected": "Chasca", "predicted": "Chasca", "confidence": 0.8471619486808777}
+{"sample_id": "c62101cca5de369ce061159b", "expected": "Chasca", "predicted": "Chasca", "confidence": 0.5385205149650574}
+{"sample_id": "275f3f0f8f12add9f582962b", "expected": "Chevreuse", "predicted": "Chevreuse", "confidence": 0.7613614797592163}
+{"sample_id": "32a23aaeac39a0d20314c1fa", "expected": "Chevreuse", "predicted": "Yumemizuki Mizuki", "confidence": 0.18619601428508759}
+{"sample_id": "53aa3b3c2e59c3343004aca2", "expected": "Chevreuse", "predicted": "Chevreuse", "confidence": 0.5831351280212402}
+{"sample_id": "9926764c5b9e980555e52811", "expected": "Chevreuse", "predicted": "Chevreuse", "confidence": 0.6648390293121338}
+{"sample_id": "ad25f8cf921b05219cd32b99", "expected": "Chevreuse", "predicted": "Chevreuse", "confidence": 0.689757227897644}
+{"sample_id": "eab5b9dbe926405bdc2cd6a3", "expected": "Chevreuse", "predicted": "Yumemizuki Mizuki", "confidence": 0.2022167444229126}
+{"sample_id": "1b8e841d8c0be0f9ced1233d", "expected": "Chiori", "predicted": "Chiori", "confidence": 0.7802646160125732}
+{"sample_id": "49a84616683597aa9a6cc20f", "expected": "Chiori", "predicted": "Chiori", "confidence": 0.8885060548782349}
+{"sample_id": "989e1059459fad61bfbed4eb", "expected": "Chiori", "predicted": "Chiori", "confidence": 0.4581248164176941}
+{"sample_id": "a73638fefcc032a5f6d81349", "expected": "Chiori", "predicted": "Chiori", "confidence": 0.9037387371063232}
+{"sample_id": "bac3262e81e0384b2e307ed2", "expected": "Chiori", "predicted": "Chiori", "confidence": 0.8914763331413269}
+{"sample_id": "f8eee223dbf3a332584bbc23", "expected": "Chiori", "predicted": "Chiori", "confidence": 0.8682615160942078}
+{"sample_id": "09c457748f356a8c5cfde1c8", "expected": "Chongyun", "predicted": "Chongyun", "confidence": 0.6133526563644409}
+{"sample_id": "2eabc7873a37f96e94579cd8", "expected": "Chongyun", "predicted": "Chongyun", "confidence": 0.8745926022529602}
+{"sample_id": "3c4dd24a27cb94523b3a709d", "expected": "Chongyun", "predicted": "Chongyun", "confidence": 0.44962969422340393}
+{"sample_id": "612f46639b1ad36cf42a963b", "expected": "Chongyun", "predicted": "Chongyun", "confidence": 0.8372470736503601}
+{"sample_id": "a2661c9adf96e554b6505a9d", "expected": "Chongyun", "predicted": "Chongyun", "confidence": 0.8138208389282227}
+{"sample_id": "db645243da5ccd8754951ec3", "expected": "Chongyun", "predicted": "Shenhe", "confidence": 0.3347049653530121}
+{"sample_id": "3e2f80a660252a727e8fbdb0", "expected": "Citlali", "predicted": "Sigewinne", "confidence": 0.4375428259372711}
+{"sample_id": "4ed1ca603a069c25657bb70e", "expected": "Citlali", "predicted": "Citlali", "confidence": 0.4841334819793701}
+{"sample_id": "839e3c54e2d5d48312a08116", "expected": "Citlali", "predicted": "Citlali", "confidence": 0.1726909577846527}
+{"sample_id": "c0655dbaa417632f79a1576a", "expected": "Citlali", "predicted": "Citlali", "confidence": 0.7980316877365112}
+{"sample_id": "ca44e17c142e36902feb52fe", "expected": "Citlali", "predicted": "Citlali", "confidence": 0.41508612036705017}
+{"sample_id": "f703eee983dfeb2765b113f5", "expected": "Citlali", "predicted": "Citlali", "confidence": 0.7750300765037537}
+{"sample_id": "03acc94bcc071c57ab4102ad", "expected": "Clorinde", "predicted": "Clorinde", "confidence": 0.2809585630893707}
+{"sample_id": "10e88b0809f744a911ef633b", "expected": "Clorinde", "predicted": "Clorinde", "confidence": 0.869907557964325}
+{"sample_id": "45a233c263c41fdc56b763de", "expected": "Clorinde", "predicted": "Clorinde", "confidence": 0.5515655875205994}
+{"sample_id": "47a035f13bac58dcd5f43848", "expected": "Clorinde", "predicted": "Clorinde", "confidence": 0.929900050163269}
+{"sample_id": "5d618039c4b0b9d2022b4197", "expected": "Clorinde", "predicted": "Clorinde", "confidence": 0.8901316523551941}
+{"sample_id": "bdb7f2372dba7246caacc72f", "expected": "Clorinde", "predicted": "Clorinde", "confidence": 0.9393925070762634}
+{"sample_id": "253af81a901eb19c9353ae49", "expected": "Collei", "predicted": "Collei", "confidence": 0.9494472146034241}
+{"sample_id": "2a8d0783efedf0d27e4cea27", "expected": "Collei", "predicted": "Collei", "confidence": 0.7052350640296936}
+{"sample_id": "45abcc26655d105ae4be09ab", "expected": "Collei", "predicted": "Nilou", "confidence": 0.5655879974365234}
+{"sample_id": "61826de2d735e9d07e739c9c", "expected": "Collei", "predicted": "Collei", "confidence": 0.9324273467063904}
+{"sample_id": "8b680a2f7731e90207421dbe", "expected": "Collei", "predicted": "Collei", "confidence": 0.7433620691299438}
+{"sample_id": "c98aeac6d6e9e20642868e89", "expected": "Collei", "predicted": "Collei", "confidence": 0.9243614673614502}
+{"sample_id": "10b3052d27e26e74a0789564", "expected": "Columbina", "predicted": "Columbina", "confidence": 0.9064894318580627}
+{"sample_id": "40195e93bcc0de29ed73f7b6", "expected": "Columbina", "predicted": "Columbina", "confidence": 0.7557510137557983}
+{"sample_id": "516ea948f4533429b7e916bb", "expected": "Columbina", "predicted": "Nicole", "confidence": 0.25132185220718384}
+{"sample_id": "6f7c7602ccc577d9254a0809", "expected": "Columbina", "predicted": "Columbina", "confidence": 0.8833947777748108}
+{"sample_id": "789b7b06b692bcf1947cb934", "expected": "Columbina", "predicted": "Vesna", "confidence": 0.5234546661376953}
+{"sample_id": "af77eaf37b0dfdb34a194e96", "expected": "Columbina", "predicted": "Columbina", "confidence": 0.8081202507019043}
+{"sample_id": "c62e6d53b6d32baf3b66409b", "expected": "Columbina", "predicted": "Columbina", "confidence": 0.9309735298156738}
+{"sample_id": "80af0a54fd597289830ca9c2", "expected": "Cyno", "predicted": "Cyno", "confidence": 0.3561705946922302}
+{"sample_id": "83182d4109fc7cfad7207fc9", "expected": "Cyno", "predicted": "Cyno", "confidence": 0.890961766242981}
+{"sample_id": "9795bd21f3929e5b71b01cc0", "expected": "Cyno", "predicted": "Cyno", "confidence": 0.6676213145256042}
+{"sample_id": "ab0faf92dbd7a4ee5fc5b665", "expected": "Cyno", "predicted": "Cyno", "confidence": 0.9584316611289978}
+{"sample_id": "acec5724b91d1ec3bb13fd9a", "expected": "Cyno", "predicted": "Cyno", "confidence": 0.8173781633377075}
+{"sample_id": "f942fcd1c75e9b8a5456cd6d", "expected": "Cyno", "predicted": "Cyno", "confidence": 0.9764875173568726}
+{"sample_id": "00258bc066ad1934a398489f", "expected": "Dahlia", "predicted": "Dahlia", "confidence": 0.501352071762085}
+{"sample_id": "93ee4808e0b8bb0c710a853e", "expected": "Dahlia", "predicted": "Dahlia", "confidence": 0.4740171730518341}
+{"sample_id": "c3b5af77f4256f5fd4686027", "expected": "Dahlia", "predicted": "Dahlia", "confidence": 0.6367217898368835}
+{"sample_id": "c5cb5aa2102644d5aeead799", "expected": "Dahlia", "predicted": "Dahlia", "confidence": 0.7219500541687012}
+{"sample_id": "d3742feb71f2b9994e3f90b1", "expected": "Dahlia", "predicted": "Dahlia", "confidence": 0.7597706913948059}
+{"sample_id": "f50f110e0be089bce7aa45ef", "expected": "Dahlia", "predicted": "Dahlia", "confidence": 0.7768521308898926}
+{"sample_id": "04537818776c2a7da318b80c", "expected": "Dehya", "predicted": "Dehya", "confidence": 0.7833279371261597}
+{"sample_id": "689ba989733c67733af1fe92", "expected": "Dehya", "predicted": "Gaming", "confidence": 0.3800705373287201}
+{"sample_id": "78e6c656cd94e3324cf901c5", "expected": "Dehya", "predicted": "Dehya", "confidence": 0.7777221202850342}
+{"sample_id": "9261538207c8d702b7b16109", "expected": "Dehya", "predicted": "Dehya", "confidence": 0.9022456407546997}
+{"sample_id": "9d45505d6d80718680ecb4bb", "expected": "Dehya", "predicted": "Dehya", "confidence": 0.585871696472168}
+{"sample_id": "d1b7df11070fc2a59d28e613", "expected": "Dehya", "predicted": "Dehya", "confidence": 0.8227317929267883}
+{"sample_id": "1db4dc0480a2e0d9e02385ab", "expected": "Diluc", "predicted": "Freminet", "confidence": 0.5569911599159241}
+{"sample_id": "425c97e8aff104885c8307cb", "expected": "Diluc", "predicted": "Diluc", "confidence": 0.7667735815048218}
+{"sample_id": "50388819fed2519341de7c84", "expected": "Diluc", "predicted": "Diluc", "confidence": 0.8697750568389893}
+{"sample_id": "a4b30f29656567f2e13a2d6e", "expected": "Diluc", "predicted": "Diluc", "confidence": 0.7951193451881409}
+{"sample_id": "e373a28b15c39535827a6f0b", "expected": "Diluc", "predicted": "Diluc", "confidence": 0.31356972455978394}
+{"sample_id": "ffaf0579a62523c1d6ffb0d5", "expected": "Diluc", "predicted": "Thoma", "confidence": 0.519207775592804}
+{"sample_id": "0d4b9c22b95e00e05629f19d", "expected": "Diona", "predicted": "Diona", "confidence": 0.9087697267532349}
+{"sample_id": "168639627380834cfabb347b", "expected": "Diona", "predicted": "Diona", "confidence": 0.7011659145355225}
+{"sample_id": "2d393142357c3b960591e78c", "expected": "Diona", "predicted": "Diona", "confidence": 0.8736655116081238}
+{"sample_id": "3e31c669c1ab07e57103d141", "expected": "Diona", "predicted": "Diona", "confidence": 0.784670889377594}
+{"sample_id": "6aa38ec9e175ddf0e41f9756", "expected": "Diona", "predicted": "Diona", "confidence": 0.6136687994003296}
+{"sample_id": "74ea2c1b3414e3563284ab73", "expected": "Diona", "predicted": "Diona", "confidence": 0.7828899621963501}
+{"sample_id": "a7bf860b02b5230f08c9f3a7", "expected": "Diona", "predicted": "Diona", "confidence": 0.807277500629425}
+{"sample_id": "02c64d590e98ba9a2827ea97", "expected": "Dori", "predicted": "Dori", "confidence": 0.5726205110549927}
+{"sample_id": "0f5cb2bb973bf0553be91d22", "expected": "Dori", "predicted": "Linnea", "confidence": 0.2350233942270279}
+{"sample_id": "3628804944ef307da68f6914", "expected": "Dori", "predicted": "Aino", "confidence": 0.34972071647644043}
+{"sample_id": "36411299318c161d2bb3e49f", "expected": "Dori", "predicted": "Dori", "confidence": 0.6108949780464172}
+{"sample_id": "5b9b3f290d42773cd806e123", "expected": "Dori", "predicted": "Dori", "confidence": 0.6330319046974182}
+{"sample_id": "975dcb39c069515a5909a23e", "expected": "Dori", "predicted": "Dori", "confidence": 0.41815292835235596}
+{"sample_id": "aa70d630b10594da1e965187", "expected": "Dori", "predicted": "Jahoda", "confidence": 0.3234234154224396}
+{"sample_id": "17391ec0b67ba373bc12f184", "expected": "Durin", "predicted": "Durin", "confidence": 0.8536440134048462}
+{"sample_id": "1c5d8c0433ab42aeb848bbee", "expected": "Durin", "predicted": "Durin", "confidence": 0.7502250671386719}
+{"sample_id": "2315e65d9c707cc095d3aa52", "expected": "Durin", "predicted": "Durin", "confidence": 0.870350182056427}
+{"sample_id": "2feaef4021f4689e0ef8e8bc", "expected": "Durin", "predicted": "Durin", "confidence": 0.7893027663230896}
+{"sample_id": "a4d6bfb52fb2f747b2e368f4", "expected": "Durin", "predicted": "Durin", "confidence": 0.2873120605945587}
+{"sample_id": "b9b880d160fd725984a8188f", "expected": "Durin", "predicted": "Durin", "confidence": 0.8722130060195923}
+{"sample_id": "e8f24fe83e0545bcd75c1660", "expected": "Durin", "predicted": "Durin", "confidence": 0.747400164604187}
+{"sample_id": "0bcb8e9f79187f2e0f28f092", "expected": "Emilie", "predicted": "Emilie", "confidence": 0.7839387655258179}
+{"sample_id": "38ccb95c1dfbb957676b5d55", "expected": "Emilie", "predicted": "Emilie", "confidence": 0.8073182106018066}
+{"sample_id": "594e58312fe91daa10848f88", "expected": "Emilie", "predicted": "Xilonen", "confidence": 0.6257436871528625}
+{"sample_id": "b3e914f73b669f52960fcdf1", "expected": "Emilie", "predicted": "Emilie", "confidence": 0.9268085360527039}
+{"sample_id": "c46a4ae06e1f6a2aa84fa193", "expected": "Emilie", "predicted": "Emilie", "confidence": 0.8970832824707031}
+{"sample_id": "d4a2f7774f9fd0c5f3fc5969", "expected": "Emilie", "predicted": "Emilie", "confidence": 0.9080793261528015}
+{"sample_id": "1d95fe89333ee5903d2da73a", "expected": "Escoffier", "predicted": "Escoffier", "confidence": 0.9785546660423279}
+{"sample_id": "58ba867c2c875ba78a1c348f", "expected": "Escoffier", "predicted": "Escoffier", "confidence": 0.9840285181999207}
+{"sample_id": "6e8c0c96347eed49208a4864", "expected": "Escoffier", "predicted": "Escoffier", "confidence": 0.961415708065033}
+{"sample_id": "722c152bf5f1f5c4609077ef", "expected": "Escoffier", "predicted": "Escoffier", "confidence": 0.9410806894302368}
+{"sample_id": "9e9f57a930003a3c9803c35a", "expected": "Escoffier", "predicted": "Escoffier", "confidence": 0.9356130361557007}
+{"sample_id": "c5822be14bc7abe89a095a1f", "expected": "Escoffier", "predicted": "Escoffier", "confidence": 0.40991124510765076}
+{"sample_id": "fd8e2cc9c7f79297311d4135", "expected": "Escoffier", "predicted": "Escoffier", "confidence": 0.9403053522109985}
+{"sample_id": "10743986267bde70c4326bf5", "expected": "Eula", "predicted": "Eula", "confidence": 0.8964971303939819}
+{"sample_id": "10a70f14d279e28dbce3004b", "expected": "Eula", "predicted": "Jean", "confidence": 0.24804508686065674}
+{"sample_id": "708d1573c24dc9f53d061de7", "expected": "Eula", "predicted": "Sucrose", "confidence": 0.4787464141845703}
+{"sample_id": "8f6af13528d14e5f1546f0a7", "expected": "Eula", "predicted": "Eula", "confidence": 0.9707682132720947}
+{"sample_id": "aef0f7dd4dd8e8e21b5cc64f", "expected": "Eula", "predicted": "Eula", "confidence": 0.9601451754570007}
+{"sample_id": "cccafb048725d1b60c22f0c5", "expected": "Eula", "predicted": "Eula", "confidence": 0.9776669144630432}
+{"sample_id": "ee147c30cf1d6b46ed39f7d5", "expected": "Eula", "predicted": "Eula", "confidence": 0.9706153273582458}
+{"sample_id": "14a9ee49eb368c9bc3dd9d25", "expected": "Faruzan", "predicted": "Faruzan", "confidence": 0.7983141541481018}
+{"sample_id": "8f1f5f52abad26e3fd7e7bbd", "expected": "Faruzan", "predicted": "Faruzan", "confidence": 0.8227420449256897}
+{"sample_id": "9c4ce7bcc4535f4e6ff9ea01", "expected": "Faruzan", "predicted": "Faruzan", "confidence": 0.49078044295310974}
+{"sample_id": "a1949ca06717338c8004c0ba", "expected": "Faruzan", "predicted": "Faruzan", "confidence": 0.457550048828125}
+{"sample_id": "b4634364d4d5741a1ae29871", "expected": "Faruzan", "predicted": "Faruzan", "confidence": 0.4965871274471283}
+{"sample_id": "f2ed73a9ffa0ca06511957c5", "expected": "Faruzan", "predicted": "Faruzan", "confidence": 0.79156494140625}
+{"sample_id": "206431940d730e2d2003ed78", "expected": "Fischl", "predicted": "Fischl", "confidence": 0.7080056071281433}
+{"sample_id": "c68147ddc6b92c195ef63ad0", "expected": "Fischl", "predicted": "Fischl", "confidence": 0.926224410533905}
+{"sample_id": "cc47ea7a359fc5a6f1b3a161", "expected": "Fischl", "predicted": "Barbara", "confidence": 0.514342725276947}
+{"sample_id": "8176bac4181abe64300422b0", "expected": "Flins", "predicted": "Flins", "confidence": 0.4068082273006439}
+{"sample_id": "85deb73d9befd85480efcccb", "expected": "Flins", "predicted": "Flins", "confidence": 0.31496164202690125}
+{"sample_id": "88ba52431ec8cbb468a8dad9", "expected": "Flins", "predicted": "Flins", "confidence": 0.7891635894775391}
+{"sample_id": "c9d73feea6a8f6a910c72396", "expected": "Flins", "predicted": "Flins", "confidence": 0.7843682169914246}
+{"sample_id": "d7e541f3df79fd513b7ca112", "expected": "Flins", "predicted": "Flins", "confidence": 0.6588128805160522}
+{"sample_id": "e28e93d73c0b6f96c0f69d73", "expected": "Flins", "predicted": "Flins", "confidence": 0.7881692051887512}
+{"sample_id": "303f9aac2f559c88b5a0d60e", "expected": "Freminet", "predicted": "Freminet", "confidence": 0.35728919506073}
+{"sample_id": "86de0a54b26a7913e622cb5c", "expected": "Freminet", "predicted": "Freminet", "confidence": 0.9506014585494995}
+{"sample_id": "88c46a7e5bdeface970d8e3c", "expected": "Freminet", "predicted": "Freminet", "confidence": 0.9217506051063538}
+{"sample_id": "b8bf5e948bdf7d6032e7ad63", "expected": "Freminet", "predicted": "Freminet", "confidence": 0.37807220220565796}
+{"sample_id": "c2445b1bbc175f88451ac123", "expected": "Freminet", "predicted": "Albedo", "confidence": 0.4750779867172241}
+{"sample_id": "d842830b545135dff5603831", "expected": "Freminet", "predicted": "Rosaria", "confidence": 0.16214874386787415}
+{"sample_id": "df7ef909c1123b17cc1092a9", "expected": "Freminet", "predicted": "Freminet", "confidence": 0.5763974189758301}
+{"sample_id": "2fca3f60501ac51b771f8ad7", "expected": "Furina", "predicted": "Furina", "confidence": 0.7064071297645569}
+{"sample_id": "4da674dfd011c239fc66f333", "expected": "Furina", "predicted": "Faruzan", "confidence": 0.13311778008937836}
+{"sample_id": "88d75c2f28cb3f438e8b62f2", "expected": "Furina", "predicted": "Furina", "confidence": 0.7237882018089294}
+{"sample_id": "8ebe4d634323d28b48d63afe", "expected": "Furina", "predicted": "Furina", "confidence": 0.4363592565059662}
+{"sample_id": "a12247039dc24f8302617f18", "expected": "Furina", "predicted": "Furina", "confidence": 0.630078136920929}
+{"sample_id": "af1074a8dc018ed700e2bc11", "expected": "Furina", "predicted": "Furina", "confidence": 0.7459644079208374}
+{"sample_id": "0b7b6adb76970d3904d03090", "expected": "Gaming", "predicted": "Gaming", "confidence": 0.6310983896255493}
+{"sample_id": "46de93c7ea00f6c1180d11d0", "expected": "Gaming", "predicted": "Gaming", "confidence": 0.9263956546783447}
+{"sample_id": "4bbea7621a498964880898e4", "expected": "Gaming", "predicted": "Gaming", "confidence": 0.913100004196167}
+{"sample_id": "5db92b3bc1484e69a3b23415", "expected": "Gaming", "predicted": "Gaming", "confidence": 0.23636379837989807}
+{"sample_id": "61d6a7cf84579d3d22b6e741", "expected": "Gaming", "predicted": "Gaming", "confidence": 0.5811243057250977}
+{"sample_id": "7b06409eb9ecf1c0b739ca6e", "expected": "Gaming", "predicted": "Gaming", "confidence": 0.8423590064048767}
+{"sample_id": "f93e0204b8c00521cf8ec931", "expected": "Gaming", "predicted": "Gaming", "confidence": 0.8603068590164185}
+{"sample_id": "03a64511a4de5e19f9e4407b", "expected": "Ganyu", "predicted": "Ganyu", "confidence": 0.9726143479347229}
+{"sample_id": "12fe86fa044d95a20da10e7f", "expected": "Ganyu", "predicted": "Ganyu", "confidence": 0.6551181674003601}
+{"sample_id": "237441b24963c3900f7a5b17", "expected": "Ganyu", "predicted": "Yun Jin", "confidence": 0.46845653653144836}
+{"sample_id": "8e0e793014b28a2627e44f2d", "expected": "Ganyu", "predicted": "Ganyu", "confidence": 0.7182033658027649}
+{"sample_id": "99b9a92aed048fb5e85232b5", "expected": "Ganyu", "predicted": "Jean", "confidence": 0.7540744543075562}
+{"sample_id": "dfe09c24e32789a948c920e2", "expected": "Ganyu", "predicted": "Kamisato Ayaka", "confidence": 0.6758446097373962}
+{"sample_id": "e44ba485d9891e10b81d75b8", "expected": "Ganyu", "predicted": "Sucrose", "confidence": 0.29412412643432617}
+{"sample_id": "37240fbc133dc6d01ebcf36f", "expected": "Gorou", "predicted": "Gorou", "confidence": 0.8441314101219177}
+{"sample_id": "3ae49da28f31471b48911426", "expected": "Gorou", "predicted": "Gorou", "confidence": 0.5862789750099182}
+{"sample_id": "87bdec99ba35f052371b1470", "expected": "Gorou", "predicted": "Gorou", "confidence": 0.9441179633140564}
+{"sample_id": "92a5fe0b682f6643b9c27ca8", "expected": "Gorou", "predicted": "Gorou", "confidence": 0.6404025554656982}
+{"sample_id": "98f94e1d630e36c4de21efd7", "expected": "Gorou", "predicted": "Gorou", "confidence": 0.8591662645339966}
+{"sample_id": "a6ec53b432d9b4de62d25903", "expected": "Gorou", "predicted": "Gorou", "confidence": 0.8962580561637878}
+{"sample_id": "0e1ba4ba6f91855105254781", "expected": "Hu Tao", "predicted": "Hu Tao", "confidence": 0.31058573722839355}
+{"sample_id": "2796e4f7f857062bfe5599c9", "expected": "Hu Tao", "predicted": "Sandrone", "confidence": 0.6848943829536438}
+{"sample_id": "640dcdd3de3ba3d300dbe483", "expected": "Hu Tao", "predicted": "Lumine", "confidence": 0.9819707870483398}
+{"sample_id": "81b2af241c96679bba48feb2", "expected": "Hu Tao", "predicted": "Diona", "confidence": 0.48989418148994446}
+{"sample_id": "b5f7b7526e054cc5ed5cc8d6", "expected": "Hu Tao", "predicted": "Hu Tao", "confidence": 0.6262070536613464}
+{"sample_id": "df61a3aaff66a3316f514cc8", "expected": "Hu Tao", "predicted": "Qiqi", "confidence": 0.6312910318374634}
+{"sample_id": "eb8040220e90d68ba3fd4d96", "expected": "Hu Tao", "predicted": "Hu Tao", "confidence": 0.3198684751987457}
+{"sample_id": "064b56f0e14b5fadecffb7b6", "expected": "Iansan", "predicted": "Iansan", "confidence": 0.9487560987472534}
+{"sample_id": "0b110c7871913718690e721c", "expected": "Iansan", "predicted": "Iansan", "confidence": 0.9344270825386047}
+{"sample_id": "66cc089fd3553b16c50deffc", "expected": "Iansan", "predicted": "Iansan", "confidence": 0.7512568235397339}
+{"sample_id": "882b105168972208ddc08c86", "expected": "Iansan", "predicted": "Iansan", "confidence": 0.9217140674591064}
+{"sample_id": "a1f3fb0f54f44e7584c1892b", "expected": "Iansan", "predicted": "Iansan", "confidence": 0.8701747059822083}
+{"sample_id": "a319d2d5b3d15d52829fdaef", "expected": "Iansan", "predicted": "Iansan", "confidence": 0.9783902168273926}
+{"sample_id": "f70543a629e26f0e07fb4ea9", "expected": "Iansan", "predicted": "Iansan", "confidence": 0.9363808631896973}
+{"sample_id": "5e07ccf83bb4c3a9529bf284", "expected": "Ifa", "predicted": "Ifa", "confidence": 0.5981815457344055}
+{"sample_id": "5f2a9a6d6812d1dad57015b3", "expected": "Ifa", "predicted": "Ifa", "confidence": 0.794576108455658}
+{"sample_id": "998cf217e21bf9a4295b1c78", "expected": "Ifa", "predicted": "Ifa", "confidence": 0.9043020606040955}
+{"sample_id": "ab315786e8e7b5be0b80b514", "expected": "Ifa", "predicted": "Ifa", "confidence": 0.8840477466583252}
+{"sample_id": "b6ff17f792c8c1067221788d", "expected": "Ifa", "predicted": "Ifa", "confidence": 0.8861614465713501}
+{"sample_id": "ede8c680e8c7649bbe00ab9d", "expected": "Ifa", "predicted": "Ifa", "confidence": 0.8237110376358032}
+{"sample_id": "1cb2532eedf519e2c9d4b31d", "expected": "Illuga", "predicted": "Illuga", "confidence": 0.9429908394813538}
+{"sample_id": "242a5ac4c288e71162e4d055", "expected": "Illuga", "predicted": "Illuga", "confidence": 0.9165886044502258}
+{"sample_id": "3fdff0dc03d71d125a2efbb8", "expected": "Illuga", "predicted": "Illuga", "confidence": 0.9585275053977966}
+{"sample_id": "55f6a1bc1fbe6d07250f479b", "expected": "Illuga", "predicted": "Illuga", "confidence": 0.8301597833633423}
+{"sample_id": "5f701fc353af794aa1ea8849", "expected": "Illuga", "predicted": "Illuga", "confidence": 0.7429282665252686}
+{"sample_id": "6899937ad98d312e57c6d5c7", "expected": "Illuga", "predicted": "Illuga", "confidence": 0.9179556965827942}
+{"sample_id": "1bbed4309d6956e9a238596b", "expected": "Ineffa", "predicted": "Ineffa", "confidence": 0.864854097366333}
+{"sample_id": "3970bba530ec6713d271ffc7", "expected": "Ineffa", "predicted": "Ineffa", "confidence": 0.5216668844223022}
+{"sample_id": "678646dc70a64adbcde04789", "expected": "Ineffa", "predicted": "Ineffa", "confidence": 0.36246660351753235}
+{"sample_id": "6df3757460423baf795a2ee9", "expected": "Ineffa", "predicted": "Ineffa", "confidence": 0.5208399891853333}
+{"sample_id": "88128011976bc273c634af77", "expected": "Ineffa", "predicted": "Ineffa", "confidence": 0.5055490732192993}
+{"sample_id": "a706c60417b12e47eb0f6b3a", "expected": "Ineffa", "predicted": "Ineffa", "confidence": 0.87604159116745}
+{"sample_id": "bc02e7a4e37b22c31bc08e8a", "expected": "Ineffa", "predicted": "Lumine", "confidence": 0.5082612037658691}
+{"sample_id": "0383ad4e0252cadeaafb05cb", "expected": "Jahoda", "predicted": "Jahoda", "confidence": 0.3399340808391571}
+{"sample_id": "803e608e3b4a393288987a62", "expected": "Jahoda", "predicted": "Jahoda", "confidence": 0.39529845118522644}
+{"sample_id": "9bd2059ec692f571b2704025", "expected": "Jahoda", "predicted": "Jahoda", "confidence": 0.49080342054367065}
+{"sample_id": "a40a521d352139a8b9417a2d", "expected": "Jahoda", "predicted": "Jahoda", "confidence": 0.39347365498542786}
+{"sample_id": "d932f63e149c45a938b19a55", "expected": "Jahoda", "predicted": "Jahoda", "confidence": 0.47680386900901794}
+{"sample_id": "0eacb0295f2336bcf6a04cf8", "expected": "Jean", "predicted": "Jean", "confidence": 0.7809665203094482}
+{"sample_id": "3433ffedcb4a45f747d124d0", "expected": "Jean", "predicted": "Jean", "confidence": 0.6017643809318542}
+{"sample_id": "5525568faa06585d941aaa1e", "expected": "Jean", "predicted": "Jean", "confidence": 0.8653838038444519}
+{"sample_id": "caa1141dac8e6a734a470918", "expected": "Jean", "predicted": "Raiden Shogun", "confidence": 0.43220049142837524}
+{"sample_id": "d74bd9d6839b09f6b4c4fa14", "expected": "Jean", "predicted": "Jean", "confidence": 0.9059048295021057}
+{"sample_id": "f5a1462d4246e46a38e7ddab", "expected": "Jean", "predicted": "Jean", "confidence": 0.8709854483604431}
+{"sample_id": "1c3c76d81c229237ab67cc9e", "expected": "Kachina", "predicted": "Kachina", "confidence": 0.6889752149581909}
+{"sample_id": "1c4ed9c983a6247012be1001", "expected": "Kachina", "predicted": "Kachina", "confidence": 0.5880727171897888}
+{"sample_id": "728237e75454dad70426e624", "expected": "Kachina", "predicted": "Klee", "confidence": 0.48644524812698364}
+{"sample_id": "b83a0534687b761111d4acf8", "expected": "Kachina", "predicted": "Kachina", "confidence": 0.6150559782981873}
+{"sample_id": "ceaa15a5e3d26213dc28ee07", "expected": "Kachina", "predicted": "Kachina", "confidence": 0.4506815969944}
+{"sample_id": "dde481797a5f4253f13b8bad", "expected": "Kachina", "predicted": "Kachina", "confidence": 0.8093998432159424}
+{"sample_id": "2154673255161d6f79e9e591", "expected": "Kaedehara Kazuha", "predicted": "Kaedehara Kazuha", "confidence": 0.5545331239700317}
+{"sample_id": "21ed2f1420821f4a5673f0ff", "expected": "Kaedehara Kazuha", "predicted": "Kaedehara Kazuha", "confidence": 0.84679114818573}
+{"sample_id": "26c2344fc0eb49a063a745ea", "expected": "Kaedehara Kazuha", "predicted": "Kaedehara Kazuha", "confidence": 0.6664983034133911}
+{"sample_id": "4d166a02ef448b6051153443", "expected": "Kaedehara Kazuha", "predicted": "Kaedehara Kazuha", "confidence": 0.38033637404441833}
+{"sample_id": "67cbcb42fe14a5d2536cfc85", "expected": "Kaedehara Kazuha", "predicted": "Kaedehara Kazuha", "confidence": 0.9234209656715393}
+{"sample_id": "9e72b1104bd68d4593e6665c", "expected": "Kaedehara Kazuha", "predicted": "Kaedehara Kazuha", "confidence": 0.9396079182624817}
+{"sample_id": "178dc215131bbee0f9bb5d55", "expected": "Kaeya", "predicted": "Ifa", "confidence": 0.7113540768623352}
+{"sample_id": "54011b32ab29a58560469d91", "expected": "Kaeya", "predicted": "Kaeya", "confidence": 0.8146287798881531}
+{"sample_id": "603e62788185e84fc56f40af", "expected": "Kaeya", "predicted": "Kaeya", "confidence": 0.7979451417922974}
+{"sample_id": "ba657b915466f532ee20d052", "expected": "Kaeya", "predicted": "Thoma", "confidence": 0.28294676542282104}
+{"sample_id": "c1491ee73f2951bd3ad335ed", "expected": "Kaeya", "predicted": "Kaeya", "confidence": 0.7158984541893005}
+{"sample_id": "cf99b8847cac220b2c6d70a2", "expected": "Kaeya", "predicted": "Kaeya", "confidence": 0.4587007462978363}
+{"sample_id": "d8a02067fa44e92b6a39f514", "expected": "Kaeya", "predicted": "Kaeya", "confidence": 0.48020872473716736}
+{"sample_id": "08db5cc37b9349003db048fc", "expected": "Kamisato Ayaka", "predicted": "Kamisato Ayaka", "confidence": 0.8140631914138794}
+{"sample_id": "23495022a45d9a0d3130bb30", "expected": "Kamisato Ayaka", "predicted": "Kamisato Ayaka", "confidence": 0.4262380599975586}
+{"sample_id": "8fb3342e96c43b5656e63c1a", "expected": "Kamisato Ayaka", "predicted": "Kamisato Ayaka", "confidence": 0.8958706855773926}
+{"sample_id": "b960272170485b90546c5ff7", "expected": "Kamisato Ayaka", "predicted": "Kamisato Ayaka", "confidence": 0.8689275979995728}
+{"sample_id": "be76083a0d4a61acf4b8feb0", "expected": "Kamisato Ayaka", "predicted": "Kamisato Ayaka", "confidence": 0.6213015913963318}
+{"sample_id": "c08bc5576676521599f12b27", "expected": "Kamisato Ayaka", "predicted": "Kamisato Ayaka", "confidence": 0.8508350849151611}
+{"sample_id": "34d6dfc540b2a18de033d623", "expected": "Kamisato Ayato", "predicted": "Kamisato Ayato", "confidence": 0.8801696300506592}
+{"sample_id": "3ba04a3ecb85e36cf604c388", "expected": "Kamisato Ayato", "predicted": "Kamisato Ayato", "confidence": 0.9030578136444092}
+{"sample_id": "3fa4d1b62298348287876e4c", "expected": "Kamisato Ayato", "predicted": "Kamisato Ayato", "confidence": 0.9486899971961975}
+{"sample_id": "f14dceb552b31cf32a0d7bf7", "expected": "Kamisato Ayato", "predicted": "Kamisato Ayato", "confidence": 0.7520884871482849}
+{"sample_id": "fa32c0468dda454439966a28", "expected": "Kamisato Ayato", "predicted": "Kamisato Ayato", "confidence": 0.7564375400543213}
+{"sample_id": "fe2ae9bc80da0cf60ae77a4f", "expected": "Kamisato Ayato", "predicted": "Kamisato Ayato", "confidence": 0.8895869851112366}
+{"sample_id": "178e303a51afaf940574e697", "expected": "Kaveh", "predicted": "Mitya", "confidence": 0.5857145190238953}
+{"sample_id": "319b8f27964410be3fad0b47", "expected": "Kaveh", "predicted": "Kaveh", "confidence": 0.8524443507194519}
+{"sample_id": "96a7f05eeb6b5f80ecabe0df", "expected": "Kaveh", "predicted": "Kaveh", "confidence": 0.3067331314086914}
+{"sample_id": "9f19868e02c2ea80f68ca633", "expected": "Kaveh", "predicted": "Kaveh", "confidence": 0.45143112540245056}
+{"sample_id": "a25b074ca28c4554ed478a56", "expected": "Kaveh", "predicted": "Kaveh", "confidence": 0.6784529685974121}
+{"sample_id": "e2fa483a71d795c5d360e9db", "expected": "Kaveh", "predicted": "Kaveh", "confidence": 0.6920232176780701}
+{"sample_id": "28c7fb60d09bdbc59dfeca59", "expected": "Keqing", "predicted": "Keqing", "confidence": 0.9491515159606934}
+{"sample_id": "4996afd543ecab691fed8ca8", "expected": "Keqing", "predicted": "Keqing", "confidence": 0.8552418351173401}
+{"sample_id": "5e3879446fcf595409882d8b", "expected": "Keqing", "predicted": "Lynette", "confidence": 0.4160865247249603}
+{"sample_id": "64c9eebe3833deda77ab4936", "expected": "Keqing", "predicted": "Keqing", "confidence": 0.8703274130821228}
+{"sample_id": "85a71ac828daac82c8d235fc", "expected": "Keqing", "predicted": "Keqing", "confidence": 0.9186155796051025}
+{"sample_id": "cd00465a847a20b3147ed350", "expected": "Keqing", "predicted": "Aloy", "confidence": 0.6513416171073914}
+{"sample_id": "f7e31d20f16fa397857ff710", "expected": "Keqing", "predicted": "Keqing", "confidence": 0.9325313568115234}
+{"sample_id": "5b828c827f3ef2f6db663cd1", "expected": "Kinich", "predicted": "Kinich", "confidence": 0.8378492593765259}
+{"sample_id": "a4da5825624ba839228b62e9", "expected": "Kinich", "predicted": "Kinich", "confidence": 0.6780719757080078}
+{"sample_id": "bafd0992929100a1d76070cb", "expected": "Kinich", "predicted": "Kinich", "confidence": 0.854127049446106}
+{"sample_id": "c0e26e1cc9603b66337e963c", "expected": "Kinich", "predicted": "Kinich", "confidence": 0.970313549041748}
+{"sample_id": "0a53254184578b8a31919c11", "expected": "Kirara", "predicted": "Kirara", "confidence": 0.542552649974823}
+{"sample_id": "21ec008319df65f66203b92a", "expected": "Kirara", "predicted": "Kirara", "confidence": 0.7479826211929321}
+{"sample_id": "52c7ddcf2eaa157fb79f8fe8", "expected": "Kirara", "predicted": "Kirara", "confidence": 0.5742477774620056}
+{"sample_id": "c12d4edbcfceebee3a01bc41", "expected": "Kirara", "predicted": "Kirara", "confidence": 0.5874489545822144}
+{"sample_id": "cc8e7a415a4e10a99ceff190", "expected": "Kirara", "predicted": "Kirara", "confidence": 0.41996392607688904}
+{"sample_id": "e73e645b595bf4158d238569", "expected": "Kirara", "predicted": "Kirara", "confidence": 0.5871778726577759}
+{"sample_id": "0d8218c2bdc2e4acea9ea775", "expected": "Klee", "predicted": "Klee", "confidence": 0.9622477293014526}
+{"sample_id": "14fa56f0f9f77bec1f6135ec", "expected": "Klee", "predicted": "Klee", "confidence": 0.9845061898231506}
+{"sample_id": "5244afbc18a38b27f11e745f", "expected": "Klee", "predicted": "Klee", "confidence": 0.9885948896408081}
+{"sample_id": "7dffbd53d5233a61acd7c98b", "expected": "Klee", "predicted": "Klee", "confidence": 0.890914797782898}
+{"sample_id": "81bd236a46bf082ddd50e353", "expected": "Klee", "predicted": "Klee", "confidence": 0.9346001148223877}
+{"sample_id": "911ba62b19145d3c8fb01955", "expected": "Klee", "predicted": "Klee", "confidence": 0.9299090504646301}
+{"sample_id": "ff6ec36859a8c1174e61a496", "expected": "Klee", "predicted": "Klee", "confidence": 0.9975379705429077}
+{"sample_id": "00f50496f6f069e03d97db99", "expected": "Kujou Sara", "predicted": "Sucrose", "confidence": 0.3481634557247162}
+{"sample_id": "32de84a699fcf2fd6aac3823", "expected": "Kujou Sara", "predicted": "Xingqiu", "confidence": 0.24696791172027588}
+{"sample_id": "713f6568b106770c76552d1f", "expected": "Kujou Sara", "predicted": "Kujou Sara", "confidence": 0.7002996206283569}
+{"sample_id": "853d987ac5833086f640f581", "expected": "Kujou Sara", "predicted": "Kujou Sara", "confidence": 0.6195310950279236}
+{"sample_id": "bae3c187c288b570ba1d0c90", "expected": "Kujou Sara", "predicted": "Kujou Sara", "confidence": 0.5353257060050964}
+{"sample_id": "eec9a4075f972af243a46d6d", "expected": "Kujou Sara", "predicted": "Shenhe", "confidence": 0.15365295112133026}
+{"sample_id": "071ae52ba5ef500ce89171fd", "expected": "Kuki Shinobu", "predicted": "Bennett", "confidence": 0.2216566950082779}
+{"sample_id": "3449ccff7a6976ac8193c9b3", "expected": "Kuki Shinobu", "predicted": "Kuki Shinobu", "confidence": 0.5919756293296814}
+{"sample_id": "34899b5cec61352760661505", "expected": "Kuki Shinobu", "predicted": "Lynette", "confidence": 0.5886428356170654}
+{"sample_id": "687f85215734724fe496f71d", "expected": "Kuki Shinobu", "predicted": "Kuki Shinobu", "confidence": 0.6055921316146851}
+{"sample_id": "8dc4f70e6a0d646e728cac06", "expected": "Kuki Shinobu", "predicted": "Navia", "confidence": 0.263793021440506}
+{"sample_id": "cfc08ce8241260f6c482ef22", "expected": "Kuki Shinobu", "predicted": "Lauma", "confidence": 0.2644101679325104}
+{"sample_id": "695f49fd55e1cc748c7d31da", "expected": "Lan Yan", "predicted": "Lan Yan", "confidence": 0.9140962958335876}
+{"sample_id": "82d0539564593fe2f57b7e3e", "expected": "Lan Yan", "predicted": "Citlali", "confidence": 0.7833250761032104}
+{"sample_id": "976df915ea3d713a220da533", "expected": "Lan Yan", "predicted": "Lan Yan", "confidence": 0.9358006715774536}
+{"sample_id": "e2e708f154b7302827854230", "expected": "Lan Yan", "predicted": "Lan Yan", "confidence": 0.7959879636764526}
+{"sample_id": "f49adee3759758ccc58dfc41", "expected": "Lan Yan", "predicted": "Lan Yan", "confidence": 0.8873656392097473}
+{"sample_id": "fd103f2f4eee476fa007860e", "expected": "Lan Yan", "predicted": "Lan Yan", "confidence": 0.2814653813838959}
+{"sample_id": "20e7aa882cd48621b9717f74", "expected": "Lauma", "predicted": "Lauma", "confidence": 0.9100661873817444}
+{"sample_id": "74989c1e83d3f07f2ebc0c0b", "expected": "Lauma", "predicted": "Lauma", "confidence": 0.9715971946716309}
+{"sample_id": "7a105addce5182978eb2aa1b", "expected": "Lauma", "predicted": "Lauma", "confidence": 0.9289472103118896}
+{"sample_id": "7abccf07c165d7427786a1c6", "expected": "Lauma", "predicted": "Collei", "confidence": 0.35692834854125977}
+{"sample_id": "81416bb4798a4bfba73c7182", "expected": "Lauma", "predicted": "Lauma", "confidence": 0.9040790796279907}
+{"sample_id": "8193cd2b6bbf86514c636f16", "expected": "Lauma", "predicted": "Lauma", "confidence": 0.9785401821136475}
+{"sample_id": "f39015ee86de3882254bd5ca", "expected": "Lauma", "predicted": "Lauma", "confidence": 0.7395811676979065}
+{"sample_id": "222f552bdf721d03bfe4274b", "expected": "Layla", "predicted": "Layla", "confidence": 0.5668072700500488}
+{"sample_id": "4636e1ca1f3b44ab6aed7744", "expected": "Layla", "predicted": "Layla", "confidence": 0.9256533980369568}
+{"sample_id": "71a6a981167edbb119e84154", "expected": "Layla", "predicted": "Layla", "confidence": 0.8783976435661316}
+{"sample_id": "95fbc739520433c7cab42c54", "expected": "Layla", "predicted": "Kirara", "confidence": 0.571073591709137}
+{"sample_id": "b048b5742008c23d931e2090", "expected": "Layla", "predicted": "Layla", "confidence": 0.8677903413772583}
+{"sample_id": "c25b5c1c9abc3bf20f48a5ea", "expected": "Layla", "predicted": "Layla", "confidence": 0.9279501438140869}
+{"sample_id": "39104f22f94b67f8b5cdeb58", "expected": "Linnea", "predicted": "Linnea", "confidence": 0.2757427990436554}
+{"sample_id": "4ce65d20624a942cae8eebb9", "expected": "Linnea", "predicted": "Linnea", "confidence": 0.5205905437469482}
+{"sample_id": "62b204acbee1765ff525c955", "expected": "Linnea", "predicted": "Linnea", "confidence": 0.3579367399215698}
+{"sample_id": "90fb223b54644dcba30d0040", "expected": "Linnea", "predicted": "Vodyanitsa", "confidence": 0.28005751967430115}
+{"sample_id": "9160b220a44cdd6dfeca1310", "expected": "Linnea", "predicted": "Linnea", "confidence": 0.48397448658943176}
+{"sample_id": "bed1271dbde18d985c9362fa", "expected": "Linnea", "predicted": "Linnea", "confidence": 0.29853641986846924}
+{"sample_id": "07189849211277210f76d420", "expected": "Lisa", "predicted": "Iansan", "confidence": 0.7881501913070679}
+{"sample_id": "19b91c74d5a7523674eca510", "expected": "Lisa", "predicted": "Lisa", "confidence": 0.8752409815788269}
+{"sample_id": "85a1c05260f409d7da1690bb", "expected": "Lisa", "predicted": "Lisa", "confidence": 0.9272710680961609}
+{"sample_id": "acc47ddec4f38e3139d965ed", "expected": "Lisa", "predicted": "Kujou Sara", "confidence": 0.44294866919517517}
+{"sample_id": "d14e63da4a3f3662d4f8bd14", "expected": "Lisa", "predicted": "Lisa", "confidence": 0.9197511672973633}
+{"sample_id": "eb4bf2beed1b1379a6517442", "expected": "Lisa", "predicted": "Lisa", "confidence": 0.9219363927841187}
+{"sample_id": "ecf7b30f5c46f1b313eac5d3", "expected": "Lisa", "predicted": "Lisa", "confidence": 0.8262447118759155}
+{"sample_id": "248f1da99c9a25841183ae49", "expected": "Lohen", "predicted": "Lohen", "confidence": 0.9955664277076721}
+{"sample_id": "3af2230d228918ac04446bff", "expected": "Lohen", "predicted": "Lohen", "confidence": 0.9841273427009583}
+{"sample_id": "3f16255e7acefd61b91f0bef", "expected": "Lohen", "predicted": "Lohen", "confidence": 0.9867808222770691}
+{"sample_id": "937b0cb922340dc4fadbe925", "expected": "Lohen", "predicted": "Lohen", "confidence": 0.24192778766155243}
+{"sample_id": "bf3e7c272b52c0b342152cb2", "expected": "Lohen", "predicted": "Lohen", "confidence": 0.9675031304359436}
+{"sample_id": "c1d9c0bc9fc1c0fc2e4539aa", "expected": "Lohen", "predicted": "Lohen", "confidence": 0.9911260008811951}
+{"sample_id": "fe1091cd56e1cf215c8a4b2f", "expected": "Lohen", "predicted": "Lohen", "confidence": 0.9823645353317261}
+{"sample_id": "0a2026d9bc6ceda9256c8e0c:2", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9942185878753662}
+{"sample_id": "0a2026d9bc6ceda9256c8e0c:4", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9987441301345825}
+{"sample_id": "0a2026d9bc6ceda9256c8e0c:6", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9226946234703064}
+{"sample_id": "0a2026d9bc6ceda9256c8e0c:8", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9977102279663086}
+{"sample_id": "191db2c5ac9a7f55a58665f5:1", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9978892207145691}
+{"sample_id": "191db2c5ac9a7f55a58665f5:2", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9951116442680359}
+{"sample_id": "191db2c5ac9a7f55a58665f5:5", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9938854575157166}
+{"sample_id": "21e659c2f2dc315f84f80814:10", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9774995446205139}
+{"sample_id": "21e659c2f2dc315f84f80814:11", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9777272939682007}
+{"sample_id": "21e659c2f2dc315f84f80814:2", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9906443357467651}
+{"sample_id": "21e659c2f2dc315f84f80814:4", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9695901274681091}
+{"sample_id": "40406f14de781bd0e869a120:10", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9223977327346802}
+{"sample_id": "40406f14de781bd0e869a120:12", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.949941098690033}
+{"sample_id": "40406f14de781bd0e869a120:14", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.8937330842018127}
+{"sample_id": "40406f14de781bd0e869a120:2", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9978838562965393}
+{"sample_id": "40406f14de781bd0e869a120:4", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9997010231018066}
+{"sample_id": "40406f14de781bd0e869a120:7", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9410487413406372}
+{"sample_id": "54acef3c4c55259f1e0c1c38:2", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9922561645507812}
+{"sample_id": "54acef3c4c55259f1e0c1c38:3", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9976104497909546}
+{"sample_id": "626240d3d35ad317aaceb567:3", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.98822021484375}
+{"sample_id": "626240d3d35ad317aaceb567:4", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9033676385879517}
+{"sample_id": "6d468263c1f696d28f4d108b:2", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.963346004486084}
+{"sample_id": "6d468263c1f696d28f4d108b:5", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.988404393196106}
+{"sample_id": "6d468263c1f696d28f4d108b:7", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9974104762077332}
+{"sample_id": "6d468263c1f696d28f4d108b:9", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9347254037857056}
+{"sample_id": "a7165b2561869396ad53ffaa", "expected": "Lumine", "predicted": "Lynette", "confidence": 0.774647057056427}
+{"sample_id": "acdf816340c3ba26353fb3a9:6", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9944003224372864}
+{"sample_id": "b4a4420e8d59f76e424e831a:2", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9788628816604614}
+{"sample_id": "b4a4420e8d59f76e424e831a:5", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9937931299209595}
+{"sample_id": "bdf42e269efa2636f3d89d24:2", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9218822717666626}
+{"sample_id": "bdf42e269efa2636f3d89d24:4", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.497003972530365}
+{"sample_id": "bdf42e269efa2636f3d89d24:9", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.8777817487716675}
+{"sample_id": "e3d24114e3ff0168f7ec50b3:4", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.8918231725692749}
+{"sample_id": "e3d24114e3ff0168f7ec50b3:6", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9777651429176331}
+{"sample_id": "e3d24114e3ff0168f7ec50b3:9", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9782298803329468}
+{"sample_id": "e68fe578ad26c60fed9ab777:1", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9985887408256531}
+{"sample_id": "e68fe578ad26c60fed9ab777:5", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9816060662269592}
+{"sample_id": "e68fe578ad26c60fed9ab777:7", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9985718727111816}
+{"sample_id": "f46a3c63b32fb2bbc2d8fa88:3", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.827028751373291}
+{"sample_id": "f46a3c63b32fb2bbc2d8fa88:5", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9901453256607056}
+{"sample_id": "fa59a58338318f04fe8ee3be:2", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9958707690238953}
+{"sample_id": "fa59a58338318f04fe8ee3be:4", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9578744173049927}
+{"sample_id": "fa59a58338318f04fe8ee3be:8", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9859923720359802}
+{"sample_id": "fa59a58338318f04fe8ee3be:9", "expected": "Lumine", "predicted": "Lumine", "confidence": 0.9903359413146973}
+{"sample_id": "03dc987252489cd776b5afcf", "expected": "Lynette", "predicted": "Lynette", "confidence": 0.9582050442695618}
+{"sample_id": "15264c4fb9b0a92c4e3f7536", "expected": "Lynette", "predicted": "Kuki Shinobu", "confidence": 0.33805298805236816}
+{"sample_id": "3e5163033e62831415ff6e32", "expected": "Lynette", "predicted": "Lynette", "confidence": 0.8566096425056458}
+{"sample_id": "43e97767c893ee82ab3ad9aa", "expected": "Lynette", "predicted": "Lynette", "confidence": 0.8774329423904419}
+{"sample_id": "977cde56ad45d07de8b7da33", "expected": "Lynette", "predicted": "Lynette", "confidence": 0.8566389083862305}
+{"sample_id": "c9401758848d6960df828f8d", "expected": "Lynette", "predicted": "Columbina", "confidence": 0.20172974467277527}
+{"sample_id": "27c67d24f01d99e186f85a25", "expected": "Lyney", "predicted": "Lyney", "confidence": 0.6963543891906738}
+{"sample_id": "2b74596eca7c0681ef2a44e5", "expected": "Lyney", "predicted": "Lyney", "confidence": 0.6257548332214355}
+{"sample_id": "49014f2cec58f5e049148d88", "expected": "Lyney", "predicted": "Mitya", "confidence": 0.34505051374435425}
+{"sample_id": "73b2986c567955bf70ecda04", "expected": "Lyney", "predicted": "Lyney", "confidence": 0.2584296762943268}
+{"sample_id": "9b45627291b3c38ad6bdbba0", "expected": "Lyney", "predicted": "Lyney", "confidence": 0.7168049216270447}
+{"sample_id": "ba5d4a2912a8f7e24b9c15db", "expected": "Lyney", "predicted": "Lyney", "confidence": 0.8133823871612549}
+{"sample_id": "ea0171c3f18ff63594f4108d", "expected": "Lyney", "predicted": "Lyney", "confidence": 0.3628365099430084}
+{"sample_id": "0a4960dec68a4da20d942c51", "expected": "Mavuika", "predicted": "Mavuika", "confidence": 0.9492180347442627}
+{"sample_id": "494ab5324c7b8a4482870fea", "expected": "Mavuika", "predicted": "Mavuika", "confidence": 0.8397024273872375}
+{"sample_id": "79b6f107b99f56bcc9d68ca6", "expected": "Mavuika", "predicted": "Mavuika", "confidence": 0.963591992855072}
+{"sample_id": "a31f85e03d92303ff633071a", "expected": "Mavuika", "predicted": "Mavuika", "confidence": 0.8060612082481384}
+{"sample_id": "f75b92c073adeda6c0001839", "expected": "Mavuika", "predicted": "Mavuika", "confidence": 0.9141607880592346}
+{"sample_id": "f9d6ce78246b0a5587db6c6d", "expected": "Mavuika", "predicted": "Mavuika", "confidence": 0.9525548815727234}
+{"sample_id": "36a346241a0dbd95f0b2f9b2", "expected": "Mika", "predicted": "Mika", "confidence": 0.9394949078559875}
+{"sample_id": "52a70392c5fcbaff2b8c6cd3", "expected": "Mika", "predicted": "Mika", "confidence": 0.9289388656616211}
+{"sample_id": "9964ef9db593ae7899438555", "expected": "Mika", "predicted": "Mika", "confidence": 0.5744407176971436}
+{"sample_id": "abee0976f987d7f309514809", "expected": "Mika", "predicted": "Mika", "confidence": 0.9752553105354309}
+{"sample_id": "c3a2b9b53a0b60721661eec3", "expected": "Mika", "predicted": "Mika", "confidence": 0.9310057759284973}
+{"sample_id": "fa050df9b4d233412f382650", "expected": "Mika", "predicted": "Mika", "confidence": 0.9240186214447021}
+{"sample_id": "06e7b830be5ac4e0b27fdcf5", "expected": "Mitya", "predicted": "Mitya", "confidence": 0.7320206165313721}
+{"sample_id": "6381d797673f8b434d451f79", "expected": "Mitya", "predicted": "Mitya", "confidence": 0.9375964403152466}
+{"sample_id": "6df53059e06084cb33a29dab", "expected": "Mitya", "predicted": "Mitya", "confidence": 0.9863060712814331}
+{"sample_id": "84b57989b980da793a1dd199", "expected": "Mitya", "predicted": "Mitya", "confidence": 0.9814582467079163}
+{"sample_id": "8eb7d2b45b1706b6db6183eb", "expected": "Mitya", "predicted": "Mitya", "confidence": 0.9718574285507202}
+{"sample_id": "c473d6fc309ebed731845c33", "expected": "Mitya", "predicted": "Mitya", "confidence": 0.9915934801101685}
+{"sample_id": "14310f90ba24c7aede0fc23c", "expected": "Mona", "predicted": "Mona", "confidence": 0.2690134346485138}
+{"sample_id": "20cbcf6f19686565860cfc4d", "expected": "Mona", "predicted": "Sucrose", "confidence": 0.4315826892852783}
+{"sample_id": "455674405fdadc71dfefde7c", "expected": "Mona", "predicted": "Mona", "confidence": 0.7899917364120483}
+{"sample_id": "6db598f76f0f676db1e65466", "expected": "Mona", "predicted": "Mona", "confidence": 0.5866714715957642}
+{"sample_id": "712b45533558eaa11ff75f08", "expected": "Mona", "predicted": "Mona", "confidence": 0.762713611125946}
+{"sample_id": "b5e2af4f372d9c69ba67e259", "expected": "Mona", "predicted": "Mona", "confidence": 0.495147168636322}
+{"sample_id": "fac1abebb0a359a2bd28bdad", "expected": "Mona", "predicted": "Yun Jin", "confidence": 0.265881210565567}
+{"sample_id": "054b70d1385b7c8b7e0cacdb", "expected": "Mualani", "predicted": "Mualani", "confidence": 0.5326846241950989}
+{"sample_id": "281c872ae8eb3cc70aaa6177", "expected": "Mualani", "predicted": "Mualani", "confidence": 0.35502195358276367}
+{"sample_id": "2c3bdac3a1a8e1a08557c79f", "expected": "Mualani", "predicted": "Mualani", "confidence": 0.8867005109786987}
+{"sample_id": "83f208d9acaa190816d7428e", "expected": "Mualani", "predicted": "Mualani", "confidence": 0.632870614528656}
+{"sample_id": "8e121a54478c63c63023f1c1", "expected": "Mualani", "predicted": "Mualani", "confidence": 0.5106526017189026}
+{"sample_id": "a0171cabec6a17c85af72edf", "expected": "Mualani", "predicted": "Sigewinne", "confidence": 0.42371371388435364}
+{"sample_id": "c4fc02cfee4f4927be8e88e7", "expected": "Mualani", "predicted": "Citlali", "confidence": 0.19394616782665253}
+{"sample_id": "1077c5e3760754dc620e6a96", "expected": "Nahida", "predicted": "Nahida", "confidence": 0.5621105432510376}
+{"sample_id": "129c1e40f83aac9430031f55", "expected": "Nahida", "predicted": "Nahida", "confidence": 0.7825178503990173}
+{"sample_id": "3174c361505cf40a2de9d9b4", "expected": "Nahida", "predicted": "Nahida", "confidence": 0.8046458959579468}
+{"sample_id": "369d24c762bec8c9260030e3", "expected": "Nahida", "predicted": "Nahida", "confidence": 0.8772869110107422}
+{"sample_id": "a68852e4c033c8ce39432b98", "expected": "Nahida", "predicted": "Nahida", "confidence": 0.7640950679779053}
+{"sample_id": "e03702c4d6a16a6f3993d8e6", "expected": "Nahida", "predicted": "Nahida", "confidence": 0.5938173532485962}
+{"sample_id": "e55dbaf14fadde1c4fe6f7ae", "expected": "Nahida", "predicted": "Nahida", "confidence": 0.8571414947509766}
+{"sample_id": "06566bc279fb2cea5238cf3f", "expected": "Navia", "predicted": "Navia", "confidence": 0.8987331390380859}
+{"sample_id": "30979fb157929319ec7a5ce0", "expected": "Navia", "predicted": "Mitya", "confidence": 0.26619136333465576}
+{"sample_id": "3bf195e115a4d088da9048a0", "expected": "Navia", "predicted": "Xinyan", "confidence": 0.3363250494003296}
+{"sample_id": "54412aa478dfdf864bb9b5ea", "expected": "Navia", "predicted": "Navia", "confidence": 0.8418635725975037}
+{"sample_id": "a8b435452206a04bf0b95a55", "expected": "Navia", "predicted": "Bennett", "confidence": 0.3294993042945862}
+{"sample_id": "b968f222e5965738c53575ed", "expected": "Navia", "predicted": "Keqing", "confidence": 0.18957364559173584}
+{"sample_id": "054bb12749e59b4bf3c781c3", "expected": "Nefer", "predicted": "Nefer", "confidence": 0.912686824798584}
+{"sample_id": "33ff02f04acf8b1bfdade156", "expected": "Nefer", "predicted": "Nefer", "confidence": 0.9443951845169067}
+{"sample_id": "3d59d16415bd8771d56ef8ea", "expected": "Nefer", "predicted": "Nefer", "confidence": 0.9456909894943237}
+{"sample_id": "43a704ac30b292576cfc6dd8", "expected": "Nefer", "predicted": "Nefer", "confidence": 0.8586830496788025}
+{"sample_id": "505a573ad547d9be5d896964", "expected": "Nefer", "predicted": "Nefer", "confidence": 0.8952643275260925}
+{"sample_id": "5c34d12d56552ed9a0ca617a", "expected": "Nefer", "predicted": "Nefer", "confidence": 0.9621361494064331}
+{"sample_id": "01151740e00c3598d1d664d2", "expected": "Neuvillette", "predicted": "Neuvillette", "confidence": 0.8418717384338379}
+{"sample_id": "3f8a36d6f76befb2737419d7", "expected": "Neuvillette", "predicted": "Neuvillette", "confidence": 0.9385635852813721}
+{"sample_id": "8bea44b35d54de0e130c56cb", "expected": "Neuvillette", "predicted": "Neuvillette", "confidence": 0.7865771055221558}
+{"sample_id": "990f97d22b91c93532224c07", "expected": "Neuvillette", "predicted": "Neuvillette", "confidence": 0.937376856803894}
+{"sample_id": "9956bc664c85efe603299675", "expected": "Neuvillette", "predicted": "Neuvillette", "confidence": 0.9543524384498596}
+{"sample_id": "b646a554c788a9d6463c8c42", "expected": "Neuvillette", "predicted": "Neuvillette", "confidence": 0.9224081039428711}
+{"sample_id": "db705c48f89c2b3d43ba3fc2", "expected": "Neuvillette", "predicted": "Neuvillette", "confidence": 0.9065544009208679}
+{"sample_id": "2bf5f1c95dce6149887b5ade", "expected": "Nicole", "predicted": "Nicole", "confidence": 0.8803502917289734}
+{"sample_id": "69adbb7a807d5e54db9117e9", "expected": "Nicole", "predicted": "Nicole", "confidence": 0.8554350137710571}
+{"sample_id": "8136dc03091446d76772dc22", "expected": "Nicole", "predicted": "Nicole", "confidence": 0.7376387715339661}
+{"sample_id": "a5ecd5efda37f346889afc60", "expected": "Nicole", "predicted": "Ineffa", "confidence": 0.2571122646331787}
+{"sample_id": "ae7598722b1f2e5696b31abc", "expected": "Nicole", "predicted": "Nicole", "confidence": 0.8719848990440369}
+{"sample_id": "b8cc61dea37fc8a62ab778da", "expected": "Nicole", "predicted": "Xilonen", "confidence": 0.6326723694801331}
+{"sample_id": "3b040c53047ad02c4c2b9b32", "expected": "Nilou", "predicted": "Nilou", "confidence": 0.9472615122795105}
+{"sample_id": "4c35b03910f2205efa716f54", "expected": "Nilou", "predicted": "Nilou", "confidence": 0.9642770886421204}
+{"sample_id": "5f656460d13156a7f6641175", "expected": "Nilou", "predicted": "Fischl", "confidence": 0.4258948862552643}
+{"sample_id": "6b86f8c5d7f5501375ae6d88", "expected": "Nilou", "predicted": "Nilou", "confidence": 0.8475229740142822}
+{"sample_id": "80d92159dcb95f319943fc96", "expected": "Nilou", "predicted": "Nilou", "confidence": 0.8326267600059509}
+{"sample_id": "f723fb70fa5590d9d786cddf", "expected": "Nilou", "predicted": "Nilou", "confidence": 0.8809685707092285}
+{"sample_id": "14da8937e57f6781f63c1820", "expected": "Ningguang", "predicted": "Yelan", "confidence": 0.3485068678855896}
+{"sample_id": "37c421c9b493a4dfa9fded41", "expected": "Ningguang", "predicted": "Shenhe", "confidence": 0.2491569072008133}
+{"sample_id": "45f6e4b570211a9a36a6cf01", "expected": "Ningguang", "predicted": "Ningguang", "confidence": 0.7794415354728699}
+{"sample_id": "7d59409f4e7c3aad0fb495e3", "expected": "Ningguang", "predicted": "Ningguang", "confidence": 0.687342643737793}
+{"sample_id": "8250ff8848f0b914861ff545", "expected": "Ningguang", "predicted": "Ningguang", "confidence": 0.7325171828269958}
+{"sample_id": "91fb27a30cd6188a8c565472", "expected": "Ningguang", "predicted": "Ningguang", "confidence": 0.49355530738830566}
+{"sample_id": "bb21fcc3890a1015e6e8fd57", "expected": "Ningguang", "predicted": "Chevreuse", "confidence": 0.2646356225013733}
+{"sample_id": "96ed94f178e378fc470ae9b7", "expected": "Noelle", "predicted": "Noelle", "confidence": 0.9175373315811157}
+{"sample_id": "c17a3f57c587e088f047bb04", "expected": "Noelle", "predicted": "Noelle", "confidence": 0.9629538655281067}
+{"sample_id": "c76dbd734ded35d6fb275bcc", "expected": "Noelle", "predicted": "Noelle", "confidence": 0.8474277853965759}
+{"sample_id": "d35c971b196c3c552706204e", "expected": "Noelle", "predicted": "Noelle", "confidence": 0.8578827381134033}
+{"sample_id": "e0cb70dbfbca52be291347dd", "expected": "Noelle", "predicted": "Yanfei", "confidence": 0.28763025999069214}
+{"sample_id": "f0f8f69d8a9011b125d60c53", "expected": "Noelle", "predicted": "Lumine", "confidence": 0.5029818415641785}
+{"sample_id": "415390c379ae664a67b809c1", "expected": "Odette", "predicted": "Odette", "confidence": 0.8556104898452759}
+{"sample_id": "567223e7b59baeb5b11f5aaa", "expected": "Odette", "predicted": "Odette", "confidence": 0.8847606778144836}
+{"sample_id": "6e49e1477c7107e2fc717f24", "expected": "Odette", "predicted": "Odette", "confidence": 0.7996500134468079}
+{"sample_id": "ab625ea6f525b9235cb0ef5f", "expected": "Odette", "predicted": "Yumemizuki Mizuki", "confidence": 0.5703495144844055}
+{"sample_id": "dfcc83eb4fca371f392ce95f", "expected": "Odette", "predicted": "Odette", "confidence": 0.7655877470970154}
+{"sample_id": "e021793528827ac9877469a9", "expected": "Odette", "predicted": "Odette", "confidence": 0.9338036179542542}
+{"sample_id": "35c8b69b491000170fd54b70", "expected": "Ororon", "predicted": "Ororon", "confidence": 0.7064628005027771}
+{"sample_id": "3b8f1d4c6713f300c296661b", "expected": "Ororon", "predicted": "Ororon", "confidence": 0.8877230286598206}
+{"sample_id": "6790ff7890e987f3d1cc224d", "expected": "Ororon", "predicted": "Ororon", "confidence": 0.5835152268409729}
+{"sample_id": "968e854c6ac2953ff6f17390", "expected": "Ororon", "predicted": "Ororon", "confidence": 0.7104309797286987}
+{"sample_id": "ab33072ab0bcd8c680dc768a", "expected": "Ororon", "predicted": "Ororon", "confidence": 0.9345241189002991}
+{"sample_id": "fab718819ac105fcca31dcb2", "expected": "Ororon", "predicted": "Diluc", "confidence": 0.21177063882350922}
+{"sample_id": "85a7f983c62c180342da7b3a", "expected": "Oz", "predicted": "Varka", "confidence": 0.16058458387851715}
+{"sample_id": "08ac255f6dead4d39ca4e152:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9935716390609741}
+{"sample_id": "08ac255f6dead4d39ca4e152:5", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9818972945213318}
+{"sample_id": "08ac255f6dead4d39ca4e152:7", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9866315722465515}
+{"sample_id": "0a2026d9bc6ceda9256c8e0c:1", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9756386280059814}
+{"sample_id": "0a2026d9bc6ceda9256c8e0c:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9986155033111572}
+{"sample_id": "0a2026d9bc6ceda9256c8e0c:5", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9928060173988342}
+{"sample_id": "0a2026d9bc6ceda9256c8e0c:7", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9564642906188965}
+{"sample_id": "0a2026d9bc6ceda9256c8e0c:9", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.909796953201294}
+{"sample_id": "191db2c5ac9a7f55a58665f5:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9901415705680847}
+{"sample_id": "191db2c5ac9a7f55a58665f5:4", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9964355230331421}
+{"sample_id": "1996abcf48f96266ce8a91ea:2", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9514565467834473}
+{"sample_id": "1996abcf48f96266ce8a91ea:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.7807523012161255}
+{"sample_id": "1996abcf48f96266ce8a91ea:4", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9964790940284729}
+{"sample_id": "1996abcf48f96266ce8a91ea:8", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9979941844940186}
+{"sample_id": "21e659c2f2dc315f84f80814:1", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9996815919876099}
+{"sample_id": "21e659c2f2dc315f84f80814:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9997313618659973}
+{"sample_id": "21e659c2f2dc315f84f80814:5", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9981448650360107}
+{"sample_id": "21e659c2f2dc315f84f80814:6", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9944649338722229}
+{"sample_id": "21e659c2f2dc315f84f80814:7", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9989356398582458}
+{"sample_id": "21e659c2f2dc315f84f80814:9", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9961187839508057}
+{"sample_id": "350f3cd2f800051d45a9f2fc:4", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9943121671676636}
+{"sample_id": "40406f14de781bd0e869a120:1", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9903618097305298}
+{"sample_id": "40406f14de781bd0e869a120:13", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9950736165046692}
+{"sample_id": "40406f14de781bd0e869a120:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.887691855430603}
+{"sample_id": "40406f14de781bd0e869a120:5", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9917196035385132}
+{"sample_id": "40406f14de781bd0e869a120:8", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.971232533454895}
+{"sample_id": "40406f14de781bd0e869a120:9", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.8635586500167847}
+{"sample_id": "47bfb7d43f345bfe37aaf676:2", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9843155741691589}
+{"sample_id": "47bfb7d43f345bfe37aaf676:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9850904941558838}
+{"sample_id": "47bfb7d43f345bfe37aaf676:7", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9847614765167236}
+{"sample_id": "54acef3c4c55259f1e0c1c38:4", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9958348274230957}
+{"sample_id": "626240d3d35ad317aaceb567:2", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9957275390625}
+{"sample_id": "626240d3d35ad317aaceb567:5", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9986832737922668}
+{"sample_id": "626240d3d35ad317aaceb567:6", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9984515905380249}
+{"sample_id": "626240d3d35ad317aaceb567:7", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9960870742797852}
+{"sample_id": "6d468263c1f696d28f4d108b:10", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9785863757133484}
+{"sample_id": "6d468263c1f696d28f4d108b:4", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9736831188201904}
+{"sample_id": "6d468263c1f696d28f4d108b:6", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9935258626937866}
+{"sample_id": "6f25e6b9fe17f67f3b998cad:1", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9629641771316528}
+{"sample_id": "6f25e6b9fe17f67f3b998cad:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.8698686361312866}
+{"sample_id": "6f25e6b9fe17f67f3b998cad:4", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9885170459747314}
+{"sample_id": "6f25e6b9fe17f67f3b998cad:8", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9919145107269287}
+{"sample_id": "79f80872692aaf3d5fcc435a:10", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.97911536693573}
+{"sample_id": "79f80872692aaf3d5fcc435a:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9984970092773438}
+{"sample_id": "79f80872692aaf3d5fcc435a:5", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.994629979133606}
+{"sample_id": "81f58ae226516fa7ae369bee:1", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9685266613960266}
+{"sample_id": "81f58ae226516fa7ae369bee:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9858849048614502}
+{"sample_id": "81f58ae226516fa7ae369bee:5", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9948024749755859}
+{"sample_id": "81f58ae226516fa7ae369bee:9", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9216573238372803}
+{"sample_id": "874680e28fad027846516710:2", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9960137605667114}
+{"sample_id": "874680e28fad027846516710:5", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9890971183776855}
+{"sample_id": "874680e28fad027846516710:6", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.998173713684082}
+{"sample_id": "874680e28fad027846516710:7", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9968196153640747}
+{"sample_id": "883866af7efff26302178968:11", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.987983226776123}
+{"sample_id": "883866af7efff26302178968:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9905170798301697}
+{"sample_id": "883866af7efff26302178968:5", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9646847248077393}
+{"sample_id": "883866af7efff26302178968:9", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9563372731208801}
+{"sample_id": "97bd3421aafa5078ae37b9b9:1", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9996565580368042}
+{"sample_id": "97bd3421aafa5078ae37b9b9:5", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9976997971534729}
+{"sample_id": "97bd3421aafa5078ae37b9b9:6", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9991901516914368}
+{"sample_id": "97bd3421aafa5078ae37b9b9:7", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9990409016609192}
+{"sample_id": "97bd3421aafa5078ae37b9b9:9", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9975898265838623}
+{"sample_id": "aaf7895023c4e484dc2731c3:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9957844614982605}
+{"sample_id": "aaf7895023c4e484dc2731c3:4", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9945472478866577}
+{"sample_id": "acdf816340c3ba26353fb3a9:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9953775405883789}
+{"sample_id": "acdf816340c3ba26353fb3a9:5", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9775844216346741}
+{"sample_id": "acdf816340c3ba26353fb3a9:7", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9763434529304504}
+{"sample_id": "b4a4420e8d59f76e424e831a:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.8902695178985596}
+{"sample_id": "b4a4420e8d59f76e424e831a:4", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9890627264976501}
+{"sample_id": "b4a4420e8d59f76e424e831a:8", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9955136179924011}
+{"sample_id": "bdf42e269efa2636f3d89d24:1", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9917136430740356}
+{"sample_id": "bdf42e269efa2636f3d89d24:6", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9981656670570374}
+{"sample_id": "e3b778f5d08d20866cc4120a:1", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9963449835777283}
+{"sample_id": "e3b778f5d08d20866cc4120a:2", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9982249140739441}
+{"sample_id": "e3b778f5d08d20866cc4120a:4", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9983017444610596}
+{"sample_id": "e3b778f5d08d20866cc4120a:6", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9935176372528076}
+{"sample_id": "e3b778f5d08d20866cc4120a:7", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.8411954641342163}
+{"sample_id": "e3d24114e3ff0168f7ec50b3:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9858936071395874}
+{"sample_id": "e3d24114e3ff0168f7ec50b3:7", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9859330058097839}
+{"sample_id": "e68fe578ad26c60fed9ab777:2", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9692017436027527}
+{"sample_id": "e68fe578ad26c60fed9ab777:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.796692967414856}
+{"sample_id": "e68fe578ad26c60fed9ab777:4", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.992789089679718}
+{"sample_id": "e68fe578ad26c60fed9ab777:8", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9971944093704224}
+{"sample_id": "f46a3c63b32fb2bbc2d8fa88:1", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9955288767814636}
+{"sample_id": "f46a3c63b32fb2bbc2d8fa88:2", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9982994198799133}
+{"sample_id": "f46a3c63b32fb2bbc2d8fa88:4", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9966610670089722}
+{"sample_id": "f46a3c63b32fb2bbc2d8fa88:6", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9423823356628418}
+{"sample_id": "f46a3c63b32fb2bbc2d8fa88:7", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.845174252986908}
+{"sample_id": "f6eae8e3600c019e9019dc85:1", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9886825084686279}
+{"sample_id": "f6eae8e3600c019e9019dc85:4", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9702613353729248}
+{"sample_id": "f6eae8e3600c019e9019dc85:6", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9954233765602112}
+{"sample_id": "f6eae8e3600c019e9019dc85:8", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.981293261051178}
+{"sample_id": "fa59a58338318f04fe8ee3be:10", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9789578914642334}
+{"sample_id": "fa59a58338318f04fe8ee3be:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9983910918235779}
+{"sample_id": "fc3da1c3901f1782c0a95db7:1", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9899200201034546}
+{"sample_id": "fc3da1c3901f1782c0a95db7:13", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9964150190353394}
+{"sample_id": "fc3da1c3901f1782c0a95db7:3", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9674438834190369}
+{"sample_id": "fc3da1c3901f1782c0a95db7:5", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.9870805144309998}
+{"sample_id": "fc3da1c3901f1782c0a95db7:8", "expected": "Paimon", "predicted": "Paimon", "confidence": 0.988698422908783}
+{"sample_id": "5fd6dc90084dc1fa175784e0", "expected": "Prune", "predicted": "Prune", "confidence": 0.782585084438324}
+{"sample_id": "6cdc790df07bafa7831bdfa5", "expected": "Prune", "predicted": "Charlotte", "confidence": 0.5534623861312866}
+{"sample_id": "8c5925967838a5d60fe22eb5", "expected": "Prune", "predicted": "Charlotte", "confidence": 0.3787904381752014}
+{"sample_id": "8ee2dd9ed875e29c073e7bc9", "expected": "Prune", "predicted": "Yumemizuki Mizuki", "confidence": 0.4109131991863251}
+{"sample_id": "a684dcdd10a7f468bf4ea197", "expected": "Prune", "predicted": "Prune", "confidence": 0.7879241108894348}
+{"sample_id": "ea291b446fcb828077c02131", "expected": "Prune", "predicted": "Kachina", "confidence": 0.5053619146347046}
+{"sample_id": "f92b68212ab2c5ee966c494a", "expected": "Prune", "predicted": "Prune", "confidence": 0.3951165974140167}
+{"sample_id": "17d9e7e4af0434741e591d9e", "expected": "Qiqi", "predicted": "Ganyu", "confidence": 0.5471381545066833}
+{"sample_id": "6e80c9200ea876e7a7e19b9e", "expected": "Qiqi", "predicted": "Qiqi", "confidence": 0.5132258534431458}
+{"sample_id": "7d28d727ae5199b7cf2be670", "expected": "Qiqi", "predicted": "Qiqi", "confidence": 0.2579445242881775}
+{"sample_id": "9f03e3c65961a9777bb0a531", "expected": "Qiqi", "predicted": "Qiqi", "confidence": 0.9856756329536438}
+{"sample_id": "bd8d79da00d186ee89e5c2c0", "expected": "Qiqi", "predicted": "Qiqi", "confidence": 0.892973005771637}
+{"sample_id": "dd920413e79601a3f29869c0", "expected": "Qiqi", "predicted": "Qiqi", "confidence": 0.2693042755126953}
+{"sample_id": "077c69aba5d77514d04e1a0e", "expected": "Raiden Shogun", "predicted": "Raiden Shogun", "confidence": 0.13392938673496246}
+{"sample_id": "09ec9a07b6c72d210f01eb96", "expected": "Raiden Shogun", "predicted": "Raiden Shogun", "confidence": 0.5062468647956848}
+{"sample_id": "1c801d1e2366b7f4e8bb05cb", "expected": "Raiden Shogun", "predicted": "Raiden Shogun", "confidence": 0.3322247266769409}
+{"sample_id": "5ca6f5f67e37ae44b393c694", "expected": "Raiden Shogun", "predicted": "Kujou Sara", "confidence": 0.4799652397632599}
+{"sample_id": "87b38b0db40c99eac1bbde7a", "expected": "Raiden Shogun", "predicted": "Raiden Shogun", "confidence": 0.8402519822120667}
+{"sample_id": "c34b29f172c67f1b6b669cb9", "expected": "Raiden Shogun", "predicted": "Raiden Shogun", "confidence": 0.5653660297393799}
+{"sample_id": "ce268fab2194ab9f6bc0d4bf", "expected": "Raiden Shogun", "predicted": "Raiden Shogun", "confidence": 0.7479301691055298}
+{"sample_id": "5120a9afd6a597aec1898124", "expected": "Razor", "predicted": "Diluc", "confidence": 0.27672502398490906}
+{"sample_id": "730028c711655365521190f3", "expected": "Razor", "predicted": "Freminet", "confidence": 0.4854026436805725}
+{"sample_id": "861c692b339d3a85da4cf63a", "expected": "Razor", "predicted": "Razor", "confidence": 0.6221315860748291}
+{"sample_id": "8bce4d8e40e2194f69942e6a", "expected": "Razor", "predicted": "Freminet", "confidence": 0.54441899061203}
+{"sample_id": "f92b991d424a524d23a9187b", "expected": "Razor", "predicted": "Razor", "confidence": 0.7592340707778931}
+{"sample_id": "fe62539bc511f6cfd44380b0", "expected": "Razor", "predicted": "Razor", "confidence": 0.7152146100997925}
+{"sample_id": "1aa660756a79e5f2c1d0fda4", "expected": "Rosaria", "predicted": "Rosaria", "confidence": 0.8504111766815186}
+{"sample_id": "25397fa75a3edcbf2080676b", "expected": "Rosaria", "predicted": "Rosaria", "confidence": 0.7914299368858337}
+{"sample_id": "44b600d53b5d6cb649b2f0aa", "expected": "Rosaria", "predicted": "Mona", "confidence": 0.17041833698749542}
+{"sample_id": "908300b24f9e8764404fd62f", "expected": "Rosaria", "predicted": "Hu Tao", "confidence": 0.29494333267211914}
+{"sample_id": "ad7b03d1a4be385d9abd0579", "expected": "Rosaria", "predicted": "Rosaria", "confidence": 0.7842260003089905}
+{"sample_id": "c5ee5ed19037763d5dd7f1ca", "expected": "Rosaria", "predicted": "Yelan", "confidence": 0.33684107661247253}
+{"sample_id": "1054f55f553b9ff18dc6ec65", "expected": "Sandrone", "predicted": "Odette", "confidence": 0.28300055861473083}
+{"sample_id": "1b6bd3206909095ab490bbba", "expected": "Sandrone", "predicted": "Sandrone", "confidence": 0.7595722675323486}
+{"sample_id": "5076b34ee0609a0630fd9646", "expected": "Sandrone", "predicted": "Sandrone", "confidence": 0.807674765586853}
+{"sample_id": "c7d75c5e837525dda9229f67", "expected": "Sandrone", "predicted": "Sandrone", "confidence": 0.6088791489601135}
+{"sample_id": "ed01561569925d39aa41f205", "expected": "Sandrone", "predicted": "Sandrone", "confidence": 0.8851780891418457}
+{"sample_id": "ee137739b78b99f534a8f52a", "expected": "Sandrone", "predicted": "Sandrone", "confidence": 0.8674287796020508}
+{"sample_id": "f3246154fafeeee6ac0104fb", "expected": "Sandrone", "predicted": "Sandrone", "confidence": 0.887686550617218}
+{"sample_id": "019b904d77a083d6e98a563e", "expected": "Sangonomiya Kokomi", "predicted": "Sangonomiya Kokomi", "confidence": 0.8024528622627258}
+{"sample_id": "64363ca90313df715aca1342", "expected": "Sangonomiya Kokomi", "predicted": "Sangonomiya Kokomi", "confidence": 0.2952762246131897}
+{"sample_id": "98228077d265434f0d729fe7", "expected": "Sangonomiya Kokomi", "predicted": "Sangonomiya Kokomi", "confidence": 0.8461100459098816}
+{"sample_id": "ae60d5806c8bb0c826455ca1", "expected": "Sangonomiya Kokomi", "predicted": "Nahida", "confidence": 0.753471851348877}
+{"sample_id": "bddf2ca09237aaff2177de64", "expected": "Sangonomiya Kokomi", "predicted": "Sangonomiya Kokomi", "confidence": 0.7985463738441467}
+{"sample_id": "ece53c016c42756ca4b80bab", "expected": "Sangonomiya Kokomi", "predicted": "Sangonomiya Kokomi", "confidence": 0.8362996578216553}
+{"sample_id": "126da234144f56f891aa257e", "expected": "Sayu", "predicted": "Sayu", "confidence": 0.8989657163619995}
+{"sample_id": "36ecff935878d2c0868c8f91", "expected": "Sayu", "predicted": "Sayu", "confidence": 0.9615142345428467}
+{"sample_id": "4b0b1e41e0af991f92af787d", "expected": "Sayu", "predicted": "Sayu", "confidence": 0.9659499526023865}
+{"sample_id": "507d899f9b5bc4997a6836ce", "expected": "Sayu", "predicted": "Sayu", "confidence": 0.8995248675346375}
+{"sample_id": "5ae86a2ecf1403f13e29ee15", "expected": "Sayu", "predicted": "Sayu", "confidence": 0.9201477766036987}
+{"sample_id": "8deff4509e003507bb431b0a", "expected": "Sayu", "predicted": "Xiangling", "confidence": 0.2943333387374878}
+{"sample_id": "c98816334c82b114cedb8565", "expected": "Sayu", "predicted": "Xiangling", "confidence": 0.36987829208374023}
+{"sample_id": "5052e1df345fd56eba201cde", "expected": "Sethos", "predicted": "Sethos", "confidence": 0.9681428074836731}
+{"sample_id": "b2370c0dbab9a969fa6815c4", "expected": "Sethos", "predicted": "Sethos", "confidence": 0.5185848474502563}
+{"sample_id": "be9da2457d854b40dba149fc", "expected": "Sethos", "predicted": "Sethos", "confidence": 0.9414581656455994}
+{"sample_id": "c65645a2dd50081c71e0df17", "expected": "Sethos", "predicted": "Sethos", "confidence": 0.3565087616443634}
+{"sample_id": "d511eaea596ace4c5156dd25", "expected": "Sethos", "predicted": "Sethos", "confidence": 0.7178256511688232}
+{"sample_id": "e28e663723f7f3bad7865457", "expected": "Sethos", "predicted": "Sethos", "confidence": 0.37202244997024536}
+{"sample_id": "232ac07a6caba1a847ace216", "expected": "Shenhe", "predicted": "Shenhe", "confidence": 0.47814035415649414}
+{"sample_id": "7d450517a8b36ee1588dece1", "expected": "Shenhe", "predicted": "Shenhe", "confidence": 0.6005465388298035}
+{"sample_id": "803264adf3c0bcbe22d13732", "expected": "Shenhe", "predicted": "Shenhe", "confidence": 0.8769466876983643}
+{"sample_id": "8c743d75be7fc47db3c1b703", "expected": "Shenhe", "predicted": "Shenhe", "confidence": 0.8861952424049377}
+{"sample_id": "cda275050a165323767a418c", "expected": "Shenhe", "predicted": "Shenhe", "confidence": 0.868861198425293}
+{"sample_id": "38225efb5e223fb9ed3ecd9e", "expected": "Shikanoin Heizou", "predicted": "Shikanoin Heizou", "confidence": 0.8482694625854492}
+{"sample_id": "54a1f6cd42b505b46594cdbe", "expected": "Shikanoin Heizou", "predicted": "Shikanoin Heizou", "confidence": 0.9159930944442749}
+{"sample_id": "97f9b5830a29834067a16cd7", "expected": "Shikanoin Heizou", "predicted": "Shikanoin Heizou", "confidence": 0.966041088104248}
+{"sample_id": "9831b3891cd52910ad1d3c6a", "expected": "Shikanoin Heizou", "predicted": "Wanderer", "confidence": 0.5346278548240662}
+{"sample_id": "d10a872dd49712ce775a8301", "expected": "Shikanoin Heizou", "predicted": "Shikanoin Heizou", "confidence": 0.8944777250289917}
+{"sample_id": "fb2269a4451f238c7e457df1", "expected": "Shikanoin Heizou", "predicted": "Chongyun", "confidence": 0.39620745182037354}
+{"sample_id": "1c3cd312f6bbd4617cbb1f96", "expected": "Sigewinne", "predicted": "Sigewinne", "confidence": 0.31865477561950684}
+{"sample_id": "269463daac3c6ae65d6bbb3e", "expected": "Sigewinne", "predicted": "Sigewinne", "confidence": 0.8534350991249084}
+{"sample_id": "512a5d47b5966228c3feaba1", "expected": "Sigewinne", "predicted": "Sigewinne", "confidence": 0.7446755766868591}
+{"sample_id": "57bbe721608172f7e5cf4508", "expected": "Sigewinne", "predicted": "Sigewinne", "confidence": 0.7881377339363098}
+{"sample_id": "c5b8df7293f8e299c244437e", "expected": "Sigewinne", "predicted": "Sigewinne", "confidence": 0.8758506178855896}
+{"sample_id": "f0567ffecc35c08e7322c707", "expected": "Sigewinne", "predicted": "Sigewinne", "confidence": 0.7535703778266907}
+{"sample_id": "f734097c36fbb936e2de9c5b", "expected": "Sigewinne", "predicted": "Sigewinne", "confidence": 0.8954078555107117}
+{"sample_id": "32608afefa46fdabe3a73934", "expected": "Skirk", "predicted": "Skirk", "confidence": 0.937249481678009}
+{"sample_id": "ac1c1f5fc77d585cd54d1120", "expected": "Skirk", "predicted": "Skirk", "confidence": 0.7572967410087585}
+{"sample_id": "b63c501837949bc421cf32dc", "expected": "Skirk", "predicted": "Skirk", "confidence": 0.8514639735221863}
+{"sample_id": "d196208e03c1110474e47163", "expected": "Skirk", "predicted": "Skirk", "confidence": 0.7704498171806335}
+{"sample_id": "fc0621d6867c4140ae776d74", "expected": "Skirk", "predicted": "Skirk", "confidence": 0.8224202990531921}
+{"sample_id": "393c7bbe28b3ba495bee388f", "expected": "Sucrose", "predicted": "Sucrose", "confidence": 0.5384538769721985}
+{"sample_id": "4c093badf8a50223121dcee2", "expected": "Sucrose", "predicted": "Sucrose", "confidence": 0.6459920406341553}
+{"sample_id": "7bdf5aa7b310139e6c6f33b7", "expected": "Sucrose", "predicted": "Sucrose", "confidence": 0.43983495235443115}
+{"sample_id": "8dc745af69094835647f0376", "expected": "Sucrose", "predicted": "Sucrose", "confidence": 0.8383306264877319}
+{"sample_id": "a2d17b2150447e9df5b8334c", "expected": "Sucrose", "predicted": "Layla", "confidence": 0.25169652700424194}
+{"sample_id": "cadd55376670cf4cc30f050c", "expected": "Sucrose", "predicted": "Sucrose", "confidence": 0.5400393009185791}
+{"sample_id": "dcbc494c6e6b6d960e0364ef", "expected": "Sucrose", "predicted": "Sucrose", "confidence": 0.7275323867797852}
+{"sample_id": "05fe70f553d7e9a1d14633b8", "expected": "Tartaglia", "predicted": "Cyno", "confidence": 0.21090225875377655}
+{"sample_id": "241ecd4b2a6987d22f31f944", "expected": "Tartaglia", "predicted": "Tartaglia", "confidence": 0.7383886575698853}
+{"sample_id": "70fb418d7ce1f3bf7c0c1701", "expected": "Tartaglia", "predicted": "Tartaglia", "confidence": 0.39384984970092773}
+{"sample_id": "77c5f24370a8b9cbb7e7485b", "expected": "Tartaglia", "predicted": "Tartaglia", "confidence": 0.48489904403686523}
+{"sample_id": "900a2b6cedecd50b944d7afd", "expected": "Tartaglia", "predicted": "Xiao", "confidence": 0.65020352602005}
+{"sample_id": "b8c507af8ea3552380c9fff3", "expected": "Tartaglia", "predicted": "Razor", "confidence": 0.35628312826156616}
+{"sample_id": "f73bf7d210284f52f1c96947", "expected": "Tartaglia", "predicted": "Tartaglia", "confidence": 0.6467746496200562}
+{"sample_id": "10c7fd128307ef9ecb33f620", "expected": "Thoma", "predicted": "Thoma", "confidence": 0.7824466824531555}
+{"sample_id": "44a788547f6afafcb5fcfecf", "expected": "Thoma", "predicted": "Thoma", "confidence": 0.7942476868629456}
+{"sample_id": "6557ddc052b5ba46a6fc2d16", "expected": "Thoma", "predicted": "Thoma", "confidence": 0.8960710763931274}
+{"sample_id": "7360e4ac5c01a2242fd6f4a7", "expected": "Thoma", "predicted": "Thoma", "confidence": 0.6214200258255005}
+{"sample_id": "be22f7b61d5753268ee4362c", "expected": "Thoma", "predicted": "Thoma", "confidence": 0.4607260525226593}
+{"sample_id": "c61b9a422d07f7ca495db560", "expected": "Thoma", "predicted": "Thoma", "confidence": 0.9250375032424927}
+{"sample_id": "1b266343d92a0262dee4d6f5", "expected": "Tighnari", "predicted": "Tighnari", "confidence": 0.9495057463645935}
+{"sample_id": "2ed66de3a4db22f4ed795272", "expected": "Tighnari", "predicted": "Tighnari", "confidence": 0.8256009817123413}
+{"sample_id": "59f28793099c065742e0ae8e", "expected": "Tighnari", "predicted": "Tighnari", "confidence": 0.9259302020072937}
+{"sample_id": "9b4e642a89ade845fe912341", "expected": "Tighnari", "predicted": "Wanderer", "confidence": 0.2922210395336151}
+{"sample_id": "af98029b31a3f1f8f4b6382d", "expected": "Tighnari", "predicted": "Tighnari", "confidence": 0.9234510660171509}
+{"sample_id": "b306f2750f7e3a7fc09b892f", "expected": "Tighnari", "predicted": "Tighnari", "confidence": 0.8684415817260742}
+{"sample_id": "e40be08e80e957f4cdd55ade", "expected": "Tighnari", "predicted": "Tighnari", "confidence": 0.8766804337501526}
+{"sample_id": "a7931b1079c58cc0aa162958", "expected": "Valeriy", "predicted": "Valeriy", "confidence": 0.8472462296485901}
+{"sample_id": "bffeefa3663a417b6dafb3a7", "expected": "Valeriy", "predicted": "Valeriy", "confidence": 0.8099413514137268}
+{"sample_id": "ca90644e53b261ef0120ef4f", "expected": "Valeriy", "predicted": "Wriothesley", "confidence": 0.5522416234016418}
+{"sample_id": "cb8db0c4e8ae3c6950dc7831", "expected": "Valeriy", "predicted": "Valeriy", "confidence": 0.816759467124939}
+{"sample_id": "ef232b24dfdfd402a3fa9a03", "expected": "Valeriy", "predicted": "Valeriy", "confidence": 0.7899048924446106}
+{"sample_id": "fa0dffdeddf576e4313aaa76", "expected": "Valeriy", "predicted": "Valeriy", "confidence": 0.8356767296791077}
+{"sample_id": "6be98081c6bc79e6e7f40c24", "expected": "Varesa", "predicted": "Varesa", "confidence": 0.6928945183753967}
+{"sample_id": "a24c762bb51ad92d5c0b575f", "expected": "Varesa", "predicted": "Varesa", "confidence": 0.6185435056686401}
+{"sample_id": "a826f6c747b639bb17bb446e", "expected": "Varesa", "predicted": "Varesa", "confidence": 0.8264984488487244}
+{"sample_id": "b04666b04633fc28b6c1a962", "expected": "Varesa", "predicted": "Jahoda", "confidence": 0.19790390133857727}
+{"sample_id": "d5a0158efbb223fc0f8f5303", "expected": "Varesa", "predicted": "Varesa", "confidence": 0.5424327254295349}
+{"sample_id": "f11e612722dec5be31776010", "expected": "Varesa", "predicted": "Varesa", "confidence": 0.4985317289829254}
+{"sample_id": "f8e2cfbb2a19f6667af75814", "expected": "Varesa", "predicted": "Varesa", "confidence": 0.8657195568084717}
+{"sample_id": "ffd855d213447b46dc822441", "expected": "Varesa", "predicted": "Iansan", "confidence": 0.38624778389930725}
+{"sample_id": "45c3da5692250f73ca4e867a", "expected": "Varka", "predicted": "Varka", "confidence": 0.9278149604797363}
+{"sample_id": "71bdd64665b2dcc0c83f0024", "expected": "Varka", "predicted": "Varka", "confidence": 0.9599661827087402}
+{"sample_id": "9a91cdf49b3f41566a01ccc3", "expected": "Varka", "predicted": "Varka", "confidence": 0.7432178854942322}
+{"sample_id": "a728c990f82d5d1d5e8754d6", "expected": "Varka", "predicted": "Varka", "confidence": 0.7963289618492126}
+{"sample_id": "cb8dcb6e985b02cac19d7421", "expected": "Varka", "predicted": "Varka", "confidence": 0.8707865476608276}
+{"sample_id": "e755cc28b39b5dd263ed1b14", "expected": "Varka", "predicted": "Varka", "confidence": 0.9336742758750916}
+{"sample_id": "efda3a9fd87263f0f916277b", "expected": "Varka", "predicted": "Varka", "confidence": 0.9501844048500061}
+{"sample_id": "f4174202859b178a00760fff", "expected": "Varka", "predicted": "Varka", "confidence": 0.8942313194274902}
+{"sample_id": "01a6a9fd46bb560806daa26e", "expected": "Venti", "predicted": "Venti", "confidence": 0.9299136400222778}
+{"sample_id": "38d397e21cf38c451fab9e26", "expected": "Venti", "predicted": "Venti", "confidence": 0.9729640483856201}
+{"sample_id": "470bedd89e9a69c99a2ea09f", "expected": "Venti", "predicted": "Venti", "confidence": 0.9306498765945435}
+{"sample_id": "8e7969b32962c81190f0e2fc", "expected": "Venti", "predicted": "Chiori", "confidence": 0.558704674243927}
+{"sample_id": "a67803c518a073d633e872f5", "expected": "Venti", "predicted": "Venti", "confidence": 0.8921717405319214}
+{"sample_id": "d77157155f95f63fb4cc6f7b", "expected": "Venti", "predicted": "Venti", "confidence": 0.8738589286804199}
+{"sample_id": "e09806e246bb4628d546bf30", "expected": "Venti", "predicted": "Venti", "confidence": 0.857046365737915}
+{"sample_id": "10f037523ee36bd8a986e060", "expected": "Vesna", "predicted": "Vesna", "confidence": 0.6547691226005554}
+{"sample_id": "12bba536ca42423bf8278268", "expected": "Vesna", "predicted": "Furina", "confidence": 0.4003617763519287}
+{"sample_id": "3c5140e6a1603819f220ae63", "expected": "Vesna", "predicted": "Vesna", "confidence": 0.4033087491989136}
+{"sample_id": "4619dbeddc873936c392a7fc", "expected": "Vesna", "predicted": "Vesna", "confidence": 0.6225675344467163}
+{"sample_id": "75db675d2787d7b5c6d6d48e", "expected": "Vesna", "predicted": "Vesna", "confidence": 0.8187173008918762}
+{"sample_id": "a6913e7284a7404cbd8404bc", "expected": "Vesna", "predicted": "Vesna", "confidence": 0.38090842962265015}
+{"sample_id": "19f53d7e0a05760ba161e03f", "expected": "Vodyanitsa", "predicted": "Vodyanitsa", "confidence": 0.7398877739906311}
+{"sample_id": "2cb2b851a4c8b0c674dab49a", "expected": "Vodyanitsa", "predicted": "Vodyanitsa", "confidence": 0.8933246731758118}
+{"sample_id": "5b58a5b2f78ec97908144626", "expected": "Vodyanitsa", "predicted": "Vodyanitsa", "confidence": 0.8215707540512085}
+{"sample_id": "6bbf3010c1ac5ca5e19e805a", "expected": "Vodyanitsa", "predicted": "Kirara", "confidence": 0.3955851197242737}
+{"sample_id": "83a250bf7d482ffd1a062c5e", "expected": "Vodyanitsa", "predicted": "Vodyanitsa", "confidence": 0.8095057010650635}
+{"sample_id": "b3bdbadef32986186ff0e280", "expected": "Vodyanitsa", "predicted": "Vodyanitsa", "confidence": 0.8871302008628845}
+{"sample_id": "bbfcf27aaf5f6ffa76ef2db8", "expected": "Vodyanitsa", "predicted": "Vodyanitsa", "confidence": 0.9351392984390259}
+{"sample_id": "17a28649a1a0a2cbd5f1e310", "expected": "Wanderer", "predicted": "Wanderer", "confidence": 0.546302318572998}
+{"sample_id": "406ca6e4109827041eb35bbc", "expected": "Wanderer", "predicted": "Wanderer", "confidence": 0.7658842206001282}
+{"sample_id": "608f81d0180f8ba1aa7f1179", "expected": "Wanderer", "predicted": "Aether", "confidence": 0.49088355898857117}
+{"sample_id": "62d63d50e46a6e8179b6cb45", "expected": "Wanderer", "predicted": "Wanderer", "confidence": 0.7573429942131042}
+{"sample_id": "64e378f6abb33a738e91978f", "expected": "Wanderer", "predicted": "Kaveh", "confidence": 0.6153260469436646}
+{"sample_id": "7e5641a9dc42b6bb17795f71", "expected": "Wanderer", "predicted": "Wanderer", "confidence": 0.7554329633712769}
+{"sample_id": "80c53580416ca0cab3c0c60c", "expected": "Wanderer", "predicted": "Wanderer", "confidence": 0.8503201603889465}
+{"sample_id": "cfca9c9fdbe1a2a43ad819a0", "expected": "Wanderer", "predicted": "Wanderer", "confidence": 0.9207815527915955}
+{"sample_id": "08bfd24944d57216172d2a52", "expected": "Wriothesley", "predicted": "Wriothesley", "confidence": 0.4337383806705475}
+{"sample_id": "334979b08968cac6f0b881f7", "expected": "Wriothesley", "predicted": "Wriothesley", "confidence": 0.712706446647644}
+{"sample_id": "55b0069b8951dc28b72c67d5", "expected": "Wriothesley", "predicted": "Wriothesley", "confidence": 0.5370882749557495}
+{"sample_id": "b518863c0f423df0b0acdff1", "expected": "Wriothesley", "predicted": "Wriothesley", "confidence": 0.6266093254089355}
+{"sample_id": "eadbf926d2c92670df703a52", "expected": "Wriothesley", "predicted": "Zhongli", "confidence": 0.6933162212371826}
+{"sample_id": "0714760e94611a6fb139ddb3", "expected": "Xiangling", "predicted": "Yanfei", "confidence": 0.3814278542995453}
+{"sample_id": "1e032d2ad95d15204e9220b1", "expected": "Xiangling", "predicted": "Xiangling", "confidence": 0.7551858425140381}
+{"sample_id": "44ddfb695cb1c02f46fff1b1", "expected": "Xiangling", "predicted": "Xiangling", "confidence": 0.9352802634239197}
+{"sample_id": "86d1e4ab76cd7998a5358d5a", "expected": "Xiangling", "predicted": "Xiangling", "confidence": 0.6680997014045715}
+{"sample_id": "8be87f145cce0e5856a99aaf", "expected": "Xiangling", "predicted": "Hu Tao", "confidence": 0.4497658610343933}
+{"sample_id": "b5620a2f35311011a2e9c66a", "expected": "Xiangling", "predicted": "Dori", "confidence": 0.3152318000793457}
+{"sample_id": "d07d3935d769e2d59ab0748b", "expected": "Xiangling", "predicted": "Xiangling", "confidence": 0.9845484495162964}
+{"sample_id": "144c0317f499b9627fae8ed2", "expected": "Xianyun", "predicted": "Xianyun", "confidence": 0.8051902651786804}
+{"sample_id": "1e406a0967f73bcfbb3dfd23", "expected": "Xianyun", "predicted": "Xianyun", "confidence": 0.7728379964828491}
+{"sample_id": "42f975aa14688072ea8c3a69", "expected": "Xianyun", "predicted": "Xianyun", "confidence": 0.7512547969818115}
+{"sample_id": "4dfa7478b27b05910cac08d6", "expected": "Xianyun", "predicted": "Xianyun", "confidence": 0.8480751514434814}
+{"sample_id": "9169aa4af8a43c97c193b801", "expected": "Xianyun", "predicted": "Xianyun", "confidence": 0.7471481561660767}
+{"sample_id": "a2705d31bb43dbd3986f32cd", "expected": "Xianyun", "predicted": "Xianyun", "confidence": 0.43076303601264954}
+{"sample_id": "0254ad06df41490d55413d8d", "expected": "Xiao", "predicted": "Xiao", "confidence": 0.6420578360557556}
+{"sample_id": "2535bd975ed45c83caff4a8b", "expected": "Xiao", "predicted": "Xiao", "confidence": 0.9165905117988586}
+{"sample_id": "502f7dd5545a2de20a6e20b7", "expected": "Xiao", "predicted": "Xiao", "confidence": 0.8272523880004883}
+{"sample_id": "544f98c16103946afea9e0d3", "expected": "Xiao", "predicted": "Xiao", "confidence": 0.8166862726211548}
+{"sample_id": "822e5c89c2032fda97de2628", "expected": "Xiao", "predicted": "Xiao", "confidence": 0.7454983592033386}
+{"sample_id": "a92a13355666098f05b5fd7f", "expected": "Xiao", "predicted": "Xiao", "confidence": 0.8591166138648987}
+{"sample_id": "01ed4c32988abcb7c98713de", "expected": "Xilonen", "predicted": "Xilonen", "confidence": 0.4694255292415619}
+{"sample_id": "113c58fac4b467e20a6814f4", "expected": "Xilonen", "predicted": "Xilonen", "confidence": 0.8623049855232239}
+{"sample_id": "5bcc7acdf959235dcd4d1fb6", "expected": "Xilonen", "predicted": "Xilonen", "confidence": 0.6445574164390564}
+{"sample_id": "7bbe6eba2a6693524ef0f6e9", "expected": "Xilonen", "predicted": "Xilonen", "confidence": 0.620437502861023}
+{"sample_id": "93285a0f76813f7ed07c14aa", "expected": "Xilonen", "predicted": "Xilonen", "confidence": 0.8181926608085632}
+{"sample_id": "de00cada4ee7cec7a300dd34", "expected": "Xilonen", "predicted": "Xilonen", "confidence": 0.9256857633590698}
+{"sample_id": "1265f1fa132744ecfa1d930b", "expected": "Xingqiu", "predicted": "Xingqiu", "confidence": 0.8093970417976379}
+{"sample_id": "538e3ba6a051bf9d7df86338", "expected": "Xingqiu", "predicted": "Xingqiu", "confidence": 0.7864944338798523}
+{"sample_id": "725799580b77b39fbeb830b2", "expected": "Xingqiu", "predicted": "Xingqiu", "confidence": 0.9874487519264221}
+{"sample_id": "9f36553a0ba7b1a04684796d", "expected": "Xingqiu", "predicted": "Xingqiu", "confidence": 0.9712483882904053}
+{"sample_id": "bbd24e2f76d21ec968bdf883", "expected": "Xingqiu", "predicted": "Xingqiu", "confidence": 0.9664629101753235}
+{"sample_id": "bcb53f8d3a8ec1174797ad5b", "expected": "Xingqiu", "predicted": "Xingqiu", "confidence": 0.9492752552032471}
+{"sample_id": "bf1e5bf015da9fd701618e65", "expected": "Xingqiu", "predicted": "Xingqiu", "confidence": 0.4191386103630066}
+{"sample_id": "004bff3f7fa2a8ebe0d80d0d", "expected": "Xinyan", "predicted": "Xinyan", "confidence": 0.846576988697052}
+{"sample_id": "295800fba549d9ac2054cb17", "expected": "Xinyan", "predicted": "Xinyan", "confidence": 0.36384469270706177}
+{"sample_id": "56bae46508377cbcb6cee9bc", "expected": "Xinyan", "predicted": "Xinyan", "confidence": 0.3104710280895233}
+{"sample_id": "60b4aced5b72819a9e1b194e", "expected": "Xinyan", "predicted": "Xinyan", "confidence": 0.7598978877067566}
+{"sample_id": "89d27aea62f4310f4b0ec021", "expected": "Xinyan", "predicted": "Durin", "confidence": 0.2072177678346634}
+{"sample_id": "ad30fa59ea18c93dc0633987", "expected": "Xinyan", "predicted": "Xinyan", "confidence": 0.8832882642745972}
+{"sample_id": "b2e1c80e0747ad8bc6cccc61", "expected": "Xinyan", "predicted": "Beidou", "confidence": 0.31945565342903137}
+{"sample_id": "0aa816a807fc0dda6d47ad39", "expected": "Yae Miko", "predicted": "Kamisato Ayaka", "confidence": 0.6722670197486877}
+{"sample_id": "2127da6e24048da3cc6f5807", "expected": "Yae Miko", "predicted": "Yae Miko", "confidence": 0.9185676574707031}
+{"sample_id": "2419103332b6daca11220b64", "expected": "Yae Miko", "predicted": "Yae Miko", "confidence": 0.5341857671737671}
+{"sample_id": "26155bf74f521837b16fb593", "expected": "Yae Miko", "predicted": "Yae Miko", "confidence": 0.9038687348365784}
+{"sample_id": "2fd3efb6d254dd91c7efe0b2", "expected": "Yae Miko", "predicted": "Yae Miko", "confidence": 0.8927727341651917}
+{"sample_id": "8f575ec051a12fcecca94c77", "expected": "Yae Miko", "predicted": "Yae Miko", "confidence": 0.8692128658294678}
+{"sample_id": "98bcaf0a8a6d255c7936deaf", "expected": "Yae Miko", "predicted": "Charlotte", "confidence": 0.3365307152271271}
+{"sample_id": "10ec227dfd317951cfa8c987", "expected": "Yanfei", "predicted": "Yanfei", "confidence": 0.7818312048912048}
+{"sample_id": "3655b67dc757a083d0bcc3e8", "expected": "Yanfei", "predicted": "Yanfei", "confidence": 0.2420354038476944}
+{"sample_id": "39efaaca9416106973c0904b", "expected": "Yanfei", "predicted": "Yanfei", "confidence": 0.7577656507492065}
+{"sample_id": "9b6efc8665d027fe9bd43009", "expected": "Yanfei", "predicted": "Yanfei", "confidence": 0.8827791213989258}
+{"sample_id": "b0ec5b3b17b0d3ff0eb0f385", "expected": "Yanfei", "predicted": "Yanfei", "confidence": 0.8773401379585266}
+{"sample_id": "b29050244f15a54c17a8d528", "expected": "Yanfei", "predicted": "Yanfei", "confidence": 0.7741082906723022}
+{"sample_id": "064c6ef61c5c99d2c036815d", "expected": "Yaoyao", "predicted": "Nilou", "confidence": 0.3968675136566162}
+{"sample_id": "3e12c3dd697873c6cdfcb5a1", "expected": "Yaoyao", "predicted": "Yaoyao", "confidence": 0.9342620372772217}
+{"sample_id": "5512818f60a54c0ba874726d", "expected": "Yaoyao", "predicted": "Klee", "confidence": 0.21342043578624725}
+{"sample_id": "cf532dd7aaa33df319312943", "expected": "Yaoyao", "predicted": "Yaoyao", "confidence": 0.8706382513046265}
+{"sample_id": "ea085b8fe133eb8d552cb95a", "expected": "Yaoyao", "predicted": "Yaoyao", "confidence": 0.9429027438163757}
+{"sample_id": "f039e97f65dd58dd9f071ff7", "expected": "Yaoyao", "predicted": "Yaoyao", "confidence": 0.73466557264328}
+{"sample_id": "fce7c326ff25dec24daef412", "expected": "Yaoyao", "predicted": "Klee", "confidence": 0.8217322826385498}
+{"sample_id": "03faed696b24d3fb1bc3fa95", "expected": "Yelan", "predicted": "Yelan", "confidence": 0.8297932147979736}
+{"sample_id": "0767545e0b2e6af1092de96a", "expected": "Yelan", "predicted": "Yelan", "confidence": 0.8451517820358276}
+{"sample_id": "21e8ce1ca4b6920fd2da4e03", "expected": "Yelan", "predicted": "Yelan", "confidence": 0.5934773683547974}
+{"sample_id": "821fb71289b705b4c3c1b4cb", "expected": "Yelan", "predicted": "Yelan", "confidence": 0.6330943703651428}
+{"sample_id": "a1f779e115e6b57e5c3ed1c3", "expected": "Yelan", "predicted": "Yelan", "confidence": 0.8149733543395996}
+{"sample_id": "a47519fac2863e7fa2e0effd", "expected": "Yelan", "predicted": "Yelan", "confidence": 0.7700938582420349}
+{"sample_id": "2037de0417433250bacee030", "expected": "Yoimiya", "predicted": "Yoimiya", "confidence": 0.30009153485298157}
+{"sample_id": "4de048317726711c6bb9d96e", "expected": "Yoimiya", "predicted": "Yoimiya", "confidence": 0.8456048965454102}
+{"sample_id": "8221f37c45cab3373265ede1", "expected": "Yoimiya", "predicted": "Yoimiya", "confidence": 0.7407000064849854}
+{"sample_id": "a89a5e38a1644512923e1b18", "expected": "Yoimiya", "predicted": "Yoimiya", "confidence": 0.9302767515182495}
+{"sample_id": "ce482f21f84dbea60e083196", "expected": "Yoimiya", "predicted": "Yoimiya", "confidence": 0.9540356993675232}
+{"sample_id": "e963a52b1de799bfe4ffd6cb", "expected": "Yoimiya", "predicted": "Yoimiya", "confidence": 0.5563552975654602}
+{"sample_id": "1ef547c7e14ca9acb2eb8ae6", "expected": "Yumemizuki Mizuki", "predicted": "Yumemizuki Mizuki", "confidence": 0.7371450066566467}
+{"sample_id": "278312a53a6823d2112415f2", "expected": "Yumemizuki Mizuki", "predicted": "Ineffa", "confidence": 0.3243938386440277}
+{"sample_id": "3dc4e5f23ea681575918a805", "expected": "Yumemizuki Mizuki", "predicted": "Yumemizuki Mizuki", "confidence": 0.6810606122016907}
+{"sample_id": "6cc0abe6838b34a6787b5f81", "expected": "Yumemizuki Mizuki", "predicted": "Yumemizuki Mizuki", "confidence": 0.8782629370689392}
+{"sample_id": "78926d3cf21178d3b31d6188", "expected": "Yumemizuki Mizuki", "predicted": "Yumemizuki Mizuki", "confidence": 0.6371527314186096}
+{"sample_id": "9f8b65e20b24953b98c37a70", "expected": "Yumemizuki Mizuki", "predicted": "Faruzan", "confidence": 0.5523279309272766}
+{"sample_id": "c1b0fd4493c4838984d6ca83", "expected": "Yumemizuki Mizuki", "predicted": "Yumemizuki Mizuki", "confidence": 0.7933506369590759}
+{"sample_id": "25aa5eaed7f285f2e4e07921", "expected": "Yun Jin", "predicted": "Yun Jin", "confidence": 0.7653794288635254}
+{"sample_id": "323df52502d9309ea513b61d", "expected": "Yun Jin", "predicted": "Barbara", "confidence": 0.3107909858226776}
+{"sample_id": "46f94b960ef4512e1f718510", "expected": "Yun Jin", "predicted": "Yun Jin", "confidence": 0.8052918910980225}
+{"sample_id": "68814505bb4ab276d0c9d99e", "expected": "Yun Jin", "predicted": "Yun Jin", "confidence": 0.7057619690895081}
+{"sample_id": "6fbd4b8082cc3a3a8db07150", "expected": "Yun Jin", "predicted": "Yun Jin", "confidence": 0.5918083786964417}
+{"sample_id": "aa967b7a51e485790855e6f4", "expected": "Yun Jin", "predicted": "Yun Jin", "confidence": 0.8835389614105225}
+{"sample_id": "09879b5886e876592cd97c76", "expected": "Zhongli", "predicted": "Zhongli", "confidence": 0.7148038148880005}
+{"sample_id": "0cf4f589ed695533932b97ec", "expected": "Zhongli", "predicted": "Diluc", "confidence": 0.40170836448669434}
+{"sample_id": "6ad7e331ea7a5bdf3768600a", "expected": "Zhongli", "predicted": "Diluc", "confidence": 0.6390561461448669}
+{"sample_id": "8c1b6e5c7cb49c4ec6010db0", "expected": "Zhongli", "predicted": "Zhongli", "confidence": 0.7389713525772095}
+{"sample_id": "dde0d2653419b0ce654c1247", "expected": "Zhongli", "predicted": "Alhaitham", "confidence": 0.3256656229496002}
+{"sample_id": "f31fe6a6841180664cae0ecb", "expected": "Zhongli", "predicted": "Zhongli", "confidence": 0.848091185092926}
+{"sample_id": "f4a37b10064e513f530bd023", "expected": "Zhongli", "predicted": "Zhongli", "confidence": 0.8862296938896179}
+{"sample_id": "0a3c0b647740e779d19a20d7", "expected": "Zibai", "predicted": "Zibai", "confidence": 0.9829141497612}
+{"sample_id": "2d611094513649c9ee084a97", "expected": "Zibai", "predicted": "Zibai", "confidence": 0.4505724310874939}
+{"sample_id": "7dd79c9766dd4084e2abe4e5", "expected": "Zibai", "predicted": "Zibai", "confidence": 0.8258271813392639}
+{"sample_id": "acdde4a16f91cc8fec77e978", "expected": "Zibai", "predicted": "Zibai", "confidence": 0.8331761360168457}
+{"sample_id": "afb15993291dcf3a71e4db9f", "expected": "Zibai", "predicted": "Zibai", "confidence": 0.6277271509170532}
+{"sample_id": "be3c52000ce5b4bd1b2c4038", "expected": "Zibai", "predicted": "Zibai", "confidence": 0.8581432700157166}

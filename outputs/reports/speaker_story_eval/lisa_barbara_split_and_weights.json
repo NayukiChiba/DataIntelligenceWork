@@ -1,0 +1,298 @@
+{
+  "cam_run": "campp-741bd878-09213a8b",
+  "cam_head_sha256": "7c387e544626849316df50232b1822da30e90f488e6d63ffcbf26e09ee6bce8a",
+  "cnn_run": "20261202T092608Z_84e30c49",
+  "manifest_sha256": "741bd87802695a1e055580dfde777fbd4216b7a9d5dc446a6f4b1da7d077c184",
+  "cam_threshold": 0.5,
+  "cnn_threshold": 0.5,
+  "cam_head_dimensions": [
+    192,
+    127
+  ],
+  "cam_head_norm_median": 35.243709564208984,
+  "cam_head_bias_median": 0.6647930145263672,
+  "cnn_best_epoch": 34,
+  "cnn_last_epoch": 40,
+  "target_parameters": {
+    "Lisa": {
+      "cam_head_norm": 32.640647888183594,
+      "cam_head_norm_rank": 84,
+      "cam_centered_bias": 1.311492919921875,
+      "cam_bias_rank": 51,
+      "cam_nearest_weight_directions": [
+        [
+          "Ningguang",
+          0.48947757482528687
+        ],
+        [
+          "Jean",
+          0.48594462871551514
+        ],
+        [
+          "Raiden Shogun",
+          0.4371930956840515
+        ],
+        [
+          "Yae Miko",
+          0.4153042733669281
+        ],
+        [
+          "Mona",
+          0.38647615909576416
+        ]
+      ],
+      "cnn_best_to_last_relative_weight_delta": 0.006245361175388098,
+      "cnn_best_to_last_weight_cosine": 0.999981164932251
+    },
+    "Barbara": {
+      "cam_head_norm": 33.13364791870117,
+      "cam_head_norm_rank": 78,
+      "cam_centered_bias": 1.0274124145507812,
+      "cam_bias_rank": 53,
+      "cam_nearest_weight_directions": [
+        [
+          "Yaoyao",
+          0.5857558846473694
+        ],
+        [
+          "Linnea",
+          0.5666444897651672
+        ],
+        [
+          "Diona",
+          0.5648907423019409
+        ],
+        [
+          "Amber",
+          0.5607200860977173
+        ],
+        [
+          "Sigewinne",
+          0.5526920557022095
+        ]
+      ],
+      "cnn_best_to_last_relative_weight_delta": 0.005482663866132498,
+      "cnn_best_to_last_weight_cosine": 0.9999871850013733
+    }
+  },
+  "splits": {
+    "train": {
+      "total": 6736,
+      "campp": {
+        "accuracy": 0.9625890736342043,
+        "coverage": 0.9379453681710214,
+        "by_role": {
+          "Lisa": {
+            "samples": 47,
+            "top1_correct": 46,
+            "top1_predicted": 47,
+            "top1_false_positives": 1,
+            "accepted_correct": 45,
+            "accepted_predicted": 45,
+            "accepted_false_positives": 0,
+            "accepted_false_positive_sources": {},
+            "false_negative_top1_targets": {
+              "Ningguang": 1
+            }
+          },
+          "Barbara": {
+            "samples": 44,
+            "top1_correct": 40,
+            "top1_predicted": 42,
+            "top1_false_positives": 2,
+            "accepted_correct": 34,
+            "accepted_predicted": 34,
+            "accepted_false_positives": 0,
+            "accepted_false_positive_sources": {},
+            "false_negative_top1_targets": {
+              "Citlali": 1,
+              "Sigewinne": 1,
+              "Ineffa": 1,
+              "Linnea": 1
+            }
+          }
+        }
+      },
+      "cnn": {
+        "accuracy": 0.873812351543943,
+        "coverage": 0.7848871733966746,
+        "by_role": {
+          "Lisa": {
+            "samples": 47,
+            "top1_correct": 40,
+            "top1_predicted": 49,
+            "top1_false_positives": 9,
+            "accepted_correct": 35,
+            "accepted_predicted": 35,
+            "accepted_false_positives": 0,
+            "accepted_false_positive_sources": {},
+            "false_negative_top1_targets": {
+              "Keqing": 1,
+              "Barbara": 1,
+              "Xianyun": 1,
+              "Candace": 1,
+              "Ningguang": 1,
+              "Shikanoin Heizou": 1,
+              "Rosaria": 1
+            }
+          },
+          "Barbara": {
+            "samples": 44,
+            "top1_correct": 37,
+            "top1_predicted": 44,
+            "top1_false_positives": 7,
+            "accepted_correct": 34,
+            "accepted_predicted": 37,
+            "accepted_false_positives": 3,
+            "accepted_false_positive_sources": {
+              "Amber": 1,
+              "Escoffier": 1,
+              "Lisa": 1
+            },
+            "false_negative_top1_targets": {
+              "Kirara": 2,
+              "Collei": 1,
+              "Mona": 1,
+              "Lan Yan": 1,
+              "Xinyan": 1,
+              "Yanfei": 1
+            }
+          }
+        }
+      }
+    },
+    "validation": {
+      "total": 1925,
+      "campp": {
+        "accuracy": 0.9314285714285714,
+        "coverage": 0.9049350649350649,
+        "by_role": {
+          "Lisa": {
+            "samples": 14,
+            "top1_correct": 14,
+            "top1_predicted": 15,
+            "top1_false_positives": 1,
+            "accepted_correct": 14,
+            "accepted_predicted": 14,
+            "accepted_false_positives": 0,
+            "accepted_false_positive_sources": {},
+            "false_negative_top1_targets": {}
+          },
+          "Barbara": {
+            "samples": 13,
+            "top1_correct": 12,
+            "top1_predicted": 15,
+            "top1_false_positives": 3,
+            "accepted_correct": 11,
+            "accepted_predicted": 11,
+            "accepted_false_positives": 0,
+            "accepted_false_positive_sources": {},
+            "false_negative_top1_targets": {
+              "Sangonomiya Kokomi": 1
+            }
+          }
+        }
+      },
+      "cnn": {
+        "accuracy": 0.8192207792207792,
+        "coverage": 0.7381818181818182,
+        "by_role": {
+          "Lisa": {
+            "samples": 14,
+            "top1_correct": 11,
+            "top1_predicted": 15,
+            "top1_false_positives": 4,
+            "accepted_correct": 7,
+            "accepted_predicted": 7,
+            "accepted_false_positives": 0,
+            "accepted_false_positive_sources": {},
+            "false_negative_top1_targets": {
+              "Lumine": 1,
+              "Chiori": 1,
+              "Sucrose": 1
+            }
+          },
+          "Barbara": {
+            "samples": 13,
+            "top1_correct": 12,
+            "top1_predicted": 12,
+            "top1_false_positives": 0,
+            "accepted_correct": 11,
+            "accepted_predicted": 11,
+            "accepted_false_positives": 0,
+            "accepted_false_positive_sources": {},
+            "false_negative_top1_targets": {
+              "Diona": 1
+            }
+          }
+        }
+      }
+    },
+    "test": {
+      "total": 962,
+      "campp": {
+        "accuracy": 0.91995841995842,
+        "coverage": 0.9054054054054054,
+        "by_role": {
+          "Lisa": {
+            "samples": 7,
+            "top1_correct": 7,
+            "top1_predicted": 8,
+            "top1_false_positives": 1,
+            "accepted_correct": 7,
+            "accepted_predicted": 7,
+            "accepted_false_positives": 0,
+            "accepted_false_positive_sources": {},
+            "false_negative_top1_targets": {}
+          },
+          "Barbara": {
+            "samples": 6,
+            "top1_correct": 5,
+            "top1_predicted": 5,
+            "top1_false_positives": 0,
+            "accepted_correct": 5,
+            "accepted_predicted": 5,
+            "accepted_false_positives": 0,
+            "accepted_false_positive_sources": {},
+            "false_negative_top1_targets": {
+              "Amber": 1
+            }
+          }
+        }
+      },
+      "cnn": {
+        "accuracy": 0.817047817047817,
+        "coverage": 0.764033264033264,
+        "by_role": {
+          "Lisa": {
+            "samples": 7,
+            "top1_correct": 5,
+            "top1_predicted": 6,
+            "top1_false_positives": 1,
+            "accepted_correct": 5,
+            "accepted_predicted": 5,
+            "accepted_false_positives": 0,
+            "accepted_false_positive_sources": {},
+            "false_negative_top1_targets": {
+              "Iansan": 1,
+              "Kujou Sara": 1
+            }
+          },
+          "Barbara": {
+            "samples": 6,
+            "top1_correct": 6,
+            "top1_predicted": 8,
+            "top1_false_positives": 2,
+            "accepted_correct": 6,
+            "accepted_predicted": 7,
+            "accepted_false_positives": 1,
+            "accepted_false_positive_sources": {
+              "Yun Jin": 1
+            },
+            "false_negative_top1_targets": {}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,407 @@
+{
+  "actor_groups": 18,
+  "eligible_roles": 38,
+  "story_known": 144,
+  "story_unknown": 67,
+  "profiles": {
+    "embedding": {
+      "clean": {
+        "right": 1738,
+        "wrong": 28,
+        "shared_right": 435,
+        "shared_wrong": 10
+      },
+      "mixed": {
+        "right": 1597,
+        "wrong": 39,
+        "shared_right": 391,
+        "shared_wrong": 13
+      },
+      "story": {
+        "right": 113,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 7,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "prosody": {
+      "clean": {
+        "right": 1647,
+        "wrong": 24,
+        "shared_right": 344,
+        "shared_wrong": 6
+      },
+      "mixed": {
+        "right": 1417,
+        "wrong": 29,
+        "shared_right": 211,
+        "shared_wrong": 3
+      },
+      "story": {
+        "right": 111,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 6,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "combined": {
+      "clean": {
+        "right": 1738,
+        "wrong": 28,
+        "shared_right": 435,
+        "shared_wrong": 10
+      },
+      "mixed": {
+        "right": 1597,
+        "wrong": 40,
+        "shared_right": 391,
+        "shared_wrong": 14
+      },
+      "story": {
+        "right": 112,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 6,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "either_modality": {
+      "clean": {
+        "right": 1738,
+        "wrong": 28,
+        "shared_right": 435,
+        "shared_wrong": 10
+      },
+      "mixed": {
+        "right": 1597,
+        "wrong": 40,
+        "shared_right": 391,
+        "shared_wrong": 14
+      },
+      "story": {
+        "right": 113,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 7,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "both_modalities": {
+      "clean": {
+        "right": 1647,
+        "wrong": 24,
+        "shared_right": 344,
+        "shared_wrong": 6
+      },
+      "mixed": {
+        "right": 1417,
+        "wrong": 28,
+        "shared_right": 211,
+        "shared_wrong": 2
+      },
+      "story": {
+        "right": 111,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 6,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "combined_strong_disagreement": {
+      "clean": {
+        "right": 1738,
+        "wrong": 28,
+        "shared_right": 435,
+        "shared_wrong": 10
+      },
+      "mixed": {
+        "right": 1597,
+        "wrong": 40,
+        "shared_right": 391,
+        "shared_wrong": 14
+      },
+      "story": {
+        "right": 112,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 6,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "base": {
+      "clean": {
+        "right": 1738,
+        "wrong": 28,
+        "shared_right": 435,
+        "shared_wrong": 10
+      },
+      "mixed": {
+        "right": 1598,
+        "wrong": 40,
+        "shared_right": 392,
+        "shared_wrong": 14
+      },
+      "story": {
+        "right": 113,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 7,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "style_support_0.85": {
+      "clean": {
+        "right": 1738,
+        "wrong": 27,
+        "shared_right": 435,
+        "shared_wrong": 9
+      },
+      "mixed": {
+        "right": 1464,
+        "wrong": 32,
+        "shared_right": 258,
+        "shared_wrong": 6
+      },
+      "story": {
+        "right": 113,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 7,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "head_and_support_0.85": {
+      "clean": {
+        "right": 1647,
+        "wrong": 24,
+        "shared_right": 344,
+        "shared_wrong": 6
+      },
+      "mixed": {
+        "right": 1342,
+        "wrong": 26,
+        "shared_right": 136,
+        "shared_wrong": 0
+      },
+      "story": {
+        "right": 111,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 6,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "head_or_support_0.85": {
+      "clean": {
+        "right": 1738,
+        "wrong": 27,
+        "shared_right": 435,
+        "shared_wrong": 9
+      },
+      "mixed": {
+        "right": 1539,
+        "wrong": 35,
+        "shared_right": 333,
+        "shared_wrong": 9
+      },
+      "story": {
+        "right": 113,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 7,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "style_support_0.9": {
+      "clean": {
+        "right": 1738,
+        "wrong": 27,
+        "shared_right": 435,
+        "shared_wrong": 9
+      },
+      "mixed": {
+        "right": 1503,
+        "wrong": 34,
+        "shared_right": 297,
+        "shared_wrong": 8
+      },
+      "story": {
+        "right": 113,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 7,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "head_and_support_0.9": {
+      "clean": {
+        "right": 1647,
+        "wrong": 24,
+        "shared_right": 344,
+        "shared_wrong": 6
+      },
+      "mixed": {
+        "right": 1362,
+        "wrong": 28,
+        "shared_right": 156,
+        "shared_wrong": 2
+      },
+      "story": {
+        "right": 111,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 6,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "head_or_support_0.9": {
+      "clean": {
+        "right": 1738,
+        "wrong": 27,
+        "shared_right": 435,
+        "shared_wrong": 9
+      },
+      "mixed": {
+        "right": 1558,
+        "wrong": 35,
+        "shared_right": 352,
+        "shared_wrong": 9
+      },
+      "story": {
+        "right": 113,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 7,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "style_support_0.95": {
+      "clean": {
+        "right": 1738,
+        "wrong": 27,
+        "shared_right": 435,
+        "shared_wrong": 9
+      },
+      "mixed": {
+        "right": 1541,
+        "wrong": 36,
+        "shared_right": 335,
+        "shared_wrong": 10
+      },
+      "story": {
+        "right": 113,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 7,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "head_and_support_0.95": {
+      "clean": {
+        "right": 1647,
+        "wrong": 24,
+        "shared_right": 344,
+        "shared_wrong": 6
+      },
+      "mixed": {
+        "right": 1385,
+        "wrong": 28,
+        "shared_right": 179,
+        "shared_wrong": 2
+      },
+      "story": {
+        "right": 111,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 6,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "head_or_support_0.95": {
+      "clean": {
+        "right": 1738,
+        "wrong": 27,
+        "shared_right": 435,
+        "shared_wrong": 9
+      },
+      "mixed": {
+        "right": 1573,
+        "wrong": 37,
+        "shared_right": 367,
+        "shared_wrong": 11
+      },
+      "story": {
+        "right": 113,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 7,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "style_support_0.975": {
+      "clean": {
+        "right": 1738,
+        "wrong": 27,
+        "shared_right": 435,
+        "shared_wrong": 9
+      },
+      "mixed": {
+        "right": 1560,
+        "wrong": 36,
+        "shared_right": 354,
+        "shared_wrong": 10
+      },
+      "story": {
+        "right": 113,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 7,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "head_and_support_0.975": {
+      "clean": {
+        "right": 1647,
+        "wrong": 24,
+        "shared_right": 344,
+        "shared_wrong": 6
+      },
+      "mixed": {
+        "right": 1397,
+        "wrong": 28,
+        "shared_right": 191,
+        "shared_wrong": 2
+      },
+      "story": {
+        "right": 111,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 6,
+        "p40_mualani_wrong": 0
+      }
+    },
+    "head_or_support_0.975": {
+      "clean": {
+        "right": 1738,
+        "wrong": 27,
+        "shared_right": 435,
+        "shared_wrong": 9
+      },
+      "mixed": {
+        "right": 1580,
+        "wrong": 37,
+        "shared_right": 374,
+        "shared_wrong": 11
+      },
+      "story": {
+        "right": 113,
+        "wrong": 1,
+        "unknown": 14,
+        "p40_mualani_right": 7,
+        "p40_mualani_wrong": 0
+      }
+    }
+  }
+}

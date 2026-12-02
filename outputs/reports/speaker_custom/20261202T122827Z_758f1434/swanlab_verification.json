@@ -1,0 +1,27 @@
+{
+  "run_id": "20261202T122827Z_758f1434",
+  "verified_point_counts": {
+    "train/loss": 40,
+    "train/accuracy": 40,
+    "train/macro_f1": 40,
+    "train/coverage": 40,
+    "validation_clean/loss": 40,
+    "validation_clean/accuracy": 40,
+    "validation_clean/macro_f1": 40,
+    "validation_clean/coverage": 40,
+    "validation_mixed/loss": 40,
+    "validation_mixed/accuracy": 40,
+    "validation_mixed/macro_f1": 40,
+    "validation_mixed/coverage": 40,
+    "learning_rate": 40,
+    "epoch_seconds": 40,
+    "test_clean/loss": 1,
+    "test_clean/accuracy": 1,
+    "test_clean/macro_f1": 1,
+    "test_clean/coverage": 1,
+    "test_mixed/loss": 1,
+    "test_mixed/accuracy": 1,
+    "test_mixed/macro_f1": 1,
+    "test_mixed/coverage": 1
+  }
+}

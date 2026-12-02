@@ -1,0 +1,1482 @@
+{
+  "summary": {
+    "known": 43,
+    "correct": 29,
+    "wrong": 1,
+    "model_run": "campp-741bd878-09213a8b"
+  },
+  "windows": [
+    {
+      "page": 2,
+      "start": 930.9,
+      "truth": "Lisa",
+      "cached": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.9502906203269958,
+        "top3": [
+          [
+            "Lisa",
+            0.9502906203269958
+          ],
+          [
+            "Ningguang",
+            0.021094880998134613
+          ],
+          [
+            "Yae Miko",
+            0.00891696847975254
+          ]
+        ],
+        "winner_feature_logit": 41.73440933227539,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "replayed": {
+        "top1": "Lisa",
+        "accepted": "Lisa",
+        "confidence": 0.9502906203269958
+      }
+    },
+    {
+      "page": 2,
+      "start": 941.85,
+      "truth": "Lisa",
+      "cached": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.9234830737113953,
+        "top3": [
+          [
+            "Lisa",
+            0.9234830737113953
+          ],
+          [
+            "Raiden Shogun",
+            0.027866994962096214
+          ],
+          [
+            "Ningguang",
+            0.008278371766209602
+          ]
+        ],
+        "winner_feature_logit": 41.46321487426758,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "replayed": {
+        "top1": "Lisa",
+        "accepted": "Lisa",
+        "confidence": 0.9234830737113953
+      }
+    },
+    {
+      "page": 2,
+      "start": 947.4,
+      "truth": "Lisa",
+      "cached": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.8880375623703003,
+        "top3": [
+          [
+            "Lisa",
+            0.8880375623703003
+          ],
+          [
+            "Jean",
+            0.028880592435598373
+          ],
+          [
+            "Shenhe",
+            0.02243361808359623
+          ]
+        ],
+        "winner_feature_logit": 41.85334777832031,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "replayed": {
+        "top1": "Lisa",
+        "accepted": "Lisa",
+        "confidence": 0.8880375623703003
+      }
+    },
+    {
+      "page": 2,
+      "start": 951,
+      "truth": "Lisa",
+      "cached": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.9140570759773254,
+        "top3": [
+          [
+            "Lisa",
+            0.9140570759773254
+          ],
+          [
+            "Ningguang",
+            0.04515605419874191
+          ],
+          [
+            "Nefer",
+            0.011408205144107342
+          ]
+        ],
+        "winner_feature_logit": 42.811187744140625,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "replayed": {
+        "top1": "Lisa",
+        "accepted": "Lisa",
+        "confidence": 0.9140570759773254
+      }
+    },
+    {
+      "page": 2,
+      "start": 957.55,
+      "truth": "Lisa",
+      "cached": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.5480304956436157,
+        "top3": [
+          [
+            "Lisa",
+            0.5480304956436157
+          ],
+          [
+            "Yae Miko",
+            0.07248847186565399
+          ],
+          [
+            "Shenhe",
+            0.06286133825778961
+          ]
+        ],
+        "winner_feature_logit": 42.39451599121094,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "replayed": {
+        "top1": "Lisa",
+        "accepted": "Lisa",
+        "confidence": 0.5480304956436157
+      }
+    },
+    {
+      "page": 2,
+      "start": 996,
+      "truth": "Lisa",
+      "cached": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.9505093097686768,
+        "top3": [
+          [
+            "Lisa",
+            0.9505093097686768
+          ],
+          [
+            "Raiden Shogun",
+            0.03162730857729912
+          ],
+          [
+            "Ningguang",
+            0.0057452889159321785
+          ]
+        ],
+        "winner_feature_logit": 42.24608612060547,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "replayed": {
+        "top1": "Lisa",
+        "accepted": "Lisa",
+        "confidence": 0.9505093097686768
+      }
+    },
+    {
+      "page": 2,
+      "start": 1273.2,
+      "truth": "Lisa",
+      "cached": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.9704697728157043,
+        "top3": [
+          [
+            "Lisa",
+            0.9704697728157043
+          ],
+          [
+            "Citlali",
+            0.005706354510039091
+          ],
+          [
+            "Shenhe",
+            0.005362862721085548
+          ]
+        ],
+        "winner_feature_logit": 41.69009780883789,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "replayed": {
+        "top1": "Lisa",
+        "accepted": "Lisa",
+        "confidence": 0.9704697728157043
+      }
+    },
+    {
+      "page": 2,
+      "start": 1278.45,
+      "truth": "Lisa",
+      "cached": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.9892256855964661,
+        "top3": [
+          [
+            "Lisa",
+            0.9892256855964661
+          ],
+          [
+            "Jean",
+            0.0024629058316349983
+          ],
+          [
+            "Mona",
+            0.0016059755580499768
+          ]
+        ],
+        "winner_feature_logit": 41.82426834106445,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "replayed": {
+        "top1": "Lisa",
+        "accepted": "Lisa",
+        "confidence": 0.9892256855964661
+      }
+    },
+    {
+      "page": 2,
+      "start": 1287.72,
+      "truth": "Lisa",
+      "cached": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.5934380888938904,
+        "top3": [
+          [
+            "Lisa",
+            0.5934380888938904
+          ],
+          [
+            "Yae Miko",
+            0.1867043673992157
+          ],
+          [
+            "Ningguang",
+            0.06686608493328094
+          ]
+        ],
+        "winner_feature_logit": 37.509178161621094,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Lisa"
+      },
+      "replayed": {
+        "top1": "Lisa",
+        "accepted": "Lisa",
+        "confidence": 0.5934380888938904
+      }
+    },
+    {
+      "page": 2,
+      "start": 1309.5,
+      "truth": "Lisa",
+      "cached": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.6628347039222717,
+        "top3": [
+          [
+            "Lisa",
+            0.6628347039222717
+          ],
+          [
+            "Raiden Shogun",
+            0.29189005494117737
+          ],
+          [
+            "Ningguang",
+            0.013193272054195404
+          ]
+        ],
+        "winner_feature_logit": 37.48040771484375,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Raiden Shogun"
+      },
+      "replayed": {
+        "top1": "Lisa",
+        "accepted": "Lisa",
+        "confidence": 0.6628347039222717
+      }
+    },
+    {
+      "page": 2,
+      "start": 1316.5,
+      "truth": "Lisa",
+      "cached": {
+        "top1": "Raiden Shogun",
+        "accepted_label": null,
+        "confidence": 0.3891606628894806,
+        "top3": [
+          [
+            "Raiden Shogun",
+            0.3891606628894806
+          ],
+          [
+            "Lisa",
+            0.3283918797969818
+          ],
+          [
+            "Ningguang",
+            0.09930795431137085
+          ]
+        ],
+        "winner_feature_logit": 41.39371109008789,
+        "winner_bias": -23.166648864746094,
+        "top1_without_bias": "Raiden Shogun"
+      },
+      "replayed": {
+        "top1": "Raiden Shogun",
+        "accepted": null,
+        "confidence": 0.3891606628894806
+      }
+    },
+    {
+      "page": 2,
+      "start": 1326.15,
+      "truth": "Lisa",
+      "cached": {
+        "top1": "Lisa",
+        "accepted_label": "Lisa",
+        "confidence": 0.560470700263977,
+        "top3": [
+          [
+            "Lisa",
+            0.560470700263977
+          ],
+          [
+            "Raiden Shogun",
+            0.14884287118911743
+          ],
+          [
+            "Candace",
+            0.06819842010736465
+          ]
+        ],
+        "winner_feature_logit": 38.56694030761719,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Raiden Shogun"
+      },
+      "replayed": {
+        "top1": "Lisa",
+        "accepted": "Lisa",
+        "confidence": 0.560470700263977
+      }
+    },
+    {
+      "page": 2,
+      "start": 1351.55,
+      "truth": "Lisa",
+      "cached": {
+        "top1": "Lisa",
+        "accepted_label": null,
+        "confidence": 0.3504108190536499,
+        "top3": [
+          [
+            "Lisa",
+            0.3504108190536499
+          ],
+          [
+            "Ningguang",
+            0.08829088509082794
+          ],
+          [
+            "Jean",
+            0.06705550849437714
+          ]
+        ],
+        "winner_feature_logit": 39.62479019165039,
+        "winner_bias": -21.790042877197266,
+        "top1_without_bias": "Keqing"
+      },
+      "replayed": {
+        "top1": "Lisa",
+        "accepted": null,
+        "confidence": 0.3504108190536499
+      }
+    },
+    {
+      "page": 2,
+      "start": 921.1,
+      "truth": "Jean",
+      "cached": {
+        "top1": "Jean",
+        "accepted_label": "Jean",
+        "confidence": 0.9927854537963867,
+        "top3": [
+          [
+            "Jean",
+            0.9927854537963867
+          ],
+          [
+            "Ningguang",
+            0.002181906485930085
+          ],
+          [
+            "Lisa",
+            0.0018509018700569868
+          ]
+        ],
+        "winner_feature_logit": 44.33742141723633,
+        "winner_bias": -21.391977310180664,
+        "top1_without_bias": "Jean"
+      },
+      "replayed": {
+        "top1": "Jean",
+        "accepted": "Jean",
+        "confidence": 0.9927854537963867
+      }
+    },
+    {
+      "page": 2,
+      "start": 982.1,
+      "truth": "Jean",
+      "cached": {
+        "top1": "Jean",
+        "accepted_label": "Jean",
+        "confidence": 0.9977300763130188,
+        "top3": [
+          [
+            "Jean",
+            0.9977300763130188
+          ],
+          [
+            "Ningguang",
+            0.0005097201210446656
+          ],
+          [
+            "Yelan",
+            0.00026701248134486377
+          ]
+        ],
+        "winner_feature_logit": 39.34539031982422,
+        "winner_bias": -21.391977310180664,
+        "top1_without_bias": "Jean"
+      },
+      "replayed": {
+        "top1": "Jean",
+        "accepted": "Jean",
+        "confidence": 0.9977300763130188
+      }
+    },
+    {
+      "page": 2,
+      "start": 1406.45,
+      "truth": "Paimon",
+      "cached": {
+        "top1": "Paimon",
+        "accepted_label": null,
+        "confidence": 0.3787441849708557,
+        "top3": [
+          [
+            "Paimon",
+            0.3787441849708557
+          ],
+          [
+            "Barbara",
+            0.2543122172355652
+          ],
+          [
+            "Yaoyao",
+            0.10725212097167969
+          ]
+        ],
+        "winner_feature_logit": 44.16120147705078,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "replayed": {
+        "top1": "Paimon",
+        "accepted": null,
+        "confidence": 0.3787441849708557
+      }
+    },
+    {
+      "page": 2,
+      "start": 1414.85,
+      "truth": "Paimon",
+      "cached": {
+        "top1": "Paimon",
+        "accepted_label": null,
+        "confidence": 0.45562899112701416,
+        "top3": [
+          [
+            "Paimon",
+            0.45562899112701416
+          ],
+          [
+            "Diona",
+            0.12430381774902344
+          ],
+          [
+            "Yanfei",
+            0.10641885548830032
+          ]
+        ],
+        "winner_feature_logit": 40.3741340637207,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "replayed": {
+        "top1": "Paimon",
+        "accepted": null,
+        "confidence": 0.45562899112701416
+      }
+    },
+    {
+      "page": 4,
+      "start": 2058.7,
+      "truth": "Barbara",
+      "cached": {
+        "top1": "Barbara",
+        "accepted_label": null,
+        "confidence": 0.19250613451004028,
+        "top3": [
+          [
+            "Barbara",
+            0.19250613451004028
+          ],
+          [
+            "Sucrose",
+            0.18587011098861694
+          ],
+          [
+            "Sigewinne",
+            0.12320838868618011
+          ]
+        ],
+        "winner_feature_logit": 39.88545608520508,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Sucrose"
+      },
+      "replayed": {
+        "top1": "Barbara",
+        "accepted": null,
+        "confidence": 0.19250613451004028
+      }
+    },
+    {
+      "page": 4,
+      "start": 2072.1,
+      "truth": "Barbara",
+      "cached": {
+        "top1": "Barbara",
+        "accepted_label": "Barbara",
+        "confidence": 0.7606547474861145,
+        "top3": [
+          [
+            "Barbara",
+            0.7606547474861145
+          ],
+          [
+            "Amber",
+            0.03209841623902321
+          ],
+          [
+            "Linnea",
+            0.024821579456329346
+          ]
+        ],
+        "winner_feature_logit": 42.22254943847656,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Barbara"
+      },
+      "replayed": {
+        "top1": "Barbara",
+        "accepted": "Barbara",
+        "confidence": 0.7606547474861145
+      }
+    },
+    {
+      "page": 4,
+      "start": 2076.35,
+      "truth": "Barbara",
+      "cached": {
+        "top1": "Barbara",
+        "accepted_label": "Barbara",
+        "confidence": 0.9092251062393188,
+        "top3": [
+          [
+            "Barbara",
+            0.9092251062393188
+          ],
+          [
+            "Sucrose",
+            0.011275232769548893
+          ],
+          [
+            "Amber",
+            0.010586385615170002
+          ]
+        ],
+        "winner_feature_logit": 46.96600341796875,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Barbara"
+      },
+      "replayed": {
+        "top1": "Barbara",
+        "accepted": "Barbara",
+        "confidence": 0.9092251062393188
+      }
+    },
+    {
+      "page": 4,
+      "start": 2081.05,
+      "truth": "Barbara",
+      "cached": {
+        "top1": "Barbara",
+        "accepted_label": null,
+        "confidence": 0.4585706889629364,
+        "top3": [
+          [
+            "Barbara",
+            0.4585706889629364
+          ],
+          [
+            "Collei",
+            0.10634745657444
+          ],
+          [
+            "Sucrose",
+            0.09057736396789551
+          ]
+        ],
+        "winner_feature_logit": 41.762935638427734,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Barbara"
+      },
+      "replayed": {
+        "top1": "Barbara",
+        "accepted": null,
+        "confidence": 0.4585706889629364
+      }
+    },
+    {
+      "page": 4,
+      "start": 2084.35,
+      "truth": "Barbara",
+      "cached": {
+        "top1": "Barbara",
+        "accepted_label": "Barbara",
+        "confidence": 0.5944533944129944,
+        "top3": [
+          [
+            "Barbara",
+            0.5944533944129944
+          ],
+          [
+            "Charlotte",
+            0.05841808393597603
+          ],
+          [
+            "Collei",
+            0.04642675071954727
+          ]
+        ],
+        "winner_feature_logit": 43.0640869140625,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Barbara"
+      },
+      "replayed": {
+        "top1": "Barbara",
+        "accepted": "Barbara",
+        "confidence": 0.5944533944129944
+      }
+    },
+    {
+      "page": 4,
+      "start": 2089.15,
+      "truth": "Barbara",
+      "cached": {
+        "top1": "Barbara",
+        "accepted_label": null,
+        "confidence": 0.2595791816711426,
+        "top3": [
+          [
+            "Barbara",
+            0.2595791816711426
+          ],
+          [
+            "Collei",
+            0.10211088508367538
+          ],
+          [
+            "Linnea",
+            0.08349895477294922
+          ]
+        ],
+        "winner_feature_logit": 38.72435760498047,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Barbara"
+      },
+      "replayed": {
+        "top1": "Barbara",
+        "accepted": null,
+        "confidence": 0.2595791816711426
+      }
+    },
+    {
+      "page": 4,
+      "start": 2092.35,
+      "truth": "Barbara",
+      "cached": {
+        "top1": "Barbara",
+        "accepted_label": null,
+        "confidence": 0.4263985753059387,
+        "top3": [
+          [
+            "Barbara",
+            0.4263985753059387
+          ],
+          [
+            "Amber",
+            0.07687586545944214
+          ],
+          [
+            "Sucrose",
+            0.06538908928632736
+          ]
+        ],
+        "winner_feature_logit": 42.51036834716797,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Barbara"
+      },
+      "replayed": {
+        "top1": "Barbara",
+        "accepted": null,
+        "confidence": 0.4263985753059387
+      }
+    },
+    {
+      "page": 4,
+      "start": 2102,
+      "truth": "Barbara",
+      "cached": {
+        "top1": "Barbara",
+        "accepted_label": "Barbara",
+        "confidence": 0.5455004572868347,
+        "top3": [
+          [
+            "Barbara",
+            0.5455004572868347
+          ],
+          [
+            "Amber",
+            0.11118783056735992
+          ],
+          [
+            "Charlotte",
+            0.05407772585749626
+          ]
+        ],
+        "winner_feature_logit": 43.14738845825195,
+        "winner_bias": -22.07412338256836,
+        "top1_without_bias": "Barbara"
+      },
+      "replayed": {
+        "top1": "Barbara",
+        "accepted": "Barbara",
+        "confidence": 0.5455004572868347
+      }
+    },
+    {
+      "page": 4,
+      "start": 2096.75,
+      "truth": "Paimon",
+      "cached": {
+        "top1": "Paimon",
+        "accepted_label": "Paimon",
+        "confidence": 0.5920448899269104,
+        "top3": [
+          [
+            "Paimon",
+            0.5920448899269104
+          ],
+          [
+            "Yaoyao",
+            0.07881120592355728
+          ],
+          [
+            "Sayu",
+            0.07402513176202774
+          ]
+        ],
+        "winner_feature_logit": 42.92827224731445,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "replayed": {
+        "top1": "Paimon",
+        "accepted": "Paimon",
+        "confidence": 0.5920448899269104
+      }
+    },
+    {
+      "page": 4,
+      "start": 2148.5,
+      "truth": "Venti",
+      "cached": {
+        "top1": "Venti",
+        "accepted_label": "Venti",
+        "confidence": 0.9957666397094727,
+        "top3": [
+          [
+            "Venti",
+            0.9957666397094727
+          ],
+          [
+            "Razor",
+            0.0008099807309918106
+          ],
+          [
+            "Xilonen",
+            0.0006150172557681799
+          ]
+        ],
+        "winner_feature_logit": 44.26300811767578,
+        "winner_bias": -21.729463577270508,
+        "top1_without_bias": "Venti"
+      },
+      "replayed": {
+        "top1": "Venti",
+        "accepted": "Venti",
+        "confidence": 0.9957666397094727
+      }
+    },
+    {
+      "page": 4,
+      "start": 2196.5,
+      "truth": "Paimon",
+      "cached": {
+        "top1": "Paimon",
+        "accepted_label": "Paimon",
+        "confidence": 0.9761645793914795,
+        "top3": [
+          [
+            "Paimon",
+            0.9761645793914795
+          ],
+          [
+            "Diona",
+            0.009986190125346184
+          ],
+          [
+            "Yaoyao",
+            0.006686367094516754
+          ]
+        ],
+        "winner_feature_logit": 45.69472122192383,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "replayed": {
+        "top1": "Paimon",
+        "accepted": "Paimon",
+        "confidence": 0.9761645793914795
+      }
+    },
+    {
+      "page": 48,
+      "start": 9.1,
+      "truth": "Ineffa",
+      "cached": {
+        "top1": "Ineffa",
+        "accepted_label": "Ineffa",
+        "confidence": 0.5509607791900635,
+        "top3": [
+          [
+            "Ineffa",
+            0.5509607791900635
+          ],
+          [
+            "Odette",
+            0.11724457144737244
+          ],
+          [
+            "Sangonomiya Kokomi",
+            0.03816981241106987
+          ]
+        ],
+        "winner_feature_logit": 38.491703033447266,
+        "winner_bias": -21.54676055908203,
+        "top1_without_bias": "Ineffa"
+      },
+      "replayed": {
+        "top1": "Ineffa",
+        "accepted": "Ineffa",
+        "confidence": 0.5509607791900635
+      }
+    },
+    {
+      "page": 48,
+      "start": 12.6,
+      "truth": "Ineffa",
+      "cached": {
+        "top1": "Ineffa",
+        "accepted_label": null,
+        "confidence": 0.13766057789325714,
+        "top3": [
+          [
+            "Ineffa",
+            0.13766057789325714
+          ],
+          [
+            "Sangonomiya Kokomi",
+            0.12238391488790512
+          ],
+          [
+            "Sucrose",
+            0.08669766783714294
+          ]
+        ],
+        "winner_feature_logit": 35.666934967041016,
+        "winner_bias": -21.54676055908203,
+        "top1_without_bias": "Odette"
+      },
+      "replayed": {
+        "top1": "Ineffa",
+        "accepted": null,
+        "confidence": 0.13766057789325714
+      }
+    },
+    {
+      "page": 48,
+      "start": 17.9,
+      "truth": "Paimon",
+      "cached": {
+        "top1": "Paimon",
+        "accepted_label": "Paimon",
+        "confidence": 0.5894861817359924,
+        "top3": [
+          [
+            "Paimon",
+            0.5894861817359924
+          ],
+          [
+            "Diona",
+            0.1165056899189949
+          ],
+          [
+            "Charlotte",
+            0.0503573901951313
+          ]
+        ],
+        "winner_feature_logit": 41.05332565307617,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "replayed": {
+        "top1": "Paimon",
+        "accepted": "Paimon",
+        "confidence": 0.5894861817359924
+      }
+    },
+    {
+      "page": 48,
+      "start": 25,
+      "truth": "Paimon",
+      "cached": {
+        "top1": "Paimon",
+        "accepted_label": "Paimon",
+        "confidence": 0.7856264114379883,
+        "top3": [
+          [
+            "Paimon",
+            0.7856264114379883
+          ],
+          [
+            "Aino",
+            0.12672561407089233
+          ],
+          [
+            "Xiangling",
+            0.028692901134490967
+          ]
+        ],
+        "winner_feature_logit": 42.67823028564453,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "replayed": {
+        "top1": "Paimon",
+        "accepted": "Paimon",
+        "confidence": 0.7856264114379883
+      }
+    },
+    {
+      "page": 48,
+      "start": 30.1,
+      "truth": "Mualani",
+      "cached": {
+        "top1": "Mualani",
+        "accepted_label": null,
+        "confidence": 0.44216135144233704,
+        "top3": [
+          [
+            "Mualani",
+            0.44216135144233704
+          ],
+          [
+            "Dori",
+            0.2425035685300827
+          ],
+          [
+            "Diona",
+            0.10263703763484955
+          ]
+        ],
+        "winner_feature_logit": 40.96692657470703,
+        "winner_bias": -21.406248092651367,
+        "top1_without_bias": "Mualani"
+      },
+      "replayed": {
+        "top1": "Mualani",
+        "accepted": null,
+        "confidence": 0.44216135144233704
+      }
+    },
+    {
+      "page": 48,
+      "start": 34.6,
+      "truth": "Kachina",
+      "cached": {
+        "top1": "Kachina",
+        "accepted_label": null,
+        "confidence": 0.3397537171840668,
+        "top3": [
+          [
+            "Kachina",
+            0.3397537171840668
+          ],
+          [
+            "Diona",
+            0.2850712835788727
+          ],
+          [
+            "Barbara",
+            0.09750459343194962
+          ]
+        ],
+        "winner_feature_logit": 40.22581100463867,
+        "winner_bias": -22.923614501953125,
+        "top1_without_bias": "Kachina"
+      },
+      "replayed": {
+        "top1": "Kachina",
+        "accepted": null,
+        "confidence": 0.3397537171840668
+      }
+    },
+    {
+      "page": 48,
+      "start": 40.7,
+      "truth": "Ajaw",
+      "cached": {
+        "top1": "Ajaw",
+        "accepted_label": "Ajaw",
+        "confidence": 0.7571415901184082,
+        "top3": [
+          [
+            "Ajaw",
+            0.7571415901184082
+          ],
+          [
+            "Bennett",
+            0.22580447793006897
+          ],
+          [
+            "Xinyan",
+            0.0054827043786644936
+          ]
+        ],
+        "winner_feature_logit": 32.03390121459961,
+        "winner_bias": -20.29725456237793,
+        "top1_without_bias": "Ajaw"
+      },
+      "replayed": {
+        "top1": "Ajaw",
+        "accepted": "Ajaw",
+        "confidence": 0.7571415901184082
+      }
+    },
+    {
+      "page": 48,
+      "start": 45.3,
+      "truth": "Kinich",
+      "cached": {
+        "top1": "Kinich",
+        "accepted_label": "Kinich",
+        "confidence": 0.967376708984375,
+        "top3": [
+          [
+            "Kinich",
+            0.967376708984375
+          ],
+          [
+            "Kaedehara Kazuha",
+            0.028675982728600502
+          ],
+          [
+            "Alyosha",
+            0.0038101314567029476
+          ]
+        ],
+        "winner_feature_logit": 49.78396987915039,
+        "winner_bias": -28.660303115844727,
+        "top1_without_bias": "Kinich"
+      },
+      "replayed": {
+        "top1": "Kinich",
+        "accepted": "Kinich",
+        "confidence": 0.967376708984375
+      }
+    },
+    {
+      "page": 48,
+      "start": 53.1,
+      "truth": "Paimon",
+      "cached": {
+        "top1": "Paimon",
+        "accepted_label": "Paimon",
+        "confidence": 0.8517830967903137,
+        "top3": [
+          [
+            "Paimon",
+            0.8517830967903137
+          ],
+          [
+            "Diona",
+            0.07475548982620239
+          ],
+          [
+            "Xiangling",
+            0.024647464975714684
+          ]
+        ],
+        "winner_feature_logit": 45.17341613769531,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "replayed": {
+        "top1": "Paimon",
+        "accepted": "Paimon",
+        "confidence": 0.8517830967903137
+      }
+    },
+    {
+      "page": 48,
+      "start": 58.95,
+      "truth": "Mualani",
+      "cached": {
+        "top1": "Dori",
+        "accepted_label": "Dori",
+        "confidence": 0.8362114429473877,
+        "top3": [
+          [
+            "Dori",
+            0.8362114429473877
+          ],
+          [
+            "Mualani",
+            0.14397042989730835
+          ],
+          [
+            "Xiangling",
+            0.005507682915776968
+          ]
+        ],
+        "winner_feature_logit": 37.540977478027344,
+        "winner_bias": -20.586965560913086,
+        "top1_without_bias": "Dori"
+      },
+      "replayed": {
+        "top1": "Dori",
+        "accepted": "Dori",
+        "confidence": 0.8362114429473877
+      }
+    },
+    {
+      "page": 48,
+      "start": 63.72,
+      "truth": "Mualani",
+      "cached": {
+        "top1": "Dori",
+        "accepted_label": null,
+        "confidence": 0.4892003536224365,
+        "top3": [
+          [
+            "Dori",
+            0.4892003536224365
+          ],
+          [
+            "Mualani",
+            0.148990660905838
+          ],
+          [
+            "Aino",
+            0.09762048721313477
+          ]
+        ],
+        "winner_feature_logit": 37.13383483886719,
+        "winner_bias": -20.586965560913086,
+        "top1_without_bias": "Dori"
+      },
+      "replayed": {
+        "top1": "Dori",
+        "accepted": null,
+        "confidence": 0.4892003536224365
+      }
+    },
+    {
+      "page": 48,
+      "start": 69.2,
+      "truth": "Kachina",
+      "cached": {
+        "top1": "Kachina",
+        "accepted_label": "Kachina",
+        "confidence": 0.7159008979797363,
+        "top3": [
+          [
+            "Kachina",
+            0.7159008979797363
+          ],
+          [
+            "Aino",
+            0.13562466204166412
+          ],
+          [
+            "Charlotte",
+            0.017028696835041046
+          ]
+        ],
+        "winner_feature_logit": 41.76158142089844,
+        "winner_bias": -22.923614501953125,
+        "top1_without_bias": "Kachina"
+      },
+      "replayed": {
+        "top1": "Kachina",
+        "accepted": "Kachina",
+        "confidence": 0.7159008979797363
+      }
+    },
+    {
+      "page": 48,
+      "start": 75.3,
+      "truth": "Ineffa",
+      "cached": {
+        "top1": "Ineffa",
+        "accepted_label": null,
+        "confidence": 0.22657258808612823,
+        "top3": [
+          [
+            "Ineffa",
+            0.22657258808612823
+          ],
+          [
+            "Sangonomiya Kokomi",
+            0.10348881781101227
+          ],
+          [
+            "Vodyanitsa",
+            0.08717773854732513
+          ]
+        ],
+        "winner_feature_logit": 35.107025146484375,
+        "winner_bias": -21.54676055908203,
+        "top1_without_bias": "Ineffa"
+      },
+      "replayed": {
+        "top1": "Ineffa",
+        "accepted": null,
+        "confidence": 0.22657258808612823
+      }
+    },
+    {
+      "page": 48,
+      "start": 81.4,
+      "truth": "Paimon",
+      "cached": {
+        "top1": "Paimon",
+        "accepted_label": "Paimon",
+        "confidence": 0.525959849357605,
+        "top3": [
+          [
+            "Paimon",
+            0.525959849357605
+          ],
+          [
+            "Diona",
+            0.1565990149974823
+          ],
+          [
+            "Sayu",
+            0.08850029855966568
+          ]
+        ],
+        "winner_feature_logit": 42.50531768798828,
+        "winner_bias": -23.209245681762695,
+        "top1_without_bias": "Paimon"
+      },
+      "replayed": {
+        "top1": "Paimon",
+        "accepted": "Paimon",
+        "confidence": 0.525959849357605
+      }
+    },
+    {
+      "page": 48,
+      "start": 86.7,
+      "truth": "Kinich",
+      "cached": {
+        "top1": "Kinich",
+        "accepted_label": "Kinich",
+        "confidence": 0.9720189571380615,
+        "top3": [
+          [
+            "Kinich",
+            0.9720189571380615
+          ],
+          [
+            "Kaedehara Kazuha",
+            0.020597806200385094
+          ],
+          [
+            "Alyosha",
+            0.007353189401328564
+          ]
+        ],
+        "winner_feature_logit": 52.662010192871094,
+        "winner_bias": -28.660303115844727,
+        "top1_without_bias": "Kinich"
+      },
+      "replayed": {
+        "top1": "Kinich",
+        "accepted": "Kinich",
+        "confidence": 0.9720189571380615
+      }
+    },
+    {
+      "page": 2,
+      "start": 521.5,
+      "truth": null,
+      "cached": {
+        "top1": "Fischl",
+        "accepted_label": null,
+        "confidence": 0.1735428422689438,
+        "top3": [
+          [
+            "Fischl",
+            0.1735428422689438
+          ],
+          [
+            "Lynette",
+            0.1140386089682579
+          ],
+          [
+            "Lauma",
+            0.11378569900989532
+          ]
+        ],
+        "winner_feature_logit": 19.230575561523438,
+        "winner_bias": -21.281906127929688,
+        "top1_without_bias": "Fischl"
+      },
+      "replayed": {
+        "top1": "Fischl",
+        "accepted": null,
+        "confidence": 0.1735428422689438
+      }
+    },
+    {
+      "page": 48,
+      "start": 21.55,
+      "truth": null,
+      "cached": {
+        "top1": "Linnea",
+        "accepted_label": null,
+        "confidence": 0.23184365034103394,
+        "top3": [
+          [
+            "Linnea",
+            0.23184365034103394
+          ],
+          [
+            "Xiangling",
+            0.11827826499938965
+          ],
+          [
+            "Vodyanitsa",
+            0.11627541482448578
+          ]
+        ],
+        "winner_feature_logit": 32.19807815551758,
+        "winner_bias": -20.947078704833984,
+        "top1_without_bias": "Linnea"
+      },
+      "replayed": {
+        "top1": "Linnea",
+        "accepted": null,
+        "confidence": 0.23184365034103394
+      }
+    },
+    {
+      "page": 48,
+      "start": 103,
+      "truth": null,
+      "cached": {
+        "top1": "Nilou",
+        "accepted_label": null,
+        "confidence": 0.2644951343536377,
+        "top3": [
+          [
+            "Nilou",
+            0.2644951343536377
+          ],
+          [
+            "Sayu",
+            0.24987506866455078
+          ],
+          [
+            "Nicole",
+            0.09036576002836227
+          ]
+        ],
+        "winner_feature_logit": 25.66781234741211,
+        "winner_bias": -20.885271072387695,
+        "top1_without_bias": "Sayu"
+      },
+      "replayed": {
+        "top1": "Nilou",
+        "accepted": null,
+        "confidence": 0.2644951343536377
+      }
+    }
+  ]
+}

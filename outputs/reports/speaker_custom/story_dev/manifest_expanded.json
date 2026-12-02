@@ -1,0 +1,520 @@
+{
+  "bvid": "BV1G44y1t7EY",
+  "split": "development",
+  "window_seconds": 3,
+  "windows": [
+    {
+      "page": 3,
+      "start_seconds": 1.6,
+      "label": "Paimon"
+    },
+    {
+      "page": 3,
+      "start_seconds": 4.8,
+      "label": "Paimon"
+    },
+    {
+      "page": 3,
+      "start_seconds": 10.8,
+      "label": null
+    },
+    {
+      "page": 3,
+      "start_seconds": 16.1,
+      "label": null
+    },
+    {
+      "page": 3,
+      "start_seconds": 20.7,
+      "label": null
+    },
+    {
+      "page": 3,
+      "start_seconds": 31.4,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 36.1,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 52.3,
+      "label": null
+    },
+    {
+      "page": 3,
+      "start_seconds": 56.6,
+      "label": null
+    },
+    {
+      "page": 3,
+      "start_seconds": 66.1,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 71.6,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 77,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 84,
+      "label": "Paimon"
+    },
+    {
+      "page": 3,
+      "start_seconds": 90.2,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 98,
+      "label": "Paimon"
+    },
+    {
+      "page": 3,
+      "start_seconds": 107,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 113.8,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 121.3,
+      "label": "Jean"
+    },
+    {
+      "page": 3,
+      "start_seconds": 138.8,
+      "label": "Jean"
+    },
+    {
+      "page": 6,
+      "start_seconds": 3.9,
+      "label": null
+    },
+    {
+      "page": 6,
+      "start_seconds": 12.5,
+      "label": null
+    },
+    {
+      "page": 6,
+      "start_seconds": 18.35,
+      "label": null
+    },
+    {
+      "page": 6,
+      "start_seconds": 21.45,
+      "label": null
+    },
+    {
+      "page": 6,
+      "start_seconds": 27.8,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 33.8,
+      "label": null
+    },
+    {
+      "page": 6,
+      "start_seconds": 36.85,
+      "label": null
+    },
+    {
+      "page": 6,
+      "start_seconds": 46.95,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 50.6,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 53.8,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 57.4,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 60.6,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 63.65,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 67.5,
+      "label": "Paimon"
+    },
+    {
+      "page": 6,
+      "start_seconds": 86.65,
+      "label": "Tartaglia"
+    },
+    {
+      "page": 6,
+      "start_seconds": 90.5,
+      "label": "Tartaglia"
+    },
+    {
+      "page": 6,
+      "start_seconds": 98.8,
+      "label": "Tartaglia"
+    },
+    {
+      "page": 6,
+      "start_seconds": 102,
+      "label": "Tartaglia"
+    },
+    {
+      "page": 14,
+      "start_seconds": 12.2,
+      "label": "Paimon"
+    },
+    {
+      "page": 14,
+      "start_seconds": 19.4,
+      "label": "Paimon"
+    },
+    {
+      "page": 14,
+      "start_seconds": 26.6,
+      "label": "Paimon"
+    },
+    {
+      "page": 14,
+      "start_seconds": 30.5,
+      "label": null
+    },
+    {
+      "page": 14,
+      "start_seconds": 33.2,
+      "label": null
+    },
+    {
+      "page": 14,
+      "start_seconds": 36.75,
+      "label": "Paimon"
+    },
+    {
+      "page": 14,
+      "start_seconds": 41.6,
+      "label": null
+    },
+    {
+      "page": 14,
+      "start_seconds": 46.7,
+      "label": null
+    },
+    {
+      "page": 14,
+      "start_seconds": 50.8,
+      "label": null
+    },
+    {
+      "page": 14,
+      "start_seconds": 53.15,
+      "label": null
+    },
+    {
+      "page": 14,
+      "start_seconds": 60.6,
+      "label": "Paimon"
+    },
+    {
+      "page": 14,
+      "start_seconds": 73.75,
+      "label": "Paimon"
+    },
+    {
+      "page": 14,
+      "start_seconds": 84.45,
+      "label": "Thoma"
+    },
+    {
+      "page": 14,
+      "start_seconds": 87.6,
+      "label": "Paimon"
+    },
+    {
+      "page": 14,
+      "start_seconds": 94.3,
+      "label": "Thoma"
+    },
+    {
+      "page": 14,
+      "start_seconds": 101.9,
+      "label": "Thoma"
+    },
+    {
+      "page": 14,
+      "start_seconds": 105,
+      "label": "Thoma"
+    },
+    {
+      "page": 14,
+      "start_seconds": 108.25,
+      "label": "Thoma"
+    },
+    {
+      "page": 14,
+      "start_seconds": 111.9,
+      "label": "Thoma"
+    },
+    {
+      "page": 14,
+      "start_seconds": 114.55,
+      "label": "Thoma"
+    },
+    {
+      "page": 33,
+      "start_seconds": 4.3,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 10.2,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 16.9,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 23.1,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 31.8,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 37.5,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 48.9,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 57,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 68.2,
+      "label": "Dehya"
+    },
+    {
+      "page": 33,
+      "start_seconds": 78.1,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 84.7,
+      "label": "Paimon"
+    },
+    {
+      "page": 33,
+      "start_seconds": 91.3,
+      "label": "Dehya"
+    },
+    {
+      "page": 33,
+      "start_seconds": 96,
+      "label": "Dehya"
+    },
+    {
+      "page": 33,
+      "start_seconds": 100.7,
+      "label": "Dehya"
+    },
+    {
+      "page": 33,
+      "start_seconds": 116.7,
+      "label": "Dehya"
+    },
+    {
+      "page": 33,
+      "start_seconds": 124,
+      "label": "Dehya"
+    },
+    {
+      "page": 33,
+      "start_seconds": 130,
+      "label": "Dehya"
+    },
+    {
+      "page": 33,
+      "start_seconds": 136.5,
+      "label": "Paimon"
+    },
+    {
+      "page": 43,
+      "start_seconds": 2.25,
+      "label": null
+    },
+    {
+      "page": 43,
+      "start_seconds": 9.4,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 13.3,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 25.5,
+      "label": null
+    },
+    {
+      "page": 43,
+      "start_seconds": 29.75,
+      "label": null
+    },
+    {
+      "page": 43,
+      "start_seconds": 32.95,
+      "label": null
+    },
+    {
+      "page": 43,
+      "start_seconds": 36.25,
+      "label": null
+    },
+    {
+      "page": 43,
+      "start_seconds": 41.2,
+      "label": null
+    },
+    {
+      "page": 43,
+      "start_seconds": 52.3,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 54.9,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 59.9,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 63,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 66.25,
+      "label": null
+    },
+    {
+      "page": 43,
+      "start_seconds": 70.3,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 74.1,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 80,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 84.25,
+      "label": "Paimon"
+    },
+    {
+      "page": 43,
+      "start_seconds": 87.25,
+      "label": "Paimon"
+    },
+    {
+      "page": 43,
+      "start_seconds": 89.5,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 92.6,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 97.4,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 100.65,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 107.3,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 109.55,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 112.85,
+      "label": "Iansan"
+    },
+    {
+      "page": 43,
+      "start_seconds": 116.6,
+      "label": "Iansan"
+    }
+  ],
+  "source": "manually checked subtitle speaker names and ASR speech bounds",
+  "page_decode_seconds": {
+    "3": 145,
+    "6": 120,
+    "14": 120,
+    "33": 145,
+    "43": 120
+  }
+}

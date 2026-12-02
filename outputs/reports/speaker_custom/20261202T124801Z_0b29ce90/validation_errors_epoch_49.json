@@ -1,0 +1,246 @@
+{
+  "run_id": "20261202T124801Z_0b29ce90",
+  "epoch": 49,
+  "conditions": {
+    "clean": {
+      "duration": {
+        "<1s": {
+          "samples": 0,
+          "correct": 0
+        },
+        "1-2s": {
+          "samples": 301,
+          "correct": 214
+        },
+        "2-3s": {
+          "samples": 235,
+          "correct": 203
+        },
+        ">=3s": {
+          "samples": 1389,
+          "correct": 1348
+        }
+      },
+      "frequent_confusions": [
+        [
+          "Barbara",
+          "Amber",
+          2
+        ],
+        [
+          "Beidou",
+          "Dehya",
+          2
+        ],
+        [
+          "Dehya",
+          "Beidou",
+          2
+        ],
+        [
+          "Mona",
+          "Sucrose",
+          2
+        ],
+        [
+          "Nahida",
+          "Klee",
+          2
+        ],
+        [
+          "Noelle",
+          "Lumine",
+          2
+        ],
+        [
+          "Sigewinne",
+          "Dori",
+          2
+        ],
+        [
+          "Xiangling",
+          "Paimon",
+          2
+        ],
+        [
+          "Yumemizuki Mizuki",
+          "Sangonomiya Kokomi",
+          2
+        ],
+        [
+          "Aino",
+          "Dori",
+          1
+        ],
+        [
+          "Aino",
+          "Klee",
+          1
+        ],
+        [
+          "Aino",
+          "Kachina",
+          1
+        ]
+      ],
+      "speakers": {
+        "Lisa": {
+          "train": 47,
+          "validation": 14,
+          "correct": 12,
+          "false_positives": 2
+        },
+        "Barbara": {
+          "train": 44,
+          "validation": 13,
+          "correct": 11,
+          "false_positives": 2
+        },
+        "Clorinde": {
+          "train": 44,
+          "validation": 12,
+          "correct": 12,
+          "false_positives": 0
+        },
+        "Razor": {
+          "train": 38,
+          "validation": 11,
+          "correct": 10,
+          "false_positives": 1
+        },
+        "Paimon": {
+          "train": 698,
+          "validation": 203,
+          "correct": 200,
+          "false_positives": 3
+        },
+        "Jean": {
+          "train": 45,
+          "validation": 13,
+          "correct": 10,
+          "false_positives": 1
+        }
+      }
+    },
+    "mixed": {
+      "duration": {
+        "<1s": {
+          "samples": 0,
+          "correct": 0
+        },
+        "1-2s": {
+          "samples": 301,
+          "correct": 195
+        },
+        "2-3s": {
+          "samples": 235,
+          "correct": 193
+        },
+        ">=3s": {
+          "samples": 1389,
+          "correct": 1311
+        }
+      },
+      "frequent_confusions": [
+        [
+          "Paimon",
+          "Klee",
+          3
+        ],
+        [
+          "Beidou",
+          "Dehya",
+          2
+        ],
+        [
+          "Dehya",
+          "Beidou",
+          2
+        ],
+        [
+          "Diluc",
+          "Tartaglia",
+          2
+        ],
+        [
+          "Kachina",
+          "Noelle",
+          2
+        ],
+        [
+          "Kirara",
+          "Citlali",
+          2
+        ],
+        [
+          "Mavuika",
+          "Beidou",
+          2
+        ],
+        [
+          "Paimon",
+          "Lumine",
+          2
+        ],
+        [
+          "Raiden Shogun",
+          "Keqing",
+          2
+        ],
+        [
+          "Xiao",
+          "Chongyun",
+          2
+        ],
+        [
+          "Yun Jin",
+          "Citlali",
+          2
+        ],
+        [
+          "Yun Jin",
+          "Layla",
+          2
+        ]
+      ],
+      "speakers": {
+        "Lisa": {
+          "train": 47,
+          "validation": 14,
+          "correct": 12,
+          "false_positives": 5
+        },
+        "Barbara": {
+          "train": 44,
+          "validation": 13,
+          "correct": 10,
+          "false_positives": 0
+        },
+        "Clorinde": {
+          "train": 44,
+          "validation": 12,
+          "correct": 12,
+          "false_positives": 0
+        },
+        "Razor": {
+          "train": 38,
+          "validation": 11,
+          "correct": 11,
+          "false_positives": 3
+        },
+        "Paimon": {
+          "train": 698,
+          "validation": 203,
+          "correct": 197,
+          "false_positives": 3
+        },
+        "Jean": {
+          "train": 45,
+          "validation": 13,
+          "correct": 11,
+          "false_positives": 3
+        }
+      }
+    }
+  }
+}

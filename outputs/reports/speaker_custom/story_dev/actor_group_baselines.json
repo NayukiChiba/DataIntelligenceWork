@@ -1,0 +1,590 @@
+{
+  "manifest_sha256": "741bd87802695a1e055580dfde777fbd4216b7a9d5dc446a6f4b1da7d077c184",
+  "scope": "validation only",
+  "shared_roles": 38,
+  "shared_samples": 497,
+  "models": {
+    "20261202T133943Z_3689aaa9": {
+      "clean": {
+        "shared_correct": 456,
+        "shared_total": 497,
+        "groups": {
+          "Mace": {
+            "samples": 25,
+            "correct": 23,
+            "same_actor_confusions": 1
+          },
+          "kinsen": {
+            "samples": 24,
+            "correct": 19,
+            "same_actor_confusions": 1
+          },
+          "唐雅菁": {
+            "samples": 27,
+            "correct": 25,
+            "same_actor_confusions": 0
+          },
+          "宴宁": {
+            "samples": 38,
+            "correct": 35,
+            "same_actor_confusions": 1
+          },
+          "小N": {
+            "samples": 26,
+            "correct": 22,
+            "same_actor_confusions": 1
+          },
+          "小敢": {
+            "samples": 27,
+            "correct": 25,
+            "same_actor_confusions": 0
+          },
+          "张安琪": {
+            "samples": 26,
+            "correct": 25,
+            "same_actor_confusions": 0
+          },
+          "杜冥鸦": {
+            "samples": 28,
+            "correct": 27,
+            "same_actor_confusions": 0
+          },
+          "杨梦露": {
+            "samples": 28,
+            "correct": 26,
+            "same_actor_confusions": 0
+          },
+          "林簌": {
+            "samples": 27,
+            "correct": 24,
+            "same_actor_confusions": 0
+          },
+          "潘丹妮": {
+            "samples": 24,
+            "correct": 22,
+            "same_actor_confusions": 0
+          },
+          "王晓彤": {
+            "samples": 27,
+            "correct": 25,
+            "same_actor_confusions": 0
+          },
+          "秦紫翼": {
+            "samples": 25,
+            "correct": 21,
+            "same_actor_confusions": 0
+          },
+          "花玲": {
+            "samples": 28,
+            "correct": 26,
+            "same_actor_confusions": 1
+          },
+          "谢莹": {
+            "samples": 38,
+            "correct": 36,
+            "same_actor_confusions": 0
+          },
+          "锦鲤": {
+            "samples": 26,
+            "correct": 23,
+            "same_actor_confusions": 1
+          },
+          "陶典": {
+            "samples": 27,
+            "correct": 26,
+            "same_actor_confusions": 0
+          },
+          "龟娘": {
+            "samples": 26,
+            "correct": 26,
+            "same_actor_confusions": 0
+          }
+        }
+      },
+      "mixed": {
+        "shared_correct": 433,
+        "shared_total": 497,
+        "groups": {
+          "Mace": {
+            "samples": 25,
+            "correct": 20,
+            "same_actor_confusions": 1
+          },
+          "kinsen": {
+            "samples": 24,
+            "correct": 19,
+            "same_actor_confusions": 1
+          },
+          "唐雅菁": {
+            "samples": 27,
+            "correct": 23,
+            "same_actor_confusions": 1
+          },
+          "宴宁": {
+            "samples": 38,
+            "correct": 34,
+            "same_actor_confusions": 0
+          },
+          "小N": {
+            "samples": 26,
+            "correct": 21,
+            "same_actor_confusions": 1
+          },
+          "小敢": {
+            "samples": 27,
+            "correct": 23,
+            "same_actor_confusions": 1
+          },
+          "张安琪": {
+            "samples": 26,
+            "correct": 22,
+            "same_actor_confusions": 0
+          },
+          "杜冥鸦": {
+            "samples": 28,
+            "correct": 26,
+            "same_actor_confusions": 0
+          },
+          "杨梦露": {
+            "samples": 28,
+            "correct": 26,
+            "same_actor_confusions": 0
+          },
+          "林簌": {
+            "samples": 27,
+            "correct": 23,
+            "same_actor_confusions": 0
+          },
+          "潘丹妮": {
+            "samples": 24,
+            "correct": 21,
+            "same_actor_confusions": 0
+          },
+          "王晓彤": {
+            "samples": 27,
+            "correct": 21,
+            "same_actor_confusions": 1
+          },
+          "秦紫翼": {
+            "samples": 25,
+            "correct": 21,
+            "same_actor_confusions": 0
+          },
+          "花玲": {
+            "samples": 28,
+            "correct": 26,
+            "same_actor_confusions": 1
+          },
+          "谢莹": {
+            "samples": 38,
+            "correct": 36,
+            "same_actor_confusions": 1
+          },
+          "锦鲤": {
+            "samples": 26,
+            "correct": 21,
+            "same_actor_confusions": 1
+          },
+          "陶典": {
+            "samples": 27,
+            "correct": 26,
+            "same_actor_confusions": 0
+          },
+          "龟娘": {
+            "samples": 26,
+            "correct": 24,
+            "same_actor_confusions": 0
+          }
+        }
+      }
+    },
+    "20261202T134644Z_50623012": {
+      "clean": {
+        "shared_correct": 456,
+        "shared_total": 497,
+        "groups": {
+          "Mace": {
+            "samples": 25,
+            "correct": 24,
+            "same_actor_confusions": 0
+          },
+          "kinsen": {
+            "samples": 24,
+            "correct": 21,
+            "same_actor_confusions": 2
+          },
+          "唐雅菁": {
+            "samples": 27,
+            "correct": 23,
+            "same_actor_confusions": 1
+          },
+          "宴宁": {
+            "samples": 38,
+            "correct": 35,
+            "same_actor_confusions": 1
+          },
+          "小N": {
+            "samples": 26,
+            "correct": 26,
+            "same_actor_confusions": 0
+          },
+          "小敢": {
+            "samples": 27,
+            "correct": 25,
+            "same_actor_confusions": 1
+          },
+          "张安琪": {
+            "samples": 26,
+            "correct": 25,
+            "same_actor_confusions": 0
+          },
+          "杜冥鸦": {
+            "samples": 28,
+            "correct": 26,
+            "same_actor_confusions": 0
+          },
+          "杨梦露": {
+            "samples": 28,
+            "correct": 27,
+            "same_actor_confusions": 0
+          },
+          "林簌": {
+            "samples": 27,
+            "correct": 26,
+            "same_actor_confusions": 0
+          },
+          "潘丹妮": {
+            "samples": 24,
+            "correct": 20,
+            "same_actor_confusions": 0
+          },
+          "王晓彤": {
+            "samples": 27,
+            "correct": 23,
+            "same_actor_confusions": 1
+          },
+          "秦紫翼": {
+            "samples": 25,
+            "correct": 22,
+            "same_actor_confusions": 0
+          },
+          "花玲": {
+            "samples": 28,
+            "correct": 26,
+            "same_actor_confusions": 0
+          },
+          "谢莹": {
+            "samples": 38,
+            "correct": 35,
+            "same_actor_confusions": 1
+          },
+          "锦鲤": {
+            "samples": 26,
+            "correct": 23,
+            "same_actor_confusions": 1
+          },
+          "陶典": {
+            "samples": 27,
+            "correct": 25,
+            "same_actor_confusions": 0
+          },
+          "龟娘": {
+            "samples": 26,
+            "correct": 24,
+            "same_actor_confusions": 1
+          }
+        }
+      },
+      "mixed": {
+        "shared_correct": 414,
+        "shared_total": 497,
+        "groups": {
+          "Mace": {
+            "samples": 25,
+            "correct": 12,
+            "same_actor_confusions": 1
+          },
+          "kinsen": {
+            "samples": 24,
+            "correct": 20,
+            "same_actor_confusions": 1
+          },
+          "唐雅菁": {
+            "samples": 27,
+            "correct": 23,
+            "same_actor_confusions": 0
+          },
+          "宴宁": {
+            "samples": 38,
+            "correct": 31,
+            "same_actor_confusions": 2
+          },
+          "小N": {
+            "samples": 26,
+            "correct": 23,
+            "same_actor_confusions": 0
+          },
+          "小敢": {
+            "samples": 27,
+            "correct": 22,
+            "same_actor_confusions": 1
+          },
+          "张安琪": {
+            "samples": 26,
+            "correct": 24,
+            "same_actor_confusions": 0
+          },
+          "杜冥鸦": {
+            "samples": 28,
+            "correct": 24,
+            "same_actor_confusions": 1
+          },
+          "杨梦露": {
+            "samples": 28,
+            "correct": 24,
+            "same_actor_confusions": 0
+          },
+          "林簌": {
+            "samples": 27,
+            "correct": 24,
+            "same_actor_confusions": 0
+          },
+          "潘丹妮": {
+            "samples": 24,
+            "correct": 19,
+            "same_actor_confusions": 0
+          },
+          "王晓彤": {
+            "samples": 27,
+            "correct": 18,
+            "same_actor_confusions": 2
+          },
+          "秦紫翼": {
+            "samples": 25,
+            "correct": 21,
+            "same_actor_confusions": 0
+          },
+          "花玲": {
+            "samples": 28,
+            "correct": 27,
+            "same_actor_confusions": 0
+          },
+          "谢莹": {
+            "samples": 38,
+            "correct": 31,
+            "same_actor_confusions": 1
+          },
+          "锦鲤": {
+            "samples": 26,
+            "correct": 21,
+            "same_actor_confusions": 1
+          },
+          "陶典": {
+            "samples": 27,
+            "correct": 25,
+            "same_actor_confusions": 0
+          },
+          "龟娘": {
+            "samples": 26,
+            "correct": 25,
+            "same_actor_confusions": 0
+          }
+        }
+      }
+    },
+    "20261202T141646Z_79a6d4f6": {
+      "clean": {
+        "shared_correct": 458,
+        "shared_total": 497,
+        "groups": {
+          "Mace": {
+            "samples": 25,
+            "correct": 24,
+            "same_actor_confusions": 0
+          },
+          "kinsen": {
+            "samples": 24,
+            "correct": 21,
+            "same_actor_confusions": 1
+          },
+          "唐雅菁": {
+            "samples": 27,
+            "correct": 25,
+            "same_actor_confusions": 0
+          },
+          "宴宁": {
+            "samples": 38,
+            "correct": 35,
+            "same_actor_confusions": 1
+          },
+          "小N": {
+            "samples": 26,
+            "correct": 25,
+            "same_actor_confusions": 1
+          },
+          "小敢": {
+            "samples": 27,
+            "correct": 24,
+            "same_actor_confusions": 1
+          },
+          "张安琪": {
+            "samples": 26,
+            "correct": 25,
+            "same_actor_confusions": 0
+          },
+          "杜冥鸦": {
+            "samples": 28,
+            "correct": 27,
+            "same_actor_confusions": 0
+          },
+          "杨梦露": {
+            "samples": 28,
+            "correct": 26,
+            "same_actor_confusions": 0
+          },
+          "林簌": {
+            "samples": 27,
+            "correct": 25,
+            "same_actor_confusions": 0
+          },
+          "潘丹妮": {
+            "samples": 24,
+            "correct": 21,
+            "same_actor_confusions": 0
+          },
+          "王晓彤": {
+            "samples": 27,
+            "correct": 24,
+            "same_actor_confusions": 0
+          },
+          "秦紫翼": {
+            "samples": 25,
+            "correct": 21,
+            "same_actor_confusions": 0
+          },
+          "花玲": {
+            "samples": 28,
+            "correct": 25,
+            "same_actor_confusions": 1
+          },
+          "谢莹": {
+            "samples": 38,
+            "correct": 36,
+            "same_actor_confusions": 0
+          },
+          "锦鲤": {
+            "samples": 26,
+            "correct": 23,
+            "same_actor_confusions": 1
+          },
+          "陶典": {
+            "samples": 27,
+            "correct": 26,
+            "same_actor_confusions": 0
+          },
+          "龟娘": {
+            "samples": 26,
+            "correct": 25,
+            "same_actor_confusions": 0
+          }
+        }
+      },
+      "mixed": {
+        "shared_correct": 435,
+        "shared_total": 497,
+        "groups": {
+          "Mace": {
+            "samples": 25,
+            "correct": 18,
+            "same_actor_confusions": 2
+          },
+          "kinsen": {
+            "samples": 24,
+            "correct": 20,
+            "same_actor_confusions": 1
+          },
+          "唐雅菁": {
+            "samples": 27,
+            "correct": 24,
+            "same_actor_confusions": 0
+          },
+          "宴宁": {
+            "samples": 38,
+            "correct": 32,
+            "same_actor_confusions": 1
+          },
+          "小N": {
+            "samples": 26,
+            "correct": 21,
+            "same_actor_confusions": 1
+          },
+          "小敢": {
+            "samples": 27,
+            "correct": 23,
+            "same_actor_confusions": 1
+          },
+          "张安琪": {
+            "samples": 26,
+            "correct": 24,
+            "same_actor_confusions": 0
+          },
+          "杜冥鸦": {
+            "samples": 28,
+            "correct": 26,
+            "same_actor_confusions": 0
+          },
+          "杨梦露": {
+            "samples": 28,
+            "correct": 27,
+            "same_actor_confusions": 0
+          },
+          "林簌": {
+            "samples": 27,
+            "correct": 24,
+            "same_actor_confusions": 0
+          },
+          "潘丹妮": {
+            "samples": 24,
+            "correct": 21,
+            "same_actor_confusions": 0
+          },
+          "王晓彤": {
+            "samples": 27,
+            "correct": 21,
+            "same_actor_confusions": 1
+          },
+          "秦紫翼": {
+            "samples": 25,
+            "correct": 21,
+            "same_actor_confusions": 0
+          },
+          "花玲": {
+            "samples": 28,
+            "correct": 26,
+            "same_actor_confusions": 1
+          },
+          "谢莹": {
+            "samples": 38,
+            "correct": 36,
+            "same_actor_confusions": 0
+          },
+          "锦鲤": {
+            "samples": 26,
+            "correct": 21,
+            "same_actor_confusions": 1
+          },
+          "陶典": {
+            "samples": 27,
+            "correct": 26,
+            "same_actor_confusions": 0
+          },
+          "龟娘": {
+            "samples": 26,
+            "correct": 24,
+            "same_actor_confusions": 0
+          }
+        }
+      }
+    }
+  }
+}

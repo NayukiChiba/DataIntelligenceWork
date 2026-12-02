@@ -1,0 +1,110 @@
+{
+  "20261202T124801Z_0b29ce90": {
+    "threshold": 0.5033674240112305,
+    "total": {
+      "accepted_correct": 68,
+      "accepted_wrong": 2,
+      "known_rejected": 7,
+      "unknown_accepted": 13,
+      "unknown_rejected": 11
+    },
+    "by_role": {
+      "Paimon": {
+        "samples": 32,
+        "top1": 31,
+        "accepted_correct": 27,
+        "accepted_wrong": 1,
+        "known_rejected": 4
+      },
+      "Jean": {
+        "samples": 10,
+        "top1": 9,
+        "accepted_correct": 8,
+        "accepted_wrong": 1,
+        "known_rejected": 1
+      },
+      "Tartaglia": {
+        "samples": 4,
+        "top1": 3,
+        "accepted_correct": 3,
+        "accepted_wrong": 0,
+        "known_rejected": 1
+      },
+      "Thoma": {
+        "samples": 7,
+        "top1": 7,
+        "accepted_correct": 6,
+        "accepted_wrong": 0,
+        "known_rejected": 1
+      },
+      "Dehya": {
+        "samples": 7,
+        "top1": 7,
+        "accepted_correct": 7,
+        "accepted_wrong": 0,
+        "known_rejected": 0
+      },
+      "Iansan": {
+        "samples": 17,
+        "top1": 17,
+        "accepted_correct": 17,
+        "accepted_wrong": 0,
+        "known_rejected": 0
+      }
+    }
+  },
+  "20261202T131805Z_e5feca3b": {
+    "threshold": 0.6067927479743958,
+    "total": {
+      "accepted_correct": 65,
+      "accepted_wrong": 2,
+      "known_rejected": 10,
+      "unknown_accepted": 11,
+      "unknown_rejected": 13
+    },
+    "by_role": {
+      "Paimon": {
+        "samples": 32,
+        "top1": 31,
+        "accepted_correct": 30,
+        "accepted_wrong": 1,
+        "known_rejected": 1
+      },
+      "Jean": {
+        "samples": 10,
+        "top1": 9,
+        "accepted_correct": 6,
+        "accepted_wrong": 1,
+        "known_rejected": 3
+      },
+      "Tartaglia": {
+        "samples": 4,
+        "top1": 3,
+        "accepted_correct": 3,
+        "accepted_wrong": 0,
+        "known_rejected": 1
+      },
+      "Thoma": {
+        "samples": 7,
+        "top1": 7,
+        "accepted_correct": 6,
+        "accepted_wrong": 0,
+        "known_rejected": 1
+      },
+      "Dehya": {
+        "samples": 7,
+        "top1": 7,
+        "accepted_correct": 7,
+        "accepted_wrong": 0,
+        "known_rejected": 0
+      },
+      "Iansan": {
+        "samples": 17,
+        "top1": 17,
+        "accepted_correct": 13,
+        "accepted_wrong": 0,
+        "known_rejected": 4
+      }
+    }
+  }
+}

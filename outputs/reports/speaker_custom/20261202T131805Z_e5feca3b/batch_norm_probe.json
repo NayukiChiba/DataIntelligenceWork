@@ -1,0 +1,19 @@
+{
+  "run_id": "20261202T131805Z_e5feca3b",
+  "epoch": 9,
+  "samples": 1925,
+  "correct": {
+    "original": {
+      "clean": 1786,
+      "mixed": 1726
+    },
+    "train_clean_stats": {
+      "clean": 1753,
+      "mixed": 1623
+    },
+    "train_quarter_mix_stats": {
+      "clean": 1777,
+      "mixed": 1698
+    }
+  }
+}
