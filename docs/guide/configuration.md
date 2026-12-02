@@ -1,6 +1,6 @@
 # 运行配置
 
-运行时配置保存在根目录的 `configs/`。`configs/configs.py` 加载 YAML，并以 `PATHS` 和 `APP_CONFIG` 向 Python 模块提供配置。
+运行时配置保存在根目录的 `configs/`。`configs/configs.py` 导出已有的 `PATHS` 和 `APP_CONFIG`。SwanLab 独立使用 `swanlab.yaml`，从 `configs.swanlab_config` 读取模块配置。
 
 ```python
 from configs.configs import APP_CONFIG, PATHS
@@ -17,6 +17,8 @@ port = APP_CONFIG.api.port
 
 | 配置项 | 默认值 | 用途 |
 | --- | --- | --- |
+| `config_dir` | `configs` | 各模块 YAML 所在目录 |
+| `env_file` | `.env` | 项目本地环境变量和密钥文件 |
 | `voice_dataset_dir` | `datasets/genshin_observatory_voices` | 包含 `raw/`、`interim/`、`processed/` 的语音数据集根目录 |
 | `saved_wiki_pages_dir` | `null` | 可选的本地词条 JSON 导入目录，供 HTTP 采集和 TUI 使用 |
 | `frontend_dist_dir` | `frontend/dist` | Web 服务挂载的前端构建产物目录 |
@@ -145,3 +147,17 @@ Paraformer 和词表存放在 `interim/models/paraformer_zh_2023_09_14/`。命�
 | `weight_decay` | 0.0001 | AdamW 权重衰减 |
 | `confidence_threshold` | 0.50 | 接受角色预测的最低置信度 |
 | `device` | `auto` | 优先使用 CUDA，亦可明确指定 `cuda` 或 `cpu` |
+
+## SwanLab 实验记录
+
+运行 `uv sync --locked` 同步依赖。`configs/swanlab.yaml` 配置实验项目。可通过 `.env` 或进程环境覆盖，下表所列环境变量优先于 YAML，进程环境优先于 `.env`。
+
+| 配置项 | 默认值 | 环境变量及说明 |
+| --- | --- | --- |
+| `project` | `data-intelligence-work` | `DATA_INTELLIGENCE_SWANLAB_PROJECT`，SwanLab 项目名 |
+| `workspace` | `null` | `DATA_INTELLIGENCE_SWANLAB_WORKSPACE`，省略时使用个人工作空间 |
+| `mode` | `auto` | `DATA_INTELLIGENCE_SWANLAB_MODE`，有密钥时在线记录，无密钥时离线记录。也可设为 `online`、`offline` 或 `disabled` |
+
+将 `.env.example` 作为模板，在被 Git 忽略的 `.env` 中填写 `DATA_INTELLIGENCE_SWANLAB_API_KEY`，也可以通过进程环境设置。在线记录使用官方 SwanLab 服务。每轮记录训练和验证的 Loss、Accuracy、Macro-F1、学习率及耗时，评估完成后记录测试指标。
+
+本地 SwanLab 日志位于 `outputs/reports/speaker_cnn/<run_id>/swanlab/`，在线续训按同一训练标识续接实验。训练的检查点及 `history.jsonl` 仍是本地续训依据。

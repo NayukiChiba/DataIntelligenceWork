@@ -51,6 +51,8 @@ uv run --locked -m main train-speaker
 
 三层时频卷积提取 Log-Mel 特征，有效帧的均值和标准差由全连接层映射为角色 logits。每轮遍历固定训练集，长录音按种子裁剪。验证与测试覆盖整段录音。以验证 Macro-F1 选定最佳轮次，再运行固定测试集评估。续训使用 `--resume` 指向对应运行的 `last.pt`。
 
+训练会把逐轮指标同步到 SwanLab 或记录到本地实验日志。密钥和模式见[SwanLab 实验记录](./configuration.md#swanlab-实验记录)。
+
 | 目录 | 内容 |
 | --- | --- |
 | `outputs/weights/speaker_cnn/<run_id>/` | `best.pt` 和 `last.pt` |
