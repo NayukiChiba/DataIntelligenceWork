@@ -267,6 +267,7 @@ class SpeakerTrainingConfig:
         )
         if any(type(value) is not int or value <= 0 for value in integers):
             raise ValueError("说话人训练的特征尺寸及轮次必须为正整数")
+        # 配置下限保留至少 8 个 Mel 频带和 8 帧，供三层池化降采样。
         if not (
             0 < self.hop_length <= self.win_length <= self.n_fft
             and self.n_mels >= 8

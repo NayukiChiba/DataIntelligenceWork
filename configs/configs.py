@@ -43,6 +43,7 @@ class AppConfig:
     speaker_training: SpeakerTrainingConfig
 
 
+# 聚合入口直接引用已加载的模块配置，避免重新加载 YAML 或环境覆盖。
 PATHS = paths
 APP_CONFIG = AppConfig(
     api=web_config,

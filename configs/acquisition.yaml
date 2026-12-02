@@ -1,8 +1,11 @@
+# 从观测枢角色索引发现词条，英文名由独立的角色数据源补充。
 observatory_page_api: https://act-api-takumi-static.mihoyo.com/hoyowiki/genshin/wapi/entry_page
 observatory_index_id: 90
 character_names_origin: https://raw.githubusercontent.com/theBowja/genshin-db-dist/main/data/gzips/
 character_names_fallbacks:
   咔库库: Cacucu
+
+# 请求间隔、超时和并发适用于在线采集。遇到下列状态码后暂停对应的远程请求。
 user_agent: DataIntelligenceWork-GenshinVoices/1.0 (course project)
 page_delay_seconds: 0.8
 page_timeout_seconds: 20

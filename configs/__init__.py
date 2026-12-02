@@ -1,4 +1,4 @@
-"""从项目配置目录加载并导出各模块配置。"""
+"""导出运行时只读配置，如 `from configs import paths, web_config`。"""
 
 from ._loader import load_config, load_paths
 from ._schemas import (
@@ -10,6 +10,7 @@ from ._schemas import (
     VoiceConfig,
 )
 
+# 先从 paths.yaml 找到模块配置目录和 dotenv，供下面各模块复用。
 paths = load_paths()
 web_config = ApiConfig(
     **load_config("web.yaml", paths=paths, env_prefix="DATA_INTELLIGENCE_WEB_")
@@ -41,6 +42,7 @@ speaker_training_config = SpeakerTrainingConfig(
         env_prefix="DATA_INTELLIGENCE_SPEAKER_TRAINING_",
     )
 )
+# 实验跟踪配置只导出 YAML 中声明的非敏感字段。
 swanlab_config = load_config(
     "swanlab.yaml", paths=paths, env_prefix="DATA_INTELLIGENCE_SWANLAB_"
 )

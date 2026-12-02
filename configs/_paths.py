@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+# 以配置包位置定位仓库，CLI 从不同工作目录调用时也能找到输入。
 CONFIG_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = CONFIG_DIR.parent
 

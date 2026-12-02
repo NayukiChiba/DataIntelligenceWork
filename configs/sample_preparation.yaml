@@ -1,7 +1,10 @@
+# 合格语音统一转为此采样率的 WAV。匹配阈值用于筛选对齐后的切片。
 sample_rate_hz: 16000
 min_duration_ms: 1000
 clip_match_threshold: 0.90
 turn_match_threshold: 0.90
+
+# 按同源录音和重复音频分组划分，训练比例为扣除验证与测试后的剩余份额。
 validation_ratio: 0.20
 test_ratio: 0.10
 seed: 42

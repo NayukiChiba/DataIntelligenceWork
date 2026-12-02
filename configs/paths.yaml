@@ -1,7 +1,9 @@
-# 数据集根目录，其下按 raw、interim 和 processed 划分。
+# 相对路径以仓库根目录为基准。数据集内按 raw、interim 和 processed 划分。
 voice_dataset_dir: datasets/genshin_observatory_voices
 config_dir: configs
 env_file: .env
+# 可选的本地词条导入目录。设为 null 时跳过目录导入。
 saved_wiki_pages_dir: null
+# 前端构建产物由 Web 服务挂载，训练与分析产物放到 outputs_dir。
 frontend_dist_dir: frontend/dist
 outputs_dir: outputs

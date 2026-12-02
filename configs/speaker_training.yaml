@@ -1,14 +1,19 @@
+# 采样率和窗口长度决定每次模型输入。FFT、帧长和帧移均使用采样点数。
 sample_rate_hz: 16000
 window_seconds: 4
 n_mels: 64
 n_fft: 512
 win_length: 400
 hop_length: 160
+
+# 按验证集 Macro-F1 选择最佳权重，连续 patience 轮无提升时结束训练。
 seed: 42
 batch_size: 32
 epochs: 40
 patience: 8
 learning_rate: 0.0003
 weight_decay: 0.0001
+
+# 调用时低于置信度阈值的台词留待确认，auto 优先选择 CUDA。
 confidence_threshold: 0.50
 device: auto

@@ -1,3 +1,4 @@
+# workspace 为 null 时使用个人工作空间。auto 根据是否有项目密钥选择记录模式。
 project: data-intelligence-work
 workspace: null
 mode: auto

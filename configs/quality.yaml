@@ -1,7 +1,10 @@
+# 抽样名额按语音来源和复核原因配置，种子用于复现实验。
 seed: 42
 raw_samples: 20
 aligned_samples_per_bucket: 3
 review_samples_per_reason: 4
+# 阈值须严格递增，每项统计严格短于该时长的录音数。
 short_duration_thresholds_ms: [500, 1000, 2000]
+# 样本构造共用解码进程数和单文件超时，单段推理也使用此超时。
 decode_workers: 6
 decode_timeout_seconds: 60
