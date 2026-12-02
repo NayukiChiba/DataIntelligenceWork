@@ -217,6 +217,30 @@ class SamplePreparationConfig:
 
 
 @dataclass(frozen=True)
+class LiveSpeakerConfig:
+    """系统播放音频的滚动识别设置。
+
+    Attributes:
+        window_ms: 送给模型的一窗播放音频，单位为毫秒。
+        hop_ms: 两次桌面端推理之间的步进时长，单位为毫秒。
+        rms_floor: 归一化 PCM 的有效值低于该阈值时判为无声。
+    """
+
+    window_ms: int
+    hop_ms: int
+    rms_floor: float
+
+    def __post_init__(self) -> None:
+        """校验实时窗口、步长与静音阈值。"""
+        if type(self.window_ms) is not int or not 1_000 <= self.window_ms <= 4_000:
+            raise ValueError("实时音频窗口必须为 1000 至 4000 毫秒")
+        if type(self.hop_ms) is not int or not 100 <= self.hop_ms <= self.window_ms:
+            raise ValueError("实时识别步长必须至少 100 毫秒且不超过窗口长度")
+        if not 0 < self.rms_floor < 1:
+            raise ValueError("实时识别的静音阈值须位于 (0, 1)")
+
+
+@dataclass(frozen=True)
 class SpeakerTrainingConfig:
     """说话人 CNN 的特征、优化和调用配置。
 

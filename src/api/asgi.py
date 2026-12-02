@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from configs import paths
 from src.api.acquisition.routes import create_voice_router
 from src.api.acquisition.service import create_voice_service
+from src.api.training.live_speaker import create_live_speaker_router
 from src.application.acquisition.service import VoiceService
 
 
@@ -32,6 +33,7 @@ def create_app(
 
     voice_service = create_voice_service() if service is None else service
     app.include_router(create_voice_router(voice_service))
+    app.include_router(create_live_speaker_router())
 
     # 根路径上的静态挂载会匹配任意路径，因此先注册 API 路由。
     if (frontend_dir / "index.html").is_file():

@@ -15,6 +15,7 @@ from ._paths import PROJECT_ROOT, OutputPaths, PathsConfig, VoiceDataPaths
 from ._schemas import (
     AlignmentConfig,
     ApiConfig,
+    LiveSpeakerConfig,
     QualityConfig,
     SamplePreparationConfig,
     SpeakerTrainingConfig,
@@ -65,6 +66,7 @@ __all__ = [
     "QualityConfig",
     "SamplePreparationConfig",
     "SpeakerTrainingConfig",
+    "LiveSpeakerConfig",
     "VoiceConfig",
     "VoiceDataPaths",
 ]

@@ -69,6 +69,8 @@ def test_http_app_registers_core_routes(tmp_path: Path) -> None:
         == "voice_id"
     )
     assert "post" in paths["/api/voices/collect"]
+    assert "get" in paths["/api/speaker/live/settings"]
+    assert "post" in paths["/api/speaker/live"]
 
 
 def test_tui_starts_with_empty_dataset(tmp_path: Path) -> None:

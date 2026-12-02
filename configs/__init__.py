@@ -4,6 +4,7 @@ from ._loader import load_config, load_paths
 from ._schemas import (
     AlignmentConfig,
     ApiConfig,
+    LiveSpeakerConfig,
     QualityConfig,
     SamplePreparationConfig,
     SpeakerTrainingConfig,
@@ -42,6 +43,13 @@ speaker_training_config = SpeakerTrainingConfig(
         env_prefix="DATA_INTELLIGENCE_SPEAKER_TRAINING_",
     )
 )
+live_speaker_config = LiveSpeakerConfig(
+    **load_config(
+        "live_speaker.yaml",
+        paths=paths,
+        env_prefix="DATA_INTELLIGENCE_LIVE_SPEAKER_",
+    )
+)
 # 实验跟踪配置只导出 YAML 中声明的非敏感字段。
 swanlab_config = load_config(
     "swanlab.yaml", paths=paths, env_prefix="DATA_INTELLIGENCE_SWANLAB_"
@@ -55,5 +63,6 @@ __all__ = [
     "sample_preparation_config",
     "speaker_training_config",
     "swanlab_config",
+    "live_speaker_config",
     "web_config",
 ]

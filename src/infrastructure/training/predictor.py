@@ -7,6 +7,7 @@ import torch
 
 from configs.configs import SpeakerTrainingConfig
 from src.application.training.speaker_prediction import ScoredTurn
+from src.domain.common import Fields
 from src.domain.training.timeline import parse_timeline
 from src.infrastructure.training.runtime import batch_logits, select_device
 from src.infrastructure.training.speaker_artifacts import load_checkpoint
@@ -20,6 +21,65 @@ from src.infrastructure.training.speaker_features import (
 )
 
 MIN_SEGMENT_MS = 1_000
+
+
+class PcmSpeakerScorer:
+    """复用权重和特征提取器，对单声道 PCM 音频计算分类分数。
+
+    Attributes:
+        settings: 写入检查点的原始特征与批量参数。
+    """
+
+    def __init__(
+        self, checkpoint: Fields, settings: SpeakerTrainingConfig, requested_device: str
+    ) -> None:
+        """加载已验证的检查点及角色分类器。"""
+        self.settings = settings
+        self._labels = checkpoint["labels"]
+        self._device = select_device(requested_device)
+        self._model = SpeakerCnn(settings.n_mels, len(self._labels)).to(self._device)
+        self._model.load_state_dict(checkpoint["model"])
+        self._model.eval()
+        if self._device.type == "cuda":
+            self._model = self._model.to(memory_format=torch.channels_last)
+        self._frontend = LogMelFrontend(settings).to(self._device)
+
+    @torch.inference_mode()
+    def score(self, pcm: bytes) -> tuple[str, float]:
+        """按有效音频聚合各窗口 logits，返回最高分角色及置信度。
+
+        Args:
+            pcm: 已匹配检查点采样率的 16 位小端单声道音频。
+        Returns:
+            英文角色标签和最高 softmax 分数。
+        """
+        size = self.settings.window_seconds * self.settings.sample_rate_hz
+        window_bytes = size * PCM_SAMPLE_WIDTH_BYTES
+        offsets = (
+            offset * PCM_SAMPLE_WIDTH_BYTES
+            for offset in window_offsets(len(pcm) // PCM_SAMPLE_WIDTH_BYTES, size)
+        )
+        windows = (
+            pad_window(pcm[offset : offset + window_bytes], size) for offset in offsets
+        )
+        logits = torch.cat(
+            [
+                batch_logits(
+                    self._model, self._frontend, list(batch), self._device
+                ).cpu()
+                for batch in batched(windows, self.settings.batch_size)
+            ]
+        )
+        confidence, index = logits.mean(0).softmax(0).max(0)
+        return self._labels[index.item()], confidence.item()
+
+
+def load_speaker_checkpoint(path: Path) -> tuple[Fields, SpeakerTrainingConfig]:
+    """读取最佳权重，并恢复该权重依赖的特征参数。"""
+    checkpoint = load_checkpoint(path)
+    if checkpoint.get("kind") != "best":
+        raise ValueError("模型调用请选择 best.pt")
+    return checkpoint, SpeakerTrainingConfig(**checkpoint["settings"])
 
 
 @torch.inference_mode()
@@ -41,12 +101,7 @@ def score_recording(
     Returns:
         按输入顺序排列的时间段、最高分角色和分数。
     """
-    checkpoint = load_checkpoint(checkpoint_path)
-    if checkpoint.get("kind") != "best":
-        raise ValueError("模型调用请选择 best.pt")
-    # 特征参数和角色顺序以检查点为准，保证与权重训练时的定义一致。
-    settings = SpeakerTrainingConfig(**checkpoint["settings"])
-    labels = checkpoint["labels"]
+    checkpoint, settings = load_speaker_checkpoint(checkpoint_path)
     sample_rate = settings.sample_rate_hz
     pcm = decode_inference_audio(
         audio_path,
@@ -58,15 +113,7 @@ def score_recording(
     duration_ms = sample_count * 1000 // sample_rate
     timeline = segments_path.read_text(encoding="utf-8-sig") if segments_path else None
     segments = parse_timeline(timeline, duration_ms)
-    device = select_device(requested_device)
-    model = SpeakerCnn(settings.n_mels, len(labels)).to(device)
-    model.load_state_dict(checkpoint["model"])
-    model.eval()
-    if device.type == "cuda":
-        model = model.to(memory_format=torch.channels_last)
-    frontend = LogMelFrontend(settings).to(device)
-    window_samples = settings.window_seconds * sample_rate
-    window_bytes = window_samples * PCM_SAMPLE_WIDTH_BYTES
+    scorer = PcmSpeakerScorer(checkpoint, settings, requested_device)
     predictions: list[ScoredTurn] = []
     for segment in segments:
         start, end = segment["startMs"], segment["endMs"]
@@ -75,23 +122,6 @@ def score_recording(
             continue
         start_byte = (start * sample_rate // 1000) * PCM_SAMPLE_WIDTH_BYTES
         end_byte = (end * sample_rate // 1000) * PCM_SAMPLE_WIDTH_BYTES
-        clip = pcm[start_byte:end_byte]
-        clip_samples = len(clip) // PCM_SAMPLE_WIDTH_BYTES
-        byte_offsets = (
-            offset * PCM_SAMPLE_WIDTH_BYTES
-            for offset in window_offsets(clip_samples, window_samples)
-        )
-        windows = (
-            pad_window(clip[offset : offset + window_bytes], window_samples)
-            for offset in byte_offsets
-        )
-        logits = torch.cat(
-            [
-                batch_logits(model, frontend, list(batch), device).cpu()
-                for batch in batched(windows, settings.batch_size)
-            ]
-        )
-        # 与固定测试集一致，先聚合各窗口 logits，再计算整句角色置信度。
-        confidence, index = logits.mean(0).softmax(0).max(0)
-        predictions.append((segment, labels[index.item()], confidence.item()))
+        speaker, confidence = scorer.score(pcm[start_byte:end_byte])
+        predictions.append((segment, speaker, confidence))
     return predictions
