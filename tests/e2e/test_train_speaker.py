@@ -14,6 +14,7 @@ import pytest
 
 from configs import speaker_training_config
 from src.api.training import custom as custom_api
+from src.api.training import ensemble as ensemble_api
 from src.api.training import speaker as speaker_api
 from src.api.training.model_registry import SpeakerModels
 
@@ -177,6 +178,62 @@ def test_custom_training_and_recording_use_separate_checkpoints(
             "epoch": result["best_epoch"],
             "sha256": sha256(checkpoint.read_bytes()).hexdigest(),
         }
+        monkeypatch.setattr(
+            ensemble_api,
+            "speaker_training_config",
+            replace(speaker_training_config, device="cpu"),
+        )
+        combined = ensemble_api.combine_custom_speakers(
+            run_id, continued["run_id"], dataset_dir=dataset, outputs_dir=outputs
+        )
+        combined_run = combined["run_id"]
+        combined_checkpoint = (
+            outputs / "weights" / "speaker_custom" / combined_run / "best.pt"
+        )
+        assert [source["run_id"] for source in combined["components"]] == [
+            run_id,
+            continued["run_id"],
+        ]
+        assert combined["validation"]["mixed"]["samples"] == 2
+        assert (
+            outputs
+            / "figures"
+            / "speaker_custom"
+            / combined_run
+            / "validation_options.png"
+        ).is_file()
+        assert (
+            0
+            <= speaker_api.predict_speakers(audio, checkpoint=combined_checkpoint)[0][
+                "confidence"
+            ]
+            <= 1
+        )
+        assert [
+            step for identifier, step, _ in recorded_steps if identifier == combined_run
+        ] == [1, 2, 3, 4, 5]
+        with monkeypatch.context() as evaluation_setup:
+            evaluation_setup.setattr(
+                SpeakerModels,
+                "select_cam",
+                lambda _self: SimpleNamespace(run_id="cam-test-fixture"),
+            )
+            evaluation_setup.setattr(
+                "src.infrastructure.training.custom.story_evaluation.evaluate_story",
+                lambda *_args: (
+                    story,
+                    [],
+                    {"campp": cam_story, "campp_recorded": cam_story},
+                ),
+            )
+            accepted = custom_api.evaluate_custom_speaker(combined_run, lambda _: None)
+        assert accepted["custom_test"]["clean"]["samples"] == 2
+        assert not accepted["promoted"]
+        assert recorded_steps[-1][1] == 6
+        assert (
+            recorded_steps[-1][2]["test_clean/accuracy"]
+            == accepted["custom_test"]["clean"]["accuracy"]
+        )
     else:
         assert result["test"]["clean"]["samples"] == 2
         assert [step for _, step, _ in recorded_steps] == [1, 2, 3]

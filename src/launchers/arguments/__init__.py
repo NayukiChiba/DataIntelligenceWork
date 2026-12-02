@@ -48,6 +48,11 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="RUN_ID",
         help="从已完成的同源自研权重初始化，重新训练优化器",
     )
+    combine_custom = commands.add_parser(
+        "combine-custom-speaker", help="在验证集融合两份自研时频权重"
+    )
+    combine_custom.add_argument("reference_run", help="参考自研运行标识")
+    combine_custom.add_argument("independent_run", help="第二份自研运行标识")
     evaluate_custom = commands.add_parser(
         "evaluate-custom-speaker", help="评估自研模型并按门槛发布"
     )

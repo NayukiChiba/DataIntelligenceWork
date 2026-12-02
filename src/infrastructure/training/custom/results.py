@@ -59,3 +59,33 @@ def write_custom_figures(
         payload = io.BytesIO()
         figure.savefig(payload, format="png", dpi=170)
         write_file(directory / f"{key}.png", payload.getvalue())
+
+
+def write_ensemble_figure(path: Path, rows: list[Fields], samples: int) -> None:
+    """绘制两份自研权重各自及不同比例下的验证准确率。
+
+    Args:
+        path: PNG 图表位置。
+        rows: 按参考权重排列的验证正确计数。
+        samples: 每种验证条件的样本数。
+    """
+    figure = Figure(figsize=(8, 4.4), layout="constrained")
+    axis = figure.subplots()
+    weights = [row["reference_weight"] for row in rows]
+    for key, title in (
+        ("clean_correct", "Validation clean"),
+        ("mixed_correct", "Validation mixed"),
+    ):
+        axis.plot(
+            weights, [row[key] / samples for row in rows], marker="o", label=title
+        )
+    axis.set(
+        xlabel="Reference model weight", ylabel="Accuracy", title="Ensemble validation"
+    )
+    axis.yaxis.set_major_formatter(PercentFormatter(1))
+    axis.set_xticks(weights)
+    axis.legend(frameon=False)
+    axis.grid(alpha=0.25)
+    payload = io.BytesIO()
+    figure.savefig(payload, format="png", dpi=170)
+    write_file(path, payload.getvalue())

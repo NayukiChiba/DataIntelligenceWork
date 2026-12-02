@@ -265,7 +265,7 @@ def evaluate_custom_speaker(run_id: str, notify: Callable[[str], None]) -> Field
             )
             for key in ("correct", "wrong", "rejected")
         }
-        if logged[-1]["step"] <= metrics["epochs"]:
+        if not any("test_clean/accuracy" in row["metrics"] for row in logged):
             scalars.update(
                 {
                     f"test_{condition}/{key}": score[key]
@@ -282,6 +282,7 @@ def evaluate_custom_speaker(run_id: str, notify: Callable[[str], None]) -> Field
                 "settings",
                 "augmentation",
                 "initialized_from",
+                "components",
             )
             if key in metrics
         }

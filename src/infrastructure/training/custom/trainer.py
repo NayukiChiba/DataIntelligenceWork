@@ -2,7 +2,7 @@
 
 import os
 import wave
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import asdict
 from hashlib import sha256
 from itertools import batched
@@ -25,6 +25,10 @@ from src.infrastructure.training.custom.augmentation import shorten_training_win
 from src.infrastructure.training.custom.contrastive import (
     paired_batches,
     supervised_contrastive_loss,
+)
+from src.infrastructure.training.custom.inference import (
+    ENSEMBLE_ARCHITECTURE,
+    CustomSpeakerScorer,
 )
 from src.infrastructure.training.custom.model import build_custom_model
 from src.infrastructure.training.custom.results import write_custom_figures
@@ -163,20 +167,12 @@ def _features(
     return frontend(torch.stack(audio).to(device), torch.tensor(lengths, device=device))
 
 
-@torch.inference_mode()
-def _evaluation_features(
-    examples: list[SpeakerExample],
-    frontend: LogMelFrontend,
-    settings: SpeakerTrainingConfig,
-    device: torch.device,
-) -> tuple[dict[str, list[tuple[torch.Tensor, torch.Tensor]]], torch.Tensor]:
-    """为固定划分生成首三秒频谱，混音沿用基线配方。"""
+def _evaluation_windows(
+    examples: list[SpeakerExample], settings: SpeakerTrainingConfig
+) -> Iterator[tuple[list[AudioWindow], list[AudioWindow]]]:
+    """逐批读取同一份首三秒干净波形和固定量化混音。"""
     size = settings.sample_rate_hz * settings.window_seconds
     background = make_benchmark_background()
-    result: dict[str, list[tuple[torch.Tensor, torch.Tensor]]] = {
-        "clean": [],
-        "mixed": [],
-    }
     for batch in batched(enumerate(examples), settings.batch_size):
         clean = []
         mixed = []
@@ -192,10 +188,51 @@ def _evaluation_features(
             )
             pcm = np.clip(np.rint(audio * 32768), -32768, 32767).astype("<i2")
             mixed.append(pad_window(pcm.tobytes(), size))
+        yield clean, mixed
+
+
+@torch.inference_mode()
+def _evaluation_features(
+    examples: list[SpeakerExample],
+    frontend: LogMelFrontend,
+    settings: SpeakerTrainingConfig,
+    device: torch.device,
+) -> tuple[dict[str, list[tuple[torch.Tensor, torch.Tensor]]], torch.Tensor]:
+    """为训练中的逐轮验证生成固定的首三秒频谱。"""
+    result: dict[str, list[tuple[torch.Tensor, torch.Tensor]]] = {
+        "clean": [],
+        "mixed": [],
+    }
+    for clean, mixed in _evaluation_windows(examples, settings):
         for condition, windows in (("clean", clean), ("mixed", mixed)):
             features, frames = _features(frontend, windows, device)
             result[condition].append((features.cpu(), frames.cpu()))
     return result, torch.tensor([example.label for example in examples])
+
+
+def score_evaluation_windows(
+    scorers: list[CustomSpeakerScorer],
+    examples: list[SpeakerExample],
+    settings: SpeakerTrainingConfig,
+) -> tuple[list[dict[str, torch.Tensor]], torch.Tensor]:
+    """将同一批固定窗口交给每个候选模型评分。
+
+    Args:
+        scorers: 验证或测试使用的自研模型。
+        examples: 单一固定划分的样本列表。
+        settings: 统一的音频格式和批次大小。
+    Returns:
+        每个模型的干净与混音原始得分，以及统一角色索引。
+    """
+    batches = [{"clean": [], "mixed": []} for _ in scorers]
+    for clean, mixed in _evaluation_windows(examples, settings):
+        for scorer, scores in zip(scorers, batches, strict=True):
+            scores["clean"].append(scorer.batch_logits(clean))
+            scores["mixed"].append(scorer.batch_logits(mixed))
+    scores = [
+        {name: torch.cat(values) for name, values in data.items()} for data in batches
+    ]
+    return scores, torch.tensor([example.label for example in examples])
 
 
 def _logits(
@@ -658,8 +695,20 @@ def evaluate_checkpoint_test(
     ):
         raise ValueError("待评估检查点与固定数据清单不一致")
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
-    device = select_device(requested_device)
     settings = SpeakerTrainingConfig(**checkpoint["settings"])
+    if checkpoint["architecture"] == ENSEMBLE_ARCHITECTURE:
+        scorer = CustomSpeakerScorer(checkpoint_path, requested_device)
+        [scores], targets = score_evaluation_windows([scorer], examples, settings)
+        return {
+            name: _measure(
+                logits / checkpoint["temperature"],
+                targets,
+                labels,
+                checkpoint["threshold"],
+            )
+            for name, logits in scores.items()
+        }
+    device = select_device(requested_device)
     model = build_custom_model(
         checkpoint["architecture"], settings.n_mels, len(labels)
     ).to(device)

@@ -6,15 +6,17 @@ from pathlib import Path
 import numpy as np
 import torch
 from numpy.typing import NDArray
+from torch import nn
 
 from configs.configs import SpeakerTrainingConfig
 from src.infrastructure.training.custom.model import build_custom_model
 from src.infrastructure.training.shared.artifacts import load_checkpoint
 from src.infrastructure.training.shared.audio import LogMelFrontend, pad_window
-from src.infrastructure.training.shared.device import select_device
+from src.infrastructure.training.shared.device import AudioWindow, select_device
 from src.infrastructure.training.shared.scoring import best_label
 
 CUSTOM_MODEL_DIRECTORY = "speaker_custom"
+ENSEMBLE_ARCHITECTURE = "speaker_ensemble_v1"
 
 
 class CustomSpeakerScorer:
@@ -51,27 +53,68 @@ class CustomSpeakerScorer:
         ):
             raise ValueError("自研模型校准信息无效")
         self._device = select_device(requested_device)
-        self._frontend = LogMelFrontend(settings).to(self._device)
-        self._model = build_custom_model(
-            checkpoint["architecture"], settings.n_mels, len(self.labels)
-        ).to(self._device)
-        self._model.load_state_dict(checkpoint["model"])
-        self._model.eval()
+        members, weights = [checkpoint], [1.0]
+        if checkpoint["architecture"] == ENSEMBLE_ARCHITECTURE:
+            members = checkpoint["model"].get("members")
+            weights = checkpoint["model"].get("weights")
+            if (
+                not isinstance(members, list)
+                or not isinstance(weights, list)
+                or len(members) != 2
+                or len(weights) != 2
+                or any(
+                    not isinstance(weight, (int, float)) or not 0 < weight < 1
+                    for weight in weights
+                )
+                or abs(sum(weights) - 1) > 1e-6
+            ):
+                raise ValueError("自研融合权重的成员或比例无效")
+        self._members: list[tuple[LogMelFrontend, nn.Module, float]] = []
+        for member, weight in zip(members, weights, strict=True):
+            if not isinstance(member, dict) or not all(
+                key in member for key in ("architecture", "settings", "model")
+            ):
+                raise ValueError("自研融合成员缺少架构、特征配置或权重")
+            features = SpeakerTrainingConfig(**member["settings"])
+            if (features.sample_rate_hz, features.window_seconds) != (16_000, 3):
+                raise ValueError("自研融合成员需要 16 kHz 三秒输入")
+            frontend = LogMelFrontend(features).to(self._device)
+            model = build_custom_model(
+                member["architecture"], features.n_mels, len(self.labels)
+            ).to(self._device)
+            model.load_state_dict(member["model"])
+            self._members.append((frontend, model.eval(), weight))
 
     @torch.inference_mode()
     def logits(self, pcm: bytes) -> NDArray[np.float32]:
         """为最近三秒的 PCM 计算温度缩放后的 logits。"""
         # 以最近三秒识别，兼容实时接口允许的最长四秒 PCM。
-        audio, length = pad_window(pcm[-96_000:], 48_000)
-        features, frames = self._frontend(
-            audio.unsqueeze(0).to(self._device),
-            torch.tensor([length], device=self._device),
-        )
-        with torch.autocast(
-            self._device.type, dtype=torch.float16, enabled=self._device.type == "cuda"
-        ):
-            logits = self._model(features, frames)
-        return (logits[0].float() / self._temperature).cpu().numpy()
+        window = pad_window(pcm[-96_000:], 48_000)
+        return (self.batch_logits([window])[0] / self._temperature).numpy()
+
+    @torch.inference_mode()
+    def batch_logits(self, windows: list[AudioWindow]) -> torch.Tensor:
+        """对固定输入窗口计算未缩放的分类得分。
+
+        Args:
+            windows: 已补齐的波形与各自有效采样点数。
+        Returns:
+            位于 CPU 的批量分类得分，按角色索引排列。
+        """
+        audio, lengths = zip(*windows, strict=True)
+        waveform = torch.stack(audio).to(self._device)
+        valid = torch.tensor(lengths, device=self._device)
+        outputs = []
+        for frontend, model, weight in self._members:
+            features, frames = frontend(waveform, valid)
+            with torch.autocast(
+                self._device.type,
+                dtype=torch.float16,
+                enabled=self._device.type == "cuda",
+            ):
+                logits = model(features, frames)
+            outputs.append(weight * logits.float())
+        return torch.stack(outputs).sum(0).cpu()
 
     def predict(self, pcm: bytes) -> tuple[str, str | None, float]:
         """返回最高分角色、通过阈值的角色和校准置信度。"""

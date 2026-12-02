@@ -9,7 +9,8 @@ from src.api.preprocessing.quality import run_voice_quality
 from src.api.processing.analysis import DataAnalysisResult, analyze_prepared_samples
 from src.api.processing.samples import prepare_voice_samples
 from src.api.training.cam import train_cam_speaker
-from src.api.training.custom import train_custom_speaker
+from src.api.training.custom import evaluate_custom_speaker, train_custom_speaker
+from src.api.training.ensemble import combine_custom_speakers
 from src.api.training.speaker import predict_speakers
 from src.application.acquisition.contracts import (
     CollectionBusy,
@@ -33,7 +34,9 @@ __all__ = [
     "VoiceService",
     "VoiceSourceError",
     "analyze_prepared_samples",
+    "combine_custom_speakers",
     "create_voice_service",
+    "evaluate_custom_speaker",
     "export_dialogue_segments",
     "predict_speakers",
     "prepare_voice_samples",

@@ -31,6 +31,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return run_cam_speaker_training()
     if args.command in {"train-custom-speaker", "train-speaker"}:
         return run_custom_speaker_training(args.validation_only, args.initialize_from)
+    if args.command == "combine-custom-speaker":
+        return run_custom_speaker_combination(args.reference_run, args.independent_run)
     if args.command == "evaluate-custom-speaker":
         return run_custom_speaker_evaluation(args.run_id)
     if args.command == "predict-speaker":
@@ -271,6 +273,31 @@ def run_custom_speaker_training(
     clean, mixed = result["test"]["clean"], result["test"]["mixed"]
     print(
         f"自研模型 {result['run_id']} | 干净 {clean['correct']}/{clean['samples']} | 混音 {mixed['correct']}/{mixed['samples']}"
+    )
+    return 0
+
+
+def run_custom_speaker_combination(reference_run: str, independent_run: str) -> int:
+    """在验证集融合两份已完成的自研权重。
+
+    Args:
+        reference_run: 参考权重运行标识。
+        independent_run: 第二份自研权重运行标识。
+    Returns:
+        融合命令的退出码。
+    """
+    from src.api.training.ensemble import combine_custom_speakers
+
+    try:
+        result = combine_custom_speakers(
+            reference_run, independent_run, lambda message: print(message, flush=True)
+        )
+    except (OSError, ValueError, RuntimeError, KeyError, wave.Error) as error:
+        print(f"自研模型融合失败：{error}", file=sys.stderr)
+        return 1
+    clean, mixed = result["validation"]["clean"], result["validation"]["mixed"]
+    print(
+        f"融合候选 {result['run_id']} | 验证干净 {clean['accuracy']:.2%} | 验证混音 {mixed['accuracy']:.2%}"
     )
     return 0
 
