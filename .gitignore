@@ -216,11 +216,27 @@ plans/
 # 数据集
 datasets/
 
-# 输出。保留课程报告和实验图表的版本控制入口。
-/outputs/*
-!/outputs/figures/
-!/outputs/reports/
-/outputs/reports/**/swanlab/
+# 输出。归档实验数据与图表，保留本地运行文件。
+/outputs/weights/
+/outputs/**/swanlab/
+/outputs/**/*.doc
+/outputs/**/*.docx
+
+# 独立私有仓库与旧版课程材料
+/DataIntelligenceWork-reports/
+/DataIntelligenceWork-beamer/
+/whu-reports/
+/whu-ppt/
+/outputs/whu-reports/
+*.tex
+*.bib
+*.cls
+*.sty
+*.bst
+*.pdf
+*.docx
+*.pptx
+*.synctex.gz
 
 # 日志
 logs/

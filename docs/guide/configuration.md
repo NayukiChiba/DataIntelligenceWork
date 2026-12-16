@@ -36,17 +36,17 @@ port = web_config.port
 | `voice_dataset_dir` | `datasets/genshin_observatory_voices` | 包含 `raw/`、`interim/`、`processed/` 的语音数据集根目录 |
 | `saved_wiki_pages_dir` | `null` | 可选的本地词条 JSON 导入目录，供 HTTP 采集和 TUI 使用 |
 | `frontend_dist_dir` | `dashboard/dist` | Web 服务挂载的前端构建产物目录 |
-| `outputs_dir` | `outputs` | 数据分析、训练和课程材料的本地产物根目录 |
+| `outputs_dir` | `outputs` | 数据分析、训练和评估的本地产物根目录 |
 
 ### 本地产物
 
-`paths.outputs` 提供 `figures_dir`、`weights_dir`、`reports_dir` 和 `videos_dir`。默认 `outputs/figures/` 和 `outputs/reports/` 可纳入 Git，权重、录屏和 SwanLab 运行日志由 Git 忽略。
+`paths.outputs` 提供 `figures_dir`、`weights_dir`、`reports_dir` 和 `videos_dir`。`outputs/` 下的数据分析统计、图表、实验记录和演示录屏可纳入 Git。模型权重、SwanLab 运行目录、Word 文档和编译中间文件由 Git 忽略。课程报告、汇报与讲稿在独立私有仓库中维护。
 
 | 目录 | 用途 |
 | --- | --- |
 | `figures/` | 数据分析和后续实验图表 |
 | `weights/` | 模型权重与训练检查点 |
-| `reports/` | 课程报告、PPT 和项目阶段材料 |
+| `reports/` | 训练指标、逐窗口预测和评估记录 |
 | `videos/` | 测试录屏和模型演示视频 |
 
 数据分析的统计文件为 `outputs/data_analysis.json`，图表写入 `figures/data_analysis/`。见[分析命令](./command-line.md#数据分析)。

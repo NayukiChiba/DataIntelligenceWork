@@ -67,7 +67,8 @@ configs/
 - 语音数据集根目录由 `voice_dataset_dir` 配置。各阶段路径从 `PATHS.voice_data` 获取。采集快照和音频归入 `raw/`，切片、质检报告和校验过的模型归入 `interim/`，正式样本及训练、验证、测试清单归入 `processed/`。
 - 数据命令从配置、原始快照、声明的模型和前一阶段的输出重放。随项目保留 `uv.lock`。识别和转码使用当次计算，临时文件随运行结束清理。
 - 运行依赖统一写在 `[project]` 的 `dependencies` 中，开发工具写在 `[dependency-groups]` 的 `dev` 组中。使用 `uv sync --locked` 同步依赖。
-- 本地产物根目录由 `outputs_dir` 配置，默认 `outputs/`。分析图表放在 `figures/`，课程报告与课件放在 `reports/`，这两个目录可纳入 Git。权重放在 `weights/`，演示录屏放在 `videos/`，SwanLab 运行日志保存在各实验的 `swanlab/` 目录，这些产物由 Git 忽略。
+- 本地产物根目录由 `outputs_dir` 配置，默认 `outputs/`。数据分析统计、图表、实验记录和演示录屏可纳入 Git。模型权重和 SwanLab 运行目录由 Git 忽略。
+- `DataIntelligenceWork-reports/` 和 `DataIntelligenceWork-beamer/` 分别是实验报告和汇报的独立私有仓库。在其中工作前先阅读各自的 `AGENTS.md`。不要把私有仓库、课程材料、署名或编译产物提交到公开项目。
 
 ## 命名规范
 
